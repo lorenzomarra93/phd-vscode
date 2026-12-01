@@ -12,8 +12,8 @@
 --      modificato l'automazione a mano, lo script se ne accorge e chiede se usarla come nuova base.
 --      Per tornare alla tua automazione: timbro_spazio_ripristina.lua.
 --   2. ANALISI. Esporta l'audio delle tracce (gli item, prima degli effetti) e lancia
---      pipeline/timbro_spazio.py analizza: eventi e quattro qualita' (attacco, brillantezza, rumorosita',
---      forma fine). Se audio e selezione non sono cambiati, riusa l'analisi precedente.
+--      pipeline/timbro_spazio.py analizza: eventi e cinque qualita' (attacco, brillantezza, rumorosita',
+--      forma fine e, dalla v1.1 del 1 dicembre 2026, altezza). Se audio e selezione non sono cambiati, riusa l'analisi precedente.
 --   3. REGOLA. Lancia pipeline/timbro_spazio.py applica con i controlli del pannello: posizione dopo la
 --      regola = base + Forza x scarto, sul piano orizzontale (X/Y); Z resta quello della base.
 --   4. SCRITTURA. In modo Applica scrive X e Y delle sorgenti nell'encoder, solo dentro la selezione.
@@ -24,7 +24,7 @@
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-11-26c"   -- cambia quando cambia l'analisi: l'analisi vecchia non si riusa
+local VERSIONE     = "2026-12-01-altezza"   -- cambia quando cambia l'analisi: l'analisi vecchia non si riusa
 local PANEL_NAME   = "timbro e spazio"
 local ENCODER_NAME = "ambiencoder"
 local GMEM         = "ICST_timbro_spazio"
@@ -43,9 +43,10 @@ local P = { modo = 0, regola = 1, forza = 2, transizione = 3, sensibilita = 4, a
 -- memoria condivisa (stessa mappa nel pannello)
 local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, nstati = 5, modo = 6, ax = 7, ay = 8, regola = 9,
             forza = 10, sens = 11, angolo = 12, t1 = 13, trans = 14, az = 15, tenuta = 16, sorg = 20, nomi = 40,
-            base = 1000, fin = 70000, acc = 140000, st_t = 150000, st_q = 152000, st_g = 220000, ev = 250000,
+            base = 1000, fin = 70000, acc = 140000, st_t = 150000, st_q = 300000, st_g = 220000, ev = 250000,
             evq = 270000 }
-local QNOMI = { "attacco", "brillantezza", "rumorosita'", "forma fine", "nessuno" }
+local QNOMI = { "attacco", "brillantezza", "rumorosita'", "forma fine", "altezza", "nessuno" }
+local NQ = 5      -- qualita' per evento e per stato (v1.1: + altezza)
 
 local function avviso(s) reaper.MB(s, TITOLO, 0) end
 local function clamp(v, a, b) return math.max(a, math.min(b, v)) end
@@ -92,9 +93,9 @@ local regola      = clamp(par(P.regola), -1, 1)
 local forza       = clamp(par(P.forza), 0, 1)
 local transizione = clamp(par(P.transizione), 0, 2000)
 local sensibilita = clamp(par(P.sensibilita), 0, 1)
-local ax          = clamp(math.floor(par(P.ax) + 0.5), 0, 3)
-local ay          = clamp(math.floor(par(P.ay) + 0.5), 0, 3)
-local az          = clamp(math.floor(par(P.az) + 0.5), 0, 4)
+local ax          = clamp(math.floor(par(P.ax) + 0.5), 0, NQ - 1)
+local ay          = clamp(math.floor(par(P.ay) + 0.5), 0, NQ - 1)
+local az          = clamp(math.floor(par(P.az) + 0.5), 0, NQ)
 local tenuta      = clamp(par(P.tenuta), 0, 2000)
 local solo_angolo = (par(P.solo_angolo) >= 0.5)
 local prima       = clamp(math.floor(par(P.prima) + 0.5), 1, 64)
@@ -497,16 +498,16 @@ for g = 1, npunti do
   end
   W(G.acc + (g - 1) * 2, ACC_B[g] or 0); W(G.acc + (g - 1) * 2 + 1, ACC_F[g] or 0)
 end
--- stati: tempo, gruppo e qualita' per sorgente (colonne: stato,t,forma,gruppi, poi 5 per sorgente)
+-- stati: tempo, gruppo e qualita' per sorgente (colonne: stato,t,forma,gruppi, poi 1 + NQ per sorgente)
 for s = 1, nstati do
   local r = S[s]
   W(G.st_t + s - 1, tonumber(r[2]) or t0)
   for k = 1, N do
-    local c = 4 + (k - 1) * 5
+    local c = 4 + (k - 1) * (NQ + 1)
     W(G.st_g + (s - 1) * N + (k - 1), tonumber(r[c + 1]) or 0)
-    for q = 1, 4 do
+    for q = 1, NQ do
       local v = tonumber(r[c + 1 + q])
-      W(G.st_q + ((s - 1) * N + (k - 1)) * 4 + q - 1, v or -1)
+      W(G.st_q + ((s - 1) * N + (k - 1)) * NQ + q - 1, v or -1)
     end
   end
 end
@@ -520,7 +521,7 @@ for _, r in ipairs(E or {}) do
     if conta[k] < MAX_EVENTI then
       conta[k] = conta[k] + 1
       W(G.ev + (k - 1) * 500 + conta[k], t)
-      for q = 1, 4 do W(G.evq + ((k - 1) * 500 + conta[k]) * 4 + q - 1, tonumber(r[10 + q]) or -1) end
+      for q = 1, NQ do W(G.evq + ((k - 1) * 500 + conta[k]) * NQ + q - 1, tonumber(r[10 + q]) or -1) end
     end
   end
 end

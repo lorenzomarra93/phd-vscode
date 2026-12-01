@@ -4,7 +4,8 @@ desc: Timbro e spazio (ICST 2026)
 // nella memoria condivisa "ICST_timbro_spazio" (gmem). Il pannello li disegna seguendo il cursore.
 //
 // MAPPA DEL TIMBRO in 3D, come le mappe della sintesi concatenativa su corpus (Mosaique, CataRT), ma con
-// assi che hanno un nome: tre delle quattro qualita' (attacco, brillantezza, rumorosita', forma fine).
+// assi che hanno un nome: tre delle cinque qualita' (attacco, brillantezza, rumorosita', forma fine, altezza;
+// l'altezza dalla v1.1 del 1 dicembre 2026).
 // Punti piccoli = tutti gli eventi e i cambi di timbro delle tracce (il corpus); punti grandi con il numero =
 // lo stato attuale di ogni sorgente; stelle e linee tratteggiate = i gruppi (come i gruppi dell'encoder ICST).
 // Trascina per ruotare; viste 3D / Fronte / Alto / Lato. Risponde subito ad assi e sensibilita'.
@@ -20,12 +21,12 @@ slider2:regola=0.8<-1,1,0.01>Regola (- contraddizione, + accordo)
 slider3:forza=0.6<0,1,0.01>Forza (0 = la tua automazione, 1 = la regola)
 slider4:transizione=300<0,2000,10>Transizione (ms)
 slider5:sensibilita=0.8<0.5,1,0.01>Sensibilita' (soglia: sopra si avvicinano e fanno gruppo, sotto si allontanano)
-slider6:asse_x=1<0,3,1{Attacco,Brillantezza,Rumorosita',Forma fine}>Asse X del timbro
-slider7:asse_y=2<0,3,1{Attacco,Brillantezza,Rumorosita',Forma fine}>Asse Y del timbro
+slider6:asse_x=1<0,4,1{Attacco,Brillantezza,Rumorosita',Forma fine,Altezza}>Asse X del timbro
+slider7:asse_y=2<0,4,1{Attacco,Brillantezza,Rumorosita',Forma fine,Altezza}>Asse Y del timbro
 slider8:angolo=0<0,1,1{No,Si'}>Solo l'angolo
 slider9:prima=1<1,64,1>Prima sorgente dell'encoder
 slider10:brill=0<0,1,1{Riferita (solo timbro),Assoluta (come si sente)}>Brillantezza
-slider11:asse_z=0<0,4,1{Attacco,Brillantezza,Rumorosita',Forma fine,Nessuno}>Asse Z del timbro
+slider11:asse_z=0<0,5,1{Attacco,Brillantezza,Rumorosita',Forma fine,Altezza,Nessuno}>Asse Z del timbro
 slider12:tenuta=500<0,2000,10>Tenuta minima di uno stato (ms)
 
 in_pin:none
@@ -37,7 +38,7 @@ ext_noinit = 1;
 // --- memoria condivisa (stessa mappa in timbro_spazio.lua) ---
 G_SERIE = 0; G_N = 1; G_NP = 2; G_T0 = 3; G_DT = 4; G_NS = 5; G_MODO = 6; G_AX = 7; G_AY = 8;
 G_REG = 9; G_FOR = 10; G_SENS = 11; G_ANG = 12; G_T1 = 13; G_TRANS = 14; G_AZ = 15; G_TEN = 16; G_SORG = 20; G_NOMI = 40;
-G_BASE = 1000; G_FIN = 70000; G_ACC = 140000; G_ST_T = 150000; G_ST_Q = 152000; G_ST_G = 220000; G_EV = 250000;
+G_BASE = 1000; G_FIN = 70000; G_ACC = 140000; G_ST_T = 150000; G_ST_Q = 300000; G_ST_G = 220000; G_EV = 250000;
 G_EVQ = 270000;
 
 // --- memoria locale (8 posti ciascuno) ---
@@ -93,9 +94,10 @@ function pulsante(x, y, w, h, s, acceso) (
          : (setc(C_BORDO); gfx_roundrect(x, y, w, h, 5, 1););
   setc(C_TESTO); gfx_setfont(1); testo_c(x, y, w, h, s);
 );
-function nome_q(q) ( q == 0 ? "attacco" : q == 1 ? "brillantezza" : q == 2 ? "rumorosità" : q == 3 ? "forma fine" : "nessuno"; );
-function basso_q(q) ( q == 0 ? "morbido" : q == 1 ? "scuro" : q == 2 ? "armonico" : "cavo"; );
-function alto_q(q) ( q == 0 ? "secco" : q == 1 ? "brillante" : q == 2 ? "rumoroso" : "pieno"; );
+NQ = 5; // qualita' per evento e per stato; asse NQ = nessuno
+function nome_q(q) ( q == 0 ? "attacco" : q == 1 ? "brillantezza" : q == 2 ? "rumorosità" : q == 3 ? "forma fine" : q == 4 ? "altezza" : "nessuno"; );
+function basso_q(q) ( q == 0 ? "morbido" : q == 1 ? "scuro" : q == 2 ? "armonico" : q == 3 ? "cavo" : "grave"; );
+function alto_q(q) ( q == 0 ? "secco" : q == 1 ? "brillante" : q == 2 ? "rumoroso" : q == 3 ? "pieno" : "acuto"; );
 
 // forma del gruppo da un codice (dimensioni decrescenti come cifre, es. 3311 = "3 + 3 + 1 + 1")
 function forma_str(codice, nsrc, dest) local(c, d, cifre, i, pot) (
@@ -123,7 +125,7 @@ function codice_da_sizes(m) local(i, j, t, c) (
 );
 
 // qualita' della sorgente k nello stato s (-1 = non misurabile)
-function q_di(s, k, q) ( q >= 0 && q <= 3 ? gmem[G_ST_Q + (s * N + k) * 4 + q] : -1; );
+function q_di(s, k, q) ( q >= 0 && q < NQ ? gmem[G_ST_Q + (s * N + k) * NQ + q] : -1; );
 // distanza di timbro fra k e l sugli assi della mappa (X, Y e Z se c'e'); -1 = non si puo' dire
 function dist_t(s, k, l) local(a, b, sm, nn) (
   sm = 0; nn = 0;
@@ -133,7 +135,7 @@ function dist_t(s, k, l) local(a, b, sm, nn) (
     a = q_di(s, k, asse_y); b = q_di(s, l, asse_y);
     a >= 0 && b >= 0 ? (sm += sqr(a - b); nn += 1;);
   );
-  asse_z <= 3 && asse_z != asse_x && asse_z != asse_y ? (
+  asse_z < NQ && asse_z != asse_x && asse_z != asse_y ? (
     a = q_di(s, k, asse_z); b = q_di(s, l, asse_z);
     a >= 0 && b >= 0 ? (sm += sqr(a - b); nn += 1;);
   );
@@ -200,7 +202,7 @@ function lin3(x1, y1, z1, x2, y2, z2) local(ax, ay) (
   proj(x1, y1, z1); ax = pjx; ay = pjy;
   proj(x2, y2, z2); gfx_line(ax, ay, pjx, pjy, 1);
 );
-function coord(q, asse) ( asse > 3 ? 0 : (q >= 0 ? q - 0.5 : 0); );
+function coord(q, asse) ( asse >= NQ ? 0 : (q >= 0 ? q - 0.5 : 0); );
 
 // cursore orizzontale in stile JUCE: etichetta, binario, casella del valore
 function cursore(id, y, etich, v, vmin, vmax, txt) local(x0, w, u) (
@@ -262,9 +264,9 @@ C3X = V3X + V3S / 2; C3Y = V3Y + V3S / 2 + 8; SC3 = 270;
 gfx_setfont(2); setc(C_TESTO); testo(V3X, 48, "Timbro");
 sprintf(#bx, "X: %s", nome_q(asse_x)); sprintf(#by, "Y: %s", nome_q(asse_y)); sprintf(#bz, "Z: %s", nome_q(asse_z));
 pulsante(V3X + 72, 44, 138, 22, #bx, 0); pulsante(V3X + 216, 44, 138, 22, #by, 0); pulsante(V3X + 360, 44, 140, 22, #bz, 0);
-clic && dentro(V3X + 72, 44, 138, 22) ? (asse_x = (asse_x + 1) % 4; slider_automate(32); sliderchange(32););
-clic && dentro(V3X + 216, 44, 138, 22) ? (asse_y = (asse_y + 1) % 4; slider_automate(64); sliderchange(64););
-clic && dentro(V3X + 360, 44, 140, 22) ? (asse_z = (asse_z + 1) % 5; slider_automate(1024); sliderchange(1024););
+clic && dentro(V3X + 72, 44, 138, 22) ? (asse_x = (asse_x + 1) % NQ; slider_automate(32); sliderchange(32););
+clic && dentro(V3X + 216, 44, 138, 22) ? (asse_y = (asse_y + 1) % NQ; slider_automate(64); sliderchange(64););
+clic && dentro(V3X + 360, 44, 140, 22) ? (asse_z = (asse_z + 1) % (NQ + 1); slider_automate(1024); sliderchange(1024););
 setc(C_RADAR); gfx_rect(V3X, V3Y, V3S, V3S);
 setc(0x7A7A7A); gfx_roundrect(V3X, V3Y, V3S, V3S, 0, 0);
 // pavimento a griglia (Y = -0,5) e spigoli del cubo
@@ -294,7 +296,7 @@ proj(-0.5, 0.5, -0.5); linea2(ox, oy, pjx, pjy);
 setc(C_RADAR); gfx_rect(pjx - 9, pjy - 9, 18, 18); setc(C_VERDE); gfx_roundrect(pjx - 9, pjy - 9, 18, 18, 0, 0); testo_c(pjx - 9, pjy - 9, 18, 18, "Y");
 setc(C_SCURO); sprintf(#t1, "▲ %s", alto_q(asse_y)); testo(pjx + 12, pjy - 6, #t1);
 proj(-0.5, -0.25, -0.5); setc(0x555555); testo(pjx + 6, pjy - 6, basso_q(asse_y));
-asse_z <= 3 ? (
+asse_z < NQ ? (
   setc(C_VERDE);
   proj(-0.5, -0.5, 0.5); linea2(ox, oy, pjx, pjy);
   setc(C_RADAR); gfx_rect(pjx - 9, pjy - 9, 18, 18); setc(C_VERDE); gfx_roundrect(pjx - 9, pjy - 9, 18, 18, 0, 0); testo_c(pjx - 9, pjy - 9, 18, 18, "Z");
@@ -309,8 +311,8 @@ dati ? (
       ne = gmem[G_EV + k * 500]; e = 1;
       setca(tcol(gmem[G_SORG + k]), 0.4);
       loop(ne,
-        o = G_EVQ + (k * 500 + e) * 4;
-        proj(coord(gmem[o + asse_x], asse_x), coord(gmem[o + asse_y], asse_y), coord(asse_z <= 3 ? gmem[o + asse_z] : 0.5, asse_z));
+        o = G_EVQ + (k * 500 + e) * NQ;
+        proj(coord(gmem[o + asse_x], asse_x), coord(gmem[o + asse_y], asse_y), coord(asse_z < NQ ? gmem[o + asse_z] : 0.5, asse_z));
         gfx_circle(pjx, pjy, 2.5 * pjf, 1, 1);
         e += 1;
       );
@@ -320,7 +322,7 @@ dati ? (
   // stato attuale di ogni sorgente
   k = 0;
   loop(N,
-    a = q_di(stato_cur, k, asse_x); b = q_di(stato_cur, k, asse_y); c = asse_z <= 3 ? q_di(stato_cur, k, asse_z) : 0.5;
+    a = q_di(stato_cur, k, asse_x); b = q_di(stato_cur, k, asse_y); c = asse_z < NQ ? q_di(stato_cur, k, asse_z) : 0.5;
     MANCA[k] = a < 0 || b < 0 || c < 0;
     QX[k] = coord(a, asse_x); QY[k] = coord(b, asse_y); QZ[k] = coord(c, asse_z);
     proj(QX[k], QY[k], QZ[k]); TPX[k] = pjx; TPY[k] = pjy; TPZ[k] = pjz;
@@ -509,15 +511,15 @@ setc(0xA9B3B6); gfx_setfont(3); testo(RX + 112, 378, "contraddizione"); testo_d(
 setc(C_TESTO2); testo(RX + 10, 392, "Forma del gruppo");
 dati ? (forma_str(forma_vivo, N, #fv); setc(C_TESTO); gfx_setfont(2); testo(RX + 112, 390, #fv););
 
-// --- Sorgente selezionata: le quattro qualita' nello stato attuale ---
+// --- Sorgente selezionata: le cinque qualita' nello stato attuale ---
 cornice(RX, 424, RW, 228, "Sorgente selezionata");
 dati ? (
   strcpy(#nm, 200 + sel);
   setc(tcol(gmem[G_SORG + sel])); gfx_rect(RX + 10, 442, 12, 12);
   setc(C_TESTO); gfx_setfont(2); sprintf(#t1, "%d · %s", gmem[G_SORG + sel], #nm); testo(RX + 28, 440, #t1);
   q = 0;
-  loop(4,
-    y = 464 + q * 34; v = q_di(stato_cur, sel, q);
+  loop(NQ,
+    y = 464 + q * 29; v = q_di(stato_cur, sel, q);
     setc(C_TESTO); gfx_setfont(1);
     strcpy(#t1, nome_q(q));
     q == asse_x ? strcat(#t1, "  (X)") : q == asse_y ? strcat(#t1, "  (Y)") : q == asse_z ? strcat(#t1, "  (Z)");
@@ -533,8 +535,8 @@ dati ? (
     sprintf(#t1, "Gruppo G%d con", GL[sel]); k = 0;
     loop(N, k != sel && GL[k] == GL[sel] ? (sprintf(#t2, " %d", gmem[G_SORG + k]); strcat(#t1, #t2);); k += 1;);
   ) : strcpy(#t1, "Da sola: nessun suono sopra la soglia");
-  testo(RX + 10, 610, #t1);
-  sprintf(#t1, "Stato dal %.1f s", gmem[G_ST_T + stato_cur]); testo(RX + 10, 630, #t1);
+  testo(RX + 10, 619, #t1);
+  sprintf(#t1, "Stato dal %.1f s", gmem[G_ST_T + stato_cur]); testo(RX + 10, 635, #t1);
 ) : (
   setc(C_TESTO2); gfx_setfont(1); testo(RX + 10, 450, "Nessun dato.");
 );

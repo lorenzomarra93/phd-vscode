@@ -28,7 +28,7 @@ Da 2 a 8 suoni. Per ogni attacco, e per ogni cambio di timbro dentro un suono lu
 ## Il pannello
 
 - **Mostra / Applica.** Con Mostra lo script misura e non scrive niente. Con Applica scrive X e Y delle sorgenti, solo dentro la selezione.
-- **Timbro** (mappa 3D a sinistra), come le mappe della sintesi concatenativa su corpus (Mosaïque, CataRT), ma con assi che hanno un nome: tre delle quattro qualità, scelte con i pulsanti **X**, **Y** e **Z** (Z può essere "nessuno"). I punti piccoli sono tutti gli eventi e i cambi di timbro delle tracce, cioè il corpus (casella *Corpus*). I punti grandi con il numero sono lo stato attuale di ogni sorgente, con una linea fino al pavimento per leggere la profondità. I gruppi sono disegnati come nell'encoder: stella e linee tratteggiate. Trascina per ruotare; i pulsanti 3D, Fronte, Alto e Lato riportano alle viste fisse. Un clic su un punto seleziona la sorgente. La mappa risponde subito ad assi e Sensibilità. Gli assi decidono anche la distanza di timbro che usa la regola: quello che vedi è quello che conta. Un cerchio vuoto vuol dire che una qualità non si può misurare, per esempio la forma fine di un rumore.
+- **Timbro** (mappa 3D a sinistra), come le mappe della sintesi concatenativa su corpus (Mosaïque, CataRT), ma con assi che hanno un nome: tre delle cinque qualità, scelte con i pulsanti **X**, **Y** e **Z** (Z può essere "nessuno"). I punti piccoli sono tutti gli eventi e i cambi di timbro delle tracce, cioè il corpus (casella *Corpus*). I punti grandi con il numero sono lo stato attuale di ogni sorgente, con una linea fino al pavimento per leggere la profondità. I gruppi sono disegnati come nell'encoder: stella e linee tratteggiate. Trascina per ruotare; i pulsanti 3D, Fronte, Alto e Lato riportano alle viste fisse. Un clic su un punto seleziona la sorgente. La mappa risponde subito ad assi e Sensibilità. Gli assi decidono anche la distanza di timbro che usa la regola: quello che vedi è quello che conta. Un cerchio vuoto vuol dire che una qualità non si può misurare, per esempio la forma fine di un rumore.
 - **Spazio** (radar al centro, vista dall'alto, X destra, Y fronte). Il cerchio vuoto è la tua automazione, il punto pieno è il punto dopo la regola, il segmento è lo scarto. Mostra l'ultimo lancio dello script.
 - **Regola** (−1…+1). Con + (accordo) i suoni simili si avvicinano e i diversi si allontanano. Con − (contraddizione) succede il contrario. Con 0 resta la tua automazione.
 - **Forza** (0…100 %). Quanto spazio dai alla regola: 0 lascia la tua automazione, 100 % porta i suoni alla soluzione della regola, 50 % a metà strada.
@@ -39,7 +39,7 @@ Da 2 a 8 suoni. Per ogni attacco, e per ogni cambio di timbro dentro un suono lu
 - **Brillantezza riferita / assoluta.** *Riferita* (il default) misura solo il timbro: per i suoni armonici prende la ricetta delle armoniche riportata a 220 Hz, così la stessa ricetta a 110 o a 440 Hz vale uguale. *Assoluta* misura la brillantezza come si sente, che sale con l'altezza.
 - **Accordo**, prima e dopo la regola. +1 vuol dire che i simili sono vicini e i diversi lontani, −1 il contrario. È la media sulle coppie di (2w − 1) × (1 − distanza nello spazio), con w la somiglianza della coppia.
 - **Sorgenti** (tabella sotto lo spazio). Mostra X e Y dopo la regola, lo scarto Δ e il gruppo. Clic su una riga per selezionare.
-- **Sorgente selezionata** (a destra). Le quattro qualità della sorgente nello stato attuale, con l'asse su cui stanno, il gruppo e l'istante da cui vale lo stato.
+- **Sorgente selezionata** (a destra). Le cinque qualità della sorgente nello stato attuale, con l'asse su cui stanno, il gruppo e l'istante da cui vale lo stato.
 - In alto a destra: il tempo, lo stato corrente e il lancio. La striscia degli Stati non c'è più.
 
 ## La tua automazione
@@ -55,15 +55,16 @@ Da 2 a 8 suoni. Per ogni attacco, e per ogni cambio di timbro dentro un suono lu
 
 ## Come funziona
 
-1. **Analisi** (`timbro_spazio.py analizza`). Su ogni traccia un attacco è una salita di livello di almeno 9 dB in 30 ms. Per ogni evento si misurano quattro qualità, fra 0 e 1:
+1. **Analisi** (`timbro_spazio.py analizza`). Su ogni traccia un attacco è una salita di livello di almeno 9 dB in 30 ms. Per ogni evento si misurano cinque qualità, fra 0 e 1:
    - *attacco*: tempo d'attacco 10–90 % in scala logaritmica (500 ms → 0 morbido, 3 ms → 1 secco);
    - *brillantezza*: baricentro del profilo sulle 24 bande critiche;
    - *rumorosità*: rapporto armonico/rumore (HNR, 30 dB → 0, −5 dB → 1);
-   - *forma fine*: quota delle armoniche pari (1 = dente di sega, 0 = onda quadra).
+   - *forma fine*: quota delle armoniche pari (1 = dente di sega, 0 = onda quadra);
+   - *altezza* (dalla v1.1): la fondamentale f0, in ottave fra 50 Hz (0, grave) e 1500 Hz (1, acuto); un semitono vale 0,017, un'ottava 0,20. È vuota per i suoni non armonici (rumori). La f0 è quella che lo script misurava già per la rumorosità (autocorrelazione), e che prima finiva solo nel file degli eventi.
 
    Le misure spettrali si fanno sulla parte tenuta dell'evento.
 
-   Un suono che suona già all'inizio della selezione conta come evento d'*inizio*; il suo attacco resta sconosciuto. Dentro un suono lungo le qualità si rimisurano ogni 0,25 s. Se brillantezza, rumorosità o forma si spostano di almeno 0,15 e restano spostate nella finestra dopo, si apre uno stato nuovo (*cambio di timbro*). Così funzionano anche i suoni continui che cambiano colore senza attacchi.
+   Un suono che suona già all'inizio della selezione conta come evento d'*inizio*; il suo attacco resta sconosciuto. Dentro un suono lungo le qualità si rimisurano ogni 0,25 s. Se brillantezza, rumorosità o forma si spostano di almeno 0,15, o l'altezza di almeno un semitono (`--soglia-altezza`), e restano spostate nella finestra dopo, si apre uno stato nuovo (*cambio di timbro*). Così funzionano anche i suoni continui che cambiano colore senza attacchi.
 
    Se audio e selezione non cambiano, lo script riusa l'analisi.
 2. **Stati.** Ogni sorgente tiene le qualità del suo ultimo attacco o cambio di timbro. La distanza di timbro fra due sorgenti si calcola sulle qualità degli assi X, Y e Z della mappa e va da 0 a 1.
@@ -99,6 +100,21 @@ Da 2 a 8 suoni. Per ogni attacco, e per ogni cambio di timbro dentro un suono lu
 
 - **Dal video (26 novembre, sera).** Con la Sensibilità a 1,00 non si formavano mai gruppi e la regola, con la soglia fissa a 0,5, spostava poco: la distanza di timbro fra le due tracce è quasi sempre intorno a 0,26. Gli stati cambiavano ogni 0,3 s. Ora la Sensibilità è la soglia della regola, e c'è la Tenuta minima (500 ms di default). Sulle due tracce, con Sensibilità 0,75 e tenuta 500 ms: 100 stati invece di 149, scarto medio 0,11 (massimo 0,27), accordo da −0,01 a +0,14.
 
+## v1.1 (1 dicembre 2026): l'altezza come quinta qualità
+
+Richiesta di Lorenzo: gli strumenti in Max (*Otto archi*, *Otto nastri*, *Otto armonici*) mandano 8 tracce ad altezze diverse, e l'altezza deve poter fare da descrittore.
+
+- **Il centroide c'era già**: è la *brillantezza* (baricentro sulle 24 bande Bark). Con *Riferita* è il colore senza l'altezza; con *Assoluta* è il colore come si sente, che sale con l'altezza.
+- **L'altezza è nuova come asse.** Si sceglie con i pulsanti X, Y o Z come le altre. La combinazione più pulita è *altezza* + *brillantezza riferita*: due assi separati, uno per la nota e uno per il colore. Con *altezza* + *brillantezza assoluta* i due assi in parte dicono la stessa cosa.
+- **Un cambio di nota apre uno stato nuovo** anche senza attacco (un semitono di default), come fanno le voci di *Otto archi* con lo Slop o un glissando a gradini. Nella v1 un cambio di nota senza attacco non si vedeva.
+- **Asse Z "nessuno"** ora è la sesta voce (prima la quinta): in un progetto salvato con Z = nessuno, Z diventa *altezza*. Basta ricliccare il pulsante Z.
+- **Memoria condivisa**: le qualità degli stati sono passate a 300000 (ora 5 per sorgente). Serve rilanciare lo script dopo l'aggiornamento; l'analisi vecchia non si riusa (versione cambiata).
+
+Prove (1 dicembre, fuori da REAPER e in REAPER simulato):
+- 7 denti di sega da C2 a B5: f0 misurata 65,41 / 110,0 / 196,0 / 261,6 / 440,0 / 659,2 / 987,4 Hz; brillantezza riferita ferma fra 0,36 e 0,37 (stessa ricetta). Un La3 tenuto che sale a Si3 a 2 s senza attacco: stato nuovo a 2,11 s, che la v1 non vedeva.
+- REAPER simulato, 8 tracce del 26 novembre: i valori di altezza e brillantezza nella memoria del pannello coincidono con il file degli eventi; i due rumori hanno altezza vuota. Con X = altezza, Y = brillantezza, regola +0,8 e forza 60 %: accordo da +0,13 a +0,39, scarto medio 0,32. Con gli assi della v1: da +0,14 a +0,48. Le prove precedenti (Mostra, Applica, contraddizione, base cambiata a mano, Ripristina) passano ancora.
+- Una "falsa" variazione su una nota molto grave (C2) c'era già nella v1: la rumorosità misurata subito dopo l'attacco (HNR 18 dB, poi 60 dB). Non dipende dall'altezza.
+
 ## Limiti
 
 - **Il pannello JSFX non è mai stato caricato in REAPER.** Gli script sono stati provati solo nel REAPER simulato. Alla prima apertura, se il pannello resta vuoto o REAPER segnala un errore di compilazione, il messaggio è nell'editor del JSFX (*Edit…*).
@@ -106,6 +122,7 @@ Da 2 a 8 suoni. Per ogni attacco, e per ogni cambio di timbro dentro un suono lu
 - **A trasporto fermo** il pannello segue la posizione dell'ultima elaborazione. Se non si aggiorna, clicca sulla striscia degli Stati.
 - **Coordinate dell'encoder.** Lo script assume che il parametro 0…1 dell'encoder corrisponda alle coordinate −1…+1, come negli script precedenti, e che lo scarto resti dentro questo quadrato.
 - **Etichette in italiano**, mentre gli ICST AmbiPlugins sono in inglese.
+- **L'altezza vale per suoni a una voce per traccia.** Su una traccia con un accordo l'autocorrelazione dà una nota sola (spesso la più grave, o nessuna se il suono non è abbastanza periodico). Fuori da 50–1500 Hz l'altezza resta sul bordo.
 - **I descrittori sono tarati su suoni sintetici.** Su materiale vero vanno ricontrollati, con la verifica prevista nel paper (§4.3).
 
 ## Ripetere le prove

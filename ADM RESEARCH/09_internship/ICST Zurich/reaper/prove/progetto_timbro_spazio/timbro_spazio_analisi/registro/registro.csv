@@ -1,6 +1,2 @@
 quando,t0,t1,modo,regola,forza,transizione_ms,sensibilita,asse_oriz,asse_vert,solo_angolo,brillantezza,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,asse_z,tenuta_ms
-2026-11-26_162948,2.000,26.000,mostra,0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.126,0.126,0.000,0.000,2026-11-26_162948_risultato.csv,attacco,500
-2026-11-26_162948,2.000,26.000,applica,0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.126,0.442,0.263,0.420,2026-11-26_162948_risultato.csv,attacco,500
-2026-11-26_162949,2.000,26.000,applica,-0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.126,-0.259,0.328,0.477,2026-11-26_162949_risultato.csv,attacco,500
-2026-11-26_162949,2.000,26.000,applica,0.00,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.126,0.126,0.000,0.000,2026-11-26_162949_risultato.csv,attacco,500
-2026-11-26_162950,2.000,26.000,applica,0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.165,0.513,0.284,0.420,2026-11-26_162950_risultato.csv,attacco,500
+2026-12-01_163029,2.000,26.000,applica,0.80,0.60,300,0.80,altezza,brillantezza,0,riferita,1-8,0.126,0.394,0.322,0.589,2026-12-01_163029_risultato.csv,nessuno,500

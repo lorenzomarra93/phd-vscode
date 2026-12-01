@@ -2009,3 +2009,15 @@ Lorenzo: negli ultimi strumenti (es. Otto armonici) non riesce più a caricare i
 ## 94. Altri strumenti per un brano ambisonico: tre proposte (30 novembre 2026, NON decise)
 
 Richiesta di Lorenzo: ragionare sullo studio e proporre tre strumenti innovativi di sintesi o elaborazione per un brano ambisonico, con ricerca sul web. File: `ICST Zurich/strumenti_ambisonici_proposte_2026-11-30.md` (con fonti). Osservazione: i quattro strumenti di oggi producono 8 voci e lo spazio arriva dopo dalla regola; mancano la freccia spazio → timbro (asse di Greenwich) e strumenti che lavorano nel campo ambisonico. Proposte: (1) **gravità timbrica** (la vicinanza fra sorgenti, letta via OSC dall'AmbiEncoder, avvicina o allontana gli spettri in *Otto armonici*; nessun precedente trovato; attenzione: confonde la regola nei passaggi di controllo); (2) **modulazione spaziale** a velocità audio in HOA (McGee, ICMC 2015: il movimento diventa timbro; soglia movimento/timbro; encoder in gen~ ordine 3); (3) **spazio latente come spazio della sala** (RAVE/nn~, Latent Terrain IRCAM 2025, NEBULA SMC 2025; rischioso). Tenuto da parte: risonatore modale spaziale (tocca la spazializzazione delle parti di un suono, esclusa il 19 ottobre). Consiglio: nessuno strumento nuovo per lo studio di dicembre; 1 dopo lo studio, 2 a Greenwich, 3 in parcheggio.
+
+## 95. *Timbro e spazio* v1.1: l'altezza come quinta qualità (1 dicembre 2026)
+
+Richiesta di Lorenzo: lavorare sul centroide, che credeva non implementato, e usare l'altezza come descrittore, perché gli strumenti in Max mandano 8 tracce ad altezze diverse.
+
+- **Il centroide c'era già**: è la *brillantezza* (baricentro sulle 24 bande Bark). *Riferita* = colore senza altezza (ricetta delle armoniche portata a 220 Hz); *assoluta* = colore come si sente, che sale con l'altezza.
+- **La f0 si misurava già** (autocorrelazione, per la rumorosità) ma finiva solo nel file degli eventi. Ora è la quinta qualità, *altezza*: in ottave fra 50 Hz (0) e 1500 Hz (1), un semitono = 0,017; vuota per i rumori. Si sceglie come asse X, Y o Z nel pannello.
+- **Cambi di nota senza attacco**: uno spostamento di almeno un semitono (`--soglia-altezza`) che resta anche nella finestra dopo apre uno stato nuovo. La v1 non li vedeva.
+- **Prove**: 7 denti di sega da C2 a B5, f0 esatta al decimo di Hz, brillantezza riferita ferma (0,36–0,37); La3 → Si3 senza attacco: stato nuovo a 2,11 s. REAPER simulato: memoria del pannello = file degli eventi; X altezza / Y brillantezza, regola +0,8: accordo da +0,13 a +0,39.
+- **Compatibilità**: Z "nessuno" passa da 4 a 5; un progetto salvato con Z = nessuno mostra *altezza* finché non si riclicca Z. Pannello copiato in `REAPER/Effects/ICST_regole/`.
+- Protocollo, blocco 10: riga del 1 dicembre (IT + EN). Dettagli in `reaper/timbro_spazio_LEGGIMI.md`, sezione v1.1. Paper §4.3 aggiornato.
+

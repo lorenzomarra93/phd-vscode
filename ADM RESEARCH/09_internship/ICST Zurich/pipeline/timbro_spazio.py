@@ -1,9 +1,10 @@
-"""Timbro e spazio: quattro qualita' per evento e scarto sopra l'automazione (26 novembre 2026).
+"""Timbro e spazio: cinque qualita' per evento e scarto sopra l'automazione (26 novembre 2026;
+v1.1 del 1 dicembre 2026: l'altezza come quinta qualita').
 
 Due comandi.
 
-1. ANALIZZA: per ogni traccia trova gli eventi (attacchi) e misura quattro qualita', il piu' possibile
-   indipendenti dall'altezza, ciascuna fra 0 e 1:
+1. ANALIZZA: per ogni traccia trova gli eventi (attacchi) e misura quattro qualita' del timbro, il piu'
+   possibile indipendenti dall'altezza, e l'altezza stessa come quinta qualita', ciascuna fra 0 e 1:
      attacco       0 morbido .. 1 secco       tempo d'attacco 10-90 % in scala logaritmica
                                               (500 ms -> 0, 3 ms -> 1)
      brillantezza  0 scuro .. 1 brillante     baricentro del profilo per banda critica (24 bande Bark,
@@ -18,10 +19,15 @@ Due comandi.
                                               delle armoniche dalla 2 in su; 1 = dente di sega, 0 = onda
                                               quadra. Vuota se l'evento non e' armonico o non ha armoniche
                                               sopra la fondamentale (sinusoide).
+     altezza       0 grave .. 1 acuto         fondamentale f0 (autocorrelazione, la stessa della rumorosita'),
+                                              in ottave fra 50 e 1500 Hz (un semitono = 0,017); vuota se il
+                                              suono non e' armonico. Con la brillantezza 'riferita' le due
+                                              qualita' sono separate: colore senza altezza, e altezza.
    Le misure spettrali si fanno sulla parte tenuta dell'evento (dal picco fino a 0,6 s dopo).
    Un suono gia' in corso all'inizio della selezione e' un evento d'INIZIO (attacco sconosciuto). Dentro un
-   suono lungo, ogni 0,25 s si rimisurano brillantezza, rumorosita' e forma: se una si sposta di almeno 0,15
-   e resta spostata anche nella finestra dopo, si apre uno stato nuovo (CAMBIO), con l'attacco dell'evento.
+   suono lungo, ogni 0,25 s si rimisurano brillantezza, rumorosita', forma e altezza: se una si sposta di
+   almeno 0,15 (l'altezza di almeno 1 semitono, --soglia-altezza) e resta spostata anche nella finestra dopo,
+   si apre uno stato nuovo (CAMBIO), con l'attacco dell'evento.
      python timbro_spazio.py analizza USCITA_eventi.csv T1.wav T2.wav ... [--t0 0]
 
 2. APPLICA: dati gli eventi e l'automazione di base delle sorgenti (posizioni X/Y/Z nel tempo), calcola
@@ -46,6 +52,7 @@ Due comandi.
        lontani, -1 il contrario (base e finale).
      python timbro_spazio.py applica EVENTI.csv BASE.csv USCITA.csv STATI.csv --regola 0.8 --forza 0.6
             [--transizione 300] [--sensibilita 0.8] [--ax 1] [--ay 2] [--az 0] [--solo-angolo] [--rampa 0.1] [--tenuta 0]
+   Assi: 0 attacco, 1 brillantezza, 2 rumorosita', 3 forma, 4 altezza; per --az, 5 = nessuno.
    BASE.csv: t, x1, y1, z1, x2, y2, z2, ... (coordinate della scena fra -1 e 1; X destra, Y fronte, Z alto).
 """
 import argparse
@@ -57,7 +64,8 @@ import numpy as np
 import soundfile as sf
 import librosa
 
-QUALITA = ["attacco", "brillantezza", "rumorosita", "forma"]
+QUALITA = ["attacco", "brillantezza", "rumorosita", "forma", "altezza"]
+NQ = len(QUALITA)
 BARK_BORDI = [20, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700,
               3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500]
 BRILL_MIN, BRILL_MAX = 4.0, 16.0          # baricentro in Bark che vale 0 e 1
@@ -67,6 +75,9 @@ PARI_SEGA = 0.637                          # quota delle pari in un dente di seg
 GATE_DB = 45.0                             # eventi piu' deboli di cosi' rispetto al picco della traccia: scartati
 PASSO_CAMBIO = 0.25                        # finestre (s) per i cambi di timbro dentro un suono lungo
 SOGLIA_CAMBIO = 0.15                       # spostamento di una qualita' (0..1) che apre uno stato nuovo
+ALT_MIN, ALT_MAX = 50.0, 1500.0            # f0 (Hz) che vale 0 e 1 (in ottave): il campo dell'autocorrelazione
+SOGLIA_ALT = 1.0                           # semitoni di spostamento dell'altezza che aprono uno stato nuovo
+SEMITONI_SCALA = 12 * math.log2(ALT_MAX / ALT_MIN)   # semitoni fra 0 e 1 della qualita' altezza
 
 
 # ------------------------------------------------------------------------------------------------
@@ -298,18 +309,21 @@ def misura(y, sr, modo_brill):
     br_q = br_rif if (modo_brill == "riferita" and np.isfinite(br_rif)) else br
     hnr = float(np.clip(10 * np.log10(max(rmed, 1e-6) / max(1 - rmed, 1e-6)), -20, 60)) if np.isfinite(rmed) else float("nan")
     liv = 20 * np.log10(np.sqrt(np.mean(y * y)) + 1e-12)
-    q = [scala(br_q, BRILL_MIN, BRILL_MAX), scala(hnr, HNR_ARMONICO, HNR_RUMORE), scala(pq, 0.0, PARI_SEGA)]
+    alt = scala(math.log2(f0), math.log2(ALT_MIN), math.log2(ALT_MAX)) if armonico else float("nan")
+    q = [scala(br_q, BRILL_MIN, BRILL_MAX), scala(hnr, HNR_ARMONICO, HNR_RUMORE), scala(pq, 0.0, PARI_SEGA), alt]
     grezzi = [br, br_rif, hnr, pq, f0 if armonico else float("nan"), liv]
     return grezzi, q
 
 
 def scarto_q(q1, q2):
-    """Differenza massima fra due terne (brillantezza, rumorosita', forma). Una forma che c'e' in una e
-    manca nell'altra (armonico <-> non armonico) conta come cambio pieno."""
+    """Differenza massima fra due misure (brillantezza, rumorosita', forma, altezza). L'altezza e' pesata
+    in modo che SOGLIA_ALT semitoni valgano SOGLIA_CAMBIO. Una qualita' che c'e' in una e manca nell'altra
+    (armonico <-> non armonico) conta come cambio pieno."""
     d = 0.0
-    for a, b in zip(q1, q2):
+    for i, (a, b) in enumerate(zip(q1, q2)):
         if np.isfinite(a) and np.isfinite(b):
-            d = max(d, abs(a - b))
+            peso = SOGLIA_CAMBIO * SEMITONI_SCALA / SOGLIA_ALT if i == 3 else 1.0
+            d = max(d, abs(a - b) * peso)
         elif np.isfinite(a) != np.isfinite(b):
             d = max(d, 1.0)
     return d
@@ -353,12 +367,12 @@ def cmd_analizza(a):
             else:
                 at, picco = tempo_attacco(x, sr, s, fine)
             y = banda_tenuta(x, sr, s, picco, fine)
-            g, q3 = misura(y, sr, a.brillantezza)
+            g, q4 = misura(y, sr, a.brillantezza)
             q_att = scala(math.log10(at) if np.isfinite(at) else float("nan"), math.log10(ATT_LENTO), math.log10(ATT_SECCO))
-            righe.append([k, a.t0 + s / sr, a.t0 + fine / sr, at * 1000] + g + [q_att] + q3 + [tipo])
+            righe.append([k, a.t0 + s / sr, a.t0 + fine / sr, at * 1000] + g + [q_att] + q4 + [tipo])
             n_att += 1
             da = max(picco, s + int(0.01 * sr)) + int(0.6 * sr)    # dopo il tratto gia' misurato
-            for c, gc, qc in cambi_di_timbro(x, sr, da, fine, q3, a.brillantezza):
+            for c, gc, qc in cambi_di_timbro(x, sr, da, fine, q4, a.brillantezza):
                 righe.append([k, a.t0 + c / sr, a.t0 + fine / sr, at * 1000] + gc + [q_att] + qc + ["cambio"])
                 n_cambi += 1
         print(f"traccia {k}: {n_att} eventi, {n_cambi} cambi di timbro")
@@ -366,12 +380,12 @@ def cmd_analizza(a):
     with open(a.uscita, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["# brill_bark=%g..%g att_s=%g..%g hnr_db=%g..%g pari_sega=%g gate_db=%g brillantezza=%s "
-                    "passo_cambio_s=%g soglia_cambio=%g"
+                    "passo_cambio_s=%g soglia_cambio=%g altezza_hz=%g..%g soglia_altezza_semitoni=%g"
                     % (BRILL_MIN, BRILL_MAX, ATT_LENTO, ATT_SECCO, HNR_ARMONICO, HNR_RUMORE, PARI_SEGA, GATE_DB,
-                       a.brillantezza, PASSO_CAMBIO, SOGLIA_CAMBIO)])
+                       a.brillantezza, PASSO_CAMBIO, SOGLIA_CAMBIO, ALT_MIN, ALT_MAX, SOGLIA_ALT)])
         w.writerow(["traccia", "inizio_s", "fine_s", "attacco_ms", "baricentro_bark", "baricentro_riferito_bark",
                     "hnr_db", "quota_pari", "f0_hz", "livello_db",
-                    "q_attacco", "q_brillantezza", "q_rumorosita", "q_forma", "tipo"])
+                    "q_attacco", "q_brillantezza", "q_rumorosita", "q_forma", "q_altezza", "tipo"])
         for r in righe:
             w.writerow([r[0]] + [("" if not np.isfinite(v) else f"{v:.4f}") for v in r[1:-1]] + [r[-1]])
 
@@ -386,7 +400,7 @@ def leggi_eventi(percorso, n_sorgenti):
     for r in csv.DictReader(righe):
         k = int(r["traccia"])
         if k in ev:
-            q = [float(r["q_" + nome]) if r["q_" + nome] != "" else np.nan for nome in QUALITA]
+            q = [float(r.get("q_" + nome) or "nan") for nome in QUALITA]   # eventi v1: altezza vuota
             ev[k].append((float(r["inizio_s"]), q))
     for k in ev:
         ev[k].sort(key=lambda e: e[0])
@@ -405,7 +419,7 @@ def leggi_base(percorso):
 
 
 def distanze_timbro(Q, assi):
-    """Q: (N, 4); assi: le qualita' della mappa (2 o 3, senza ripetizioni).
+    """Q: (N, NQ); assi: le qualita' della mappa (2 o 3, senza ripetizioni).
     Restituisce la matrice N x N (NaN dove non si puo' dire)."""
     N = Q.shape[0]
     D = np.full((N, N), np.nan)
@@ -542,7 +556,7 @@ def cmd_applica(a):
     cambi = tenuta_minima(t0, t1, [c for c in cambi if c > t0 + 1e-6], a.tenuta / 1000.0)
 
     def qualita_a(tt):
-        Q = np.full((N, 4), np.nan)
+        Q = np.full((N, NQ), np.nan)
         for k in range(1, N + 1):
             L = ev[k]
             if not L:
@@ -558,7 +572,7 @@ def cmd_applica(a):
     QS = [qualita_a(c) for c in cambi]
     assi = []
     for q in (a.ax, a.ay, a.az):
-        if 0 <= q <= 3 and q not in assi:
+        if 0 <= q < NQ and q not in assi:
             assi.append(q)
     DS = [distanze_timbro(Q, assi) for Q in QS]
     GS = [gruppi(D, a.sensibilita) for D in DS]
@@ -625,12 +639,15 @@ def cmd_applica(a):
 
 
 def main():
+    global SOGLIA_ALT
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("analizza")
     p.add_argument("uscita")
     p.add_argument("tracce", nargs="+")
     p.add_argument("--t0", type=float, default=0.0)
+    p.add_argument("--soglia-altezza", type=float, default=SOGLIA_ALT,
+                   help="semitoni di spostamento dell'altezza che aprono uno stato nuovo (default 1)")
     p.add_argument("--brillantezza", choices=["riferita", "assoluta"], default="riferita",
                    help="riferita: per i suoni armonici la ricetta delle armoniche portata a 220 Hz (default); "
                         "assoluta: il baricentro come si sente, che sale con l'altezza")
@@ -645,12 +662,13 @@ def main():
     p.add_argument("--sensibilita", type=float, default=0.8)
     p.add_argument("--ax", type=int, default=1)
     p.add_argument("--ay", type=int, default=2)
-    p.add_argument("--az", type=int, default=0, help="terzo asse della mappa (4 = nessuno)")
+    p.add_argument("--az", type=int, default=0, help="terzo asse della mappa (5 = nessuno)")
     p.add_argument("--solo-angolo", action="store_true")
     p.add_argument("--rampa", type=float, default=0.1)
     p.add_argument("--tenuta", type=float, default=0.0, help="durata minima di uno stato (ms)")
     a = ap.parse_args()
     if a.cmd == "analizza":
+        SOGLIA_ALT = max(a.soglia_altezza, 0.05)
         cmd_analizza(a)
     else:
         cmd_applica(a)
