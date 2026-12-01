@@ -1,0 +1,567 @@
+desc: Timbro e spazio (ICST 2026)
+// 26 novembre 2026. Pannello della regola "timbro e spazio": non elabora audio.
+// I controlli si leggono qui; timbro_spazio.lua analizza, applica la regola e passa i dati al pannello
+// nella memoria condivisa "ICST_timbro_spazio" (gmem). Il pannello li disegna seguendo il cursore.
+//
+// MAPPA DEL TIMBRO in 3D, come le mappe della sintesi concatenativa su corpus (Mosaique, CataRT), ma con
+// assi che hanno un nome: tre delle quattro qualita' (attacco, brillantezza, rumorosita', forma fine).
+// Punti piccoli = tutti gli eventi e i cambi di timbro delle tracce (il corpus); punti grandi con il numero =
+// lo stato attuale di ogni sorgente; stelle e linee tratteggiate = i gruppi (come i gruppi dell'encoder ICST).
+// Trascina per ruotare; viste 3D / Fronte / Alto / Lato. Risponde subito ad assi e sensibilita'.
+// SPAZIO (vista dall'alto, X destra, Y fronte): cerchio vuoto = la tua automazione, punto pieno = dopo la
+// regola, segmento = scarto. Mostra l'ULTIMO lancio dello script.
+// Colori e aspetto: quelli degli ICST AmbiPlugins 4.0 (tema scuro JUCE, radar grigio chiaro, colori di traccia).
+// Attenzione EEL2: niente numeri come 1e-6; i nomi non distinguono maiuscole e minuscole.
+
+options:gmem=ICST_timbro_spazio
+
+slider1:modo=1<0,1,1{Mostra,Applica}>Modo
+slider2:regola=0.8<-1,1,0.01>Regola (- contraddizione, + accordo)
+slider3:forza=0.6<0,1,0.01>Forza (0 = la tua automazione, 1 = la regola)
+slider4:transizione=300<0,2000,10>Transizione (ms)
+slider5:sensibilita=0.8<0.5,1,0.01>Sensibilita' (soglia: sopra si avvicinano e fanno gruppo, sotto si allontanano)
+slider6:asse_x=1<0,3,1{Attacco,Brillantezza,Rumorosita',Forma fine}>Asse X del timbro
+slider7:asse_y=2<0,3,1{Attacco,Brillantezza,Rumorosita',Forma fine}>Asse Y del timbro
+slider8:angolo=0<0,1,1{No,Si'}>Solo l'angolo
+slider9:prima=1<1,64,1>Prima sorgente dell'encoder
+slider10:brill=0<0,1,1{Riferita (solo timbro),Assoluta (come si sente)}>Brillantezza
+slider11:asse_z=0<0,4,1{Attacco,Brillantezza,Rumorosita',Forma fine,Nessuno}>Asse Z del timbro
+slider12:tenuta=500<0,2000,10>Tenuta minima di uno stato (ms)
+
+in_pin:none
+out_pin:none
+
+@init
+ext_noinit = 1;
+
+// --- memoria condivisa (stessa mappa in timbro_spazio.lua) ---
+G_SERIE = 0; G_N = 1; G_NP = 2; G_T0 = 3; G_DT = 4; G_NS = 5; G_MODO = 6; G_AX = 7; G_AY = 8;
+G_REG = 9; G_FOR = 10; G_SENS = 11; G_ANG = 12; G_T1 = 13; G_TRANS = 14; G_AZ = 15; G_TEN = 16; G_SORG = 20; G_NOMI = 40;
+G_BASE = 1000; G_FIN = 70000; G_ACC = 140000; G_ST_T = 150000; G_ST_Q = 152000; G_ST_G = 220000; G_EV = 250000;
+G_EVQ = 270000;
+
+// --- memoria locale (8 posti ciascuno) ---
+PAR = 0; GSZ = 16; GL = 32; RLAB = 48; SIZES = 64; CNT = 80; TPX = 96; TPY = 104; TPZ = 112;
+SPX = 120; SPY = 128; BPX = 136; BPY = 144; DEL = 152; ORD = 160; QX = 168; QY = 176; QZ = 184; MANCA = 192;
+
+serie_vista = -99; sel = 0; drag = 0; last_cap = 0; stato_cur = 0;
+vyaw = 0.6; vpitch = 0.35; ruota = 0; mosso = 0; corpus = 1;
+
+// --- colori (0xRRGGBB) ---
+C_FIN = 0x323E44; C_BAR = 0x434E54; C_CAMPO = 0x263238; C_BORDO = 0x8E989B; C_BLU = 0x42A2C8;
+C_TESTO = 0xFFFFFF; C_TESTO2 = 0xC9D0D3; C_RADAR = 0xD3D3D3; C_LINEA = 0xA9A9A9; C_ASSE = 0x8C8C8C;
+C_VERDE = 0x006400; C_SCURO = 0x222222; C_SEL = 0x8A2BE2; C_OK = 0x2E9E48;
+
+function setc(c) ( gfx_r = ((c >> 16) & 255) / 255; gfx_g = ((c >> 8) & 255) / 255; gfx_b = (c & 255) / 255; gfx_a = 1; );
+function setca(c, a) ( setc(c); gfx_a = a; );
+function tcol(s) local(i) (
+  i = (s - 1) % 10;
+  i == 0 ? 0x0000FF : i == 1 ? 0x006400 : i == 2 ? 0x8B0000 : i == 3 ? 0xFF00FF : i == 4 ? 0x00FFFF :
+  i == 5 ? 0x00008B : i == 6 ? 0xA9A9A9 : i == 7 ? 0xFF8C00 : i == 8 ? 0xA9A9A9 : 0x008000;
+);
+function gcol(k) ( k == 1 ? 0xFF4500 : k == 2 ? 0xFFA500 : k == 3 ? 0x008080 : 0x8B008B; );
+function segno(dest, v) ( v >= 0 ? sprintf(dest, "+%.2f", v) : sprintf(dest, "%.2f", v); );
+function testo(x, y, s) ( gfx_x = x; gfx_y = y; gfx_drawstr(s); );
+function testo_c(x, y, w, h, s) ( gfx_x = x; gfx_y = y; gfx_drawstr(s, 1|4, x + w, y + h); );
+function testo_d(x, y, w, h, s) ( gfx_x = x; gfx_y = y; gfx_drawstr(s, 2|4, x + w, y + h); );
+function dentro(x, y, w, h) ( mouse_x >= x && mouse_x < x + w && mouse_y >= y && mouse_y < y + h; );
+function trattegg(x1, y1, x2, y2, d) local(lun, nn, i) (
+  lun = sqrt(sqr(x2 - x1) + sqr(y2 - y1)); nn = max(1, floor(lun / d)); i = 0;
+  loop(nn,
+    i % 2 == 0 ? gfx_line(x1 + (x2 - x1) * i / nn, y1 + (y2 - y1) * i / nn, x1 + (x2 - x1) * (i + 1) / nn, y1 + (y2 - y1) * (i + 1) / nn, 1);
+    i += 1;
+  );
+);
+function linea2(x1, y1, x2, y2) ( gfx_line(x1, y1, x2, y2, 1); gfx_line(x1 + 1, y1, x2 + 1, y2, 1); gfx_line(x1, y1 + 1, x2, y2 + 1, 1); );
+function stella(sx1, sy1, r) local(i, a1) (
+  i = 0;
+  loop(8,
+    a1 = i * $pi / 4 - $pi / 2;
+    gfx_triangle(sx1, sy1, sx1 + r * cos(a1), sy1 + r * sin(a1), sx1 + 0.45 * r * cos(a1 + $pi / 8), sy1 + 0.45 * r * sin(a1 + $pi / 8));
+    gfx_triangle(sx1, sy1, sx1 + r * cos(a1), sy1 + r * sin(a1), sx1 + 0.45 * r * cos(a1 - $pi / 8), sy1 + 0.45 * r * sin(a1 - $pi / 8));
+    i += 1;
+  );
+);
+function cornice(x, y, w, h, titolo) local(tw, th) (
+  setc(C_BORDO); gfx_roundrect(x, y, w, h, 6, 1);
+  gfx_setfont(1); gfx_measurestr(titolo, tw, th);
+  setc(C_FIN); gfx_rect(x + 8, y - 7, tw + 10, 14);
+  setc(C_TESTO); testo(x + 13, y - 8, titolo);
+);
+function pulsante(x, y, w, h, s, acceso) (
+  acceso ? (setc(C_OK); gfx_rect(x, y, w, h); setc(0x1F7A35); gfx_roundrect(x, y, w, h, 5, 1);)
+         : (setc(C_BORDO); gfx_roundrect(x, y, w, h, 5, 1););
+  setc(C_TESTO); gfx_setfont(1); testo_c(x, y, w, h, s);
+);
+function nome_q(q) ( q == 0 ? "attacco" : q == 1 ? "brillantezza" : q == 2 ? "rumorosità" : q == 3 ? "forma fine" : "nessuno"; );
+function basso_q(q) ( q == 0 ? "morbido" : q == 1 ? "scuro" : q == 2 ? "armonico" : "cavo"; );
+function alto_q(q) ( q == 0 ? "secco" : q == 1 ? "brillante" : q == 2 ? "rumoroso" : "pieno"; );
+
+// forma del gruppo da un codice (dimensioni decrescenti come cifre, es. 3311 = "3 + 3 + 1 + 1")
+function forma_str(codice, nsrc, dest) local(c, d, cifre, i, pot) (
+  strcpy(dest, "");
+  codice <= 0 ? strcpy(dest, "—") : (
+    cifre = 0; c = codice; while (c >= 1) ( cifre += 1; c = floor(c / 10); );
+    cifre == 1 && codice == nsrc ? strcpy(dest, "tutti uno") : (
+      cifre == nsrc && floor(codice) == floor((10 ^ nsrc - 1) / 9) ? strcpy(dest, "tutti distinti") : (
+        i = cifre - 1;
+        while (i >= 0) (
+          pot = 10 ^ i; d = floor(codice / pot) % 10;
+          sprintf(#ftmp, "%d", d); strcat(dest, #ftmp);
+          i > 0 ? strcat(dest, " + ");
+          i -= 1;
+        );
+      );
+    );
+  );
+);
+function codice_da_sizes(m) local(i, j, t, c) (
+  i = 0;
+  loop(m, j = i + 1; loop(m - i - 1, SIZES[j] > SIZES[i] ? (t = SIZES[i]; SIZES[i] = SIZES[j]; SIZES[j] = t;); j += 1;); i += 1;);
+  c = 0; i = 0; loop(m, c = c * 10 + SIZES[i]; i += 1;);
+  c;
+);
+
+// qualita' della sorgente k nello stato s (-1 = non misurabile)
+function q_di(s, k, q) ( q >= 0 && q <= 3 ? gmem[G_ST_Q + (s * N + k) * 4 + q] : -1; );
+// distanza di timbro fra k e l sugli assi della mappa (X, Y e Z se c'e'); -1 = non si puo' dire
+function dist_t(s, k, l) local(a, b, sm, nn) (
+  sm = 0; nn = 0;
+  a = q_di(s, k, asse_x); b = q_di(s, l, asse_x);
+  a >= 0 && b >= 0 ? (sm += sqr(a - b); nn += 1;);
+  asse_y != asse_x ? (
+    a = q_di(s, k, asse_y); b = q_di(s, l, asse_y);
+    a >= 0 && b >= 0 ? (sm += sqr(a - b); nn += 1;);
+  );
+  asse_z <= 3 && asse_z != asse_x && asse_z != asse_y ? (
+    a = q_di(s, k, asse_z); b = q_di(s, l, asse_z);
+    a >= 0 && b >= 0 ? (sm += sqr(a - b); nn += 1;);
+  );
+  nn > 0 ? sqrt(sm / nn) : -1;
+);
+function radice(k) ( while (PAR[k] != k) ( k = PAR[k]; ); k; );
+
+// gruppi dal vivo (assi e sensibilita' del pannello): GL[k] = 0 da solo, 1.. gruppo (dal piu' grande)
+function gruppi_vivo(s) local(k, l, d, r, m, ng, best, bi) (
+  k = 0; loop(N, PAR[k] = k; GSZ[k] = 0; RLAB[k] = 0; GL[k] = 0; k += 1;);
+  k = 0;
+  loop(N,
+    l = k + 1;
+    loop(N - k - 1,
+      d = dist_t(s, k, l);
+      d >= 0 && 1 - d >= sensibilita ? PAR[radice(k)] = radice(l);
+      l += 1;
+    );
+    k += 1;
+  );
+  k = 0; loop(N, r = radice(k); GSZ[r] += 1; k += 1;);
+  ng = 0;
+  loop(N,
+    best = 1; bi = -1; k = 0;
+    loop(N,
+      radice(k) == k && GSZ[k] > best && RLAB[k] == 0 ? (best = GSZ[k]; bi = k;);
+      k += 1;
+    );
+    bi >= 0 ? (ng += 1; RLAB[bi] = ng;);
+  );
+  k = 0; loop(N, GL[k] = RLAB[radice(k)]; k += 1;);
+  m = 0; k = 0;
+  loop(N, radice(k) == k ? (SIZES[m] = GSZ[k]; m += 1;); k += 1;);
+  forma_vivo = codice_da_sizes(m);
+  ngruppi = ng;
+);
+
+// nomi delle tracce (stringhe 200..207), quando arrivano dati nuovi
+function prepara() local(k, c, i) (
+  k = 0;
+  loop(N,
+    strcpy(200 + k, "");
+    c = 0;
+    loop(23,
+      i = gmem[G_NOMI + k * 24 + c];
+      i > 0 ? (sprintf(#ch, "%c", i); strcat(200 + k, #ch););
+      c += 1;
+    );
+    k += 1;
+  );
+);
+
+// proiezione 3D: rotazione intorno all'asse verticale (vyaw), poi inclinazione (vpitch), prospettiva leggera
+function proj(x, y, z) local(x1, z1, y2) (
+  x1 = x * cos(vyaw) + z * sin(vyaw);
+  z1 = 0 - x * sin(vyaw) + z * cos(vyaw);
+  y2 = y * cos(vpitch) - z1 * sin(vpitch);
+  pjz = y * sin(vpitch) + z1 * cos(vpitch);
+  pjf = 3 / (3 - pjz);
+  pjx = C3X + x1 * SC3 * pjf;
+  pjy = C3Y - y2 * SC3 * pjf;
+);
+function lin3(x1, y1, z1, x2, y2, z2) local(ax, ay) (
+  proj(x1, y1, z1); ax = pjx; ay = pjy;
+  proj(x2, y2, z2); gfx_line(ax, ay, pjx, pjy, 1);
+);
+function coord(q, asse) ( asse > 3 ? 0 : (q >= 0 ? q - 0.5 : 0); );
+
+// cursore orizzontale in stile JUCE: etichetta, binario, casella del valore
+function cursore(id, y, etich, v, vmin, vmax, txt) local(x0, w, u) (
+  x0 = RX + 88; w = RW - 88 - 64;
+  setc(C_TESTO); gfx_setfont(1); testo(RX + 10, y + 3, etich);
+  setc(C_CAMPO); gfx_rect(x0, y + 7, w, 6); setc(0x1B2427); gfx_roundrect(x0, y + 7, w, 6, 3, 1);
+  u = (v - vmin) / (vmax - vmin);
+  setc(C_BLU); gfx_circle(x0 + u * w, y + 10, 7, 1, 1);
+  setc(C_CAMPO); gfx_rect(RX + RW - 58, y, 50, 22); setc(C_BORDO); gfx_roundrect(RX + RW - 58, y, 50, 22, 3, 1);
+  setc(C_TESTO); testo_d(RX + RW - 58, y, 46, 22, txt);
+  clic && dentro(x0 - 8, y, w + 16, 22) ? drag = id;
+  drag == id ? (u = max(0, min(1, (mouse_x - x0) / w));) : (u = -1;);
+  u;
+);
+
+@gfx 1180 700
+gfx_setfont(1, "Helvetica Neue", 13);
+gfx_setfont(2, "Helvetica Neue", 13, 'b');
+gfx_setfont(3, "Helvetica Neue", 11);
+clic = (mouse_cap & 1) && !(last_cap & 1);
+rilascio = !(mouse_cap & 1) && (last_cap & 1);
+!(mouse_cap & 1) ? drag = 0;
+
+// --- dati ---
+SERIE = gmem[G_SERIE]; N = min(8, gmem[G_N]); NP = gmem[G_NP]; T0 = gmem[G_T0]; DT = gmem[G_DT]; NS = gmem[G_NS];
+T1 = gmem[G_T1]; MODO_D = gmem[G_MODO];
+dati = SERIE > 0 && N >= 2 && NP >= 2;
+dati && SERIE != serie_vista ? (prepara(); serie_vista = SERIE; sel = min(sel, N - 1););
+t = play_position;
+dati ? (
+  tt = max(T0, min(T1, t));
+  g = max(0, min(NP - 1, floor((tt - T0) / DT + 0.5)));
+  stato_cur = max(0, min(stato_cur, NS - 1));
+  while (stato_cur > 0 && gmem[G_ST_T + stato_cur] > tt + 0.000001) ( stato_cur -= 1; );
+  while (stato_cur < NS - 1 && gmem[G_ST_T + stato_cur + 1] <= tt + 0.000001) ( stato_cur += 1; );
+  gruppi_vivo(stato_cur);
+);
+
+// --- fondo e barra in alto ---
+setc(C_FIN); gfx_rect(0, 0, gfx_w, gfx_h);
+setc(C_BAR); gfx_rect(0, 0, gfx_w, 40); setc(C_CAMPO); gfx_line(0, 40, gfx_w, 40);
+pulsante(10, 6, 80, 28, "Mostra", modo < 0.5);
+pulsante(96, 6, 80, 28, "Applica", modo >= 0.5);
+clic && dentro(10, 6, 80, 28) ? (modo = 0; slider_automate(1); sliderchange(1););
+clic && dentro(96, 6, 80, 28) ? (modo = 1; slider_automate(1); sliderchange(1););
+setc(C_TESTO2); gfx_setfont(3);
+testo(190, 14, modo >= 0.5 ? "Applica: lo script scrive X/Y dentro la selezione" : "Mostra: lo script misura e non scrive niente");
+dati ? (
+  sprintf(#info, "t %.1f s · stato %d di %d · lancio %d · %d sorgenti · %.2f–%.2f s · %s", tt, stato_cur + 1, NS,
+          SERIE, N, T0, T1, MODO_D >= 0.5 ? "applicato" : "solo mostrato");
+  testo_d(gfx_w - 560, 0, 550, 40, #info);
+) : (
+  testo_d(gfx_w - 420, 0, 410, 40, "nessun dato: lancia timbro_spazio.lua");
+);
+
+// --- mappa 3D del timbro ---
+V3X = 12; V3Y = 72; V3S = 500;
+C3X = V3X + V3S / 2; C3Y = V3Y + V3S / 2 + 8; SC3 = 270;
+gfx_setfont(2); setc(C_TESTO); testo(V3X, 48, "Timbro");
+sprintf(#bx, "X: %s", nome_q(asse_x)); sprintf(#by, "Y: %s", nome_q(asse_y)); sprintf(#bz, "Z: %s", nome_q(asse_z));
+pulsante(V3X + 72, 44, 138, 22, #bx, 0); pulsante(V3X + 216, 44, 138, 22, #by, 0); pulsante(V3X + 360, 44, 140, 22, #bz, 0);
+clic && dentro(V3X + 72, 44, 138, 22) ? (asse_x = (asse_x + 1) % 4; slider_automate(32); sliderchange(32););
+clic && dentro(V3X + 216, 44, 138, 22) ? (asse_y = (asse_y + 1) % 4; slider_automate(64); sliderchange(64););
+clic && dentro(V3X + 360, 44, 140, 22) ? (asse_z = (asse_z + 1) % 5; slider_automate(1024); sliderchange(1024););
+setc(C_RADAR); gfx_rect(V3X, V3Y, V3S, V3S);
+setc(0x7A7A7A); gfx_roundrect(V3X, V3Y, V3S, V3S, 0, 0);
+// pavimento a griglia (Y = -0,5) e spigoli del cubo
+setc(0xC0C0C0); i = 0;
+loop(5, lin3(-0.5 + i * 0.25, -0.5, -0.5, -0.5 + i * 0.25, -0.5, 0.5); lin3(-0.5, -0.5, -0.5 + i * 0.25, 0.5, -0.5, -0.5 + i * 0.25); i += 1;);
+e = 0;
+loop(12,
+  // spigoli: 4 lungo X, 4 lungo Y, 4 lungo Z
+  e < 4 ? (b = (e & 1) ? 0.5 : -0.5; c = (e & 2) ? 0.5 : -0.5; x1 = -0.5; y1 = b; z1 = c; x2 = 0.5; y2 = b; z2 = c;) :
+  e < 8 ? (b = ((e - 4) & 1) ? 0.5 : -0.5; c = ((e - 4) & 2) ? 0.5 : -0.5; x1 = b; y1 = -0.5; z1 = c; x2 = b; y2 = 0.5; z2 = c;) :
+          (b = ((e - 8) & 1) ? 0.5 : -0.5; c = ((e - 8) & 2) ? 0.5 : -0.5; x1 = b; y1 = c; z1 = -0.5; x2 = b; y2 = c; z2 = 0.5;);
+  proj((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+  setc(pjz < 0 ? 0xB4B4B4 : 0x8C8C8C);
+  lin3(x1, y1, z1, x2, y2, z2);
+  e += 1;
+);
+// assi dall'angolo in basso a sinistra dietro: X, Y, Z (verde scuro, come le caselle dell'encoder ICST)
+gfx_setfont(3);
+setc(C_VERDE);
+proj(-0.5, -0.5, -0.5); ox = pjx; oy = pjy;
+proj(0.5, -0.5, -0.5); linea2(ox, oy, pjx, pjy);
+setc(C_RADAR); gfx_rect(pjx - 9, pjy - 9, 18, 18); setc(C_VERDE); gfx_roundrect(pjx - 9, pjy - 9, 18, 18, 0, 0); testo_c(pjx - 9, pjy - 9, 18, 18, "X");
+setc(C_SCURO); sprintf(#t1, "%s ▶", alto_q(asse_x)); testo(pjx + 12, pjy - 6, #t1);
+proj(-0.25, -0.5, -0.5); setc(0x555555); testo(pjx - 10, pjy + 4, basso_q(asse_x));
+setc(C_VERDE);
+proj(-0.5, 0.5, -0.5); linea2(ox, oy, pjx, pjy);
+setc(C_RADAR); gfx_rect(pjx - 9, pjy - 9, 18, 18); setc(C_VERDE); gfx_roundrect(pjx - 9, pjy - 9, 18, 18, 0, 0); testo_c(pjx - 9, pjy - 9, 18, 18, "Y");
+setc(C_SCURO); sprintf(#t1, "▲ %s", alto_q(asse_y)); testo(pjx + 12, pjy - 6, #t1);
+proj(-0.5, -0.25, -0.5); setc(0x555555); testo(pjx + 6, pjy - 6, basso_q(asse_y));
+asse_z <= 3 ? (
+  setc(C_VERDE);
+  proj(-0.5, -0.5, 0.5); linea2(ox, oy, pjx, pjy);
+  setc(C_RADAR); gfx_rect(pjx - 9, pjy - 9, 18, 18); setc(C_VERDE); gfx_roundrect(pjx - 9, pjy - 9, 18, 18, 0, 0); testo_c(pjx - 9, pjy - 9, 18, 18, "Z");
+  setc(C_SCURO); testo(pjx + 12, pjy - 6, alto_q(asse_z));
+  proj(-0.5, -0.5, -0.25); setc(0x555555); testo(pjx + 6, pjy + 2, basso_q(asse_z));
+);
+dati ? (
+  // corpus: tutti gli eventi e i cambi di timbro, punti piccoli
+  corpus ? (
+    k = 0;
+    loop(N,
+      ne = gmem[G_EV + k * 500]; e = 1;
+      setca(tcol(gmem[G_SORG + k]), 0.4);
+      loop(ne,
+        o = G_EVQ + (k * 500 + e) * 4;
+        proj(coord(gmem[o + asse_x], asse_x), coord(gmem[o + asse_y], asse_y), coord(asse_z <= 3 ? gmem[o + asse_z] : 0.5, asse_z));
+        gfx_circle(pjx, pjy, 2.5 * pjf, 1, 1);
+        e += 1;
+      );
+      k += 1;
+    );
+  );
+  // stato attuale di ogni sorgente
+  k = 0;
+  loop(N,
+    a = q_di(stato_cur, k, asse_x); b = q_di(stato_cur, k, asse_y); c = asse_z <= 3 ? q_di(stato_cur, k, asse_z) : 0.5;
+    MANCA[k] = a < 0 || b < 0 || c < 0;
+    QX[k] = coord(a, asse_x); QY[k] = coord(b, asse_y); QZ[k] = coord(c, asse_z);
+    proj(QX[k], QY[k], QZ[k]); TPX[k] = pjx; TPY[k] = pjy; TPZ[k] = pjz;
+    ORD[k] = k;
+    k += 1;
+  );
+  // dal piu' lontano al piu' vicino
+  i = 0;
+  loop(N, j = i + 1; loop(N - i - 1, TPZ[ORD[j]] < TPZ[ORD[i]] ? (m = ORD[i]; ORD[i] = ORD[j]; ORD[j] = m;); j += 1;); i += 1;);
+  // linee al pavimento
+  k = 0;
+  loop(N,
+    proj(QX[k], -0.5, QZ[k]);
+    setc(0x9A9A9A); gfx_line(pjx, pjy, TPX[k], TPY[k], 1); setc(0xA8A8A8); gfx_circle(pjx, pjy, 2, 1, 1);
+    k += 1;
+  );
+  // gruppi: stella al baricentro (nello spazio dei descrittori) e linee tratteggiate verso i membri
+  j = 0;
+  loop(ngruppi,
+    dgx = 0; dgy = 0; dgz = 0; m = 0; k = 0;
+    loop(N, GL[k] == j + 1 ? (dgx += QX[k]; dgy += QY[k]; dgz += QZ[k]; m += 1;); k += 1;);
+    m > 0 ? (
+      proj(dgx / m, dgy / m, dgz / m); gx = pjx; gy = pjy;
+      setc(gcol(j + 1)); k = 0;
+      loop(N, GL[k] == j + 1 ? (trattegg(gx, gy, TPX[k], TPY[k], 4); trattegg(gx + 1, gy, TPX[k] + 1, TPY[k], 4);); k += 1;);
+      stella(gx, gy, 10); setc(0x111111); gfx_setfont(2); sprintf(#t1, "G%d", j + 1); testo(gx + 10, gy - 20, #t1);
+    );
+    j += 1;
+  );
+  i = 0;
+  loop(N,
+    k = ORD[i];
+    proj(QX[k], QY[k], QZ[k]);
+    k == sel ? (setc(0xFFFFFF); gfx_circle(TPX[k], TPY[k], 12 * pjf, 1, 1););
+    setc(tcol(gmem[G_SORG + k]));
+    MANCA[k] ? (gfx_circle(TPX[k], TPY[k], 7 * pjf, 0, 1); gfx_circle(TPX[k], TPY[k], 6 * pjf, 0, 1);) : gfx_circle(TPX[k], TPY[k], 7 * pjf, 1, 1);
+    setc(0x111111); gfx_setfont(2); sprintf(#t1, "%d", gmem[G_SORG + k]); testo(TPX[k] + 9, TPY[k] - 19, #t1);
+    i += 1;
+  );
+);
+// rotazione col mouse; un clic senza trascinare seleziona la sorgente piu' vicina
+clic && dentro(V3X, V3Y, V3S, V3S) ? (ruota = 1; mosso = 0; mx0 = mouse_x; my0 = mouse_y; yaw0 = vyaw; pitch0 = vpitch;);
+ruota && (mouse_cap & 1) ? (
+  abs(mouse_x - mx0) + abs(mouse_y - my0) > 3 ? mosso = 1;
+  mosso ? (vyaw = yaw0 + (mouse_x - mx0) * 0.01; vpitch = max(-1.5, min(1.5, pitch0 + (mouse_y - my0) * 0.01)););
+);
+rilascio && ruota ? (
+  !mosso && dati ? (
+    best = 200; k = 0;
+    loop(N, d = sqr(mouse_x - TPX[k]) + sqr(mouse_y - TPY[k]); d < best ? (best = d; sel = k;); k += 1;);
+  );
+  ruota = 0;
+);
+// viste e corpus
+VB = V3Y + V3S + 10;
+pulsante(V3X, VB, 60, 24, "3D", 0); pulsante(V3X + 66, VB, 70, 24, "Fronte", 0);
+pulsante(V3X + 142, VB, 60, 24, "Alto", 0); pulsante(V3X + 208, VB, 60, 24, "Lato", 0);
+clic && dentro(V3X, VB, 60, 24) ? (vyaw = 0.6; vpitch = 0.35;);
+clic && dentro(V3X + 66, VB, 70, 24) ? (vyaw = 0; vpitch = 0;);
+clic && dentro(V3X + 142, VB, 60, 24) ? (vyaw = 0; vpitch = $pi / 2;);
+clic && dentro(V3X + 208, VB, 60, 24) ? (vyaw = $pi / 2; vpitch = 0;);
+setc(C_BORDO); gfx_roundrect(V3X + 290, VB + 4, 16, 16, 3, 1);
+corpus ? (setc(C_BLU); gfx_rect(V3X + 292, VB + 6, 13, 13); setc(0xFFFFFF); gfx_line(V3X + 294, VB + 12, V3X + 297, VB + 16, 1); gfx_line(V3X + 297, VB + 16, V3X + 303, VB + 8, 1););
+setc(C_TESTO); gfx_setfont(1); testo(V3X + 314, VB + 4, "Corpus");
+clic && dentro(V3X + 288, VB, 90, 24) ? corpus = !corpus;
+setc(C_TESTO2); gfx_setfont(3); testo_d(V3X + 380, VB, 120, 24, "trascina per ruotare");
+setc(C_TESTO2); testo(V3X, VB + 34, "● stato attuale (numero = sorgente)    · eventi e cambi del corpus    ✸ gruppo    | linea al pavimento");
+
+// --- mappa dello spazio ---
+SX = 524; SY = 72; TS = 360;
+gfx_setfont(2); setc(C_TESTO); testo(SX, 48, "Spazio");
+gfx_setfont(3); setc(C_TESTO2); testo(SX + 64, 50, "○ tua automazione   ● dopo la regola   (ultimo lancio)");
+setc(C_RADAR); gfx_rect(SX, SY, TS, TS);
+CX = SX + TS / 2; CY = SY + TS / 2; RU = (TS - 36) / 2 * 0.88;
+setc(0x7A7A7A); gfx_roundrect(SX + 18, SY + 18, TS - 36, TS - 36, 0, 0);
+setca(0x90EE90, 0.25); gfx_rect(CX - RU, CY - RU, 2 * RU, 2 * RU);
+setc(C_LINEA); i = 1; loop(4, gfx_circle(CX, CY, RU * i / 4, 0, 1); i += 1;);
+setc(C_ASSE); linea2(CX, SY + 18, CX, SY + TS - 18); linea2(SX + 18, CY, SX + TS - 18, CY);
+setc(0x555555); gfx_setfont(3);
+testo(CX + 3, CY - RU / 4 - 12, "0.25"); testo(CX + 3, CY - RU / 2 - 12, "0.5"); testo(CX + 3, CY - 3 * RU / 4 - 12, "0.75"); testo(CX + 3, CY - RU - 12, "1");
+setc(C_RADAR); gfx_rect(SX + TS - 40, CY - 10, 20, 20); setc(C_VERDE); gfx_roundrect(SX + TS - 40, CY - 10, 20, 20, 0, 0); testo_c(SX + TS - 40, CY - 10, 20, 20, "X");
+setc(C_RADAR); gfx_rect(CX - 10, SY + TS - 40, 20, 20); setc(C_VERDE); gfx_roundrect(CX - 10, SY + TS - 40, 20, 20, 0, 0); testo_c(CX - 10, SY + TS - 40, 20, 20, "Y");
+setc(C_SCURO); testo_c(SX, SY, TS, 18, "Fronte"); testo_c(SX, SY + TS - 18, TS, 18, "Retro");
+testo(SX + 2, CY - 7, "Sx"); testo_d(SX, CY - 9, TS - 2, 18, "Dx");
+dati ? (
+  applicato = MODO_D >= 0.5;
+  k = 0;
+  loop(N,
+    o = (g * N + k) * 2;
+    BPX[k] = CX + gmem[G_BASE + o] * RU; BPY[k] = CY - gmem[G_BASE + o + 1] * RU;
+    SPX[k] = CX + gmem[G_FIN + o] * RU;  SPY[k] = CY - gmem[G_FIN + o + 1] * RU;
+    DEL[k] = sqrt(sqr(gmem[G_FIN + o] - gmem[G_BASE + o]) + sqr(gmem[G_FIN + o + 1] - gmem[G_BASE + o + 1]));
+    k += 1;
+  );
+  j = 0;
+  loop(ngruppi,
+    gx = 0; gy = 0; m = 0; k = 0;
+    loop(N, GL[k] == j + 1 ? (gx += SPX[k]; gy += SPY[k]; m += 1;); k += 1;);
+    m > 0 ? (
+      gx /= m; gy /= m; setc(gcol(j + 1)); k = 0;
+      loop(N, GL[k] == j + 1 ? (trattegg(gx, gy, SPX[k], SPY[k], 4); trattegg(gx + 1, gy, SPX[k] + 1, SPY[k], 4);); k += 1;);
+      stella(gx, gy, 10); setc(0x111111); gfx_setfont(2); sprintf(#t1, "G%d", j + 1); testo(gx + 10, gy - 20, #t1);
+    );
+    j += 1;
+  );
+  k = 0;
+  loop(N,
+    col = tcol(gmem[G_SORG + k]);
+    applicato && DEL[k] > 0.003 ? (setc(col); linea2(BPX[k], BPY[k], SPX[k], SPY[k]););
+    k == sel ? (setc(0xFFFFFF); gfx_circle(SPX[k], SPY[k], 11, 1, 1););
+    applicato ? (setc(col); gfx_circle(BPX[k], BPY[k], 7, 0, 1); gfx_circle(BPX[k], BPY[k], 6, 0, 1););
+    setc(col); gfx_circle(SPX[k], SPY[k], 6, 1, 1);
+    setc(0x111111); gfx_setfont(2); sprintf(#t1, "%d", gmem[G_SORG + k]); testo(SPX[k] + 8, SPY[k] - 18, #t1);
+    clic && sqr(mouse_x - SPX[k]) + sqr(mouse_y - SPY[k]) < 100 ? sel = k;
+    k += 1;
+  );
+);
+
+// --- Sorgenti (tabella come l'encoder), sotto lo spazio ---
+cornice(SX, 448, TS, 204, "Sorgenti");
+TBX = SX + 6; TBY = 462; TBW = TS - 12;
+setc(0xA9ADAF); gfx_rect(TBX, TBY, TBW, 22);
+setc(0x1A1A1A); gfx_setfont(2);
+testo(TBX + 4, TBY + 4, "CH"); testo(TBX + 32, TBY + 4, "Nome"); testo_d(TBX + 150, TBY, 44, 22, "X"); testo_d(TBX + 198, TBY, 44, 22, "Y");
+testo_d(TBX + 246, TBY, 40, 22, "Δ"); testo(TBX + 296, TBY + 4, "Gr.");
+dati ? (
+  k = 0;
+  loop(N,
+    y = TBY + 22 + k * 20;
+    setc(k == sel ? C_SEL : (k % 2 == 0 ? 0x2A3438 : 0x313C41)); gfx_rect(TBX, y, TBW, 20);
+    clic && dentro(TBX, y, TBW, 20) ? sel = k;
+    o = (g * N + k) * 2;
+    setc(C_TESTO); gfx_setfont(1);
+    sprintf(#t1, "%d", gmem[G_SORG + k]); testo(TBX + 4, y + 3, #t1);
+    strcpy(#nm, 200 + k); strlen(#nm) > 14 ? (strcpy_substr(#nm2, #nm, 0, 13); strcpy(#nm, #nm2); strcat(#nm, "…"););
+    testo(TBX + 32, y + 3, #nm);
+    sprintf(#t1, "%.2f", gmem[G_FIN + o]); testo_d(TBX + 150, y, 44, 20, #t1);
+    sprintf(#t1, "%.2f", gmem[G_FIN + o + 1]); testo_d(TBX + 198, y, 44, 20, #t1);
+    MODO_D >= 0.5 ? sprintf(#t1, "%.2f", DEL[k]) : strcpy(#t1, "—"); testo_d(TBX + 246, y, 40, 20, #t1);
+    GL[k] > 0 ? sprintf(#t1, "G%d", GL[k]) : strcpy(#t1, "—"); testo(TBX + 296, y + 3, #t1);
+    setc(tcol(gmem[G_SORG + k])); gfx_rect(TBX + TBW - 14, y, 14, 20);
+    k += 1;
+  );
+);
+
+// --- colonna destra: Regola ---
+RX = 896; RW = 272;
+cornice(RX, 52, RW, 246, "Regola");
+segno(#v1, regola); u = cursore(1, 70, "Regola", regola, -1, 1, #v1);
+u >= 0 ? (regola = floor((u * 2 - 1) * 100 + 0.5) / 100; slider_automate(2); sliderchange(2););
+setc(0xA9B3B6); gfx_setfont(3); testo(RX + 88, 93, "◀ contraddizione"); testo_d(RX + 88, 90, RW - 88 - 64, 14, "accordo ▶");
+sprintf(#v2, "%d %%", floor(forza * 100 + 0.5)); u = cursore(2, 110, "Forza", forza, 0, 1, #v2);
+u >= 0 ? (forza = floor(u * 100 + 0.5) / 100; slider_automate(4); sliderchange(4););
+sprintf(#v3, "%d ms", transizione); u = cursore(3, 140, "Transizione", transizione, 0, 2000, #v3);
+u >= 0 ? (transizione = floor(u * 200 + 0.5) * 10; slider_automate(8); sliderchange(8););
+sprintf(#v5, "%d ms", tenuta); u = cursore(5, 170, "Tenuta min.", tenuta, 0, 2000, #v5);
+u >= 0 ? (tenuta = floor(u * 200 + 0.5) * 10; slider_automate(2048); sliderchange(2048););
+sprintf(#v4, "%.2f", sensibilita); u = cursore(4, 200, "Sensibilità", sensibilita, 0.5, 1, #v4);
+u >= 0 ? (sensibilita = floor((0.5 + u * 0.5) * 100 + 0.5) / 100; slider_automate(16); sliderchange(16););
+setc(C_BORDO); gfx_roundrect(RX + 10, 238, 16, 16, 3, 1);
+angolo >= 0.5 ? (setc(C_BLU); gfx_rect(RX + 12, 240, 13, 13); setc(0xFFFFFF); gfx_line(RX + 14, 246, RX + 17, 250, 1); gfx_line(RX + 17, 250, RX + 23, 242, 1););
+setc(C_TESTO); gfx_setfont(1); testo(RX + 34, 238, "Solo l'angolo (distanza della base)");
+clic && dentro(RX + 8, 234, RW - 16, 24) ? (angolo = angolo >= 0.5 ? 0 : 1; slider_automate(128); sliderchange(128););
+setc(C_TESTO); testo(RX + 10, 268, "Brillantezza");
+pulsante(RX + 92, 264, 84, 22, "riferita", brill < 0.5); pulsante(RX + 182, 264, 82, 22, "assoluta", brill >= 0.5);
+clic && dentro(RX + 92, 264, 84, 22) ? (brill = 0; slider_automate(512); sliderchange(512););
+clic && dentro(RX + 182, 264, 82, 22) ? (brill = 1; slider_automate(512); sliderchange(512););
+
+// --- Accordo ---
+cornice(RX, 312, RW, 96, "Accordo");
+gfx_setfont(1);
+dati ? (ab = gmem[G_ACC + g * 2]; af = gmem[G_ACC + g * 2 + 1];) : (ab = 0; af = 0;);
+i = 0;
+loop(2,
+  y = 328 + i * 26; v = i == 0 ? ab : af;
+  setc(C_TESTO); testo(RX + 10, y, i == 0 ? "Automazione" : "Dopo la regola");
+  bx = RX + 112; bw = RW - 112 - 64;
+  setc(C_CAMPO); gfx_rect(bx, y + 5, bw, 8); setc(C_BORDO); gfx_line(bx + bw / 2, y + 2, bx + bw / 2, y + 16);
+  dati && (i == 0 || MODO_D >= 0.5) ? (
+    setc(C_BLU); gfx_rect(bx + (v + 1) / 2 * bw - 3, y + 1, 6, 16);
+    segno(#t1, v); setc(C_TESTO); testo_d(RX + RW - 60, y, 50, 18, #t1);
+  ) : (setc(C_TESTO2); testo_d(RX + RW - 60, y, 50, 18, "—"););
+  i += 1;
+);
+setc(0xA9B3B6); gfx_setfont(3); testo(RX + 112, 378, "contraddizione"); testo_d(RX + 112, 375, RW - 112 - 64, 14, "accordo");
+setc(C_TESTO2); testo(RX + 10, 392, "Forma del gruppo");
+dati ? (forma_str(forma_vivo, N, #fv); setc(C_TESTO); gfx_setfont(2); testo(RX + 112, 390, #fv););
+
+// --- Sorgente selezionata: le quattro qualita' nello stato attuale ---
+cornice(RX, 424, RW, 228, "Sorgente selezionata");
+dati ? (
+  strcpy(#nm, 200 + sel);
+  setc(tcol(gmem[G_SORG + sel])); gfx_rect(RX + 10, 442, 12, 12);
+  setc(C_TESTO); gfx_setfont(2); sprintf(#t1, "%d · %s", gmem[G_SORG + sel], #nm); testo(RX + 28, 440, #t1);
+  q = 0;
+  loop(4,
+    y = 464 + q * 34; v = q_di(stato_cur, sel, q);
+    setc(C_TESTO); gfx_setfont(1);
+    strcpy(#t1, nome_q(q));
+    q == asse_x ? strcat(#t1, "  (X)") : q == asse_y ? strcat(#t1, "  (Y)") : q == asse_z ? strcat(#t1, "  (Z)");
+    testo(RX + 10, y, #t1);
+    setc(C_CAMPO); gfx_rect(RX + 10, y + 18, RW - 80, 8);
+    v >= 0 ? (setc(C_BLU); gfx_rect(RX + 10, y + 18, (RW - 80) * v, 8); sprintf(#t1, "%.2f", v);) : strcpy(#t1, "—");
+    setc(C_TESTO); testo_d(RX + RW - 66, y + 12, 56, 18, #t1);
+    setc(0xA9B3B6); gfx_setfont(3); testo(RX + 10, y + 27, basso_q(q)); testo_d(RX + 10, y + 26, RW - 80, 14, alto_q(q));
+    q += 1;
+  );
+  setc(C_TESTO2); gfx_setfont(1);
+  GL[sel] > 0 ? (
+    sprintf(#t1, "Gruppo G%d con", GL[sel]); k = 0;
+    loop(N, k != sel && GL[k] == GL[sel] ? (sprintf(#t2, " %d", gmem[G_SORG + k]); strcat(#t1, #t2);); k += 1;);
+  ) : strcpy(#t1, "Da sola: nessun suono sopra la soglia");
+  testo(RX + 10, 610, #t1);
+  sprintf(#t1, "Stato dal %.1f s", gmem[G_ST_T + stato_cur]); testo(RX + 10, 630, #t1);
+) : (
+  setc(C_TESTO2); gfx_setfont(1); testo(RX + 10, 450, "Nessun dato.");
+);
+
+// --- barra di stato: "perche'" e sorgente selezionata ---
+setc(C_FIN); gfx_rect(0, gfx_h - 40, gfx_w, 40); setc(C_CAMPO); gfx_line(0, gfx_h - 40, gfx_w, gfx_h - 40);
+setc(C_OK); gfx_circle(20, gfx_h - 20, 8, 1, 1); setc(0xFFFFFF); gfx_line(16, gfx_h - 20, 19, gfx_h - 17, 1); gfx_line(19, gfx_h - 17, 25, gfx_h - 24, 1);
+gfx_setfont(1); setc(C_TESTO);
+dati ? (
+  cambiati = abs(regola - gmem[G_REG]) > 0.005 || abs(forza - gmem[G_FOR]) > 0.005 || abs(sensibilita - gmem[G_SENS]) > 0.005 ||
+             asse_x != gmem[G_AX] || asse_y != gmem[G_AY] || asse_z != gmem[G_AZ] || (angolo >= 0.5) != (gmem[G_ANG] >= 0.5) ||
+             abs(transizione - gmem[G_TRANS]) > 1 || abs(tenuta - gmem[G_TEN]) > 1 || (modo >= 0.5) != (MODO_D >= 0.5);
+  forma_str(forma_vivo, N, #fv);
+  strcpy(#perche, cambiati ? "Controlli cambiati: rilancia lo script. " : "");
+  sprintf(#t1, "Gruppi: %s. ", #fv); strcat(#perche, #t1);
+  sprintf(#t1, "Automazione %s ", ab > 0.1 ? "in accordo" : ab < -0.1 ? "in contraddizione" : "neutra"); strcat(#perche, #t1);
+  segno(#t2, ab); strcat(#perche, #t2);
+  MODO_D >= 0.5 ? (
+    top = 0; k = 1; loop(N - 1, DEL[k] > DEL[top] ? top = k; k += 1;);
+    segno(#t2, af); sprintf(#t1, "; dopo la regola %s. Sposta di più %d (%.2f).", #t2, gmem[G_SORG + top], DEL[top]); strcat(#perche, #t1);
+  ) : strcat(#perche, ". Mostra: niente scritto.");
+  testo(36, gfx_h - 28, #perche);
+  o = (g * N + sel) * 2;
+  sprintf(#t1, "CH %d   X %.2f   Y %.2f   Δ %.2f", gmem[G_SORG + sel], gmem[G_FIN + o], gmem[G_FIN + o + 1], MODO_D >= 0.5 ? DEL[sel] : 0);
+  setc(C_TESTO2); testo_d(gfx_w - 300, gfx_h - 40, 290, 40, #t1);
+) : (
+  testo(36, gfx_h - 28, "Pronto. Lancia timbro_spazio.lua per vedere timbro e spazio.");
+);
+
+last_cap = mouse_cap;

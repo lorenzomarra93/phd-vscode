@@ -1,0 +1,10 @@
+Decoder/Builds/
+Decoder/JuceLibraryCode/
+Encoder/Builds/
+Encoder/JuceLibraryCode/
+bin/
+packages/
+build*/
+*AutoGen.jucer
+.vscode/
+.idea/

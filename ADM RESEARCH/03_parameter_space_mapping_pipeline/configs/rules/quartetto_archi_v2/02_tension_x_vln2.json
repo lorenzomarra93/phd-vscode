@@ -1,0 +1,10 @@
+{
+  "id": "tension_to_x_violin2",
+  "description": "Paradigma C lettura β: Vln2 converge LEGGERMENTE verso il centro (x=-0.35 → -0.20) mentre sale al Top layer. Effetto 'volta sospesa'.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_x",
+  "mapping_function": "linear(0.24->0.43 : -0.35 -> -0.20)",
+  "objects": ["violin_2"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 0
+}

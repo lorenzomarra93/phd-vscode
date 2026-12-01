@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EncoderPreset>
+  <AmbiSourceSet>
+    <GroupMode Enable="0"/>
+    <DistanceScaler Factor="1.0"/>
+    <MasterGain Value="0.0"/>
+    <Sources>
+      <Source Uuid="54a33757f2a640a79746e6b9abea0f90" X="-0.5"
+              Y="0.8660254037844384" Z="0.0" Name="L" ColorCode="ff000000"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="1b6e1bcebe63496fa9a6f30d0d33878d" X="0.5"
+              Y="0.8660254037844387" Z="0.0" Name="R" ColorCode="ff000000"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="18146304124348c094f26e424adb5289" X="0.0" Y="1.0" Z="0.0"
+              Name="C" ColorCode="ff000000" Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="ec73a20633794546b48e1abe59d8939d" X="-0.3" Y="1.0" Z="0.0"
+              Name="LFE" ColorCode="ffef1515" Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="7a6bbc46a3cf409ebb90fa4834675172" X="-0.9396926207859082"
+              Y="-0.3420201433256693" Z="0.0" Name="LS" ColorCode="ff000000"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="942d01be4f544bc1b6103ea570677e49" X="0.9396926207859084"
+              Y="-0.3420201433256687" Z="0.0" Name="RS" ColorCode="ff000000"
+              Gain="1.0" Mute="0" Enabled="1"/>
+    </Sources>
+    <Groups />
+  </AmbiSourceSet>
+</EncoderPreset>

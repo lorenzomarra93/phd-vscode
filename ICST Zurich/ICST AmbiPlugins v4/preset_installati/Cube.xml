@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EncoderPreset>
+  <AmbiSourceSet>
+    <GroupMode Enable="0"/>
+    <DistanceScaler Factor="1.0"/>
+    <MasterGain Value="0.0"/>
+    <Sources>
+      <Source Uuid="b0fccafb4211487f854c92e2fdfb8fb8" X="-0.106293913623977"
+              Y="0.7112159149364798" Z="0.0" Name="1" ColorCode="ff0006ff"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="798a9bbc336c4980913a36552c945438" X="-0.1100001154811099"
+              Y="0.6499167281987294" Z="0.0" Name="2" ColorCode="ff0006ff"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="ee11934bf41d4bf3bc034e13359247fb" X="-0.1100071244163954"
+              Y="0.5996571449875034" Z="0.0" Name="3" ColorCode="ff0006ff"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="89450d2201ed4273942f693ac76d6cdd" X="-0.06354169113639867"
+              Y="0.7793175922719899" Z="0.0" Name="4" ColorCode="ffbf7224"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="89b1a00ac40f4c88a2a8092bf7e41b28" X="-0.01593479171394108"
+              Y="0.7789202738093093" Z="0.0" Name="5" ColorCode="ffbf7224"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="da4db5b0b15646c39e5568571367cf6b" X="0.0411806649051443"
+              Y="0.7793170246438124" Z="0.0" Name="6" ColorCode="ffbf7224"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="3d1511cc380a4c6d8bb78d867a70ec54" X="0.08002784865490853"
+              Y="0.7231210613363712" Z="0.0" Name="7" ColorCode="ff564a0c"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="9a78473c8d8e476fb97bfc027cc7fad3" X="0.07790193064454126"
+              Y="0.6646805860757743" Z="0.0" Name="8" ColorCode="ff564a0c"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="d29efcf1e38445a8a3698de40a27681d" X="0.0719322503111921"
+              Y="0.6100719118041676" Z="0.0" Name="9" ColorCode="ff564a0c"
+              Gain="1.0" Mute="0" Enabled="1"/>
+    </Sources>
+    <Groups>
+      <Group Uuid="6ee4bdc811ca4ecf9ad764483c5b18d1" X="-0.005813956260681152"
+             Y="0.4534883499145508" Z="0.0" Name="Cube" ColorCode="ffbf7224"
+             Gain="1.0" Mute="0" Enabled="1">
+        <SubPoints>
+          <SubPoint Id="da4db5b0b15646c39e5568571367cf6b"/>
+          <SubPoint Id="89b1a00ac40f4c88a2a8092bf7e41b28"/>
+          <SubPoint Id="89450d2201ed4273942f693ac76d6cdd"/>
+          <SubPoint Id="b0fccafb4211487f854c92e2fdfb8fb8"/>
+          <SubPoint Id="798a9bbc336c4980913a36552c945438"/>
+          <SubPoint Id="ee11934bf41d4bf3bc034e13359247fb"/>
+          <SubPoint Id="3d1511cc380a4c6d8bb78d867a70ec54"/>
+          <SubPoint Id="9a78473c8d8e476fb97bfc027cc7fad3"/>
+          <SubPoint Id="d29efcf1e38445a8a3698de40a27681d"/>
+        </SubPoints>
+        <Rotation Q0="0.0" Q1="0.0" Q2="0.0" Q3="1.0"/>
+        <Stretch Factor="1.0"/>
+      </Group>
+    </Groups>
+  </AmbiSourceSet>
+</EncoderPreset>

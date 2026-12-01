@@ -1,0 +1,10 @@
+{
+  "id": "z_vln1",
+  "description": "Vln1: consonanza=Main layer (z=0), dissonanza=quasi Top (z=0.90). Sale con la tensione.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_z",
+  "mapping_function": "linear(0.24->0.43 : 0.0 -> 0.90)",
+  "objects": ["violin_1"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

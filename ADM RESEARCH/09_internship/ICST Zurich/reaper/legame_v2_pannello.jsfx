@@ -1,0 +1,39 @@
+desc: Variable link v2 - rule 1c (ICST 2026)
+// 24 November 2026. Rule 1, model (c), version 2: four controls, no graphics window.
+// Each sound has its own path; spectral similarity decides how much movement they share.
+// This panel does not process audio. legame_v2_regola.lua reads the controls and writes the curves.
+//
+// Similarity s = 1 - spectral difference (overlap or shift, as in the 18 Nov panel).
+// Rule link Lr (0 = each on its own, 1 = one group):
+//   Link w > 0  agreement:     Lr = w * s        similar spectra -> the sounds group together
+//   Link w < 0  contradiction: Lr = |w| * (1-s)  similar spectra -> the sounds move independently
+//   w = 0       rule off:      each sound follows its own path
+// Sensitivity k (contrast around the average link of the time selection, m = mean of Lr):
+//   L = clamp(m + k * (Lr - m), 0, 1)
+//   k = 0 -> the link stays at its average: the spectrum no longer moves anything
+//   k = 1 -> as in version 1
+//   k > 1 -> small spectral changes become large spatial changes
+// Geometry (azimuth, horizontal plane): centre c = mean of the two paths, D = distance between paths.
+//   Movement and position: applied separation = (1-L) * D               (L = 1: same point)
+//   Movement only:         applied separation = (1-L) * D + L * D0      (L = 1: parallel motion at the
+//                          distance D0 they had at the start of the selection)
+//   A = c - separation/2,  B = c + separation/2
+// Own paths of A and B are hidden parameters: draw them as automation lanes of this panel.
+
+slider1:link=1<-1,1,0.01>Link (+ agreement: similar together, - contradiction)
+slider2:measure=0<0,1,1{Overlap,Shift}>Spectral difference measure
+slider3:share=0<0,1,1{Movement and position,Movement only}>What they share
+slider4:sensitivity=1<0,5,0.01>Sensitivity (0 = link stays at its average, 1 = v1)
+slider5:path_a=-30<-180,180,1>-Own path of A (azimuth, degrees)
+slider6:path_b=30<-180,180,1>-Own path of B (azimuth, degrees)
+slider7:d_overlap=0<0,1,0.001>-Difference, overlap (written by the script)
+slider8:d_shift=0<0,1,0.001>-Difference, shift (written by the script)
+slider9:link_applied=0<0,1,0.001>-Applied link (written by the script)
+slider10:az_a=0<-180,180,0.1>-Applied azimuth of A (written by the script)
+slider11:az_b=0<-180,180,0.1>-Applied azimuth of B (written by the script)
+
+in_pin:none
+out_pin:none
+
+@init
+ext_noinit = 1;

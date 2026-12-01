@@ -1,0 +1,35 @@
+tempo_s,parametro,valore
+0.000,scala,24-EDO
+0.000,gradi_cent,-1200 -849.9999999999998 -500 -150 150.00000000000003 500 850.0000000000002 1200
+0.000,campioni,AB
+0.001,larghezza,0.8
+0.001,volume,0.7
+0.001,rilascio,2206.6390371795032
+0.001,attacco,956.3524997900369
+0.001,comp,1
+0.001,flutter,0.15
+0.001,wow,0.2
+0.001,life,0.15
+0.001,vib,0
+0.001,ambito,2
+0.001,slop,0
+0.001,freq,261.96441426524245
+0.001,livella,0.7
+0.001,appiatt,1
+0.001,forma,0.6
+0.001,intens,3
+0.001,grano,1499.3811050382503
+0.001,disp,0
+0.001,scan,-1
+0.001,pos,0.5
+0.001,satur,0.2
+0.001,bright,1
+0.001,spread,0.25
+0.001,morph,0
+0.001,campione_A,Ultima Cerchia 04 Febbraio Master.wav root 261.96 Hz sr 48000 guadagno 12.2 dB
+0.001,campione_B,Book of Waters - Multicanale (Lf-Rf-Lb-Rb).wav root 116.14 Hz sr 48000 guadagno 12.8 dB
+0.001,intonazione_A,-600 .. 588 cent
+0.001,suona,1
+0.001,intonazione_B,-600 .. 600 cent
+0.001,uscite_separate,0
+0.289,fine,1

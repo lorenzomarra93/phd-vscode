@@ -1,0 +1,35 @@
+# Natasha Barrett, CRM Piacenza 30 ott 2026: regex<TAB>sostituzione
+\bAngela Farina\b	Angelo Farina
+\b(Xylia|Zillia|Xylea)\b	Zylia
+\bRoelda\b	Røde
+\bAmbio\b	Ambeo
+\bSamfield\b	Soundfield
+\bTosca\b	ToscA
+\bPOSCA\b	ToscA
+\bfrom Urcam\b	from IRCAM
+\b(SPAT|SPAD|SPAC)(5?)\b	Spat\2
+\bWaffle Synthesis\b	Wave Field Synthesis
+\bSuper Collider\b	SuperCollider
+\bback in the Schiffer\b	back in the fifties
+\b[Ss]h?iffer\b	Schaeffer
+\bJerem Sarkozymonian\b	[the GRM Acousmonium?]
+\bSimon Everson\b	Simon Emmerson
+\bDavid (Monaki|Monarch)\b	David Monacchi
+\bsonosphera\b	Sonosphera
+\bDennis Morley's Spectrum Morphology\b	Denis Smalley's spectromorphology
+\b[Oo]ral focus\b	aural focus
+\bparameter mapping signification\b	parameter mapping sonification
+\b(andersonics|antisonics)\b	ambisonics
+\banthesonic\b	ambisonic
+\bambison\b	ambisonics
+\b(acrismatic|ampersolic)\b	acousmatic
+\bFUMA\b	FuMa
+\bFlucoma\b	FluCoMa
+\b(aquasmonium|Accusmonium)\b	acousmonium
+\bcosmoniums\b	acousmoniums
+\bplanning mechanisms\b	panning mechanisms
+\blast speaker orchestra\b	loudspeaker orchestra
+\bpre-ambisonic\b	free ambisonic
+\bhot pics\b	Harpex
+\bblack hole\b	BlackHole
+\bthe old Gimébophones\b	the old Gmebaphone

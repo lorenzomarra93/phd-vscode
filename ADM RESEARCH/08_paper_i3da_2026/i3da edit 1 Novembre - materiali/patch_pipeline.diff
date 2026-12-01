@@ -1,0 +1,82 @@
+--- a/src/cre/paper_rules.py	2026-10-08 12:33:02
++++ b/src/cre/paper_rules.py	2026-11-01 15:49:28
+@@ -147,7 +147,8 @@
+ # R1 -- HARMONIC TENSION  ->  3D VOICING GEOMETRY  (paper eq. 1a-1c)
+ # ---------------------------------------------------------------------------
+ 
+-def r1_voicing_geometry(voices: Sequence[Voice], tension: float) -> List[Position3D]:
++def r1_voicing_geometry(voices: Sequence[Voice], tension: float,
++                        phase_indices: Optional[Sequence[int]] = None) -> List[Position3D]:
+     """Generate the per-voice 3D configuration that encodes the chord.
+ 
+     R1 maps harmonic tension to a 3D geometry through *two* coupled effects,
+@@ -162,8 +163,8 @@
+ 
+        At t = 0 every voice lies in the front semicircle (y >= 0): the chord is
+        arranged "in front of" the listener. As t grows, voices migrate toward
+-       their full-circle natural angle -- voices with pc in [6..11] cross
+-       behind the listener (y < 0). Dissonance therefore literally "wraps
++       their full-circle natural angle -- voices with pc in [7..11] cross
++       behind the listener (y < 0); pc 6 reaches the left side (y = 0). Dissonance therefore literally "wraps
+        around" the listener. Voices sit on the unit circle; the chord's radial
+        extent is set later by R2 (dynamics), not by tension.
+ 
+@@ -190,13 +191,16 @@
+     OCTAVE_RANK_COEFF = 0.3
+ 
+     for i, voice in enumerate(voices):
++        # k: fixed per-instrument phase index (paper Eq. 2). Falls back to the
++        # enumeration index when no fixed indices are given.
++        k = phase_indices[i] if phase_indices is not None else i
+         pc = voice.pitch % 12
+         theta_front = pi * pc / 11.0
+         theta_natural = 2.0 * pi * pc / 12.0
+         theta = (1.0 - tension) * theta_front + tension * theta_natural
+         x = cos(theta)
+         y = sin(theta)
+-        z_perturbation = tension * sin(2.0 * theta + 0.7 * i)
++        z_perturbation = tension * sin(2.0 * theta + 0.7 * k)
+         z_octave_rank = OCTAVE_RANK_COEFF * (voice.pitch - p_bar_chord) / 12.0
+         z = z_perturbation + z_octave_rank
+         positions.append(Position3D(x=x, y=y, z=z))
+@@ -261,6 +265,7 @@
+     pitch_mid: float,
+     pitch_range: float,
+     analysis_voices: Optional[Sequence[Voice]] = None,
++    phase_indices: Optional[Sequence[int]] = None,
+ ) -> Tuple[List[Position3D], ChordDescriptors]:
+     """Apply R1 -> R2 -> R3 in series to a chord event.
+ 
+@@ -276,7 +281,7 @@
+     object still gets one position from its representative voice.
+     """
+     desc = chord_descriptors(analysis_voices if analysis_voices else voices)
+-    pos = r1_voicing_geometry(voices, desc.tension)
++    pos = r1_voicing_geometry(voices, desc.tension, phase_indices)
+     pos = r2_radial_scaling(pos, desc.mean_velocity)
+     pos = r3_height_translation(pos, desc.mean_pitch, pitch_mid, pitch_range)
+     return pos, desc
+--- a/scripts/run_paper_pipeline.py	2026-10-08 12:33:44
++++ b/scripts/run_paper_pipeline.py	2026-11-01 15:49:28
+@@ -172,7 +172,10 @@
+         descriptors_csv = output_csv.with_name(
+             f"{output_csv.stem}_descriptors.csv")
+     LOGGER.info("Loading score: %s", score_path)
+-    score = converter.parse(str(score_path))
++    # forceSource=True: always parse the MusicXML afresh. A cached parse
++    # (music21 pickle) misplaced a hairpin after chordify and altered the
++    # dynamics of five chords of the paper excerpt.
++    score = converter.parse(str(score_path), forceSource=True)
+ 
+     spans = build_tempo_spans(score)
+     chord_events = extract_chord_events(score)
+@@ -222,6 +225,9 @@
+             positions, desc = apply_pipeline(
+                 [active[o] for o in active_objs], p_mid, p_range,
+                 analysis_voices=analysis_voices,
++                # fixed per-instrument index k (paper Eq. 2): a rest in one
++                # voice no longer re-indexes the others
++                phase_indices=[all_obj_ids.index(o) for o in active_objs],
+             )
+             for obj_id, pos in zip(active_objs, positions):
+                 held = (hold_common_tones and tracker.has_sounded(obj_id)

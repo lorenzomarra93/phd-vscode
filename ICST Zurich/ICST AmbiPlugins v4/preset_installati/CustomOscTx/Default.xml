@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CustomOscTx>
+  <Settings Enabled="0" Host="127.0.0.1" Port="50003" OscString="/demo/{n} {d}"/>
+</CustomOscTx>

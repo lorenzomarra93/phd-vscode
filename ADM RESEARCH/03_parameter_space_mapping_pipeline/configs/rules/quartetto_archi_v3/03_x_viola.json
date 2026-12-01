@@ -1,0 +1,10 @@
+{
+  "id": "x_viola",
+  "description": "Vla INCROCIA: parte da dx (+0.35), a tensione massima va a sinistra (-0.30). Specularmente a Vln2.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_x",
+  "mapping_function": "linear(0.24->0.43 : 0.35 -> -0.30)",
+  "objects": ["viola"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

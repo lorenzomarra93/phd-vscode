@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EncoderPreset>
+  <AmbiSourceSet>
+    <GroupMode Enable="0"/>
+    <DistanceScaler Factor="1.0"/>
+    <MasterGain Value="0.0"/>
+    <Sources>
+      <Source Uuid="ec321ef91bcf406db26cf25e246cfdea" X="-0.3802792500355717"
+              Y="0.924871716505799" Z="0.0" Name="Src_1" ColorCode="ff224e92"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="6e9762b503104fe399f0b03eebf1625a" X="0.380290227231409"
+              Y="0.9248672029390399" Z="0.0" Name="Src_2" ColorCode="ff224e92"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="d0f4c73bc61e4b6ba6def528db412cad" X="-0.9238795325112866"
+              Y="0.38268343236509" Z="0.0" Name="Src_3" ColorCode="ff224e92"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="a95bf4c46727433885ca56fd04d43d2e" X="0.9238795325112867"
+              Y="0.3826834323650898" Z="0.0" Name="Src_4" ColorCode="ff224e92"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="f3d0a922c3ce46cfa30d04c8e6dd3d65" X="-0.9238795325112868"
+              Y="-0.3826834323650895" Z="0.0" Name="Src_5" ColorCode="ff224e92"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="6f74381ee76f43efb32a1b27e7123f3b" X="0.9238795325112866"
+              Y="-0.3826834323650897" Z="0.0" Name="Src_6" ColorCode="ff224e92"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="7b84d9b370504ad09abeb9135f54c7ea" X="-0.3826834323650892"
+              Y="-0.9238795325112868" Z="0.0" Name="Src_7" ColorCode="ff224e92"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="49768e74bf0c456089d672024916edfc" X="0.3826834323650898"
+              Y="-0.9238795325112866" Z="0.0" Name="Src_8" ColorCode="ff224e92"
+              Gain="1.0" Mute="0" Enabled="1"/>
+    </Sources>
+    <Groups>
+      <Group Uuid="a6e0a8cc97074fde81ad32aa018fd054" X="0.0" Y="0.0"
+             Z="0.0" Name="Src" ColorCode="ff224e92" Gain="1.0" Mute="0" Enabled="1">
+        <SubPoints>
+          <SubPoint Id="ec321ef91bcf406db26cf25e246cfdea"/>
+          <SubPoint Id="6e9762b503104fe399f0b03eebf1625a"/>
+          <SubPoint Id="d0f4c73bc61e4b6ba6def528db412cad"/>
+          <SubPoint Id="a95bf4c46727433885ca56fd04d43d2e"/>
+          <SubPoint Id="f3d0a922c3ce46cfa30d04c8e6dd3d65"/>
+          <SubPoint Id="6f74381ee76f43efb32a1b27e7123f3b"/>
+          <SubPoint Id="7b84d9b370504ad09abeb9135f54c7ea"/>
+          <SubPoint Id="49768e74bf0c456089d672024916edfc"/>
+        </SubPoints>
+        <Rotation Q0="0.0" Q1="0.0" Q2="0.0" Q3="1.0"/>
+        <Stretch Factor="1.0"/>
+      </Group>
+    </Groups>
+  </AmbiSourceSet>
+</EncoderPreset>

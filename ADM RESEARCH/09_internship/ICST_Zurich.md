@@ -1,0 +1,2011 @@
+# ICST Zurich — Visiting Ott 2026–Mar 2027: strategia di risposta
+
+*Creato: 2026-07-09. Contesto: risposta di Toro Pérez (8 lug) con 5 domande da chiarire e videocall proposta per agosto.*
+
+Obiettivo di questo documento: costruire il pacchetto di risposta che dà a ICST la certezza di poterci ospitare "in the expected quality" con il minimo carico di risorse per loro.
+
+---
+
+## 1. Stato e persone
+
+| Persona | Ruolo | Note |
+|---|---|---|
+| **Germán Toro Pérez** | Head ICST — decisore | Risposta positiva 8 lug ("very glad SSMN has been fruitful"). In vacanza 9 lug – fine lug. Vuole reminder a inizio agosto per fissare la videocall. |
+| **Lucas Bennett** | ICST, in cc — next step operativo. **Referente ICST per le PhD cooperations** (pagina istituzionale 6735) | Parlerà con Bellmont. Possibile aggancio per incontro informale la settimana del 13 lug. Non è un cc di cortesia: i dottorandi sono il suo dossier. |
+| **Tom Luc** | Admin Doctoral Mobility | Binario amministrativo (Doctoral Committee). In cc nella risposta: i due binari ora si parlano. |
+| **André Bellmont** | Sponsor interno (non ICST) | Ha aperto la porta ad aprile. Film music, in pensione quest'anno → **non** può essere la risposta alla domanda 5. Da tenere informato e allineato. |
+| **Biscarini / Pellegrin** | Supervisori italiani | Restano titolari della supervisione dottorale — argomento chiave per la domanda 5. Chiedere lettera di supporto ORA. |
+
+**Principio guida**: Toro Pérez ha definito un processo (Bennett→Bellmont, call in agosto). Restare dentro quel processo. Niente contatti a freddo con altri docenti ICST prima della call.
+
+---
+
+## 2. Timeline della procedura
+
+- [ ] **9–10 lug** — Reply-all breve di ringraziamento a Toro Pérez (bozza §6.1). Mail di aggiornamento a Bellmont (bozza §6.2). Richiesta lettera di supporto a Biscarini/Pellegrin (vedi §5 — chiedere questa settimana, agosto è lento).
+- [x] **10 lug → slittata → RISOLTO 2026-07-17: PAPER ACCEPTED** (mail EasyChair, submission #16; raccomandazioni dei reviewer in arrivo, da integrare per la final submission; camera-ready IEEE 2026-12-04). Conseguenze: la mail §6.3 usa "accepted at I3DA 2026" e allega il paper (upgrade forte del pacchetto, speso subito e non in agosto); registrazione **Student Early €488 entro il 20 lug** (tariffe: Standard €549 dal 21 lug, Late €610).
+- [ ] **13–20 lug (Zurigo)** — Eventuale incontro informale con Bennett se raccoglie l'offerta. Sentire il collega di magistrale a ZHdK (fa progetti di spazializzazione, possibile inclusione in uno di questi): chi è attivo davvero all'ICST, clima, chi lavora su spatial/notazione.
+- [ ] **Entro ~16 lug** — Research plan 1–2 pagine (scheletro §4): **va scritto subito**, l'ack promette le risposte "within a week" (→ invio entro ~17 lug). CV: chiudere impaginazione. Bonus: se pronto prima di Zurigo, Lorenzo arriva a un eventuale incontro con Bennett col piano in mano.
+- [ ] **Entro ~19 lug** — Presentazione (slide): la ricerca, gli sviluppi (I3DA), il piano ICST. Doppio uso: eventuale incontro informale a Zurigo questa settimana, base per la videocall di agosto. **Struttura pronta (2026-07-14): `presentazione_ICST_outline.md`** — 10 slide, Parte II = una slide per ciascuna delle 5 domande nello stesso ordine della sua mail. Resta la produzione in Keynote (fix "compositive"→"compositional" sulla slide titolo, export Fig.2 TikZ→PNG, timeline 4 fasi).
+- [x] **~17–25 lug → RIVISTO 2026-07-20** — Il pacchetto completo (§6.3) NON parte ora: research plan non ancora scritto, Toro Pérez in vacanza. Si invia oggi una **mail corta** (bozza in `mail_risposte_ToroPerez_EN.md`, sezione "Cambio di rotta 2026-07-20") che spende subito la carta paper accettato e rinvia risposte + allegati alla call di agosto. Bennett e Luc restano in cc. Trade-off: la promessa "within a week" slitta; accettato in cambio di un pacchetto completo e curato.
+- [x] **27 lug — nuovo formato deciso**: non più il pacchetto completo (research plan + CV + lettera), ma una **overview di anticipo** alla call: blocco iniziale sul progetto di ricerca (titolo + due direzioni) + risposte 1–5 in forma compatta, paper allegato. Il research plan scritto esce dal percorso mail e diventa materiale della call. Bozza rivista e note in `mail_risposte_ToroPerez_EN.md`, sezione "Versione pre-call 2026-07-27". Verifica aperta: se la mail corta del 20 lug è partita, il paper è già allegato lì.
+- [ ] **3–4 ago** — Reminder breve per fissare la call (§6.4).
+- [ ] **Agosto** — Videocall. Preparazione dedicata: risposte a voce sui 5 punti + carta TENOR 2027 (§7).
+- [ ] **Post-call** — Richiesta formale al canale che indicheranno (ICST o Mobility/Tom Luc).
+
+---
+
+## 3. Le 5 domande: strategia di risposta
+
+Le domande poste da Toro Pérez nella sua mail, in ordine:
+
+1. **Goals** — "What would you like to achieve? What is your research plan?"
+2. **Connection to ICST research** — "How does your project connect to our research?"
+3. **Needs** — "What are your specific expectations/needs at the ZHdK?"
+4. **Duration** — "How long do you intend to stay?"
+5. **Responsibility** — "Who would be responsible for your stay (content and support)?"
+
+Regola generale: rispondere numerando 1–5 nello stesso ordine, così vede subito che c'è tutto. Frasi corte, voce attiva, zero riempitivi.
+
+### Q1 — "What would you like to achieve? What is your research plan?"
+
+Quattro deliverable concreti, ancorati ai capitoli della tesi:
+
+1. **Studio comparativo SSMN → SNA** — mappatura sistematica della tassonomia SSMN (TENOR 2015/2016) sui descrittori del mio sistema di notazione; dove convergono, dove l'object-based richiede categorie nuove. È il deliverable che interessa *a loro*: valorizza il loro lavoro storico. Possibile output congiunto (→ §7). 
+2. **Test di portabilità della pipeline score-driven su infrastruttura Ambisonics ICST** — stesso rule-set renderizzato object-based (ADM) vs HOA con i tool ICST; condizioni controllate per il confronto renderer (→ Cap. 4+6 tesi, l'"estensione tecnica" ancora aperta). *Upgrade possibile (2026-07-17, §11): terza condizione WFS (focused sources = render "fisico" degli oggetti) — da offrire in call, non promettere tre render nella mail.*
+3. **Case study compositivo** — avviare una nuova opera composta con la pipeline in ambiente ICST/IASpace (senza promettere un concerto: "begin a new work", non "premiere").
+4. **Presentazione al colloquium/seminario ICST** e partecipazione attiva alla vita di ricerca dell'istituto.
+
+**Riformulazione 2026-07-23 (versione Lorenzo, allineata a §11).** L'étude elettroacustica passa in testa come *risultato artistico*; i tre output di ricerca ne diventano fasi, ciascuno ancorato al "future work" del paper I3DA. Riordino rispetto ai 4 deliverable sopra: l'estensione all'audio (front-end spettrale, §11 Direzione A) sale a #1; SSMN scende a #3 e va **nominato esplicitamente** (non "simboli di notazione" generico: per il pubblico ICST è un gancio, non un costo). Il case study/colloquium restano impliciti nell'étude.
+
+Bozza EN (asciutta, attiva, no em-dash, no "the same"):
+
+> The stay centres on an artistic result: a new electroacoustic étude whose spatial gestures follow from musical features through explicit compositional rules. Composing it opens three research goals, each one continuing the future work named in my I3DA paper, *Score-Driven Spatial Automation: A Rule-Based Pipeline for Object-Based Audio Composition*.
+>
+> First, I extend the analysis stage of the pipeline from the score to the audio. The rule engine built for notated music now runs on spectral descriptors, so the method reaches electroacoustic material and space and sound take shape together.
+>
+> Second, I test how one rule set behaves across different rendering systems, with comparative listening sessions on your systems. This addresses the perceptual question left open in the paper.
+>
+> Third, I map the SSMN spatial notation symbols onto my generative analysis pipeline.
+
+*Da decidere in call/research plan: se tenere SSMN a #3 o rialzarlo (terreno di casa di Toro Pérez/Ellberger); la direzione del mapping (loro simboli → mia pipeline, o mia notazione → loro tassonomia); l'organico dell'étude.*
+
+### Q2 — "How does your project connect to our research?" (riscritta 2026-07-13, base in §10)
+
+**Lettura della domanda**: Toro Pérez la pone *dopo* aver letto la mail che già citava SSMN. Non chiede il lignaggio (lo conosce): chiede cosa c'entra il progetto con la ricerca ICST *di adesso*. SSMN si è chiuso ~2016. La risposta parte dal lignaggio in una frase e atterra sulla ricerca viva. Ogni connessione dichiarata è agganciata a un deliverable del soggiorno: connessione = attività, non affinità.
+
+**Tre binari, un'unica tesi** (il progetto sta *dentro* la loro agenda, non accanto):
+
+1. **Notazione** (da SSMN a oggi): stessa premessa di SSMN — lo spazio entra in partitura, non in post-produzione — con meccanismo complementare: SSMN dà al compositore simboli che esecutori e renderer interpretano; la mia pipeline dà un rule layer che deriva i metadati dalla musica notata. Il gap dichiarato da Gottfried (report IRCAM 2012 → Symbolist) è lo stesso a cui la pipeline risponde dalla direzione opposta. → Deliverable: mappatura SSMN→SNA (+ target TENOR 2027, tema "Notation strategies for Electronic Music").
+2. **Performance practice** (il loro programma centrale, non menzionato nella prima mail): EMS 2017 e Wolke 2024 documentano l'erosione dei concetti spaziali al cambio di sistema di diffusione; il rule layer codifica l'intento sopra il livello di canali e layout; la sopravvivenza *percettiva* sotto traduzione è questione aperta, da testare col loro metodo (ascolto comparativo in studio). → Deliverable: test di portabilità ADM↔HOA.
+3. **3D-Audio**: gli ICST Ambisonics Tools come infrastruttura-bersaglio dei test, non attrezzatura di sfondo. Il visiting usa e valorizza i loro strumenti, non chiede solo spazio. → Deliverable: étude in doppio render.
+
+**Omissioni deliberate**: film music/TSF resta fuori dalla Q2 (è l'orizzonte applicativo della tesi, va nel Background del research plan; per ICST la carta è §7 "visibilità SSMN in un dominio nuovo"). Gottfried compare solo come citazione di lavori pubblicati, mai come proposta di referente (la scelta resta a Toro Pérez, §3-Q5).
+
+**Riformulazione 2026-07-23 (versione Lorenzo, dopo rilettura integrale SSMN TENOR 2015 + confronto col proprio paper I3DA).** Q2 più corta e centrata sul confronto di pipeline: **architettura condivisa vs meccanismo diverso**. Convergenze verificate sul paper SSMN: (a) stessa premessa dichiarata (spazio in partitura, non in post); (b) stessa catena score → OSC → rendering engine → formati surround; (c) MusicXML come formato-ponte (SSMN lo esporta/importa, p.3; la pipeline lo legge in ingresso); (d) entrambi renderer-agnostic. Differenziatore col loro stesso lessico e col proprio paper (§II.B cita SSMN come "most systematic solution", "inscription logic"): **inscription vs derivation** — SSMN dà simboli da piazzare a mano (strato spaziale parallelo), la pipeline aggiunge un rule layer che deriva i metadati dalla musica notata (semi-generativo). Gancio percettivo **loro**: SSMN dichiara di testare "what can be perceived or not, and under which conditions" (p.2) e la *perennity* dell'elettroacustica (p.4) → è la questione che il paper I3DA lascia aperta, agganciata al deliverable ascolto comparativo.
+
+Bozza EN (asciutta, attiva, no em-dash, no "the same", no triadi):
+
+> Our systems share an architecture. In both, the score drives the spatialisation through OSC to a renderer, and space belongs to the score rather than to post-production. SSMN and my pipeline both build on MusicXML, and both leave rendering downstream, so one composition plays across surround formats.
+>
+> They differ in how the spatial layer meets the notation. SSMN gives the composer a vocabulary of graphic symbols to place on the staff, and the renderer interprets them: the composer inscribes each placement and trajectory by hand. My pipeline adds a rule layer instead. The composer designs a rule, an explicit function from a musical feature to a spatial parameter, and the engine derives the spatial metadata from the notated music. Space becomes semi-generative, authored through rules rather than drawn gesture by gesture. My I3DA paper positions SSMN exactly here, as the most systematic notation-based approach, and sets the rule-based path beside it.
+>
+> This meets your work on performance practice. Whether a composed spatial concept survives translation between rendering systems is the perceptual question SSMN already named, and the stay would test it with comparative listening on your Ambisonics tools.
+
+*Film music/Urwerk (case study SSMN su film score, p.3) resta fuori dalla Q2 anche in questa versione: carta per il research plan. I tre binari sopra (notazione/performance practice/3D-audio) restano la base ragionata; questa versione li comprime in "architettura condivisa + differenziatore + gancio percettivo".*
+
+**Bozza per la mail §6.3 (punto 2):**
+
+> My system continues the premise of SSMN, spatialisation as part of the score, with a complementary mechanism: rules that derive object-based spatial metadata from the notated music. The stay would also test a question at the centre of your research on performance practice: whether a composed spatial concept survives the translation between rendering systems. The research plan details both connections.
+
+**Bozza per il research plan §4.3 (EN, ~200 parole):**
+
+> **Connection to ICST research**
+>
+> The project continues the premise of SSMN (Ellberger et al., TENOR 2015, 2016): spatialisation belongs to the score, not to post-production. The mechanism is complementary. SSMN offers the composer a symbolic vocabulary that performers and the renderer interpret; my pipeline offers a rule layer that derives spatial metadata (ADM) from the notated music itself. A systematic mapping between the SSMN taxonomy and the descriptors of my notation system is the first deliverable of the stay, and a natural candidate for a joint contribution to TENOR 2027, whose announced theme is notation strategies for electronic music.
+>
+> The stay would also engage the institute's research on the performance practice of electroacoustic music. Toro Pérez and Bennett (2017; 2024) document how composed spatial concepts erode when works move between diffusion systems. The rule layer approaches this problem from the composition side: it encodes spatial intent above the level of channels and speaker layouts. Whether the perceived result survives translation between renderers is an open question. I propose to test it with the method the institute established, comparative listening in the studio, applied to a new étude rendered both object-based and in higher order Ambisonics with the ICST tools.
+>
+> The project therefore sits inside two of the institute's research areas, Theory, Notation and Representation, and 3D-Audio, and uses the ICST Ambisonics tools as the target infrastructure of the tests, not as background equipment.
+
+### Q3 — "What are your specific expectations/needs at the ZHdK?" (riscritta 2026-07-13)
+
+**Lettura della domanda**: il board ha già verbalizzato la preoccupazione ("resources: space and time"). La risposta vince se converte il timore vago in un impegno calendarizzabile e limitato: numeri per fase, legati al work plan. E la domanda chiede due cose distinte — *expectations* (cosa ti aspetti dallo scambio) ed *needs* (cosa ti serve materialmente): rispondere a entrambe mostra che l'hai letta.
+
+**Aspettative** (intellettuali, brevi): incontri periodici col referente; feedback d'ascolto esperto sull'étude; partecipazione a seminari e colloquia.
+
+**Esigenze** (materiali, quantificate sul piano a fasi):
+- Postazione di lavoro (il grosso del lavoro è alla scrivania).
+- Accesso agli studi **programmato e concentrato**: ~quindicinale in fase di porting (nov–dic, sessioni 2–3 ore, basta uno studio Ambisonics piccolo); ~settimanale in fase di realizzazione dell'étude (gen–feb, in parte in uno spazio grande); 2–3 sessioni dedicate all'ascolto comparativo. Calendario concordato in anticipo, flessibilità su orari off-peak. Totale ~15–20 sessioni in sei mesi.
+- Referente con incontro mensile.
+- Consulenza tecnica occasionale sui tool ICST (interfaccia pipeline ↔ renderer via OSC). Nessun tempo di personale dedicato.
+- Porto io: laptop, codebase CRE, licenze, eventuale setup modulare. Nessuna richiesta di hardware.
+- **Self-funded**: borsa di dottorato con incremento 50% per l'estero. Nessun costo per ZHdK. Pratiche amministrative (enrolment, assicurazione) sul binario Mobility (Tom Luc), non su ICST.
+
+**⚠ IASpace**: è dell'*Immersive Arts* professorship (interdipartimentale), **non** di ICST. Non nominarlo per iscritto come richiesta: nella mail/piano dire "a larger Ambisonics space for the spatial realisation" e in call chiedere a loro quale spazio è appropriato (ICST ha studi propri + array WFS). Evita di chiedere a Toro Pérez risorse che non sono sue.
+
+**Cosa NON chiedere**: presidio fisso dello studio; tempo di staff dedicato; un concerto/una produzione; alloggio (binario Mobility). E non sollevare la questione bench fee: se esiste, emergerà in call.
+
+**Bozza per la mail §6.3 (punto 3):**
+
+> My needs are modest: a desk, scheduled access to an Ambisonics studio for test sessions (concentrated between November and February, on a calendar agreed in advance), and a reference person for periodic orientation. The stay is self-funded through my doctoral scholarship and I bring my own equipment; it causes no costs for the ZHdK.
+
+**Bozza per il research plan §4.5 (EN, ~150 parole):**
+
+> **Expectations and needs at the ZHdK**
+>
+> From the institute I hope for exchange: periodic meetings with a reference person, feedback from experienced listeners on the étude, and participation in the institute's seminars and colloquia.
+>
+> My material needs are limited and follow the work plan. Most of the work happens at a desk. Studio access is needed in bounded sessions: roughly every two weeks during the porting phase (November to December, two to three hours, a small Ambisonics studio is sufficient), weekly during the realisation of the étude (January to February, partly in a larger Ambisonics space), and two or three dedicated sessions for the comparative listening tests. I will agree on the calendar in advance and can work in off-peak hours.
+>
+> I bring my own laptop, the CRE codebase and licences, and, if useful, a modular synthesis setup. I request no hardware. The stay is self-funded through my doctoral scholarship, which includes a supplement for research periods abroad, and causes no costs for the ZHdK. Administrative matters such as enrolment and insurance run through the Doctoral Mobility programme.
+
+### Q4 — "How long do you intend to stay?" (riscritta 2026-07-13)
+
+**Lettura della domanda**: apparentemente logistica, in realtà decide se il soggiorno esiste — 6 mesi è la soglia sotto cui il periodo non vale per il dottorato. Regola: **durata non negoziabile, date negoziabili**. Dire entrambe le cose nella stessa frase, così la fermezza arriva insieme alla disponibilità.
+
+- **Risposta secca**: 6 mesi, ottobre 2026 – marzo 2027.
+- **Motivazione a due strati**: (a) requisito del programma dottorale (DM 629/630, minimo 6 mesi, vincolante) = il pavimento; (b) il work plan riempie esattamente sei mesi in quattro fasi = la durata non è parcheggio ma tempo di lavoro pieno. Nella mail bastano i due strati in una frase ciascuno; il dettaglio normativo solo se lo chiedono.
+- **Flessibilità dichiarata**: inizio/fine spostabili di settimane (metà settembre, novembre) se serve al loro calendario; il blocco di sei mesi no.
+- **Allineamenti favorevoli** (carte per la call, non per la mail):
+  - TENOR 2027: call apre a ottobre 2026, deadline dentro il soggiorno, conferenza a Gent 21–23 aprile 2027 subito dopo la fine — il paper congiunto matura esattamente nel periodo.
+  - Calendario accademico: la fase più intensa di studio (gen–feb, realizzazione étude) cade in gran parte nella pausa tra i semestri, quando gli studi sono tipicamente meno prenotati (verificare calendario ZHdK 2026/27 prima di dirlo in call).
+  - Greenwich SOUND/IMAGE a novembre: trasferta breve già assorbita dal work plan. Non menzionarla nella mail — rumore.
+- **Se offrono meno di 6 mesi** → mosse di riserva in §8 (formula mista ZHdK+Greenwich, o Greenwich principale). Non anticiparlo per iscritto: non offrire lo sconto prima che lo chiedano.
+
+**Bozza per la mail §6.3 (punto 4):**
+
+> Six months, October 2026 to March 2027. My doctoral programme requires a research period abroad of at least six months, so the duration is fixed; the exact start and end dates are flexible. The attached work plan covers the six months in four phases.
+
+**Decisione 2026-07-13 — periodo unico vs frazionato**: si va di **periodo unico a ZHdK**. Motivi: il piano è un arco (ogni fase alimenta la successiva; cambiare città a metà = doppio costo di rampa + ricalibrazione del lavoro spaziale su altra infrastruttura); il capitale relazionale per il paper TENOR richiede presenza continuativa; coerenza con la Q4 già impostata ("la durata è lavoro pieno"); burocrazia e logistica ×2 in anno 3. L'asse film si serve con formati corti fuori dal minimo obbligatorio: trasferta SOUND/IMAGE (nov, da Zurigo), eventuale Guildhall Research Residency (formato di poche settimane), rapporto Knight-Hill in ottica post-doc. Il frazionamento (ZHdK+Greenwich in sequenza) resta solo come mossa di riserva §8, se ICST offre meno di 6 mesi — non offrirlo per primi.
+
+- [ ] **Verifica amministrativa (prima della call)**: chiedere al coordinatore se i 6 mesi DM 629/630 devono essere continuativi o sono frazionabili (ed eventuale minimo per tranche). Serve in tasca per negoziare, anche se la strategia resta il periodo unico.
+
+### Q5 — "Who would be responsible for your stay (content and support)?" ← LA domanda
+
+Schema di responsabilità che riduce il loro carico a hosting + mentoring:
+
+- **Supervisione dottorale**: resta ai supervisori italiani (Biscarini/Pellegrin), con lettera formale di supporto del Conservatorio. ZHdK non si assume la supervisione del dottorato.
+- **Referenza di contenuto a ICST**: chiedo all'istituto di indicare la persona più adatta; disponibile a definire insieme aspettative e carico (incontri periodici + accesso concordato agli studi).
+- **NON proporre nomi** nella mail: la scelta è di Toro Pérez, lasciargliela. (Se in call chiede un'opinione: il profilo più vicino è chi lavora su SSMN/Ambisonics — Johannes Schütt — o Toro Pérez stesso; Bennett è già coinvolto.)
+- **Bellmont**: citarlo come chi ha incoraggiato il contatto, non come responsabile (esterno a ICST, in pensione entro il periodo).
+
+### La frase di chiusura della lettera ("expected quality… space and time") — lettura e contromosse (2026-07-13)
+
+**Lettura**: non è un no morbido, è un sì condizionato — "dammi la certezza che possiamo ospitarti bene senza dissanguarci". Delle due risorse nominate, *spazio* è disinnescato dalla Q3 quantificata; la paura vera è *tempo del personale* (chi si prende la responsabilità, quanto costa seguirti). La certezza non si argomenta: si dimostra con evidenza e percorsi a basso rimpianto.
+
+**Le tre leve**:
+1. **Costo percepito ↓** — Q3 coi numeri (fatto), Q5 supervisione in Italia (fatto), lettera supervisori (in corso), e la **prova di autonomia**: → PoC coi tool ICST (vedi task sotto). Arrivare già fluente nella loro toolchain elimina la paura "dovremo formarlo".
+2. **Beneficio percepito ↑** — paper TENOR 2027 sul loro tema; caso d'uso documentato dei loro tool in dominio ADM/film; lignaggio SSMN valorizzato; talk al colloquium. Realpolitik non detta: visiting self-funded con output = riga positiva nel loro rapporto annuale (internazionalizzazione, pubblicazioni, uso infrastruttura) a costo ~zero.
+3. **Rischio della decisione ↓** — primo mese solo scrivania (impegno che cresce gradualmente); supervisori disponibili a contatto diretto; incontro informale con Bennett a Zurigo se possibile (si ospitano persone, non dossier).
+
+**Contromossa nella mail §6.3**: aggiungere un paragrafo finale che risponde alla frase di chiusura (le 5 risposte numerate non bastano — la chiusura è la cosa a cui tiene di più):
+
+> A final word on the resources you mention. I have planned the stay to need little: desk work for most of the period, studio sessions bounded and scheduled in advance, and a monthly meeting with a reference person. I am also preparing before arriving: my pipeline already works with the ICST Ambisonics tools, which are part of my current setup. What I cannot reproduce at home is the studio space and the exchange with your researchers; these are the two things I would come for.
+
+*(La frase sul PoC entra solo se il PoC è fatto — mai dichiarare una capacità non ancora vera.)*
+
+**Cosa NON fare**: sovra-promettere per compensare (alza il costo percepito del supporto); sottostimare i bisogni per sembrare leggeri (chiedere di più a soggiorno iniziato rompe la fiducia); mettere fretta; gonfiare gli allegati. La certezza si dà con precisione, non con volume.
+
+- [ ] **PoC tool ICST (prima dell'invio del research plan, o al più tardi della call)**: installare l'ICST Ambisonics package (Max, gratuito — ambisonics.ch / Cycling '74), collegare la pipeline CRE → ADM-OSC → package → render binaurale in cuffia. Obiettivo: poter scrivere/dire "my pipeline already works with the ICST Ambisonics tools". Un pomeriggio di lavoro, il singolo segnale più forte del pacchetto.
+
+---
+
+## 4. Research plan — scheletro (documento da scrivere, 1–2 pagine EN)
+
+Riciclare: proposta EMS (`EMS application/proposal.md` — artist statement, modello L1/L2/L3), abstract paper I3DA, `internship.md` §ZHdK.
+
+1. **Background** (~5 righe) — PhD, TSF in una frase, il paper I3DA come stato dell'arte del progetto, sistemi object-based/ADM.
+2. **Objectives of the stay** — i 4 deliverable di Q1, ciascuno con output verificabile.
+3. **Connection to ICST research** — Q2 in prosa, citando SSMN (TENOR 2015/2016) e le aree ICST.
+4. **Work plan (Oct 2026 – Mar 2027)** — per bimestre:
+   - *Ott–Nov*: setup; studio comparativo SSMN→SNA; primo porting pipeline→HOA. (Nota interna: conferenza SOUND/IMAGE Greenwich a novembre, trasferta breve da pianificare.)
+   - *Dic–Gen*: test di portabilità in studio; stesura paper comparativo (target TENOR 2027, deadline tipica ~gennaio).
+   - *Feb–Mar*: realizzazione dell'étude negli spazi ICST (dome Ambisonics del Labor, sistema WFS — entrambi ICST-owned, IASpace non necessario; vedi §11); presentazione al colloquium; sintesi risultati.
+5. **Resources and what I bring** — Q3.
+6. **Supervision and responsibilities** — Q5.
+7. **Expected outputs** — 1 studio comparativo (potenziale co-pubblicazione), 1 dataset/report di portabilità, 1 opera avviata, 1 presentazione interna.
+
+Principi di scrittura: KISS, soggetto in testa, voce attiva, niente sostantivizzazioni, abstract = risultato centrale. Niente em-dash e triplette bilanciate nell'inglese.
+
+---
+
+## 5. Pacchetto materiali (per la mail delle risposte, ~17–25 lug)
+
+- [ ] Research plan 1–2 pp (EN) — **da scrivere** (§4)
+- [ ] CV inglese — bozza pronta in `CV_Lorenzo_Marra_EN.md` (2026-07-09): ristrutturato in chiave accademica (ricerca e spatial audio in testa, servizi tecnici compressi); restano i [TBD] da chiudere e l'impaginazione
+- [ ] Lettera di supporto Biscarini/Pellegrin — bozza pronta in `lettera_supervisori_EN.md` (2026-07-09), con note per la mail di accompagnamento. **Da mandare ai supervisori questa settimana**, firma entro fine luglio. Serve, per tre motivi: (a) risponde direttamente alla Q5 (la supervisione dottorale resta in Italia); (b) era già stata offerta a Tom Luc a maggio, coerenza; (c) il binario Mobility/Doctoral Committee quasi certamente la richiederà comunque.
+- [x] Paper I3DA — **ACCEPTED (2026-07-17)** → allegare con "accepted at I3DA 2026" (upgrade forte del pacchetto). Versione da allegare: la submitted del 1° giugno (le raccomandazioni dei reviewer non sono ancora arrivate; quando arrivano, la camera-ready le sostituisce).
+  - Sollecito agli organizzatori — **versione finale minimale (2026-07-14)**, pronta all'invio:
+    > **Subject**: I3DA 2026 — author notification update (paper #[ID])
+    >
+    > Dear I3DA Organizing Committee,
+    >
+    > I submitted paper #[ID], "[titolo]". The website indicates July 10 as the author notification date. Are there any updates on when the review results will be sent out? I ask also in view of the early bird registration deadline on July 20.
+    >
+    > Thank you and best regards,
+    > Lorenzo Marra
+    
+    *Numero e titolo della submission in prima riga (chi risponde non deve cercarti nel sistema). Indirizzo ufficiale della conferenza o technical program chair, non membri a caso del comitato. Non menzionare che l'esito serve per il visiting: fattuale, zero pressione. La riga early-bird è legittima: nessun autore può registrarsi senza esito — è un problema loro prima che tuo.*
+- [ ] (Opzionale) Link ad audio render / repo per la reproducibility
+
+---
+
+## 6. Bozze mail
+
+### 6.1 Ack immediato a Toro Pérez (reply-all, oggi/domani)
+
+> **Subject**: Re: Visiting doctoral researcher inquiry
+>
+> Dear Professor Toro-Pérez,
+>
+> Thank you for your response and for discussing my request during the board meeting. *(Opzionale, segnale idee chiare:)* Your questions address exactly the points I had hoped to discuss.
+>
+> I will send you the complete answers to your questions, along with my research plan for the stay, within a week.
+>
+> I will also send you a reminder in early August to schedule the online meeting.
+>
+> *(Opzionale, carta Zurigo:)* Dr. Bennett: I will be in Zurich from 13 to 20 July. If a short meeting in person could be useful, also in view of your conversation with Prof. Bellmont, I would be glad to visit the Toni-Areal.
+>
+> I wish you a pleasant holiday.
+>
+> Best regards,
+> Lorenzo Marra
+
+*Note: (a) rispondere in **reply-all** (Bennett e Luc in cc); (b) versione finale 2026-07-09, da revisione prima dell'invio; (c) non aspettare l'esito I3DA: se accettato, la notizia pesa di più nel reminder di agosto (§6.3).*
+
+### 6.2 Aggiornamento a Bellmont (oggi/domani)
+
+> **Subject**: Update on my ZHdK visiting inquiry
+>
+> Dear Prof. Bellmont,
+>
+> I write to update you on my visiting request, which you kindly encouraged in April.
+>
+> Prof. Toro Pérez replied to my inquiry this week. The ICST board has discussed my proposal, and he asked me to clarify a few points, including who at ZHdK would act as reference person for my stay. He also mentioned that Lucas Bennett will contact you to discuss some of these topics.
+>
+> May I ask for your advice? Given my project (rule-based spatialisation from the score, object-based audio, film music), who at the ICST would you see as the most suitable reference person? Your view would help me prepare a realistic research plan before the videocall planned for August.
+>
+> I will also be in Zurich from 13 to 20 July, and it would be a pleasure to meet you again if you are available.
+>
+> Thank you again for opening this door.
+>
+> Best regards,
+> Lorenzo Marra
+
+### 6.3 Mail con le risposte complete (entro ~17 lug, il "within a week" promesso)
+
+*Da mandare quando research plan e CV sono pronti. Reply-all: Bennett e Luc lavorano a luglio, il materiale serve a loro prima che a Toro Pérez.*
+
+**→ Bozza completa e aggiornata in `mail_risposte_ToroPerez_EN.md` (2026-07-13), con checklist dei placeholder da chiudere. Lo schema sotto resta come riferimento storico.**
+
+> **Subject**: Re: Visiting doctoral researcher inquiry — answers and research plan
+>
+> Dear Professor Toro-Pérez,
+>
+> As promised, here are the answers to your five questions. Attached you find my research plan for the stay, my CV, and the I3DA paper [accepted at I3DA 2026 / currently under review]. [Se pronta: "You also find a support letter from my supervisors." — altrimenti: "A support letter from my supervisors will follow shortly."]
+>
+> 1. **Goals**: [una frase — 4 deliverable]
+> 2. **Connection to ICST**: [bozza pronta in §3-Q2 — SSMN come premessa condivisa + performance practice come domanda da testare]
+> 3. **Needs**: [bozza pronta in §3-Q3 — desk + accesso programmato + referente; self-funded]
+> 4. **Duration**: [bozza pronta in §3-Q4 — sei mesi fissi, date flessibili, work plan in quattro fasi]
+> 5. **Responsibility**: my Italian supervisors retain doctoral supervision; I ask the ICST to designate a reference person for content and access. [una frase sulla lettera di supporto] My supervisors are available for any direct exchange, should you find it useful.
+>
+> I will write again in early August to schedule the online meeting, as agreed.
+>
+> Best regards,
+> Lorenzo Marra
+
+### 6.4 Reminder di inizio agosto (breve)
+
+> **Subject**: Re: Visiting doctoral researcher inquiry — scheduling the call
+>
+> Dear Professor Toro-Pérez,
+>
+> I hope you had a pleasant holiday. As agreed, I write to schedule the online meeting. You find my answers to your questions, my research plan and the documents in my message of [data invio §6.3]. I am available [fasce orarie, prime due settimane di agosto].
+>
+> I look forward to discussing the visit with you.
+>
+> Best regards,
+> Lorenzo Marra
+
+---
+
+## 7. Carte per la videocall (non per le mail)
+
+- **TENOR 2027**: proporre lo studio comparativo SSMN→SNA come possibile co-pubblicazione a TENOR (la *loro* conferenza di casa per SSMN; deadline tipica ~gennaio, cade dentro il periodo). È il "progetto insieme" nella forma giusta: nasce dal lavoro del soggiorno, non da una richiesta a freddo.
+- **Beneficio per ICST**: il visiting produce un caso d'uso documentato dei loro tool Ambisonics in un workflow object-based/ADM, più visibilità del lignaggio SSMN in un dominio nuovo (film music).
+- **Due binari amministrativi**: chiarire in call se la formalizzazione passa da ICST (hosting) o dal Mobility programme (Tom Luc / Doctoral Committee), ed evitare che i due binari si aspettino a vicenda.
+
+## 8. Rischi e mosse di riserva
+
+| Rischio | Mitigazione |
+|---|---|
+| Nessuno a ICST si prende la referenza (domanda 5 senza risposta) | Schema che minimizza il carico (§3-Q5); Bellmont sollecitato a suggerire nomi; carta TENOR come incentivo |
+| Bellmont in pensione prima del periodo | Non ancorare nulla a lui; usarlo come sponsor ora, non come referente dopo |
+| Risposta negativa o ridimensionata (es. 3 mesi) | 6 mesi sono requisito minimo → o si trova formula mista (es. ZHdK + Greenwich in sequenza, vedi `../PhD Tesis/02_avanzamenti/piano_visiting.md`) o Greenwich diventa il periodo principale |
+| Paper I3DA rifiutato (esito 10 lug) | Il pacchetto regge comunque: preprint + ISMIR submitted + Book of Waters come track record artistico |
+
+---
+
+## 9. Input ricevuti (2026-07-09)
+
+- **I3DA**: 10 lug = Author Notification. Esito domani.
+- **Zurigo**: 13–20 luglio (date inserite nelle bozze §6.1 e §6.2).
+- **CV**: solo italiano, da aggiornare → rifare in inglese (task in §2 e §5).
+- **Lettera supervisori**: non esiste → va richiesta; serve (motivazioni in §5). Prepariamo noi la bozza da far firmare.
+- **Collega ZHdK**: studente di magistrale, progetti di spazializzazione, possibile inclusione di Lorenzo in un progetto. Canale informale prezioso (intelligence + eventuale collaborazione pratica durante il soggiorno), ma non citarlo nelle mail: nessun peso formale, e la partecipazione a un progetto studentesco non risponde alla Q5.
+
+### Input ricevuti (2026-07-17)
+
+- **I3DA: paper ACCEPTED** (vedi §2, §5). La mail delle risposte parte con la notizia in mano.
+- **Incontro con Leonardo** (il collega di magistrale di cui sopra, esterno a ICST): (a) l'istituto e Toro Pérez sono fortemente orientati all'**elettroacustica**; (b) parla molto bene di **Rama** (= Rama Gottfried, §10 — conferma indipendente della mappa: è il profilo vivo dell'istituto). Intelligence coerente con le fonti; nessun cambio sulla regola dei nomi (niente proposte scritte, §3-Q5).
+- **Decisione**: la proposta si allarga all'elettroacustica sperimentale senza spostare il baricentro → §11.
+
+---
+
+## 10. Ricerca ICST: mappa e aggancio (aggiunto 2026-07-13)
+
+### La linea Toro Pérez / Bennett: performance practice dell'elettroacustica
+
+Quindici anni e tre progetti finanziati sulla stessa domanda:
+
+1. **Studio di Fonologia Milano** (dal 2012) → libro *The Performance Practice of Electroacoustic Music: The Studio di Fonologia years*, Peter Lang 2018 (Toro Pérez & Bennett eds.)
+2. **Progetto SNSF sui pezzi della Paul Sacher Stiftung** → paper EMS 2017 *Spatial concepts and performance practice* (letto, PDF in archivio)
+3. **SNSF "Performing Live Electronic Music"** (2018–2022) → libro Wolke Verlag 2024 (Toro Pérez & Bennett eds.) + *Electroacoustic Performance Practice Database* (ppeam.zhdk.ch)
+
+**Il loro problema centrale** (EMS 2017): l'intento spaziale composto è codificato in supporti dipendenti dal setup (tracce, nastro, disposizione dei diffusori); ogni cambio di standard di diffusione lo altera o lo nasconde. Casi: *Gesang der Jünglinge* (fusione canali 4+5 → altera la distribuzione seriale nello spazio), *Artikulation* (croce vs quadrato), *Kontakte* (shift di 45°), *Mortuos Plango* (cubo abbandonato → persa l'architettura simbolica campane sotto / voci sopra). Metodo: filologia delle fonti + **ascolto comparativo in studio** ("Only in the studio or in the concert hall it is possible to fully perceive and assess the difference").
+
+**Dettaglio prezioso** (per il caveat psicoacustico): nel SACD 5.1 di *Artikulation* prodotto a ICST scelsero deliberatamente la disposizione "sbagliata" perché il panning virtuale risultava meno convincente dei canali discreti shiftati di 45°. Ammettono cioè che l'astrazione dal layout non garantisce equivalenza percettiva — esattamente il mio caveat renderer-agnostico vs salienza percettiva.
+
+### Dove va ICST adesso
+
+- **Rama Gottfried** — prof. Contemporary Computer Music Practice dal 2022: notazione spaziale (progetto *Symbolist*), progetto *Immersive Models* con ETH/Gramazio Kohler, co-chair scientifico TENOR 2024. Profilo oggi probabilmente più vicino al mio progetto di chiunque altro a ICST.
+- **TENOR 2024 ospitata a ZHdK** (chair: Toro Pérez; focus: il processo creativo/sketch) — notazione e rappresentazione è tema di bandiera dell'istituto, non area marginale.
+- **TENOR 2027**: Orpheus Instituut, Gent, 21–23 aprile 2027. Call aperta da ottobre 2026. Tema annunciato: **"Notation strategies for Electronic Music"** — centrato sul nostro studio comparativo SSMN→SNA. Timeline perfetta: call apre all'inizio del soggiorno, conferenza subito dopo la fine.
+- Aree attive: 3D-Audio; Theory, Notation and Representation; Sound Moving Sources; Auditory Perception. Infrastruttura: Ambisonics Tools (Max), array WFS, IASpace.
+
+### L'aggancio: il CRE come risposta prospettica al loro problema retrospettivo
+
+Il loro programma di ricerca chiede: *come si recupera il concetto spaziale da un artefatto channel-based, dopo che gli standard sono cambiati?* Il CRE chiede la domanda inversa: *come si notifica il concetto spaziale perché non collassi mai in un artefatto channel-based?* Il rule layer è l'"original spatial concept" dei loro casi storici reso esplicito, eseguibile e portabile. La distribuzione seriale di *Gesang* parte C **era** un sistema di regole: esisteva però solo su carta e nei canali del nastro, e la fusione dei canali l'ha distrutta. Se la regola fosse stata l'artefatto, ogni setup avrebbe potuto riderivarla.
+
+Corollario metodologico: il test di portabilità (stesso rule-set → render ADM object-based vs HOA con i loro tool) è **il loro stesso metodo** — ascolto comparativo in studio tra disposizioni alternative — applicato al repertorio futuro invece che a quello storico. E il caso *Artikulation* SACD dimostra che la domanda non è retorica: la sopravvivenza percettiva dell'intento sotto traduzione è empirica, aperta, e si testa solo in studio.
+
+Formula sintetica per Q2 (EN, da limare): *"Their research asks how composed spatial concepts survive translation across diffusion systems; mine asks how to notate spatial concepts so that translation becomes part of the composition. The stay tests whether that claim holds, using the ICST's own method: comparative listening in the studio."*
+
+### Gottfried, IRCAM report 2012: il modello di formato per il case study (aggiunto 2026-07-13)
+
+Letto *Studies on the Compositional Use of Space* (Ircam Composer in Research Report 2012, PDF in archivio) + pagina di *Fluoresce* (ramagottfried.com). È il precedente diretto del tipo di soggiorno che vogliamo proporre, fatto da chi oggi è professore ICST.
+
+**Il formato** (da replicare come struttura, non come contenuto):
+1. Ciclo empirico: prototipo in Max → test in studio → test nello spazio grande → riflessione → nuovo ciclo.
+2. Risultato teorico: un modello concettuale ("spatio-timbral objects") nato dai test, non premesso ad essi.
+3. Risultato artistico: **un'étude** (*Fluoresce*, cello + WFS/HOA, per l'inaugurazione dell'Espro) — "study miniature", non "opera". Il formato étude abbassa il carico di risorse percepito e ha già cittadinanza a ICST.
+4. Restituzione tecnica: patch e tool confluiti nella distribuzione Spat (equivalente per noi: casi d'uso documentati dei tool ICST, materiale per ppeam).
+
+**I due passaggi del report che lavorano per noi** (da citare nel research plan):
+- Sezione 6, il gap dichiarato: "Music notation is fundamentally two dimensional… new computer-aided notational approaches need to be developed", il breakpoint envelope è inadeguato, serve "a higher-level of symbolic representation linking sonic and spatial form". → È l'esatto punto d'ingresso del CRE/SNA: la traiettoria non disegnata a mano ma *derivata* da regole sul materiale musicale. Quella frase è il seme che è poi diventato Symbolist; il nostro approccio arriva allo stesso gap dalla direzione opposta (parsing della partitura invece di authoring grafico).
+- Il "central danger": "perceptual flattening and diffusing of spatial form through the naïve combination of sound and spatial form". → Terza occorrenza dello stesso caveat (dopo Artikulation SACD e il nostro caveat psicoacustico). La coerenza timbrico-spaziale come problema empirico è patrimonio condiviso ICST.
+
+**Differenziazione — perché non è "un'opera simile"**: Gottfried tratta il sistema di rendering come *strumento* (bottom-up: tecnica esecutiva, virtuosismo di sistema, tecniche "which could only be possible with these systems" — dichiaratamente site-specific: *Fluoresce* "exposes different parts of itself in new spaces"). Il CRE tratta lo spazio come *derivazione notazionale* (top-down: regole progettate prima, L1, portabili per costruzione). Sono i due poli complementari: strumentale/site-specific vs notazionale/portabile. Il ponte concettuale c'è già nel nostro framework: la synthesis analogy (rule patch come patch di sintesi) parla la stessa lingua del suo parallelo computazionale-strumentale. L'étude zurighese mette in scena il dialogo tra i due poli — non replica *Fluoresce* quattordici anni dopo nell'istituto di chi l'ha scritta.
+
+### FAQ PhD ZHdK + pagina cooperations ICST (letti 2026-07-13)
+
+Fonti: FAQ PhD Centre (pagine 6199 e 8482, quasi identiche) e pagina ICST "Doctorate/PhD Cooperations" (6735).
+
+- **ZHdK non ha il diritto di conferire dottorati**: tutti i loro dottorandi sono iscritti altrove (Linz, Graz per la musica, ETH/UZH per "Epistemologies of Aesthetic Practices", Stoccolma…). → **Argomento forte per Q5/call**: il tuo assetto (iscritto in Italia, ospitato a ZHdK) *è* il loro modello standard, non un'anomalia da gestire. Ospitare un dottorando col titolo radicato altrove è la loro normalità istituzionale.
+- **La formula di supporto che ICST dichiara ai dottorandi** ("personal support, regular meetings and exchange as well as networking") coincide con ciò che chiedi in Q3/Q5 (referente, incontri periodici, vita dell'istituto). → In call si può specchiare: "chiedo esattamente il supporto che l'istituto già descrive per i doctoral candidates".
+- **Bennett è il contatto ICST per le doctorate cooperations** → spiega perché Toro Pérez ha delegato a lui il next step: i dottorandi sono il suo dossier. Upgrade del suo peso in §1.
+- **Nessuna procedura pubblica per "visiting doctoral researcher"**: il binario Mobility (Tom Luc / Doctoral Committee) non è documentato sul sito → probabilmente interno/ad hoc. Conferma il punto §7: chiarire in call quale canale formalizza, per evitare che i due binari si aspettino a vicenda.
+- **PhD Centre in transizione** ("currently reviewing and developing PhD activities, no application deadlines currently available"): l'attenzione istituzionale sul dottorato è alta in questo momento — un visiting doctoral researcher self-funded con output è coerente con la direzione della casa.
+- **Funding**: ZHdK non eroga borse → conferma che la carta self-funded va tenuta esplicita e in evidenza.
+- Nota bene: le FAQ riguardano il *fare* un PhD a ZHdK, non il visiting — non citarle come se descrivessero la tua procedura; servono come contesto e argomenti.
+
+### Conseguenze operative
+
+- **Q2 si riscrive**: non solo lignaggio SSMN, ma aggancio alla linea performance practice (citare il libro Wolke 2024, il più recente — segnala homework fatto). Il progetto tocca **tre** binari ICST: notazione (SSMN/Gottfried), 3D-Audio (tool Ambisonics), performance practice (Toro Pérez/Bennett).
+- **Q1, case study compositivo**: l'opera diventa un caso di *performance practice del repertorio futuro* — concetto spaziale come regole, doppio render, ascolto comparativo, documentazione del processo di realizzazione (formato compatibile con la logica della loro ppeam database).
+- **Q5, in call** (non nella mail): il profilo più vicino oggi è **Gottfried** (notazione spaziale, attivo, TENOR insider), accanto a Schütt e Toro Pérez stesso. Resta la regola: nessun nome proposto per iscritto.
+- **Carta TENOR 2027 upgraded** (aggiorna §7): tema ufficiale = notazione per musica elettronica; deadline dentro il soggiorno; Gent raggiungibile. Il paper congiunto SSMN→SNA ha una casa naturale e dichiarata.
+- **Research plan**: citare EMS 2017, Peter Lang 2018, Wolke 2024, ppeam.zhdk.ch, SSMN (TENOR 2015/2016), Gottfried (Symbolist, Immersive Models, IRCAM report 2012).
+- **Q1, formato del case study**: chiamarlo **étude** nel research plan (precedente Gottfried/*Fluoresce*: formato riconosciuto, carico risorse modesto, "study" non "premiere"). Struttura del lavoro sul modello del suo ciclo empirico: prototipo → studio → IASpace → riflessione → étude. Organico da decidere: acusmatico puro o strumento+elettronica (à la *Fluoresce*; eventuale aggancio col collega di magistrale per l'esecuzione).
+
+### Il paper SSMN TENOR 2015 riletto integralmente (2026-07-14)
+
+Rilettura completa di *Spatialization Symbolic Music Notation at ICST* (Ellberger, Toro Pérez, Schuett, Zoia, Cavaliero) accanto al paper I3DA. Ganci nuovi oltre a quelli già in §10:
+
+**Contesto da sapere**: progetto nato a EPFL + HEM Genève, sviluppato a ICST con fondi SNSF; risultati entrati nel curriculum di composizione ZHdK (patrimonio didattico vivo, non progetto archiviato). Schütt coautore e ancora a ICST. Validazione practice-led: user group + 2 casi studio, nessun esperimento controllato — il risultato rivendicato è "augmented spatial listening acuity" dei compositori (il tool cambia chi lo usa).
+
+**I 5 ganci per call e research plan**:
+1. **Lo slot esiste già nel loro design**: il set di simboli SSMN include **ext-algo** (algoritmo esterno) e il *random modifier*, più la categoria "integrazione con ambienti di programmazione esterni". SSMN prevedeva la casella per un generatore algoritmico di traiettorie: il CRE la occupa, non sostituisce il sistema.
+2. **Urwerk è il precedente interno per l'asse film**: il caso studio di punta di SSMN era una partitura per film (Gillioz, 9 strumenti + elettronica) destinata al **cinema 3D**, e il 3D cinema è tra i target dichiarati del progetto. Se in call emerge l'orizzonte film-music della tesi, il ponte è una loro scelta, non una forzatura. (Resta fuori dalla Q2 scritta.)
+3. **Il caveat percettivo è loro prima che nostro**: la tassonomia è "assumed to be perceptually relevant although definitive perception is dependent on the interaction between the actual sound and the actual spatial configuration". Terza occorrenza col SACD *Artikulation* e il "central danger" di Gottfried: a ICST è patrimonio condiviso, non un'obiezione da temere.
+4. **Il loro "further research" è la nostra premessa**: questioni lasciate aperte dal paper = integrazione MusicXML, compatibilità SpatDIF, "other user cases integrating electroacoustic paradigms". La pipeline legge MusicXML nativamente e scrive metadati standard: continuità letterale.
+5. **Il loop di feedback è l'idea da recuperare per l'étude**: la forza dimostrata da SSMN è il ciclo scrivi→ascolta→rivedi (Gillioz corregge i simboli dopo l'ascolto Ambisonics). La pipeline CRE oggi è offline; il render immediato coi tool ICST mentre si scrive è realizzabile nel soggiorno ed è la risposta concreta a "cosa fai qui che non puoi fare a casa".
+
+**Formula di sintesi (per la call)**: *SSMN dà al compositore un vocabolario di simboli perché iscriva lo spazio in partitura; il CRE dà un livello di regole perché lo spazio si derivi dalla partitura. Stessa premessa, meccanismo complementare (iscrizione vs derivazione); una pratica completa ha bisogno di entrambi: decisioni dirette dove la regola non deve arrivare, derivazione dove la coerenza musica-spazio va garantita.* Corollario per la mappatura SSMN→SNA: verifica quali categorie della tassonomia sono derivabili da regole (assorbibili dal CRE), quali restano decisioni dirette (materia SNA), quali categorie nuove servono per l'object-based.
+
+**Avvertenza tattica**: la critica a SSMN nel §II.B del paper I3DA ("inscription freezes the spatial interpretation", overhead) è difendibile ma va fatta arrivare *dopo* la complementarità, mai prima. Formula sicura = quella del paper stesso: SSMN è "the most systematic solution". Se Toro Pérez chiede direttamente il limite di SSMN: l'hanno scritto loro (il simbolo posato non reagisce al contesto musicale + "further research shall address other user cases") — il CRE è uno di quei casi. Paradosso utile: SSMN voleva impedire lo spazio "ornamental... adapted or reduced without affecting musical substance", ma un simbolo posato a mano resta rimovibile senza toccare le note; nel CRE è strutturalmente impossibile (cambia l'accordo, cambia lo spazio).
+
+---
+
+## 11. Estensione elettroacustica della proposta (2026-07-17)
+
+**Input**: intelligence di Leonardo (§9, input 17 lug) — istituto ed elettroacustica, Rama ben visto. **Decisione**: la proposta si apre all'elettroacustica sperimentale. **Vincolo**: il baricentro non si sposta — regole come atto compositivo, spazio derivato dalla struttura musicale. L'elettroacustica entra come *secondo front-end di analisi* e come *medium dell'étude*, non come nuovo progetto.
+
+### Perché ha senso (verifica online 2026-07-17)
+
+- La call della **Spatial Audio Residency 2026** dell'ICST invita "projects that treat spatialization as a core compositional principle, linked, for example, to sound generation (synthesis, transformation), morphology, or temporal organization". È il nostro programma detto con parole loro: "temporal organization / morphology" = filone score-driven, "sound generation (synthesis, transformation)" = le due direzioni sotto. Da usare nel research plan e in call come prova di agenda condivisa; **non nella mail** (è il bando artist-in-residence, binario diverso dal visiting). Infrastruttura dichiarata: Composition Studio Ambisonics 17 canali (5+8+4), **WFS 256 speaker** (8 moduli × 32 canali, focused sources), dome Ambisonics nel Labor. Deadline della residency: 1 set 2026 — binario separato, ma conferma che l'asse sintesi-spazio è agenda corrente.
+- **SSMN lasciava la casella aperta**: il "further research" del paper TENOR 2015 include "other user cases integrating electroacoustic paradigms" (§10, gancio 4). L'estensione audio occupa una casella dichiarata da loro, non ne inventa una.
+- **Gottfried è il terreno naturale**: WFS/HOA a IRCAM già nel 2012, "spatio-timbral objects", oggi contatto tecnico delle residency WFS e Object Performance (con Sébastien Schiesser). Il suo "central danger" (flattening percettivo per combinazione naïve di forma sonora e forma spaziale) è esattamente il problema a cui la derivazione da regole comuni risponde.
+
+### Direzione A — front-end audio (la forte, da mettere nella mail)
+
+Estendere lo **Score Analyser** a un **Audio Analyser**: descrittori spettrali (centroide, flusso, densità di onset, rugosità/dissonanza stimata) estratti dal WAV alimentano **lo stesso rule layer** → metadati ADM. Il modello L1/L2/L3 regge identico: cambia solo il livello L2 (materiale audio invece di partitura). Per l'analisi è la mossa simmetrica a quella già fatta sul simbolico.
+
+- **Prior art da citare e da cui distinguersi**: *spectral spatialization* (Kim-Boyle, "Spectral Spatialization: An Overview", ICMC 2008; Normandeau, "Timbre Spatialisation: the medium is the space", Organised Sound 2009; McGee, spectro/spatiomorphology 2016) = signal processing per bande FFT→speaker. **Einbond** = il precedente più vicino ("Spatializing Timbre with Corpus-Based Concatenative Synthesis", ICMC 2014; "Corpus-Based Spatial Sound Synthesis on the IKO", con ML+HOA, progetto *Cosmologies* 2020): descrittori audio→spazio, ma via corpus/ML.
+- **Differenziatore nostro**: (1) livello *descrittore*, non per-bin; (2) **regole esplicite composte** (L1: ispezionabili, deterministiche, difendibili come atto compositivo) invece di apprendimento/corpus; (3) output = **metadati object-based portabili** (ADM), non routing di segnale legato al layout. La tesi "rules-as-composition" si estende senza modifiche.
+- **Aggancio alla linea Toro Pérez** (il regalo nascosto): il loro programma chiede come recuperare il concetto spaziale da artefatti channel-based; un front-end di segnale rende il rule layer applicabile anche a materiale elettroacustico *esistente* — interpretazione spaziale rule-based dell'acusmatica, cioè performance practice del repertorio fixed-media col nostro strumento. Da proporre come esplorazione dentro l'étude, non come tesi musicologica.
+
+### Direzione B — spazio→sintesi (l'esplorativa, per call ed étude)
+
+Lo stesso rule layer emette, accanto ai metadati spaziali, **segnali di controllo OSC per la sintesi** (il setup modulare è già in Q3 "what I bring"; il ponte OSC→CV è hardware commodity). Concetto: spazio e trasformazione del suono derivati dalla **stessa sorgente di regole** — la risposta strutturale al "central danger" di Gottfried. Con la WFS le focused sources rendono la posizione un parametro quasi timbrico: il luogo dove sintesi e spazializzazione smettono di essere due processi. Formato: strand esplorativo dentro l'étude, una frase in call, nessun work package nuovo nella mail.
+
+### Come entra nella mail di domani (chirurgico, 3 tocchi)
+
+1. Intro: "accepted at I3DA 2026" + paper allegato.
+2. Q1: "a new **electroacoustic** étude" (una parola, apre il medium).
+3. Q2: una frase aggiunta sul front-end esteso dalla partitura all'audio.
+
+Tutto il resto (residency quote, Einbond, direzione B, WFS) è materiale per research plan e call. Edit applicati in `mail_risposte_ToroPerez_EN.md` (2026-07-17).
+
+### Guardrail
+
+- Non presentare l'estensione come pivot: il paper I3DA accettato è la prova di maturità del filone score-driven; l'audio ne è la generalizzazione naturale.
+- Non promettere strumenti nuovi da costruire in sei mesi: il front-end audio è un modulo di analisi in più sulla pipeline esistente.
+- Regola dei nomi invariata: Gottfried solo come opere citate; in call resta il candidato naturale per la referenza (ora con conferma informale di Leonardo).
+- L'étude può essere acusmatica o mista (strumento+elettronica): decidere in call con loro, non nella mail.
+
+### La questione della posteriorità e la sua risoluzione (input Lorenzo, 2026-07-17 sera)
+
+**Obiezione (fondata)**: se il front-end audio analizza materiale già composto, lo spazio ridiventa processo *posteriore* — l'audio finito produce i dati per lo spazio. È la postura che la tesi combatte (spazio come parametro compositivo, non post-produzione: stessa premessa di SSMN). Le regole rendono il processo creativo, ma la struttura resta a valle.
+
+**Risoluzione: distinguere due regimi d'uso del front-end audio.**
+
+1. **Regime interpretativo** (materiale esistente, fixed media): qui la posteriorità è legittima e anzi è il punto — interpretazione spaziale rule-based del repertorio acusmatico, dentro la loro linea di performance practice. Carta secondaria per call e research plan; NON è l'étude.
+2. **Regime compositivo** (l'étude): la posteriorità sparisce se il ciclo si chiude *durante* la composizione, in due modi che si sommano:
+   - **Analisi nel loop di studio**: le regole spazializzano in tempo (quasi) reale ciò che si sta componendo; il compositore sente subito la conseguenza spaziale di ogni scelta di suono e rivede il materiale di conseguenza. È il loop scrivi→ascolta→rivedi che SSMN ha dimostrato (gancio 5, §10), portato nello studio elettroacustico. L'analisi non decora un'opera finita: è l'orecchio del sistema mentre l'opera nasce.
+   - **Co-generazione — direzione B promossa a cuore dell'étude**: lo stesso patch di regole (L1) emette controllo di sintesi (OSC→modulare/elettronica) E metadati spaziali dalla stessa sequenza di stati compositivi. L2 si generalizza: da partitura a sequenza di stati parametrici (curve di tensione, densità, registro). Niente è posteriore: suono e spazio nascono insieme dalla stessa sorgente. Il front-end audio diventa il **ramo di feedback** del ciclo (il sistema ascolta ciò che ha generato e ne deriva lo stato successivo).
+
+**Forma dell'opera — étude a ciclo chiuso**: un solo patch di regole che (1) genera/controlla il suono, (2) lo ascolta via descrittori, (3) lo colloca nello spazio. Render sui due magneti del soggiorno: **dome Ambisonics del Labor** e **WFS 256** (focused sources: la posizione diventa quasi-timbro — il punto dove sintesi e spazializzazione smettono di essere due processi). Doppia esistenza dell'opera: versione fissa in playback (dome) + realizzazione live col setup modulare (già in Q3 "what I bring"). Sede dichiarata: il colloquium; il live "se emerge l'occasione" — la regola "senza promettere un concerto" resta.
+
+**Perché è l'avanguardia giusta (e non un'imitazione di Gottfried)**: la sua cifra è scenografica, object-theater, site-specific, bottom-up; la nostra è il complemento notazionale top-down — un sistema di regole che compone suono e spazio insieme, portabile per costruzione. La distinzione già formulata in §10 (strumentale/site-specific vs notazionale/portabile) non solo regge: si rafforza, perché ora il dialogo tra i due poli è dentro l'étude stessa.
+
+**Perché i conti tornano con l'infrastruttura**: dome e WFS sono entrambi ICST-owned → tutte le richieste restano nel perimetro di Toro Pérez, IASpace non serve nemmeno per l'étude (work plan §4 corretto). E il test di portabilità può salire a tre condizioni (object-based / HOA dome / WFS) con lo stesso rule-set: il loro metodo di ascolto comparativo applicato a tre traduzioni dello stesso concetto spaziale (§3-Q1, upgrade).
+
+**Impatto sulla mail di domani**: nessun carico aggiunto, resta a 3 tocchi; unica rifinitura la frase Q2, che ora dice che suono e spazio prendono forma insieme in studio (uccide la lettura "posteriore" in dieci parole). Il ciclo chiuso, la WFS, i due regimi e il live sono materiale per research plan e call.
+
+---
+
+## 12. Riposizionamento dopo la conferma di Greenwich (2026-07-31)
+
+**Fatto.** Call Greenwich il 29 luglio andata bene: Knight-Hill e Margetson danno disponibilità piena, senza vincoli di periodo o durata. Il 30 luglio Knight-Hill apre di sua iniziativa la registrazione come visiting student (binario **P14618 Associate Non-HESA/Non-Credit Bearing PG**, pass con accesso a lab e studi), mette Postgraduate Support in copia e prepara la lettera d'invito ufficiale. Materiale in `Greenwich University/mail_risposte_KnightHill_EN.md`.
+
+**Il ribaltamento da tenere a mente.** Fino a ieri Zurigo era il pilastro e Greenwich la variabile. Adesso è il contrario: Greenwich ha una pratica aperta e un ufficio coinvolto, Zurigo non ha ancora fatto la call e non ha una procedura documentata per il visiting. **Nessuna decisione su Greenwich deve restare in attesa di Zurigo**: agosto in Svizzera è morto e Knight-Hill ha già ghostato un mese fra il 9 giugno e il 22 luglio.
+
+**Ordine dei due soggiorni: confermato ICST → Greenwich**, e non per comodità di calendario. A Zurigo si costruisce il front-end audio (descrittori spettrali → rule layer, §11 direzione A). L'intera proposta di Greenwich — timbro → spazio → immagine, senza partitura — gira su quello strumento. Andare a Londra prima significa arrivarci senza, e passare il soggiorno a programmare invece che a comporre davanti alla Loudspeaker Orchestra. Greenwich è la prova artistica, quindi è la conclusione: da lì escono l'opera, SOUND/IMAGE 2027 e il capitolo finale.
+
+**Aritmetica delle date.** La fine del soggiorno londinese è fissa a giugno 2027 (dottorato ~nov 2027, servono 4-5 mesi di scrittura). Quindi Londra si allunga all'indietro, mai in avanti, e la durata di ICST determina l'inizio di Greenwich:
+
+| ICST | Greenwich | Estero | Scrittura |
+|---|---|---|---|
+| ott–mar (6) | apr–giu (3) | 9 mesi | lug–nov |
+| ott–dic (3) | gen–giu (6) | 9 mesi | lug–nov |
+| salta | gen–giu (6) | 6 mesi, obbligo assolto | lug–nov |
+
+Nove mesi restano dentro la finestra 6–12 con borsa maggiorata del 50%. **Se Zurigo salta, l'obbligo dei sei mesi lo assolve la sola Londra**: si perdono il confronto fra renderer, il lignaggio SSMN e il capitolo tecnico, non il dottorato. Questo toglie a Zurigo il potere di bloccare tutto, e va tenuto presente in call.
+
+**Cosa deve produrre la call di agosto**: la finestra confermata e il nome di chi formalizza il visiting. Il secondo è il punto debole noto (§7): senza, la pratica non parte. Bozza della mail del 1° agosto in `mail_risposte_ToroPerez_EN.md`, in testa al file.
+
+**Soglia di decisione**: se entro **metà settembre** Zurigo non ha dato una finestra e un referente amministrativo, Greenwich diventa il soggiorno principale, gennaio–giugno 2027, e ICST scala a un periodo breve o a una visita. Non trascinare la decisione oltre, perché a ottobre servono già alloggio e pratiche.
+
+---
+
+## 13. Telefonata dell'11 agosto 2026 — brief
+
+*Toro Pérez risponde il 10 agosto alle 12:25 proponendo una chiamata martedì 11 entro le 17:00, sul suo cellulare +43 650 3226565. Lorenzo risponde lo stesso giorno proponendo le **15:00** e lasciando a lui la scelta fra WhatsApp e Google Meet. Lettura del messaggio e mail in `mail_risposte_ToroPerez_EN.md`, sezione 2026-08-10.*
+
+*Se il canale è Meet, lo schermo condiviso è disponibile: tenere pronte la figura della pipeline e la tabella delle date (§12). Se è WhatsApp, tutto a voce, frasi corte, e il riepilogo scritto dopo diventa l'unica traccia.*
+
+### Le due cose che devono uscire dalla call
+
+1. **La finestra ICST confermata: ottobre–dicembre 2026.**
+2. **Il nome di chi formalizza il visiting**, ICST direttamente o il Mobility programme via Tom Luc.
+
+Tutto il resto è conversazione. Se alla fine mancano queste due, la call non ha prodotto niente e la pratica resta ferma: sono da chiedere esplicitamente, non da sperare che emergano. Il secondo punto è il buco noto (§7, §10 FAQ): a ZHdK non risulta una procedura pubblica per il visiting dottorale, e adesso che Bennett e Luc sono fuori dal thread non c'è nessun altro a raccoglierlo.
+
+### Apertura, primi trenta secondi
+
+Ringraziare, poi mettere subito la sequenza, che è la riga tolta dalla mail del 3 agosto e la cosa che tiene ICST al centro tecnico del progetto:
+
+> The order of the two stays matters for the work. At ICST I build the audio front-end: I extend my rule engine from the score to spectral descriptors. Greenwich is where that tool meets a public performance. So Zurich comes first, because everything after depends on what gets built there.
+
+Poi la riduzione a tre mesi girata come alleggerimento, non come ripiego:
+
+> Three months instead of six should also make the practical side lighter on your end.
+
+### I punti da coprire, in ordine
+
+**a. Chi formalizza** (la domanda che era stonata nella mail di reminder, e sta bene qui):
+
+> Who formalises the visit on your side, ICST directly or the Doctoral Mobility programme through Tom Luc? I would like to start the paperwork this month.
+
+Se risponde "il Mobility programme": chiedere se scrive lui a Luc o se deve scrivere Lorenzo, e cosa serve allegare. Se risponde "ICST": chiedere la forma, lettera d'invito o accordo, e a chi va indirizzata la richiesta formale.
+
+**b. Il referente di contenuto.** Regola invariata: **nessun nome proposto per primi**, la scelta è sua.
+
+> I would be glad if the institute designated whoever it considers most suitable.
+
+Se chiede un'opinione, allora sì, e in questo ordine: il lavoro di **Gottfried** sulla notazione spaziale è il più vicino; **Schütt** per la linea SSMN. Mai presentarli come richiesta.
+
+**c. La scrivania**, sparita dal punto 3 della mail del 27 luglio (§ mail, scarto rilevato il 3 agosto):
+
+> One small thing that dropped out of my written answer: I would also need a desk. Most of the work is desk work.
+
+**d. Gli spazi.** Chiedere a *loro* quale sia appropriato, non nominare IASpace (non è di ICST, §3-Q3). Se la conversazione entra nel tecnico, i due magneti sono il dome Ambisonics del Labor e la WFS 256; il test di portabilità può salire a tre condizioni con lo stesso rule-set (object-based / HOA / WFS focused sources).
+
+**e. Il titolo, detto giusto.** Nella mail del 27 luglio è uscito *"compositive process"*, calco da *compositivo*. Se il progetto si nomina a voce, dire **compositional**. Nessuna rettifica scritta: si sistema parlando.
+
+**f. La carta TENOR 2027**, se c'è spazio e se il tono è collaborativo: la mappatura SSMN→SNA come possibile contributo congiunto; call aperta da ottobre, cioè all'inizio del soggiorno, conferenza a Gent 21–23 aprile 2027. È il "progetto insieme" nella forma giusta, perché nasce dal lavoro del periodo.
+
+### La pressione di Greenwich, come si dice
+
+Serve, perché giustifica la richiesta di chiudere le date domani invece che a settembre. Ma va detta come informazione, non come leva:
+
+> Greenwich need my dates this week. What I would like to tell them is January to June, which is what an October to December stay here implies.
+
+**Cosa non dire**: che la sola Londra assolverebbe l'obbligo dei sei mesi (§12, terza riga della tabella). È la posizione di forza vera, e proprio per questo resta in tasca: detta ad alta voce trasforma ICST in facoltativo.
+
+### Se la risposta non è un sì pieno
+
+- **"Serve ancora una decisione interna"** → chiedere una data entro cui aspettarsi la risposta, e nominare la propria: a metà settembre servono alloggio e pratiche (§12, soglia di decisione). Non è un ultimatum, è un calendario.
+- **"Meno di tre mesi"** → tre mesi sono già il minimo tecnico per costruire il front-end audio e testarlo sui loro sistemi. Sotto, ICST diventa una visita breve e Greenwich il soggiorno principale, ma non annunciarlo in call: si valuta dopo.
+- **"Chi ti segue non lo sappiamo"** → è la domanda 5 ancora aperta. Ricordare che a ZHdK i dottorandi sono tutti iscritti altrove (§10 FAQ), quindi l'assetto è il loro modello standard, e che la richiesta è quella che l'istituto già descrive per i propri doctoral candidates: incontri periodici e scambio, non supervisione.
+
+### Cosa non toccare
+
+IASpace. La bench fee (se esiste, la solleva lui). Il §II.B del paper I3DA sul limite di SSMN, a meno che non lo chieda: in quel caso prima la complementarità, poi il limite, e con le sue stesse parole (§10, avvertenza tattica). L'alloggio, che è binario Mobility.
+
+### Subito dopo la telefonata
+
+**Mail di riepilogo lo stesso giorno**, tre righe, a lui con **Bennett e Luc rimessi in copia**: le telefonate non lasciano traccia e la pratica ha bisogno che i due che la lavorano sappiano cosa è stato deciso. Contenuto: la finestra concordata, il nome emerso, il passo successivo con chi lo fa. Se un punto è rimasto aperto, scriverlo come aperto.
+
+Poi, entro il 13: i mesi ad Andrew Knight-Hill.
+
+---
+
+## 14. Research plan per i tre mesi — intelligence aggiornata e tre proposte (2026-08-10)
+
+### Cosa fa ICST adesso (ricerca web del 10 agosto — aggiorna §10 e §11)
+
+1. **Progetto SNSF nuovo, aprile 2026**: *Animated Objects and Moving Sound Sources: Expanding Spatial Audio in Post-Instrumental Practice*, quadriennale, direzione **Gottfried**. Lega il 3D-audio rendering ICST, i **moving loudspeakers di Peter Färber** (braccio motorizzato sviluppato con utrumque; corso "Sound in Motion"), l'analisi del movimento nella danza di **Daniel Bisig**, il material theater di Gottfried. Advisor scientifici: **Hanna Järveläinen e Toro Pérez**. Posizioni PhD/postdoc annunciate "nel prossimo anno" → **il progetto sta partendo esattamente in ott–dic 2026**. È l'agenda viva dell'istituto; nessuna delle mail inviate la nomina (più recente dell'intelligence di luglio). Fonte: Schweizer Musikzeitung apr 2026.
+2. **Tool Ambisonics ICST** (ambisonics.ch): plugin REAPER + tool Max, gratuiti, HOA, **OSC sì, ADM no**. Il blog pubblica case study (mar 2026: routing del setup a 31 speaker; guide OSC). → Un **ponte documentato ADM-OSC → tool ICST** è un deliverable-regalo: piccolo, concreto, pubblicabile sul loro canale. Sostituisce/rafforza il PoC del §3.
+3. **TENOR 2027 confermata**: Orpheus Instituut, Gent, 21–23 apr 2027; call da ottobre 2026; tema notazione per musica elettronica. Timeline coincidente col soggiorno (già in §7/§10, ora verificata).
+4. **Spatial Audio Residency 2026**: linguaggio della call confermato ("spatialization as a core compositional principle") — già in §11.
+
+**Nota tattica sul punto 1**: un progetto che parte = studi e tempo del personale *più* contesi in autunno. I tre mesi con sessioni delimitate diventano ancora più giusti, e in call si possono presentare così.
+
+### Tronco comune alle tre proposte (= quanto già scritto il 27 luglio, versione tre mesi)
+
+**Ottobre**: costruzione dell'Audio Analyser sulla pipeline esistente + PoC/ponte coi tool ICST. **L'étude come veicolo**. **Dicembre**: colloquium. Cambia solo il baricentro.
+
+### Proposta 1 — «Lo strumento e la prova» (conservativa — LA BASE)
+
+*Un rule set, tre traduzioni: il metodo di ascolto comparativo ICST applicato al repertorio futuro.*
+
+- **Ott** — Audio Analyser; ponte ADM-OSC → tool ICST; primi test in studio piccolo.
+- **Nov** — Étude nel Composition Studio, loop scrivi→ascolta→rivedi (le regole spazializzano in quasi-tempo-reale ciò che si compone — gancio 5 di §10).
+- **Dic** — Ascolto comparativo object-based vs HOA (WFS se la offrono loro), colloquium, report di portabilità.
+- **Dà a ICST**: caso d'uso documentato dei tool in workflow ADM (materiale da blog/ppeam); il loro metodo esteso al repertorio futuro; carico minimo.
+- **Rischio**: quasi nullo — è la versione a tre mesi di quanto già promesso per iscritto.
+
+### Proposta 2 — «La mappatura e il paper» (notazionale — carta TENOR)
+
+- **Ott** — Front-end audio (invariato) + rilettura sistematica della tassonomia SSMN (Schütt in casa): categorie derivabili da regole / iscrizione diretta / categorie nuove per l'object-based (corollario già in §10, formula di sintesi).
+- **Nov** — Étude come *dimostrazione* della mappatura: derivato dove la regola arriva, iscritto dove non deve arrivare.
+- **Dic** — Draft paper per la call TENOR (apre a ottobre), possibile co-autoraggio ICST; colloquium.
+- **Dà a ICST**: la valorizzazione più diretta del lignaggio SSMN, paper alla loro conferenza sul loro tema. Prestigio massimo per Toro Pérez.
+- **Rischio**: il co-autoraggio chiede il loro tempo (la paura verbalizzata). Offrirlo come possibilità, mai come condizione.
+
+### Proposta 3 — «Sorgenti virtuali e sorgenti fisiche» (aggancio SNSF)
+
+*Lo stesso rule layer emette metadati per sorgenti virtuali (HOA/ADM) e per una sorgente fisicamente in movimento: il confronto virtuale/incarnato sta dentro la domanda del loro progetto nuovo.*
+
+- **Ott** — Front-end audio (invariato); studio della catena OSC dei moving loudspeakers di Färber.
+- **Nov** — Étude con sezione a doppia realizzazione: stessa traiettoria derivata dalle regole, resa come oggetto virtuale e come speaker mosso fisicamente.
+- **Dic** — Ascolto comparativo virtuale/fisico; colloquium con esiti che parlano ad *Animated Objects*.
+- **Dà a ICST**: contributo esterno già autofinanziato al tema su cui hanno appena vinto 4 anni di fondi SNSF; per Lorenzo, aggancio che può maturare in post-doc.
+- **Rischio**: il più alto. Il progetto è appena partito e non è suo: proporsi dentro può leggersi come presunzione. **Giocarla come domanda, non come piano**: "ho visto il nuovo progetto SNSF; il confronto virtuale/fisico con metadati derivati da regole vi interessa come strand?" Se dice sì, è lui che inserisce.
+
+### Raccomandazione per la call
+
+**Proposta 1 come piano** (chiara, coincide con lo scritto, facilita il sì). **2 e 3 come carte da un minuto**: TENOR quando il tono si fa collaborativo; il progetto SNSF come domanda di curiosità genuina. Il piano resta semplice, il valore aggiunto emerge senza gonfiare il carico percepito.
+
+### Stato reale dei materiali (input Lorenzo, 2026-08-10 sera) — tre frasi corrette per la call
+
+1. **Front-end audio: non ancora progettato.** Ottobre si descrive onestamente, e la cornice giusta è "modulo su impianto funzionante", non "da zero": *"The score pipeline is built and published. In October I design and build the audio analysis module on top of it: spectral descriptors, centroid, flux, onset density, feeding the same rule engine. It is mostly desk work."* Niente "quasi-real-time loop" come promessa: è l'obiettivo di novembre. "Mostly desk work" per ottobre è vero e rassicura.
+2. **PoC coi tool ICST: mai fatto.** La frase "my pipeline already works with the ICST tools" NON si usa (regola §3). Sostituta onesta: *"Your Ambisonics tools are freely available and my pipeline already speaks OSC, so I plan to arrive already fluent in them. Building that bridge is the first thing I do in October."*
+3. **Étude: strumento + elettronica.** Decisione presa. Doppio vantaggio: (a) precedente *Fluoresce* (Gottfried, cello + WFS/HOA) — l'organico ha già cittadinanza a ICST; (b) **l'étude dimostra i due front-end insieme**: la parte strumentale è notata e passa dallo Score Analyser esistente, l'elettronica passa dal nuovo Audio Analyser, entrambi alimentano lo stesso rule layer. L'étude diventa la prova che il modello regge su entrambi i materiali. Esecutore: "I have a contact at ZHdK" — nessun nome, nessuna promessa di concerto.
+
+### La CALIBRAZIONE come idea unificante (ragionamento Lorenzo, 2026-08-10 sera — aggiorna la Proposta 1)
+
+**Il cambio.** L'obiettivo tecnico non è più il solo test di portabilità (domanda difensiva: "il rule set sopravvive alla traduzione?") ma la **calibrazione psicoacustica del rule layer** (domanda costruttiva): *regole che sanno di psicoacustica piazzano il materiale meglio di un mapping ingenuo?* Tre famiglie di regole di calibrazione:
+
+- **A. Cono di confusione / immagini fantasma** — evitare le regioni di ambiguità (ITD/ILD identici); gestire la fragilità del phantom imaging laterale (grafico BBC 1975 = Ratliff, già nel caveat del paper I3DA).
+- **B. Sovrapposizione spettrale nello spazio** — evitare il masking fra oggetti spettralmente vicini collocandoli in regioni distinte.
+- **C. Bilanciamento della scena** — controllo dell'energia dx/sx e della distribuzione; continuità diretta col paper I3DA (media degli oggetti = centro). **Continuità, non pivot.**
+
+Il test di portabilità non sparisce: diventa il **banco di prova della calibrazione** ("la calibrazione funziona su entrambi i render?"). Un'unica architettura.
+
+**Perché è la carta di connessione più forte.** Il problema percettivo è loro tre volte (§10 gancio 3: SACD *Artikulation*, caveat SSMN, "central danger" di Gottfried): la calibrazione è la risposta costruttiva al caveat che hanno formulato tre volte senza risolverlo. Aggancio di persona: *Auditory Perception* è area ICST e **Järveläinen** (advisor del progetto SNSF nuovo) è psicoacustica — la calibrazione siede fra la sua area e quella di Toro Pérez.
+
+**Due trappole.**
+1. "Migliorare la percezione" è un claim empirico, non una premessa (il loro caso SACD lo dimostra). In call: il sistema *codifica* i vincoli percettivi come regole, e *si ascolta* se funziona. Mai "il sistema migliora l'ascolto".
+2. Uno studio percettivo formale (soggetti, statistica) non sta in tre mesi. La pubblicazione realistica: **metodo + caso studio + sessioni pilota di ascolto** (formato I3DA); lo studio formale resta come future work, magari con loro.
+
+**Simmetria Zurigo/Londra (una frase sola in call).** A Zurigo il suono controlla lo spazio; a Londra anche il contrario (lo spazio controlla la morfologia del suono). La vecchia Direzione B (§11, regole→sintesi) trasloca a Londra come domanda propria: Zurigo si semplifica, Londra guadagna una domanda sua. Coerente con quanto detto a Knight-Hill (l'inversione è un *anche*). Non dilungarsi: il piano di Londra non è il dossier di Toro Pérez.
+
+**Forma dell'étude precisata**: forma spaziale a scala **micro/meso/macro** composta attraverso le regole = validazione TSF. In call, una frase: "it tests whether space can carry musical form".
+
+**Frasi EN pronte per la call:**
+
+> *Obiettivo tecnico*: At Zurich I extend the rule layer from the score to the audio domain: spectral, temporal and dynamic features of the sound feed the same rules that already read the score. On top of that I add a calibration layer: rules that know about perception. They keep sources out of the cone of confusion, avoid spectral overlap between objects in space, and balance the energy of the scene. Whether calibration at the metadata level actually improves how the material is perceived is an empirical question, and your studios and your comparative listening method are how I want to test it.
+
+> *Output artistico*: The étude has a small notated part and an electronic part, and both feed the same rule engine. Spatial form, at micro, meso and macro scale, is composed through the rules. It tests whether space can carry musical form.
+
+> *Londra, se serve*: In London I then work on the inverse question: whether space can control the morphology of the sound. That is why Zurich comes first.
+
+### «Perché vengo da voi» — la domanda che chiederanno davvero (2026-08-10)
+
+**Il test.** Vale come ragione solo ciò che *non si può fare a Vicenza*. Tutto il resto è contorno che alza il costo percepito senza aggiungere argomento. La risposta in una frase, la più forte disponibile: **la domanda che porto è una domanda d'ascolto, e a casa non posso rispondere.** La calibrazione è un'ipotesi percettiva: in cuffia o su due monitor non si falsifica.
+
+**Le tre cose che solo ICST ha** (in quest'ordine):
+
+1. **Più sistemi di rendering nello stesso edificio.** Composition Studio 17 canali (5+8+4), dome Ambisonics del Labor, WFS 256. La domanda "la calibrazione tiene sotto traduzione?" è priva di senso con un sistema solo: servono almeno tre geometrie, e la WFS con focused sources è rara in Europa. Fisicamente non riproducibile altrove: è il cuore.
+2. **Un metodo e delle orecchie.** L'ascolto comparativo in studio è il loro metodo dichiarato (EMS 2017: *"only in the studio it is possible to fully perceive and assess the difference"*). Non è un favore richiesto, è il loro metodo applicato a un caso nuovo. Più quindici anni di esperienza nel sentire concetti spaziali rompersi al cambio di sistema.
+3. **Gli autori degli strumenti, e la psicoacustica.** I tool Ambisonics sono loro e parlano OSC, non ADM: il ponte si costruisce in due settimane nel corridoio di chi li ha scritti, in due mesi via mail. E le regole di calibrazione vanno controllate da chi fa percezione (area *Auditory Perception*, Järveläinen).
+
+**Due voci da riformulare rispetto alla lista istintiva di Lorenzo:**
+
+- **Registrare strumenti solisti** non è un argomento ma una richiesta di risorse, ed è probabilmente **fuori dal perimetro di Toro Pérez** (studi di registrazione = dipartimento di musica). Stesso errore di IASpace. Due mosse: la parte strumentale diventa **collaborazione con un esecutore** (per una scuola di musica è un dare, non un chiedere), e si pone come **domanda**, non come bisogno. Piano B che azzera il rischio: registrare la parte strumentale in Italia prima di partire.
+- **"Connettermi con altri ricercatori"** detto così è networking generico e non pesa. Pesa se si nomina il *lavoro*: psicoacustica per validare la calibrazione, linea SSMN per la notazione, progetto nuovo sui moving sources. Regola invariata: nessun nome proposto come referente.
+
+**Il concreto, in termini di tempo nelle loro stanze** (la sua paura verbalizzata):
+
+- **Ottobre — scrivania.** Modulo di analisi audio + ponte verso i loro tool. Da loro: 2–3 sessioni brevi nello studio piccolo per imparare la toolchain.
+- **Novembre — studio piccolo.** Composizione dell'étude col loop scrivi/ascolta/rivedi. 6–8 sessioni nel Composition Studio, orari concordati.
+- **Dicembre — spazi grandi, poche volte.** 3–4 sessioni di ascolto comparativo sui diversi sistemi + colloquium. È qui che si concentra la richiesta vera, ed è la parte più breve.
+- **Totale: 12–15 sessioni in tre mesi, quasi tutte nello studio piccolo.** I numeri valgono più di qualsiasi rassicurazione.
+
+**Il rovescio, da dire senza aspettare la domanda** (perché loro dovrebbero volerti): caso d'uso documentato dei loro tool in workflow object-based/ADM, che oggi non esiste; **ponte ADM verso i loro strumenti**, che parlano OSC e non ADM (materiale per il loro sito); lignaggio SSMN in un dominio nuovo, con paper candidabile a TENOR 2027.
+
+**Frasi EN pronte:**
+
+> *Why ICST*: The question I bring is a listening question, and I cannot answer it at home. I am asking whether calibration rules, rules that keep sources out of the cone of confusion, avoid spectral overlap in space, and balance the energy of the scene, actually change what a listener perceives. To find out I need to hear one rule set on more than one geometry, and you have several under one roof. I also need the method you established, comparative listening in the studio, and people who have spent years hearing spatial concepts break when systems change. None of that exists in my setup at home.
+
+> *What it costs you*: October is desk work, with two or three short sessions to learn your tools. November is weekly sessions in the composition studio while I compose. December is three or four listening sessions in the larger spaces, and the colloquium. Twelve to fifteen sessions in three months, most of them in the small studio, all scheduled in advance.
+
+> *La parte strumentale, come domanda*: The étude has a small notated part. I would like to work with a student performer on it, which I hope is interesting for them too. Is that something the school does, and whom should I ask? If it is complicated, I can record that part in Italy before I arrive.
+
+**Fonti web (10 ago)**: musikzeitung.ch/en/news/2026/04/nationalfonds-foerdert-zhdk-projekt · ambisonics.ch · orpheusinstituut.be/en/events/tenor2027 · zhdk.ch pagine residency/Sound in Motion.
+
+### 15. La domanda di ricerca della calibrazione (canvas Obsidian «ZURICH ICST VISITING», 2026-08-11)
+
+Il canvas per la telefonata ha due rami: *Technical/scientific* (due righe: rule layer esteso all'audio, e calibrazione) e *Compositive* (l'étude). La riga della calibrazione aveva il box della domanda vuoto.
+
+**Formulazione scartata.** «Come la gestione di oggetti sonori attraverso data tools può migliorare l'ascolto in sistemi immersivi?» Due difetti: (1) «migliorare l'ascolto» mette nella domanda il claim che la trappola 1 di §14 vieta di dare per premessa — è la cosa da verificare, e loro hanno il caso SACD *Artikulation* pronto a smontarla; (2) «data tools» è generico e non dice niente di specifico, il punto non è che ci sono dati ma che i vincoli percettivi diventano regole scritte.
+
+**Rapporto fra le due righe (la cosa concettuale da tenere).** La riga 1 *genera*: la morfologia del suono produce una forma spaziale. La riga 2 non genera, **vincola** ciò che la riga 1 ha prodotto. Se la domanda non lo dice, le due righe sembrano due mapping paralleli.
+
+**Prima ipotesi (superata la sera stessa).** «Can perceptual constraints be written as compositional rules? / Which constraints keep a spatial form legible when the rendering system changes?» Corretta ma con il baricentro sulla percezione, che resta il terreno più esposto e meno dimostrabile in tre mesi.
+
+**Il perno definitivo: adattività all'impianto, non percezione** (input Lorenzo, 11 ago). Il layer di calibrazione non è un filtro percettivo, è **layout-aware**: lo stesso rule set scrive dati spaziali diversi a seconda dell'impianto di destinazione (5.1.4, studio 17 canali, dome, WFS).
+
+**L'obiezione da parare in dieci secondi.** «Adattarsi all'impianto è il lavoro del renderer, l'object-based esiste per quello.» Risposta: il renderer adatta i **segnali**, non le **decisioni compositive**. Riceve una coordinata e calcola guadagni; non sa che due oggetti dovevano restare separati all'ascolto, né che un gesto doveva passare dietro la testa. Su un impianto povero la coordinata sopravvive e l'intenzione no. Il layer sta un piano sopra il renderer: prende la geometria di destinazione come input delle regole e **rigenera le posizioni**. L'invariante è la relazione musicale, non la coordinata.
+
+**Formulazione da tesi**: le regole sono l'opera, l'ADM è un rendering delle regole. Coerente col modello a tre livelli: il profilo di impianto entra a L3 e non tocca L1/L2. Non intacca la portabilità dichiarata nel paper I3DA: non si spediscono N file ADM, si spedisce il rule set più il profilo, e l'ADM si genera per bersaglio.
+
+**Dove finisce la psicoacustica.** Non sparisce, **cambia ruolo**: da claim a parametro. Per sapere come riscrivere per un impianto serve quanto quell'impianto risolve (dove le immagini fantasma tengono, distanza angolare minima perché due oggetti restino distinti, regioni ambigue). Quei numeri vengono dalla letteratura percettiva ed entrano nel **profilo di impianto**. Si passa da «le mie regole migliorano la percezione» (indimostrabile in tre mesi) a «le regole prendono in input la risoluzione dell'impianto» (verificabile). Il caveat percettivo del paper I3DA resta valido e diventa la fonte dei parametri.
+
+**Effetto sul «perché vengo da voi»**: l'adattività è priva di senso con un impianto solo. Rafforza §14 punto 1 invece di sostituirlo.
+
+**Domanda scelta, per il box vuoto (stesso formato della riga 1: grassetto + sottodomanda):**
+
+> **Can the same rule set compose for different rooms?**
+> Which spatial decisions have to change when the layout changes, so that the musical form does not?
+
+Alternativa: **What has to change so that nothing changes?** / *Same rules, different geometries: what does the system need to know about a playback system to keep the spatial form intact?*
+
+**Riga 2 del canvas, rivista.**
+- Primo box: «On top of that I add a **calibration** layer: rules that know about the playback system. The same rule set writes different spatial data for a 5.1.4 layout, a 17-channel studio, an Ambisonics dome, a WFS array.»
+- Terzo box (il parallelo di *mapped onto spatial behaviours*, cioè cosa entra nel profilo): «Layout resolution, stable and unstable regions, minimum angular distance between objects, energy budget of the scene.»
+- Quarto box, al posto di «Technical test of my pipeline»: «Same rule set, three geometries at ICST. Does the form survive the translation?»
+
+**Lessico.** Evitare «adaptive» da solo (in audio suona come normalizzazione o downmix automatico): usare **layout-aware rules**, verbo **re-write / re-derive**, mai *re-mix*.
+
+**Frase EN pronta:**
+
+> The renderer adapts the signal. It does not adapt the composition. It receives a coordinate and computes gains, but it does not know that two objects were meant to stay apart, or that a gesture was meant to move behind the listener. The calibration layer sits above it: the target layout becomes an input to the rules, and the rules write the positions again for that room. What stays fixed is the musical relation, not the coordinate. This is why I need more than one system in the same building.
+
+### 16. Research plan dei tre mesi (11 ago) — file dedicato
+
+Piano in frasi corte, pronto per la call e per il follow-up scritto: **`research_plan_ICST_3months.md`**.
+
+**Due correzioni alla bozza di Lorenzo** (ottobre scrivania · novembre composizione e registrazione strumenti · dicembre fine composizione e ascolti):
+
+1. **La registrazione degli strumenti esce da novembre.** Gli studi di registrazione sono il dipartimento di musica, non ICST: è una richiesta fuori dal perimetro di Toro Pérez (stesso errore di IASpace) e non dipende da Lorenzo. Se slitta, novembre salta e dicembre resta senza materiale. La parte strumentale si **registra in Italia prima di partire**; un esecutore a ZHdK diventa un guadagno, non un requisito.
+2. **Il primo ascolto comparativo si sposta a fine novembre.** Con tutti gli ascolti a dicembre il risultato scientifico dipende dalla disponibilità delle sale grandi nel mese più conteso dell'anno accademico. Novembre porta il primo ascolto su due sistemi, dicembre il terzo e la versione finale.
+
+**Le sette cose che Toro Pérez deve sentire** (simulazione dalla sua sedia, in ordine di peso): numeri di sessioni e stanze, non aggettivi · che Lorenzo arriva già fluente nei loro tool · che c'è una data di partenza (Londra a gennaio) · che non serve inventargli un supervisore (mezz'ora al mese, più un referente pratico) · che l'istituto resta con qualcosa in mano · che quello che non è pronto glielo dice lui per primo · che ogni dipendenza da ICST ha un piano B.
+
+**Domande che farà**: chi paga (borsa del Conservatorio) · scrivania fissa (no) · chi firma (**da ribaltare: è la cosa che deve uscire dalla call**) · se presenta qualcosa (colloquium, offrirlo per primi).
+
+**Frase che disinnesca il costo percepito**: *If at any point this costs more than you expected, tell me and I scale it down. The desk work does not need you at all, and it is most of it.*
+
+## 17. Canvas «Overview Research» e domande attese dopo la presentazione (11 ago)
+
+Letto il canvas `PhD/Visiting Overview/Overview Research.canvas` del vault (identità e titolo · Artistic Research con *Book of Waters* · workshop · ricerca tecnica ADM/Cineteca · SOUND–SPACE–FORM che si dirama in *score to space* col paper I3DA, *sound to space* = Zurigo, e il ramo Londra con *Born of Fire*).
+
+### 17.1 Quattro punti del canvas che generano domande difficili
+
+1. **Collisione sul termine «calibration».** Il box del paper I3DA dice già *«The calibration stage removes the scene-wide horizontal bias quantifiably»*, e ora «calibration» indica anche il layer layout-aware. Da girare in continuità, che è più forte: *the paper already has a calibration stage, but it does not know which room it is in. At Zurich it learns.*
+2. **Il box calibrazione e la sua domanda non sono allineati.** Il box parla di masking ed energia (percezione), la domanda parla di layout resolution. Il box diventa *rules that know about the playback system*; la domanda diventa *Can the same rule set compose for different rooms?* (l'inglese attuale, «How if work with different layout resolution?», è rotto).
+3. **«5.1, 7.1.4, ambisonic» è l'elenco sbagliato**: sono impianti da cinema e da casa, e suggeriscono che il test non ha bisogno di ICST. Sostituire con *17-channel studio, Ambisonics dome, WFS 256*.
+4. **«Feedback and advices from researcher and professors» e «Connection with researcher»** vanno tolti (posizione da studente che chiede supervisione) e sostituiti con l'unico box che manca in tutto il canvas: **cosa resta a ICST**.
+
+### 17.2 Domande attese, in ordine di probabilità
+
+**Contenuto**
+- *«Isn't adapting to the playback system the renderer's job?»* — la più probabile. Risposta in §15.
+- *«What is new, compared to Normandeau, Kim-Boyle, Einbond?»* — sono nel box letteratura del canvas e lui li conosce di persona. Loro spazializzano dal suono ma la decisione resta nel gesto o nel routing e non lascia traccia leggibile; qui è regola esplicita depositata nei metadati, rileggibile e portabile, e lo stesso rule layer legge partitura e audio.
+- *«Which features, and why those?»* — non difenderle come validate: centroid, flux, densità di onset, envelope sono il punto di partenza; quali reggano è parte della domanda.
+- *«How do you evaluate? Listening tests?»* — dire per primo che in tre mesi non c'è studio formale con soggetti: sessioni di ascolto comparativo documentate, metodo + caso studio; studio formale come future work con loro.
+- *«You analyse your own work. Isn't that circular?»* — il canvas ha «Test the analysis pipeline on my own work». Tenere separate a parole: la pipeline di analisi è descrittiva e serve al corpus (Cineteca), non a validare le regole.
+
+**Soggiorno**
+- *«Who would be responsible for you?»* (la sua domanda 5, tornerà) — contenuto autonomo, mezz'ora al mese, un referente pratico; poi **ribaltare**: ICST diretto o Mobility con Tom Luc, e a chi scrivere.
+- *«How much studio time exactly?»* — 12–15 sessioni, quasi tutte nello studio piccolo, prenotate in anticipo.
+- *«Why only three months?»* — Londra da gennaio, presentata come vantaggio.
+- *«Do you need performers or a recording studio?»* — no, registrazione in Italia prima di partire.
+- *«Equipment, desk, money?»* — autofinanziato dalla borsa, attrezzatura propria (già nel canvas, ripeterlo a voce).
+- *«What do you need from us on paper?»* — essere precisi: che lettera, per chi, entro quando.
+
+**Ritorno per loro**
+- *«What does the institute get?»* — ponte ADM verso i loro tool, caso d'uso documentato, colloquium, paper con affiliazione.
+- *«Will you present something?»* — offrire il colloquium per primi. Nessuna richiesta di concerto o produzione.
+
+### 17.3 Le due a cui non rispondere male
+
+- *«Have you already tested your pipeline with our tools?»* → **no**, detto subito: *your tools are freely available and my pipeline already speaks OSC, so I plan to arrive already fluent. Building that bridge is the first thing I do in October.* Sopravvalutare qui costa la credibilità di tutto il resto.
+- *«Who at ICST would you work with?»* → nessun nome proposto come referente. Si nomina il **lavoro** (percezione per i profili di impianto, linea SSMN per la notazione). Se il nome lo fa lui, è suo.
+
+## 18. «Che test vuoi fare? Come lo validi?» — tre livelli di evidenza (11 ago)
+
+Domanda di Lorenzo: se raccogliere un gruppo di ascoltatori è difficile, basta un suo ascolto empirico? Sì, ma va chiamato col suo nome, e soprattutto **la validazione non si gioca lì**.
+
+### Livello 1 — Misura, senza ascoltatori (è la risposta vera)
+
+Il claim è che la *relazione musicale* sopravvive al cambio di impianto. Se la relazione si definisce con numeri, il claim diventa misurabile. Si decodifica lo stesso ADM su ogni layout e si misura sul risultato renderizzato:
+
+- direzione e modulo del **vettore energia rE** (e del vettore velocità rV) per frame, contro la direzione voluta → errore angolare per impianto;
+- separazione angolare effettiva fra oggetti dopo il rendering, contro quella scritta;
+- bilancio di energia destra/sinistra e fronte/retro nel tempo;
+- correlazione fra canali come indice di larghezza.
+
+Confronto fra **mapping ingenuo e regole layout-aware**: se la deviazione dalle relazioni volute cala, il claim tecnico regge senza un solo ascoltatore. Terreno di casa loro (Gerzon, Daniel: rE/rV sono il linguaggio dei decoder Ambisonics ICST) e interamente sotto il controllo di Lorenzo, quindi zero rischio di pianificazione.
+
+### Livello 2 — Ascolto strutturato del compositore
+
+Legittimo se non si chiama validazione: *documented studio evaluation*. Serio se strutturato: stessi estratti, stesso ordine, condizioni fisse, e **cieco su se stesso** (render A/B con etichette randomizzate da uno script che tiene la chiave, log scritto, chiave aperta dopo). Mezza giornata di codice, e cambia il peso della frase.
+
+### Livello 3 — Panel di esperti, se capita
+
+Non uno studio psicofisico: quattro o sei colleghi che restano venti minuti dopo il colloquium, tre domande scritte. È la risorsa più naturale dell'istituto e chiesta così non pesa. Si riporta per quello che è: giudizio esperto, n piccolo, qualitativo.
+
+Lo studio percettivo formale resta **future work**, eventualmente con loro. Dirlo per primi fa guadagnare credito.
+
+### La regola che protegge dal revisore
+
+Mai «test» o «validation» per l'ascolto personale, e nessuna conclusione percettiva nel paper a partire da lì. La linea: **la misura valida il claim tecnico, l'ascolto informa le decisioni compositive.**
+
+### Frase EN pronta
+
+> The technical claim does not need listeners. I decode the same ADM to each layout and measure what the renderer actually produced: energy vector direction against the intended direction, angular separation between objects after rendering, energy balance over time. Then I compare a naive mapping with the layout-aware rules. If the deviation from the intended relations goes down, the claim holds, and it holds in numbers.
+>
+> Then I listen, in your studios, and I document it. I render both versions blind and let a script keep the key, so I do not know which one I am hearing. That is an evaluation, not a perceptual study, and I would report it as such.
+>
+> If a few of your colleagues want to listen after the colloquium, that is expert judgment on a small panel, and it is welcome. A formal perceptual study with subjects does not fit in three months. That is future work, and I would like to do it with you.
+
+## 19. La pipeline di analisi ADM come strumento di misura (intuizione Lorenzo, 11 ago)
+
+Sì, e ricuce le due braccia del canvas che oggi non si toccano (il ramo *ANALYSIS quantitative* e il ramo compositivo non hanno un solo arco fra loro).
+
+**Distinzione da tenere ferma**: la pipeline di analisi legge i **metadati**, cioè le posizioni volute; la misura rE/rV del §18 legge il **segnale renderizzato**, cioè cosa è arrivato ai diffusori. L'ADM è layout-independent per definizione: da solo non dice cosa ha fatto l'impianto. L'analisi non sostituisce la misura, le si affianca su tre fronti.
+
+1. **Controllo descrittivo sulla scena generata.** Gli stessi descrittori usati sul corpus puntati sul proprio output: forma delle traiettorie, dispersione, clustering. Verifica che il rule engine abbia prodotto la scena che le regole descrivono.
+2. **Confronto col corpus di film (la carta grossa).** Le scene generate entrano nello stesso spazio di descrittori dei mix Atmos professionali già analizzati: si può dire **dove si colloca lo spazio scritto dalle regole rispetto alla pratica reale**. Non è circolare, perché il metro è esterno. È l'unico punto in cui ramo analitico e ramo compositivo del dottorato si toccano.
+3. **Misura dell'adattamento.** Il layer layout-aware produce un ADM diverso per ogni bersaglio: la pipeline quantifica **quanto** la scrittura cambia da un impianto all'altro. Dato che oggi non ha nessuno.
+
+**Il limite, da dichiarare per primi**: usare i propri descrittori sulle proprie regole misura la coerenza del sistema, non la qualità né la percezione. La pipeline dice che il sistema ha fatto ciò che le regole prescrivevano, non che suona meglio.
+
+**Frase che tiene insieme tutto il canvas**: lo strumento analitico e lo strumento compositivo sono lo stesso strumento puntato in due direzioni. Nel canvas manca l'arco da `ANALYSIS (quantitative)` al ramo di Zurigo.
+
+**Frase EN pronta:**
+
+> My analysis pipeline reads ADM metadata as a dataset, and I built it to study film mixes. I can point it at my own output. Two things come out of that. I can check that the rules produced the scene they describe, and I can place my generated scenes inside the same descriptor space as the professional mixes I analysed, so the comparison has an external reference. And since the layout-aware layer writes a different ADM file for each target, the pipeline measures how much the writing changed from one room to another. What it cannot tell me is whether it sounds better. That part I listen to, in your studios.
+
+## 20. Call dell'11 agosto: no-show di Toro Pérez
+
+**Fatto.** Call fissata per le 15:00 di martedì 11 agosto. Alle 15:44 Toro Pérez non si è collegato. Lorenzo ha atteso in Zoom, ha scritto in thread alle 15:21 e ha provato il cellulare: segreteria.
+
+**Verifica: nessun errore di Lorenzo.** La catena di conferma è esplicita.
+
+- 10 ago 12:25 — Toro Pérez: *"tomorrow tuesday until 5. p.m., just let me know, what time fits well"*. Martedì = 11 agosto, giorno corretto.
+- 10 ago 14:21 — Lorenzo propone le 15:00 e lascia il proprio numero.
+- 10 ago 15:13 — Toro Pérez: *"3 p.pm. is fine, we can meet here:"* + link Zoom. Ora confermata da lui, stanza fornita da lui.
+
+**Fuso orario: non è la causa.** Italia, Zurigo e Austria (prefisso +43 del cellulare che ha dato) sono tutte CEST. Nessuno scarto possibile.
+
+**Le due ipotesi residue**, in ordine di probabilità.
+
+1. *Dimenticanza o imprevisto.* Ha scritto da un cellulare austriaco: è fuori sede o in viaggio, e la segreteria lo conferma. Metà agosto.
+2. *Stanza sbagliata.* Il link arriva come card di anteprima `zhdk.zoom.us` senza meeting ID leggibile. Se è la sua personal meeting room, l'attesa in waiting room è indistinguibile da un no-show. Da controllare l'ID in Zoom e lo spam, per escluderla.
+
+**Condotta decisa.** Restare in sala fino a ~16:15 (lui ha scritto *"until 5 p.m."*: la finestra di oggi è aperta). WhatsApp breve al numero che ha dato lui, +43 650 3226565. Se silenzio, mail corta domattina con due slot concreti. Bozze in `mail_risposte_ToroPerez_EN.md`, sezione "No-show 11 agosto".
+
+**Regola di registro.** Lui è il decisore e il rapporto è ancora in costruzione. Nessun conteggio dell'attesa, nessun accenno al disagio, nessuna richiesta di scuse: il costo reputazionale di far notare il buco è più alto del no-show stesso. Disponibilità, slot concreti, riga corta.
+
+**Aggiornamento 15:50.** Toro Pérez non ha WhatsApp: il canale telefonico si riduce a chiamata o SMS. Terza ipotesi sull'ora, suggerita da Lorenzo e con un meccanismo plausibile: il +43 è la SIM, non la posizione. Se in questi giorni è fuori area CEST (UK, Portogallo, Canarie: UTC+1), le sue 15:00 sono le nostre 16:00 e si collega con un'ora di ritardo apparente. Variante banale ma equivalente: ha letto "3 p.m." e ha segnato 16:00. In entrambi i casi la condotta non cambia, restare in stanza fino alle 16:15. La mail delle 15:21 è già il segnale sufficiente; niente altro fino a domattina.
+
+**Aggiornamento 16:10.** Nessuna risposta dopo 70 minuti. Stato dei tentativi: mail in thread alle 15:21, una chiamata al +43 650 3226565 finita in segreteria. Decisione: la finestra dichiarata da lui (*"until 5 p.m."*) è ancora aperta, quindi si prova a recuperare oggi invece di aspettare. Seconda chiamata a un'ora di distanza dalla prima (numero dato da lui, orario dentro la sua finestra: non è insistenza), messaggio in segreteria se non risponde, e **SMS subito dopo** per spiegare la chiamata persa da un numero italiano sconosciuto. Nei due testi si dichiara disponibilità **fino alle 18:00**, oltre la finestra che ha fissato lui: gli toglie la pressione e gli lascia rientrare alle 17 senza doversi giustificare. Testi in `mail_risposte_ToroPerez_EN.md`.
+
+**Tetto di contatto per un pomeriggio: una mail, una chiamata, un SMS.** Niente seconda mail oggi: sposterebbe il registro da disponibile a incalzante, e l'interlocutore è il decisore. Se alle 18:00 silenzio, si chiude e si riparte domattina con la mail a due slot, senza mai nominare il numero di tentativi.
+
+**Esito 11 agosto, sera.** Toro Pérez ha risposto: **se n'era dimenticato**, e chiede a Lorenzo di proporre un orario per mercoledì 12. Ipotesi 1 del §20 confermata, nessun problema di stanza Zoom e nessun problema di fuso. La call si sposta al 12 agosto, ore 11:00 proposte. Testo in `mail_risposte_ToroPerez_EN.md`, sezione D. Restano le due cose che devono uscirne: finestra ott–dic confermata e nome di chi formalizza.
+
+## 21. Call del 12 agosto: fatta, esito positivo, decisione a metà settimana prossima
+
+**Fatto (2026-08-12).** La telefonata con Toro Pérez si è tenuta. Andamento positivo secondo Lorenzo. Toro Pérez **farà sapere a metà della settimana prossima**, cioè intorno a **mercoledì 19 / giovedì 20 agosto**.
+
+**Cosa significa "farà sapere".** Non ha deciso in call: porta la cosa a qualcun altro (board ICST, Bennett, o Mobility via Tom Luc) e torna con una risposta. Questo cambia il regime della finestra ott–dic: fino al 19–20 agosto **non si prende nessun impegno che consumi ottobre** e non si scrive a Greenwich di anticipare.
+
+**Una richiesta esplicita è uscita dalla call: la musica.** Toro Pérez ha chiesto a Lorenzo di mandargli dei propri lavori. Va letta come parte della valutazione, non come cortesia: ICST è orientato all'elettroacustica e il capo istituto è un compositore, quindi il livello artistico pesa quanto il research plan. Scelta di Lorenzo: **estratto della prima parte di *Book of Waters***, la sezione più elettroacustica, in riduzione stereo dell'audio della performance dal vivo, con elementi processati in tempo reale. Due dettagli che alzano il valore dell'invio a ICST: la registrazione è **dal vivo**, non di studio, e l'elettronica è costruita su **IR della cisterna dei Bagni di Mario**, cioè il luogo è materiale compositivo. Regole dell'invio: titolo esatto ***Book of Waters*** (plurale, come nel CV già mandato); link privato che non scade (SoundCloud/Vimeo unlisted o Drive), mai WeTransfer o allegati; dichiarare da sé che è una riduzione stereo, perché mandare un downmix a un istituto di spazializzazione senza dirlo fa attribuire al pezzo la povertà del formato; **nessuna richiesta dentro la mail**, che non deve riaprire la decisione ancora in sospeso. Testo in `mail_risposte_ToroPerez_EN.md`, sezione F.
+
+**Da riempire con il contenuto reale della call** (vedi domande aperte sotto): quale delle due cose obbligatorie è uscita — finestra ott–dic confermata, nome di chi formalizza — e cosa ha chiesto lui in più.
+
+### 21.1 Regola d'attesa
+
+- **Fino a giovedì 20 agosto: silenzio.** Nessuna mail, nessun promemoria. Ha dato lui una scadenza; anticiparla è l'unico modo di sprecare il credito guadagnato in call.
+- **Venerdì 21 agosto, se silenzio:** una riga sola, in thread, senza contare i giorni e senza ricordargli che aveva detto "metà settimana". Bozza in `mail_risposte_ToroPerez_EN.md`, sezione E.
+- **Se la risposta arriva ed è positiva:** la prima mail di ritorno chiede **una cosa sola**, quella amministrativa (chi firma / quale procedura), perché è l'unica che il Conservatorio richiede per far partire la pratica e l'incremento di borsa. Il research plan è già pronto (`research_plan_ICST_3months.md`) e si allega senza commentarlo.
+- **Se la risposta è tiepida o rimandata a settembre:** non si insiste su ottobre. Si sposta la domanda su *cosa serve a voi per decidere*, e si riapre in parallelo la simmetria con Greenwich (che copre già gen–giu 2027: il vincolo dei sei mesi non dipende solo da Zurigo).
+
+### 21.2 Vincolo di calendario
+
+Agenda libera fino al 22 agosto (Conversano), poi 25 ago Piacenza, 29 ago Marzabotto, 31 ago Verona, 2 set Fasano. La finestra 19–21 agosto è pulita: se arriva la risposta, si può rispondere lo stesso giorno.
+
+## 22. Il sì (17 agosto 2026): finestra 2 novembre – 29 gennaio, e il piano si chiude
+
+**Fatto.** Toro Pérez ha risposto lunedì 17 agosto alle 11:31, con due giorni di anticipo sulla scadenza che aveva dato lui in call: *«Rama, Johannes and I would be able to have exchange with you. The ideal dates are 2. November 2026 to 29. January 2027. So you can go on with your preparations.»*
+
+**Cosa dice davvero, oltre al sì.**
+
+- **Le date le ha scelte lui, e sono tre mesi pieni.** Non un periodo di prova, non «vieni e vediamo»: 2 novembre – 29 gennaio, dodici settimane e mezzo. La finestra ott–dic ipotizzata dal 3 agosto slitta in avanti di un mese e si chiude a gennaio.
+- **«Rama, Johannes and I».** Non è più il solo direttore d'istituto: nomina due persone che lavoreranno con Lorenzo. Rama Gottfried è l'autore del report IRCAM 2012 e della linea notazionale che sta dietro a SSMN, cioè esattamente l'interlocutore del rule layer. Il visiting ha già una squadra, e questo cambia il research plan da domanda a programma.
+- **«So you can go on with your preparations».** Autorizza a muoversi: alloggio, pratica italiana, lettera. Ma non nomina nessuna procedura, nessun modulo e nessuna firma. La parte amministrativa resta tutta da aprire, ed è l'oggetto della risposta.
+
+**Conseguenza sul piano di mobilità: si passa a 3 + 3.** Zurigo 2 nov 2026 – 29 gen 2027, Greenwich febbraio – aprile 2027. Sei mesi all'estero invece dei nove ipotizzati il 3 agosto. Dettagli e verifiche in `piano_mobilita_2026-2027.md`.
+
+**Risposta: una sola richiesta, la lettera d'invito.** Testo in `mail_risposte_ToroPerez_EN.md`, sezione G. Tre contenuti obbligatori: firma del responsabile della struttura ospitante, oggetto della ricerca, periodo. La lettera assorbe la vecchia domanda 5 («chi è responsabile del tuo soggiorno»): chi firma, risponde.
+
+**Il research plan va rifasato.** `research_plan_ICST_3months.md` era scritto su ottobre–dicembre. I tre mesi diventano novembre, dicembre, gennaio, e l'ultima consegna cade entro il 23 gennaio invece che il 20 dicembre. Il contenuto dei tre blocchi non cambia: desk work, composizione, sale grandi.
+
+## 23. Spat, Spat Revolution e il ponte ADM-OSC: cosa usare a ICST (27 set)
+
+Domanda di Lorenzo: passare a Spat perché via OSC controlla più parametri (movimento, stanza, direttività)? L'ADM-OSC serviva solo per il renderer Atmos?
+
+**Decisione: l'ADM resta la spina dorsale, Spat entra come condizione in più.**
+- L'ADM-OSC non era solo per il renderer Dolby: è il vocabolario comune che rende la scena portabile. Su questo si reggono il claim renderer-agnostic, il confronto con i mix professionali e il piano ICST (stessa scena in object-based e in HOA con gli **ICST Ambisonics Tools**, che parlano OSC ma non ADM → il ponte ADM-OSC resta il deliverable di novembre).
+- L'ADM-OSC trasporta solo posizione, gain, larghezza e poco altro. Orientamento, direttività e riverbero per sorgente non hanno indirizzi ADM: in Spat si pilotano con il suo **OSC nativo**.
+- Architettura a due strati: **strato portabile** (ADM/ADM-OSC → qualunque renderer) + **strato esteso** (OSC nativo Spat, solo dove gira Spat). Le regole che scrivono nello strato esteso vanno dichiarate come non portabili.
+- Domanda di ricerca che ne esce: *cosa esprimono le regole che il formato di consegna non trasporta?* Materiale per la tesi (limite dell'ADM: codifica la geometria, non l'acustica della sorgente).
+- Spat5 in Max (IRCAM) come renderer/misura aggiuntivo va bene; non sostituisce i tool ICST, che nel piano sono l'infrastruttura bersaglio. Spat Revolution (FLUX::, a pagamento) non serve per il visiting; eventualmente per Salento o per la demo I3DA.
+- Da verificare prima di contarci: indirizzi ADM-OSC accettati da Spat Revolution, oggetti ADM in Spat5/ADMix e relative licenze.
+- Precisazione: l'ADM porta i **dati**, non garantisce lo stesso risultato percettivo (panner diversi, coordinate polari vs cartesiane). Che il concetto spaziale sopravviva è la domanda da testare, non una premessa. L'artefatto davvero portabile è la regola: può riderivare ADM e strato esteso per ogni sistema.
+
+## 24. Da fare per Zurigo: Spat, ADM-OSC e i due strati (dalla sessione del 27 set)
+
+Principio (§23): l'ADM/ADM-OSC resta lo strato portabile verso tutti i renderer; Spat5 entra come strato esteso via OSC nativo. L'artefatto portabile è la regola, l'ADM è il formato d'uscita.
+
+**Ottobre, prima di partire**
+- [ ] Verificare quali indirizzi ADM-OSC accetta Spat Revolution e se Spat5 (o la suite IRCAM ADMix) ha oggetti ADM/ADM-OSC; controllare le licenze sul Forum IRCAM.
+- [ ] Installare Spat5 e fare il PoC: pipeline → ADM-OSC → Spat5, accanto al PoC già in lista verso gli ICST Ambisonics Tools (§ checklist PoC).
+- [ ] Scegliere e documentare la convenzione di coordinate (polare, riferita all'ascoltatore, o cartesiana, riferita alla stanza) e la conversione tra le due.
+- [ ] Definire gli indirizzi dello strato esteso: orientamento, direttività, riverbero per sorgente, distanza simulata.
+
+**Novembre, scrivania**
+- [ ] Ponte ADM-OSC → ICST Ambisonics Tools (deliverable del piano, entro il 30 nov).
+- [ ] Secondo ramo: OSC nativo → Spat5 per lo strato esteso.
+- [ ] Nel rule engine, marcare ogni regola come *portabile* (scrive ADM) o *estesa* (scrive solo Spat).
+
+**Dicembre–gennaio, ascolto e misura**
+- [ ] Stessa scena ADM su più condizioni: ICST HOA (dome), Spat5 VBAP/HOA, Spat5 con strato esteso; WFS se c'è tempo.
+- [ ] Misura rE/rV sui render (livello 1 della validazione, §18).
+- [ ] Ascolto comparativo: cosa si perde togliendo lo strato esteso (distanza, orientamento, stanza).
+- [ ] Traiettorie polari vs cartesiane sulla dome: il cerchio che diventa ellisse.
+
+**Per tesi e paper**
+- [ ] Distinguere *dati di controllo* (OSC in tempo reale) da *metadati* (ADM salvato con l'audio).
+- [ ] Limite dell'ADM come argomento: codifica la geometria, non l'acustica della sorgente (niente direttività, orientamento, stanza).
+- [ ] L'ADM porta i dati, non garantisce lo stesso risultato percettivo: la sopravvivenza del concetto spaziale è la domanda, non la premessa.
+- [ ] ADM ≠ Atmos: standard aperto contro prodotto che ne usa un profilo.
+
+**Opzionale**
+- [ ] Contatto con Nadine Schütz (ETH LUS, studio (((Echora))), Zurigo): simulazione di installazioni con bed HOA + oggetti auralizzati, vedi `06_bibliography/literature_notes/fraisse2022.md`.
+- [ ] Architettura: regole → modello di scena interno (più ricco dell'ADM) → profili d'uscita (ADM, Spat esteso, tool ICST); per ogni parametro non supportato decidere se scartarlo, approssimarlo nell'audio o rimapparlo. SpatDIF letto il 27 set (nota `06_bibliography/literature_notes/peters2012.md`): citarlo come precedente; strato 6 authoring vuoto = posto del rule layer. Chiedere a ICST se SpatDIF è ancora usato.
+- [ ] Rifinitura manuale **nella DAW** (decisione 27 set): conservare la versione generata dalle regole separata da quella rifinita; esportare l'ADM BWF dopo le modifiche (resta portabile) e confrontarlo con l'ADM generato per misurare le correzioni. Verificare in Nuendo versioni/trim dell'automazione del panner Atmos, e per Spat quali parametri espone il plugin DAW di Spat Revolution.
+
+## 25. Tre direzioni per Zurigo alla luce della sessione del 27 set (modello di scena, due strati, rifinitura)
+
+Premessa: il piano letto da ICST resta la cornice ("Can one rule set compose for different rooms?", nov scrivania, dic composizione, gen sale grandi). Il brano elettroacustico di ~10 min con parte notata + parte elettronica è il veicolo; attenzione alla pausa natalizia (dicembre vale meno di un mese).
+
+**A. Morfologia → profondità: cosa il formato di consegna dimentica.** Le regole leggono i descrittori del suono e scrivono anche lo strato esteso (distanza alla Chowning: diretto giù e riverbero costante, orientamento, riverbero per sorgente). Risultato scientifico: confronto render solo-ADM vs render esteso (misura + ascolto), cioè quanto spazio compositivo si perde nella consegna. Artistico: un brano in cui la morfologia scolpisce vicino/lontano, non solo la direzione. Lezione a Londra: A/B "ADM vs esteso", ponte verso cinema e profondità di campo (SOUND/IMAGE). Rischio: dipende da Spat, non dai tool ICST.
+
+**B. Uno spazio, tre stanze: la mappa di portabilità.** È il nucleo promesso. Stessa scena su studio 17 canali, dome, WFS; misura rE/rV + ascolto comparativo; ipotesi da Chowning: le regole su distanza e larghezza reggono il cambio d'impianto meglio di quelle sull'azimut; confronto regole da partitura vs regole da morfologia. Risultato: mappa di sopravvivenza per tipo di parametro. Artistico: il brano in versioni per stanza. Lezione a Londra: registrazioni binaurali/ambisoniche delle tre stanze fatte a Zurigo, per far sentire il passaggio in aula. Rischio basso.
+
+**C. Sbozzatura e rifinitura: dove finiscono le regole.** Si conservano versione generata e versione rifinita in DAW; il confronto dei due ADM misura dove e quanto corregge il compositore, per parametro, per classe morfologica e rispetto ai confini formali (le correzioni si addensano sulle cadenze?). Risultato: caso di studio practice-based, dato per il paper Organised Sound. Artistico: il brano finito più la sua "versione delle regole". Lezione a Londra: traiettorie generate e rifinite sovrapposte come immagine in movimento, metafora gesso/marmo. Rischio: un solo compositore, va dichiarato.
+
+**Raccomandazione:** B come ossatura (è ciò che ICST ha letto), C sopra perché costa quasi nulla (salvare versioni e fare il diff) ed è la lezione più forte; A in forma ridotta o spostata a Greenwich, dove la profondità incontra l'immagine.
+
+## 26. Regole morfologia → spazio per 3–4 oggetti (idee, 27 set)
+
+Ascolto comparativo solo nel terzo mese, a composizione finita. Qui le regole per il front-end audio.
+
+**Descrittori (pochi):** loudness, centroide spettrale, flatness (rumore/tono), flux, densità di attacchi, pitch dove tonale. Analisi per oggetto (spot/stem), non sul mix. Strumenti: librosa offline; FluCoMa in Max per il tempo reale (da verificare).
+
+**Tre livelli di regole**
+1. *Locali (un oggetto):* centroide → elevazione (associazione acuto-alto); attacco netto → posizione puntiforme, suono tenuto/tonale → larghezza (asseconda la percezione: i transitori si localizzano, i suoni tenuti no); flux → velocità (si muove ciò che cambia); decadimento → allontanamento (regola di Chowning); attacchi → salti, suoni tenuti → glissati.
+2. *Relazionali (fra oggetti):* sovrapposizione spettrale → separazione angolare (anti-mascheramento, Bregman); somiglianza morfologica → vicinanza; imitazione (correlazione delle curve di descrittori) → canone spaziale con ritardo, come in Sabelithe; oggetto più saliente → davanti.
+3. *Globali (scena):* densità complessiva → larghezza della scena (confrontabile con i mix di film analizzati); "casa" spaziale per classe morfologica che ritorna alla ricomparsa (leitmotiv spaziale, forma dalla memoria); posizione mantenuta nelle pause.
+
+**Tecnica:** smoothing con costanti di tempo legate al tempo musicale; isteresi sulle soglie per le decisioni discrete; contro-regole (mappature che vanno contro la percezione) come scelta espressiva, dichiarate.
+
+**Forma del brano:** le sezioni possono esporre i tre livelli (locale → relazionale → globale); utile anche come struttura della lezione a Londra.
+
+**Prior art da cui differenziarsi:** Kim-Boyle 2008 e Normandeau 2009 (spazializzazione per bin spettrali): qui livello oggetto, regole esplicite composte, relazioni fra oggetti, metadati ADM portabili.
+
+**Macro-forma con le UST (27 set, idea di Lorenzo).** Le UST non come regole ma come **modi** che riconfigurano le regole locali su scala di secondi o decine di secondi: cambiano guadagni, intervalli, costanti di smoothing, regole relazionali attive, larghezza della scena. Esempi: *en flottement* = accoppiamento debole, smoothing lungo, scena larga; *trajectoire inexorable* = traiettoria deterministica, i descrittori modulano solo la velocità; *par vagues* = accoppiamento che oscilla; *élan* = guadagni in crescita, scena che si stringe e poi esplode; *chute* = tutto scende e si allontana, posizioni congelate.
+- Da dove viene il modo: **dichiarato dal compositore** (marcatori sulla timeline o in partitura, parte di L2), non riconosciuto automaticamente; il riconoscimento automatico delle UST è un problema di ricerca aperto. Eventuale suggerimento automatico dopo.
+- Non mescolare con la calibrazione: le UST sono l'asse del **tempo** (quanto spazio usare e come muoverlo), la calibrazione è l'asse dell'**impianto** (cosa significa quello spazio in ogni stanza). Punto di contatto: la UST fissa un "budget di spazio", la calibrazione lo traduce per stanza.
+- Per il paper Organised Sound: forma dichiarata dall'alto, dettaglio generato dal basso; si misura se la forma spaziale segue la macro-forma dichiarata.
+
+**Micro/macro e il passaggio a Londra (27 set).** A Zurigo si costruiscono il livello micro (regole morfologia → spazio sugli oggetti) e i modi macro *morfologici* (UST dichiarate dal compositore). A Greenwich si aggiungono i modi macro *contestuali* (immagine e dialogo: fuori campo, gesti stazionari, centro libero), ricavabili dall'analisi di estratti di film (render multicanale). Dettagli in `Greenwich University/domanda_di_ricerca_e_regole_timbriche.md`, sezione finale.
+
+## 27. Presentazione su Miro per l'inizio del visiting (28 set)
+
+Board **ICST Presentation** nello space Lorenzo: https://miro.com/app/board/uXjVHhC34uA=/ — deck *One rule set, three rooms: ICST plan*, 10 slide 1280×720, in inglese, in prima persona. Serve per presentare il lavoro a ICST una volta arrivati; la scaletta di luglio (`presentazione_ICST_outline.md`) era costruita sulle cinque domande di Toro Pérez e resta come archivio della trattativa.
+
+**Scaletta**
+1. Copertina: *One rule set, three rooms*, con il glifo della scena vista dall'alto (oggetti, diffusori, ascoltatore).
+2. Punto di partenza: pipeline I3DA (partitura → analisi → rule engine → ADM-OSC → renderer) e le tre cose che non fa ancora: leggere il suono, cambiare comportamento lungo la forma, sapere in che stanza suona. Sono le tre aggiunte di Zurigo.
+3. La domanda: *Can one rule set compose for different rooms?* Renderer che conosce la coordinata contro composizione che conosce le relazioni; chiusura *The renderer adapts the signal. It does not adapt the composition.*
+4. Modello di scena: partitura e stem audio → regole micro → modello di scena (non appartiene ancora a nessuna stanza) → calibrazione layout-aware → ADM/ADM-OSC portabile + Spat5 OSC esteso. Due assi che entrano dall'alto: tempo (modi) sulle regole, stanza (profilo d'impianto) sulla calibrazione. In basso chi decide cosa (L1/L2/L3 detti senza sigle, più la rifinitura in DAW) e SpatDIF con lo strato authoring vuoto.
+5. Micro: tre colonne locali / relazionali / globali prese da §26, descrittori per oggetto, smoothing, isteresi e contro-regole dichiarate, differenza da Kim-Boyle e Normandeau. Dichiarato come *a first set, to test and revise*.
+6. Macro: cinque UST come modi dichiarati sulla timeline (*en flottement, élan, trajectoire inexorable, par vagues, chute*) con uno schizzo della larghezza di scena; asse del tempo contro asse della stanza (il modo fissa il budget di spazio, la calibrazione lo traduce); modi contestuali rinviati a Londra.
+7. Tre stanze: profilo d'impianto (la psicoacustica come parametro, non come claim), glifi di studio 17 canali, dome e WFS con la stessa coppia di oggetti in coordinate diverse; risultato atteso: mappa di sopravvivenza, ipotesi distanza e larghezza più robuste dell'azimut.
+8. Valutazione: misura sul vettore energia senza ascoltatori, ascolto cieco con chiave tenuta da uno script, confronto col corpus di film tramite la pipeline ADM; panel dopo il colloquium; studio formale = future work.
+9. L'étude: circa 10 minuti, parte notata registrata in Italia, forma in bozza locale → relazionale → globale, versione generata e versione rifinita in DAW tenute separate.
+10. Tre mesi e cosa resta a ICST: sessioni per mese, cosa è pronto e cosa si costruisce lì, quattro cose che restano all'istituto.
+
+**Codice colore fisso**: blu = regole micro, viola = modi macro, arancio = stanze e calibrazione. Titoli in IBM Plex Serif, testo in Plex Sans, fondo carta #fffbed.
+
+**Da verificare prima di presentarla**
+- Ascolto comparativo: il research plan mandato il 18 agosto mette il primo ascolto a fine dicembre su due sistemi; la decisione del 27 settembre (§26) lo sposta tutto a gennaio, e la pausa natalizia ZHdK (~21 dic – 4 gen) rende comunque impraticabile fine dicembre. La slide 10 segue gennaio: a voce, presentarlo come conseguenza della pausa.
+- I glifi delle stanze sono schematici (studio con 12 + 5 diffusori, dome ad anelli, WFS come quattro linee): controllare le configurazioni reali e correggerli, oppure dire che sono schemi.
+- Spat5 e lo strato esteso non sono ancora verificati sulla macchina (§24).
+- Citazione SpatDIF (Peters, Lossius, Schacher, CMJ 2013) da ricontrollare prima di tenerla in slide 4.
+
+## 28. Dotazione ICST e sintetizzatori (30 set)
+Ricerca web sui siti ICST/ZHdK: nessun elenco pubblico di sintetizzatori (modulari o altri). La scheda della residenza ICST (Spatial Audio) elenca: Composition Studio con 17 diffusori 3D (**5+8+4**) per Ambisonics e multicanale, un 5.1, due quadrifonie, ascolto stereo; ICST Labor con la cupola Ambisonics; WFS di 8 moduli × 32 = 256 diffusori; Mac Pro, sequencer, Max/MSP/Jitter, Pure Data. Da fare: chiedere a Rama o Johannes se esistono synth in istituto o nel dipartimento di musica; per l'étude col modulare, contare sul proprio strumento.
+**Correzione per il deck Miro (§27):** nella slide 7 lo studio a 17 canali è disegnato 12+5; la configurazione reale è 5+8+4.
+Fonte: https://www.zhdk.ch/en/research/icst/icst-air/residency-a-spatial-audio-20727
+
+## 29. Visita a Zurigo, settimana del 1 ottobre 2026 (lezione di Toro Pérez il 2 ottobre alle 11; testo finale §H-bis)
+Lorenzo è a Zurigo (incontro con Leonardo Cavalli alle 15). Saputo della lezione di Toro Pérez alle 11, prepara una mail informale per assistere alla lezione o passare a vedere gli studi ICST: testo in `mail_risposte_ToroPerez_EN.md` §H. Esito da registrare.
+
+## 30. Lettera d'invito ricevuta; mail a Tom Luc (2 ottobre 2026)
+La lettera ufficiale di Toro Pérez è arrivata. Toro Pérez consiglia di scrivere a Tom Luc per gli aspetti pratici: badge e accesso, fondi di mobilità (SEMP, serve accordo ZHdK–Conservatorio), corsi e masterclass. Bozza in `mail_risposte_ToroPerez_EN.md` §I. Da aggiungere: registrazione come visiting e account ZHdK.
+
+## 31. Letture di preparazione (2–3 ottobre 2026)
+- Kane 2007 (lettura della lezione di Toro Pérez del 2 ottobre): nota in `06_bibliography/literature_notes/kane2007.md`.
+- Carpentier, Barrett, **Gottfried**, Noisternig 2016 (CMJ 40/4, Espro IRCAM): nota in `06_bibliography/literature_notes/carpentier2016.md`. Per Gottfried: *spatial timbre* = precedente diretto della TSF; *Fluoresce* = modello dell'étude; la portabilità fra sale, che il paper lascia aperta citando l'ADM, è la domanda layout-aware.
+
+## 32. OSC dai plugin ICST: il ponte si fa da Python, già a casa (5 ottobre)
+Fonte: https://ambisonics.ch/post/icst-ambisonics-plugins-icst-ambimonitor-bidirectional-osc-communication/
+- L'**AmbiEncoder** (ICST Ambisonics Plugins, VST3/AU, es. in Reaper) riceve e invia OSC su porta configurabile (es. 50001). Ingresso: `/icst/ambi/source/euler [nome] [yaw] [pitch] [roll]` oppure `/icst/ambi/sourceindex/euler [indice] [yaw] [pitch] [roll]`. Uscita: `/icst/ambi/sourceindex/xyz` (verifica della posizione ricevuta).
+- Python (`python-osc`) può mandare gli stessi messaggi di Max.
+- **Da verificare** nella documentazione: unità (gradi/radianti), verso dell'azimut, distanza (il messaggio "euler" non la porta; esistono messaggi xyz in ingresso?), significato di roll.
+- **Conseguenza:** il ponte ADM-OSC → tool ICST è un traduttore Python (indirizzi e coordinate) testabile a casa con Reaper + AmbiEncoder prima di novembre. Le sessioni in studio servono ad ascoltare, non a collegare.
+
+## 34. Klavierautomat e Philippe Kocher (7 ottobre 2026; mail finale in mail_risposte §L-ter, in attesa di risposta)
+Lorenzo vuole lavorare con il Klavierautomat dell'ICST: sequenze algoritmiche in 3–6 passate riprese near/mid/far, ogni passata un oggetto. Consigliato come materiale dell'étude (un solo timbro, relazioni fra passate), non come secondo brano. Bozza in `mail_risposte_ToroPerez_EN.md` §L. Da fare: accennarlo a Toro Pérez; chiedere sala e attrezzatura di ripresa.
+
+## 33. Risposta di Tom Luc (6 ottobre 2026)
+Registrazione → CampusCard (spazi generali); accesso agli studi ICST da chiedere a Germán; incontro con Tom all'arrivo; Mobility Fund PhD per viaggi fuori Svizzera su invito (verificare per l'I3DA); corsi senza ECTS tramite i docenti. Prossima mail a Germán (più avanti, una sola): studi, corsi, incontro con Rama e Johannes, accenno al Klavierautomat (§34). Testi in `mail_risposte_ToroPerez_EN.md` §I-bis.
+
+### 34.1 Il Klavierautomat: informazioni e studi (7 ottobre 2026)
+- **Strumento:** robot pianista di Winfried Ritsch (versione *Rhea*), 88 solenoidi su telaio montabile su qualsiasi pianoforte (coda o verticale); 12 esemplari, uno acquistato dall'ICST nel 2018; suona più veloce di un pianista e tutti gli 88 tasti insieme (Disklavier no); automa per i pedali dal 2024. Controllo via **OSC** (note on/off) o file MIDI; software di controllo riscritto da Kocher in C++/JUCE; taratura della dinamica tasto per tasto. Nato per le *Quadraturen* di Peter Ablinger (fonorealismo).
+- **All'ICST:** serie di concerti *Machine Musicianship*; residenza 2027 "Klavierautomat (Algorithmic Composition)".
+- **Letture:** Kocher, *The Piano Automaton as an Instrument for Algorithmic Music* (Generative Art 2018); *The unconcealed machine: on the aesthetics of the Klavierautomat* (IJPADM 2026, autori da verificare); Ritsch, *Robotic Piano Player Making Pianos Talk* (SMC 2011).
+- **Vicini all'idea:** Disklavier + Ambisonics (*Safety Analysis*, Conlon/Gaudeamus 2019; Barganier *87/A15*) ma senza spazializzare il pianoforte; Thigpen, *Spatialization Without Panning* (eContact! 11.4: registri del piano separati, ambiguità una/più sorgenti); Kendall (sorgente/gruppo); Barrett (immagine da più microfoni); Nancarrow (strati nel tempo). Non trovato nessuno che spazializzi passate di un piano automatico riprese a tre distanze.
+- **Valore per la ricerca:** controprova dell'étude a timbro (quasi) costante: lo spazio nasce solo da registro, densità, tempo, distanza. Domande: un piano o molti? distanza vera (riprese) contro simulata (renderer)? Nota: le passate separate perdono la risonanza per simpatia delle altre → registrare anche una passata "tutto insieme" come riferimento.
+- **Fattibilità:** 1–2 settimane; raccolta dei materiali a Zurigo, elaborazione dopo. Da chiedere a Kocher: pianoforte e sala, possibilità e mezzi di registrazione, periodi liberi. Mail da riscrivere con questa impostazione (piccolo studio, controprova, raccolta materiali).
+Fonti: https://www.generativeart.com/GA2018_papers/GA2018_Philippe%20Kocher.pdf · https://www.tandfonline.com/doi/full/10.1080/14794713.2026.2645525 · https://www.zhdk.ch/forschung/icst/icst-air · https://econtact.ca/11_4/thigpen_spatialization.html · https://www.conlon.nl/repertoire.php
+
+### 34.2 Klavierautomat: concetto e confronto sulla distanza (7 ottobre 2026)
+**Concetto (Lorenzo):** un pianoforte normale che a un certo punto si sente gigantesco, vicinissimo, lontano o "storto": una versione "4D" distorta (spazio + tempo della deformazione); anamorfosi come metafora visiva (Holbein, *Gli ambasciatori*: immagine deformata che si ricompone da un punto preciso). **Correzione:** in Schaeffer (via Holbrook) "anamorfosi" indica la deformazione fra segnale fisico e percezione, non un'immagine spaziale distorta; va citato semmai per il confronto distanza misurata (renderer) / distanza sentita (ripresa far).
+- Passate **per registro** (gravi, medi, acuti, eventuale estremo) + una passata **"tutto insieme"** (pianoforte normale, riferimento con risonanza completa).
+- Vocabolario: grande (registri separati e allontanati fra loro); vicinissimo (near + oggetti vicini); lontano (far + oggetti lontani); storto (registri spostati: gravi in alto, acuti dietro).
+- Domanda: a che punto il pianoforte smette di essere uno solo? Soglia di raggruppamento (Kendall) su un caso concreto.
+
+**Confronto distanza vera / simulata:** registrare anche **risposte all'impulso** della sala nelle posizioni mid e far (sweep da altoparlante al posto del pianoforte). Tre versioni: A = microfono far (vera); B = near allontanata dal renderer (dipende dal renderer: Atmos non aggiunge riverbero, ICST poco, Spat molto); C = near convoluta con la risposta all'impulso far (sala vera, sorgente vicina). Se C ≈ A, la distanza è soprattutto la sala; se no, contano direttività, meccanica, campo vicino. Ascolto in cieco (livello 2) + misure semplici (rapporto diretto/riverbero, spettro).
+**Mail a Kocher:** aggiungere la richiesta di poter fare alcune risposte all'impulso nella sala.
+
+### 34.3 Articolo Giannoutakis & Kocher 2026 (7 ottobre)
+Letto *The unconcealed machine* (IJPADM 22/1, open access): nota `06_bibliography/literature_notes/giannoutakis2026.md`. Per il brano: formato étude su un fenomeno percettivo (come le *Etüden* di Kocher); ponte polifonia di tempi + spazio; automa per il pedale (2024) da chiedere per la risonanza; *Stifters Dinge* di Goebbels come precedente rovesciato. Frase facoltativa per la mail: "I also read your article with Kosmas Giannoutakis. Your Etüden, each built on a single perceptual idea, are close to what I have in mind: a short spatial study on the moment when one piano starts to sound like many."
+
+### 35. Chiusura natalizia ZHdK 2026/27 (verificato 7 ottobre)
+- Biblioteca (Medien- und Informationszentrum): chiusa da giovedì 24 dicembre 2026 a domenica 3 gennaio 2027 (zhdk.ch/en/1827).
+- Calendario semestrale 2026/27: festivi 24 (vigilia), 25, 26 dicembre, 31 dicembre, 1 e 2 gennaio; il semestre autunnale finisce domenica 24 gennaio 2027, il primaverile inizia lunedì 22 febbraio. L'ultima settimana del visiting (25–29 gennaio) cade quindi nel periodo fra i semestri.
+- Da chiedere a Tom Luc o all'ICST: apertura del Toni-Areal fra il 27 e il 30 dicembre e accesso agli studi ICST con il badge durante le feste.
+
+### 36. Il paper del visiting: gap e struttura (9 ottobre)
+Tutto in Python, uscite Atmos/ADM e ICST Ambisonics via OSC, brano di massimo 10 minuti. Gap: nessuno rende operativa la composizione di relazioni spaziali ricavate dalla morfologia del suono, né verifica se le relazioni reggono il cambio di stanza meglio delle posizioni. Ipotesi H1 (raggruppamenti percepiti) e H2 (stabilità relazionale nelle tre stanze ICST). Dettagli in `ICST Zurich/space-sound_research.md` §13.
+- 9 ottobre, aggiornamento: Lorenzo preferisce un paper per Organised Sound, compositivo. Tesi: lo spazio scritto a relazioni rende l'opera spaziale "allografica" come una partitura (Goodman); le tre sale sono tre esecuzioni. Dettagli in §14 del working paper.
+- 9 ottobre: confronto con Toro Pérez (SSMN, performance practice: *Les Espaces Électroacoustiques*) e Gottfried (spatial timbre, Symbolist). Nessuno ricava lo spazio dal suono con regole; domande per il primo incontro nel §15 del working paper.
+- 9 ottobre: idea del profilo morfologico come metadato che viaggia con l'audio al posto delle posizioni (decisione spaziale spostata all'ascolto, la sala come interprete). Ragionamento, precedenti e decisioni aperte nel §16 del working paper.
+
+### 37. Riviste e call per il paper del visiting (10 ottobre)
+Organised Sound 32/3 *Art and Craft* (scadenza 15 gennaio 2027, durante il visiting) e 33/1 *Phenomenologies* (15 maggio 2027, dopo). JNMR a invio libero per la versione di metodo. Dettagli in `07_reports/riviste_target_classificazione.md`.
+- 10 ottobre: il brano del visiting sarà tutto elettronico o con strumenti campionati, senza strumentista; il Klavierautomat resta l'unica fonte acustica possibile (suona la macchina). Dettagli nel §20 del working paper.
+- 10 ottobre: proposta di lavoro tutto dentro Reaper. Un'azione ReaScript esporta stem e regioni, lancia Python e scrive le posizioni come automazioni dell'AmbiEncoder ICST; la mano rifinisce le curve. OSC solo per Nuendo/Atmos e dal vivo. Dettagli nel §21 del working paper.
+- 11 ottobre: a fine residenza lasciare all'ICST lo strumento (script Reaper + codice Python) in un archivio pubblico con README, progetto d'esempio, profili delle tre sale e DOI; da concordare con Toro Pérez; ultime due settimane di gennaio. Dettagli nel §22 del working paper.
+
+### 38. Kristall Motion Map, Ambi Motion Map e Eli Stine (11 ottobre)
+Strumenti Lua per Reaper dell'ICST (autore "JS / Codex", probabilmente Johannes Schütt): il Kristall è nato con Eli Stine durante la ICST Studio Residency 2026. Il writer ICST conferma che l'AmbiEncoder_64 si automatizza per sorgente (X/Y/Z normalizzati, parametro 10 + (s-1)·5); assi come la pipeline; OSC `/icst/ambi/sourceindex/aed`. Proposta: il mio strumento come modulo della stessa famiglia, costruito con Johannes; la differenza è che la geometria nasce dal suono. Domanda da fare: chi è JS, e se Johannes vuole lavorarci insieme. Dettagli nel §23 del working paper.
+- 11 ottobre: definita la versione minima dello strumento (§24 del working paper): niente interfaccia propria, due relazioni (distinzione, figura e sfondo) + inerzia, pannello JSFX di quattro cursori, un'azione Lua che scrive le automazioni solo nella selezione temporale. Affinità a Zurigo, imitazione e ADM a gennaio se c'è tempo.
+
+### 39. CIME-ICEM a Zurigo e calendario eventi Sounding Future (12 ottobre)
+- La **44ª Assemblea generale CIME-ICEM** (Confédération Internationale de Musique Électroacoustique) si è tenuta a Zurigo il **10–12 settembre 2026, ospitata dall'ICST**: già passata, prima del visiting. Utile come aggancio nei colloqui (l'ICST è nella rete CIME; l'Italia vi partecipa tramite la federazione nazionale, da verificare quale). Fonte: https://www.cime-icem.net/wp-content/uploads/2026/05/CallFor_CIME-ICEM_2026.pdf
+- Dal "What's on" di Sounding Future (https://soundingfuture.com/whats-on), eventi utili fra ottobre 2026 e aprile 2027:
+  - **SOUND/IMAGE 2026**, University of Greenwich, 5–8 novembre, tema "Artistic Intelligence" (call chiusa il 12 giugno): coincide con il primo weekend a Zurigo; seguire il programma online come preparazione a Greenwich.
+  - **IEM Graz**, cerimonia finale della 10ª Student 3D Audio Production Competition, 13 novembre.
+  - **I3DA 2026** Venezia, 19–22 novembre (poster).
+  - **Notam Spatial Audio Meetup** (Oslo), mensile online: partecipabile da Zurigo.
+  - **Harvestworks Artists-in-Residence** (New York), scadenza 20 dicembre 2026, commissione 5.000 $.
+  - Call da tenere d'occhio per il 2027: Notam Spatial Audio Residency (la 2027 è chiusa), IEM Artistic Residency (marzo), SAG Spatial Audio Gathering, SMC.
+
+## 36. Il ContinuuMini come strumento per Zurigo (13 ottobre, idea da decidere)
+Idea di Lorenzo: un overlay Haken in Max che genera il suono sul ContinuuMini e manda OSC agli AmbiEncoder ICST. Dettagli nel quaderno `ICST Zurich/space-sound_research.md` §30 e in `EaganMatrix overlay/NOTE_overlay.md`.
+- Forza: lo stato del suono è noto (macro, formule, X/Y/Z), non va stimato; preset a due strati = "aprire un suono".
+- Vincolo: uscita stereo mescolata; due strati su L e R = due sorgenti mono.
+- Proposta: V1 invariata; il ContinuuMini subito come fonte di materiale (stem L/R + MIDI in Reaper); overlay dal vivo come V3 o dopo il visiting. Possibile tema per Gottfried e per il laboratorio di fine gennaio.
+- Da portare a Zurigo: il ContinuuMini (dimensioni, alimentazione USB).
+- **13 ott, deciso come integrazione** (non sostituisce Reaper): stesso motore di regole Python per i due strumenti. Valore: verità di riferimento per il profilo (sweep di sintesi), soglia di fusione col metodo dell'aggiustamento nelle tre sale, regole come partitura eseguibile (L2 scritto vs improvvisato; aggancio con la performance practice di Toro Pérez). Paper §4.9, quaderno §30.1.
+
+## 37. Anmeldeformular / Registration Form ZHdK (16 ottobre 2026)
+Compilazione da "Past Education" in poi (proposta, da confermare con Lorenzo):
+- Degree before PhD: MA in Film Music (Diploma Accademico di II livello), Conservatorio "G.B. Martini", Bologna, 2021. Disciplina: Film Music / composizione per la musica applicata (verificare la dicitura esatta sul diploma).
+- Type of PhD: menu a tendina, scegliere la voce visiting / guest doctoral researcher (opzioni non viste).
+- Partner institution: Conservatorio di Musica "A. Pedrollo", Vicenza (in convenzione con il Conservatorio "F. Venezze", Rovigo). Immatricolato: sì. Data: 1 dicembre 2024 (inizio del dottorato; verificare la data d'immatricolazione sul certificato).
+- Starting date (ZHdK): 2 novembre 2026. Working title: lo stesso della lettera d'invito (*Space and Sound as a Compositional Process in Music for Media: Methodologies for Analysis and Creative Practice*).
+- Supervisori: 1° Marco Biscarini, 2° Pellegrin, entrambi Conservatorio "F. Venezze" di Rovigo. **Incongruenza da risolvere:** la memoria dice Francesco Pellegrin, il CV EN dice Sergio Pellegrin. 3° (host ZHdK): Germán Toro Pérez, ZHdK, ICST.
+- Supervision at ZHdK: "Yes" (ospitalità e supervisione del soggiorno, che firma la lettera), ma la supervisione dottorale resta in Italia (§ "Supervisione dottorale"). In caso di dubbio chiedere a Tom Luc.
+- Employment at ZHdK: No.
+- Risposta a Valérie (PhD Office) preparata il 16 ott: allegato .xlsx, una riga che spiega Toro Pérez nel campo supervisione. Testo in mail_risposte_ToroPerez_EN.md §M.
+
+## 38. FluCoMa: tre progetti dal vivo (17 ottobre, proposte da decidere)
+Dettaglio nel quaderno space-sound_research.md §32. In breve: (1) distinzione dal vivo fra due strati con OSC agli AmbiEncoder, più allineamento dei descrittori FluCoMa↔Python; (2) curva di novità → stati di scena composti, con soglia, inerzia e contraddizione (H3, D1); (3) codice per esempi: il compositore colloca 6–10 frammenti, un regressore impara timbro → posizione (controllo di H1). Strumenti: Max 9 + FluCoMa 1.0.10, già installati. Da chiedere all'ICST: indirizzi OSC esatti dell'AmbiEncoder in sala e se il Labor accetta OSC da un portatile esterno.
+- 17 ott, rassegna dei progetti FluCoMa altrui in `ICST Zurich/flucoma_progetti_esterni.md` (Tutschku, Harker, Constanzo/Data Knot, Hayes, Leafcutter John, Eldridge-Kiefer, Moore, Pluta, Tremblay, Raw Green Rust, Bradbury/ReaCoMa/python-flucoma, Einbond *Cosmologies*). Quaderno §33.
+- 17 ott: installati FluCoMa CLI 1.0.10, python-flucoma 2.0.0 (venv ADM RESEARCH), estensione ReaCoMa nativa in Reaper; centroide FluCoMa = librosa sul flauto (r = 1,000). Quaderno §33.
+- 17 ott: prima patch dal vivo Max/flauto_spazio (attacco davanti/tenuto dietro, altezza → elevazione, OSC aed porta 9001); da provare. Quaderno §33.3.
+
+### 40. Obiettivi e gap della ricerca a Zurigo (19 ottobre, ADOTTATO)
+Proposta: un solo asse, la soglia fra uno e molti ("aprire un suono"). Gap: la composizione spaziale controlla dove stanno i suoni, non quanti se ne sentono. Quattro obiettivi (mappa delle soglie per somiglianza, regione e sala; parametro "apertura" nello strumento; brano sui modi di aprire e chiudere; semiotica ristretta agli stati uno/bordo/molti). Dettagli, attese e fonti in `ICST Zurich/space-sound_research.md` §34; nuove fonti in `ICST Zurich/bibliography.md` (19 ottobre). Da proporre a Toro Pérez e Gottfried se Lorenzo la adotta.
+- 19 ottobre: Lorenzo adotta l'asse. Paper canonico riscritto (`ICST Zurich/paper_spazio_timbro.md`, titolo *Uno o molti*). Da chiedere a Toro Pérez, oltre alle sessioni del research plan: 2–3 sessioni nello studio con 4–6 colleghi per la mappa delle soglie, poi brevi sessioni nella cupola e nella WFS. Con Gottfried: lo stato "uno ma largo" come il suo spatial timbre.
+- 19 ottobre, obiettivi della lettera di conferma di Toro Pérez (22 agosto 2026, progetto «Space and Sound as a Compositional Process in Music for Media: Methodologies for Analysis and Creative Practice»): (1) developing a semi-generative spatialisation pipeline; (2) realizing comparative tests on different multichannel systems; (3) composing an immersive electroacoustic work. "Uno o molti" li copre tutti e tre: la curva di apertura è la pipeline semi-generativa (il compositore scrive l'apertura, le regole le posizioni); la mappa delle soglie nelle tre sale sono i test comparativi, con una variabile misurabile; l'étude è il brano. Gerarchia per le presentazioni: suono-spazio-forma = cornice della tesi; "uno o molti" = la domanda dello studio ICST, il caso concreto in cui suono e spazio diventano forma.
+- 20 ottobre: nuovo deck Miro "One or many: ICST research" (12 slide, inglese) nel board ICST Zurich, sotto il deck di settembre: letteratura, gap, tre anelli verso la forma, metodo, pipeline, curva di apertura, studio delle soglie, risultati attesi, étude, tre mesi e richieste. https://miro.com/app/board/uXjVHhC34uA=/?moveToWidget=3458764687803191216
+- 20 ottobre: copia italiana del deck, "Uno o molti: ricerca all'ICST", sotto quella inglese: https://miro.com/app/board/uXjVHhC34uA=/?moveToWidget=3458764687803791969
+
+- 21 ottobre: **decisione di Lorenzo sulla divisione dei visiting.** A Zurigo si indaga solo **dal suono allo spazio** (profilo morfologico → regole → apertura, "uno o molti"). L'impronta dello spazio fisico nel suono (registrazioni in situ, risposte all'impulso, idrofoni) va a Londra/Greenwich. Il Klavierautomat resta solo come fonte di materiale; il confronto fra distanza registrata e distanza simulata (§34.2) esce dal lavoro ICST.
+- 21 ottobre: confermato il lavoro sulla soglia uno/molti; proposti quattro aggiustamenti per legarlo alla musica per film (coppie musica/registrazione sul campo; indice di fusione usato anche sulle scene dei film; uscita ADM per 7.1.4/Atmos; parte percettiva piccola). Quaderno §46.
+- 21 ottobre: l'apertura diventa lo strato 3 di una catena di otto strati (collocazione, gerarchia, apertura, occupazione, movimento, inerzia, modi, calibrazione), con le spaziomorfologie di Catena e Frisk; quaderno §47, paper §4.4.
+
+### 40. Iscrizione ZHdK confermata e sì di Kocher al Klavierautomat (22 ottobre 2026)
+**PhD Office (Tom e Valérie, 22 ott, cc Toro Pérez e Tom Luc):** Lorenzo è iscritto come *PhD Mobility candidate*. Credenziali ZHdK in arrivo da ITZ; CampusCard pronta alla reception del Toni-Areal (foto da caricare online); Research Office in 6.C02. Diritti: PhD Retreat, eventi, corsi di lingua, translation budget, Mobility Fund, Material Fund, coaching. Da fare: **scheda del progetto nel PhD project database entro quattro settimane (~19 novembre)**, poi "Data entry finalised" e pubblicazione sul sito ZHdK; comunicare cambi di stato (assenze lunghe, interruzione). Iscritto d'ufficio alla mailing list PhD e alla Research Newsletter.
+**PhD Retreat 4–6 novembre** (Kalkbreite, Kalkbreitestrasse 6; mer 10:00 – ven 15:00), writing retreat; giovedì 5: workshop Tanja Schwarz *Writing Otherwise* (13:00–14:30) e talk Simon O'Sullivan *Writing, Performance and Myth-Work* (16:00–18:00). Iscrizione per mail a phd.office@zhdk.ch. Rimborso viaggio fino a 200 CHF; alloggio non coperto (Lorenzo vive già a Zurigo, nessun problema).
+**Kocher (22 ott):** entusiasta; serve uno **studio di registrazione con pianoforte**, da prenotare tramite Germán; il Klavierautomat suona in un concerto il **12 novembre** ed è libero dopo; Kocher aiuta a montarlo.
+
+**Suggerimenti dati il 22 ottobre:**
+- **Retreat:** iscriversi subito. Usarlo per i file di presentazione dell'I3DA (scadenza 16 novembre, conferenza 19–22) e per la scheda del database. Compatibile col calendario: venerdì 6 si chiude alle 15, sabato 7 concerto a Milano (Stato Brado). Riempire il documento condiviso dei partecipanti con due righe sul progetto.
+- **Scheda del database:** testo pubblico sul sito ZHdK. Titolo ufficiale del dottorato, il visiting come "uno o molti", nessun risultato non pubblicato. Da chiudere prima dell'I3DA, perché le quattro settimane scadono il 19 novembre, primo giorno di Venezia.
+- **Fondi:** Mobility Fund per l'I3DA (chiedere prima del viaggio); translation budget per la revisione dell'inglese del paper *Organised Sound*; Material Fund da chiedere cosa copre (hard disk, materiali di registrazione). Le linee MIZ sono per le tesi, priorità bassa.
+- **Mail ZHdK:** inoltro automatico verso la Gmail, così la mailing list PhD non si perde (vedi i problemi della casella consvi).
+- **Klavierautomat:** andare al concerto del 12 novembre (e se possibile al montaggio): vedere lo strumento prima di scrivere le sequenze. Finestra di registrazione: **24 novembre – 11 dicembre** (dopo Venezia, prima della pausa natalizia, in tempo per la composizione di dicembre). Prenotare lo studio subito, perché dicembre è il mese più conteso. Chiedere a Kocher il formato d'ingresso (file MIDI o OSC da Python/Max) e l'automa del pedale; a voce: velocità massima di ripetizione per tasto, taratura della dinamica.
+- **Coerenza con la decisione del 21 ottobre:** a Zurigo solo suono → spazio. Il Klavierautomat serve l'asse uno/molti: passate per registro + una passata d'insieme (riferimento fisico dell'uno, con la risonanza per simpatia). Il confronto distanza vera/simulata e le risposte all'impulso (§34.2) **non** vanno nella richiesta a Germán. I microfoni mid e far costano poco nella stessa sessione: se ci sono, il materiale va a Greenwich (spazio → suono).
+- **Una sola mail a Germán**, che raccoglie: studio con pianoforte, chi contattare per microfoni e tecnico, primo incontro con Rama e Johannes (2–3 novembre o settimana dopo il retreat). Testi in `mail_risposte_ToroPerez_EN.md` §N.
+
+**23 ottobre:** risposta a Kocher pronta in `mail_risposte_ToroPerez_EN.md` §N.2-bis (ringraziamento per il montaggio, domande MIDI/OSC e automa del pedale, richiesta di venire al concerto del 12 novembre). Da inviare prima della mail a Germán (§N.3).
+
+**23 ottobre:** risposta al benvenuto del PhD Office in `mail_risposte_ToroPerez_EN.md` §N.4: accesso all'account ZHdK fatto, scheda del database a breve, visita al Research Office all'arrivo. Può assorbire l'iscrizione al retreat se N.1 non è partita.
+
+### 41. Klavierautomat: EP e paper (23 ottobre 2026, proposta NON decisa)
+**Idea di Lorenzo:** dal Klavierautomat (1) un paper artistico-scientifico sulla spazializzazione di uno strumento polifonico e sulla distanza di ripresa come parametro, con composizione algoritmica; (2) un EP *Klavierautomat* di 3–4 brani minimali in cui lo spazio ha un senso. Riferimento: Maxime Denuc (organi MIDI, brani semplici e ritmici, vicini alla techno). Etichetta sognata: light-years.
+**Denuc, estratto di *Nachthorn* (Vlek 2022), analizzato:** 123–126 BPM, un solo modo (Do# minore / Mi maggiore: Sol#, Mi, Do#, Si, Re#), due tastiere (Hauptwerk e Schwellpositiv) che si alternano accordi su una griglia di 12 passi, ciascuna con la sua curva d'inviluppo; a ~45 s cade lo Hauptwerk: livello a un terzo, centroide spettrale quasi doppio. La forma è la registrazione. *Club Imperiale* (light-years LY10, 11 settembre 2026): organo di St. Antonius a Düsseldorf pilotato da Max/MSP e OSC, ripresa con molti microfoni. light-years è l'etichetta berlinese di Caterina Barbieri (Lyra Pramuk, Kali Malone, Bendik Giske).
+**Lettura proposta:** l'organo è già spaziale (i corpi d'organo stanno in punti diversi della chiesa, la cassa espressiva avvicina e allontana); il pianoforte è una sorgente sola. L'idea che tiene insieme EP e paper: **dare al pianoforte i corpi dell'organo**. Registri = corpi (posizioni), distanza dei microfoni = cassa espressiva. "La distanza è il filtro": il crescendo techno si fa avvicinando il pianoforte (far → near) invece di aprire un filtro. La distanza sopravvive al missaggio stereo (vinile, streaming), la posizione no: l'EP regge in stereo e la versione Atmos/binaurale aggiunge le posizioni.
+**Dal paper di Kocher (2018):** velocità → intensità poco affidabile, quindi la distanza fa da dinamica; MIDI e OSC funzionano tutti e due; la macchina è deterministica, quindi si registrano registri separati e pianoforte intero con tempi identici (impossibile con un pianista): è il nucleo metodologico del paper.
+**EP proposto (un'idea per brano come Kocher, griglia e modo unico come Denuc):** 1 avvicinamento (un pattern, la forma è il passaggio far → near); 2 fasi (due registri a tempi quasi uguali, in punti diversi: un pianoforte che si sdoppia); 3 risonanza (tasti tenuti senza suono e pedale: accordo fantasma lontano; dipende dal firmware); 4 uno (passate separate spazializzate che si richiudono nella passata d'insieme). Circa 25–30 min.
+**Paper:** domanda "su un pianoforte automatico, distanza di ripresa e separazione dei registri possono funzionare come parametri compositivi, e quando il pianoforte smette di essere uno?"; materiale = passate identiche; misure semplici (rapporto diretto/riverbero, centroide) + piccolo ascolto in cieco. Sedi: SMC o ICMC 2027; Kocher come possibile coautore.
+**Attrito con la decisione del 21 ottobre:** la distanza registrata è spazio impresso nel suono, cioè l'asse di Greenwich. Proposta: il piano ICST non cambia; il Klavierautomat si registra a Zurigo (24 nov – 11 dic) e diventa il ponte verso Greenwich, dove si lavora la distanza.
+**Rischi:** uscita commerciale con strumento e studio ICST → chiedere a Germán e Kocher prima, credito "recorded at ICST", verificare le regole ZHdK; somiglianza con Denuc proprio su light-years (differenze da tenere: attacco e decadimento del pianoforte, spazio); filmare le sessioni (la macchina è visiva, e non si rifanno).
+- 23 ottobre, OSC o MIDI: per le registrazioni **file MIDI** (passate identiche e riproducibili, suonate in locale dal software di Kocher senza rete, preparabili a casa, consegnabili a Kocher); le sequenze si generano in Python/Max e si esportano. OSC solo per il tempo reale (generazione dal vivo, interazione) e se i pedali non passano dal file MIDI; in quel caso cavo Ethernet, non Wi-Fi. 127 valori di velocità bastano, perché la taratura è comunque approssimativa. Da chiedere a Kocher: il player legge il CC64 del pedale? Per allineare le passate nella DAW serve un riferimento comune (nota di sincronizzazione all'inizio di ogni file).
+- 23 ottobre, **tre domande di ricerca per il paper sul Klavierautomat** (proposte, non decise):
+  - **D1, uno o molti (asse ICST):** quando un pianoforte smette di sembrare uno solo, e quanto pesano separazione spaziale, sfasamento temporale e distanza di registro? Variante: un pianoforte è la somma dei suoi registri (passate separate sommate contro passata d'insieme, risonanza per simpatia come collante)? Letteratura: Thigpen (eContact! 11.4: divide una registrazione con filtri e ritardi, descrive l'ambiguità, nessun test), Kendall & Ardila 2008, Bregman, *Auditory Numerosity Judgement* (Trends in Hearing 2026, da leggere). Lacuna: nessuno ha scomposto un pianoforte vero in registri suonati con tempi identici. Ricerca percettiva piccola (10–15 ascoltatori, giudizio uno/due/molti) con lo stesso protocollo della mappa delle soglie ICST. Sedi: SMC/ICMC 2027.
+  - **D2, la distanza come parametro scritto (asse Greenwich):** il passaggio fra microfoni a distanze diverse si sente come una distanza continua o come un cambio di timbro, e come si confronta con la distanza simulata dal renderer? Letteratura: Chowning 1971, rapporto diretto/riverbero (Zahorik, Griesinger, Kopčo), confronti fra risposte catturate e sintetizzate solo su parlato e batteria; Denuc usa i microfoni multipli per produzione. Ricerca tecnico-percettiva (misure + ascolto in cieco A/B/C, richiede le risposte all'impulso di §34.2). Sedi: AES, ICMC.
+  - **D3, note e spazio dalla stessa regola (pratica artistica, EP):** un unico generatore può scrivere le note e lo spazio di uno strumento polifonico, così che la forma minimale stia nella registrazione spaziale come per Denuc? Letteratura: Denuc (registrazione come forma, senza spazio scritto), *Etüden* di Kocher (nessuno spazio), Giannoutakis (spazializza l'elettronica, non il pianoforte), Kim-Boyle/Normandeau (bande di materiali fissi), Bae 2026 *Amanous* (Disklavier, densità sovrumana, niente spazio, niente esecuzione reale), paper I3DA (partitura → spazio). Ricerca artistica con l'EP come risultato. Sedi: Journal for Artistic Research / Research Catalogue, ICMC.
+  - **Consiglio:** D1 come nucleo (lacuna netta, esperimento piccolo, sfrutta il determinismo della macchina, sta nell'asse ICST), D3 come contesto compositivo e sezione del paper, D2 rinviata a Greenwich. Lacune da verificare con una ricerca più ampia (Potard sulle forme delle sorgenti, Ziemer sul campo sonoro del pianoforte, Meyer sulla radiazione per registro).
+- 23 ottobre, **ripetizione massima** (Ritsch 2011, SMC, §3.1 e §3.2.2): 50 ms sullo stesso tasto (circa 20 colpi al secondo) su pianoforti con buona meccanica, i coda sono più veloci; prima del PWM era 80 ms. Kocher 2018 non dà il numero. Regola per le sequenze: non sotto ~80 ms senza prova; a 126 BPM sedicesimi sicuri, trentaduesimi al limite. Ritsch conferma anche che Rhea può abbassare un tasto senza far suonare il martello (firmware da verificare). Nota `06_bibliography/literature_notes/ritsch2011.md`.
+- 23 ottobre, **pianoforte parlante di Ablinger** (da Ritsch 2011): analisi FFT in semitoni × fotogrammi, selezione delle note che portano le formanti, note concatenate per le vocali, potenza → velocità; il resto lo ricostruisce chi ascolta (aiutato dal testo proiettato). È una soglia di fusione (molte note → una voce), parente di "uno o molti". Idea possibile, non proposta: bande spazializzate, la voce regge? Dettagli in `literature_notes/ritsch2011.md`.
+- 23 ottobre, **spettro → pianoforte con FluCoMa, pensiero laterale (fuori dal dottorato, idee non decise):** (0) dizionario del pianoforte vero: ogni tasto registrato a 3–4 velocità sul Klavierautomat come basi fisse per fluid.bufnmf~ / fluid.nmfmatch~, così un suono si scompone in tasti con i loro armonici veri (meglio dei semitoni di Ablinger, che contano due volte gli armonici); fluid.bufnmfcross~ per ascoltare il risultato prima della sessione. Idee: (1) "I am sitting at a piano", Lucier col pianoforte: registra, analizza, risuona, ripeti finché resta la sala; (2) il pianoforte come filtro: tasti abbassati senza suono scelti dallo spettro, un altoparlante sotto la tavola armonica eccita le corde; (3) il pianoforte come sintetizzatore: migliaia di accordi casuali analizzati, mappa con fluid.umap~ e regressione fluid.mlpregressor~ da descrittori ad accordo (manopole brillantezza/rumore che suonano un pianoforte vero); (4) techno solo meccanica: con fluid.hpss~ la parte percussiva di un beat diventa colpi di tasto muti e rumori di smorzatori; (5) lo spettro complementare: il pianoforte suona quello che manca; (6) scale di tempo: una giornata del Toni-Areal compressa in tre minuti, un canto d'uccello rallentato sedici volte; (7) il pianoforte che imita sé stesso da lontano. Preferite: 0+1, 2, 3.
+- 24 ottobre, **validazione dell'indice di fusione F** (quaderno §49, paper §4.7): controllo delle componenti su stimoli sintetici a casa; mappa a 12–18 coppie come prova predittiva (modello misto, confronto con soglia costante e sola distanza timbrica, coppie escluse); θ = θ_sala · g(F) verificata fra le sale; 4–6 ascoltatori esperti come disegno a piccolo campione; mappa completa nello studio, 6 coppie in cupola e WFS. Da discutere con Toro Pérez: tempo degli ascoltatori ICST (~1 h a testa per sala).
+
+## 39. Collaborazioni con il film a ZHdK (26 ottobre 2026, da esplorare)
+
+Contesto: il 26 ott l'opera Salento è spostata all'estate 2027. A Greenwich Lorenzo farà solo l'audio, su video altrui (vedi `Greenwich University/domanda_di_ricerca_e_regole_timbriche.md` §7). Da Zurigo si può cercare il video o il collaboratore.
+
+- **Il ponte istituzionale:** il Major *Composition for Film, Theatre and Media* (MA Composition and Theory) collabora con BA e MA Film ZHdK, Master Sound Design, ICST, HSLU (Animation, BA Video, MA Film), ZFF e Solothurner Filmtage. Nella rete IMMSANE della stessa pagina compare **Marco Biscarini** (Rovigo/Bologna), cioè il supervisore di Lorenzo. Fonte: zhdk.ch/en/degree-programmes/music/composition-for-film-theatre-and-media-2089/collaborations-2516.
+- **Il ruolo da offrire:** non la musica, che è il lavoro degli studenti FTM, ma il **mix spaziale e object-based** (Atmos/ADM, ambisonics) di un corto o di un film di diploma. È complementare, non in concorrenza.
+- **Chi può aprire la porta:** André Bellmont (film music, sponsor interno, in pensione) per i colleghi FTM e il dipartimento Film; Tom Luc per frequentare i corsi FTM come PhD Mobility; Biscarini attraverso IMMSANE.
+- **Il limite:** a Zurigo l'asse è dal suono allo spazio. Una collaborazione film serve solo se alimenta Greenwich (un video in post-produzione fra gennaio e marzo), non come terzo progetto.
+- **L'Immersive Arts Space** (cineDesk, previsualizzazione per il film) è una pista secondaria. Ricordare che l'IASpace non è di ICST.
+
+**1 November 2026, attendance confirmed at the retreat (4–6 Nov, Kalkbreite):** draft reply to the PhD Office in `mail_risposte_ToroPerez_EN.md` §N.5. It confirms all three days, including Schwarz's workshop and O'Sullivan's talk, says no accommodation is needed, and names the work for the writing sessions (final version of the I3DA paper, entry for the PhD database). It also includes two lines on the project in case a participants' document is needed. The PhD Office email and its attachment haven't been read (Gmail connector not authorized).
+
+**1 November 2026, retreat participants (shared sheet "ZHdK - PhD Retreat").** The sheet only has names. Lorenzo is not in it: add yourself at row 22 with the two lines from §N.5 of the email drafts.
+
+Projects found on ZHdK pages and online:
+- **Antoine Bertin**: *Aquatic Conversations*, pre-PhD in Interaction Design, SNSF project Interfacing the Ocean. Underwater listening with hydrophones, machine listening, interspecies interfaces, sound compositions; MA Sound Arts LCC (London). The closest profile: Greenwich hydrophones, Salento ecology, machine listening.
+- **Laurence Favre**, probably the "Favre-Bulle" on the sheet (to check): *expanded spectropoetics*, Fine Arts with Linz; experimental filmmaker on colonialism and ecology. Possible audiovisual collaboration (spatial / object-based mix), relevant to Greenwich and Salento.
+- **Marit Mihklepp**: *Meteolore: Air Stones, Ground Holes*, Fine Arts with Linz; slow processes, geological time, more-than-human.
+- **Verity-Jane Keefe**: public-realm art, people and place; Thamesmead (south-east London, near Greenwich), Becontree; teaches at the AA and Central Saint Martins. Useful contact for London.
+- **Anouk Hoogendoorn**: PhD between Teesside and ZHdK; text, textile, sound, performance.
+- **Lucie Tuma**: choreographer, curator at Shedhalle Zürich, doctoral project on "ecologies of attention" (Giessen).
+- Less related: Arden Surdam (*Interpositive, Internegative*), Julie Born Schwartz (*Approaching Death*), David Bloom (*DESIRE*), Melissa Ryke (*From body to body*).
+- No trace online: Makarevych, Hochstrasser, Spilimbergo, Fausti, Rüfenacht, Leu, Svaneborg.
+
+There is nobody from ICST or spatial audio: the retreat is transdisciplinary, mostly fine arts and design.
+
+**1 novembre 2026, bio per la scheda del PhD project database.** Analisi del formato delle bio ZHdK/ICST (Gottfried, Kocher: inglese, terza persona, 120–170 parole, fattuali), correzioni alla bozza italiana di Lorenzo (lingua, apertura vaga, studi imprecisi, ultima frase senza verbo, nomi mancanti, incoerenze del CV su *Lubo*, *In/La Famiglia*, grafia di Lo Stato Brado) e proposta in tre lunghezze in `bio_ZHdK_PhD_database.md`. Da chiudere al retreat, entro il 19 novembre.
+
+
+## Orari Toni-Areal 2026 (1 nov)
+
+Traduzione completa in `orari_Toni-Areal_2026.md`. Mobility Office solo mar–mer 13–17 (prima finestra: martedì 3 nov). Accesso alla postazione: studenti 7–24, personale h24; chiedere al ritiro della CampusCard quale fascia vale per il PhD Mobility.
+
+## 42. TENOR 2027: cosa proporre (5 novembre 2026, proposta non decisa)
+
+Call letta il 5 nov (orpheusinstituut.be/en/news/tenor2027). Orpheus Instituut, Gent, 21–23 aprile 2027, tema *Notation of Electronic Music* ("notation, prescription, transcription, and inscription"); fra i temi suggeriti *Notation of gestural control and spatialisation*, *Computer code as musical notation*, *Generative notational processes and computer-aided composition*. **Scadenza prorogata al 21 novembre 2026** (il 14 è barrato nella call; l'elenco della mdw riporta ancora il 14). Notifiche 21 gennaio, versione finale 22 febbraio, iscrizioni entro il 4 aprile, studenti 50 euro. Paper completi di 4–12 pagine, in inglese, anonimi (doppio cieco), con modello LaTeX o Word; workshop di un'ora con traccia di 1000 parole al massimo; presentazioni artistiche legate a un paper o workshop. Invio dal modulo Airtable della call.
+
+Proposta consigliata: paper breve (4–6 pagine) sulle regole come notazione dello spazio. Domanda: una partitura dello spazio deve scrivere posizioni o relazioni? SSMN iscrive, il CRE deriva, la timeline ADM è una realizzazione e non l'opera. Novità rispetto a I3DA, da tenere davvero distinte: (1) la tassonomia SSMN mappata su ADM e regole: cosa si può derivare e cosa va scritto; (2) un file di regole leggibile come notazione di L1, che il paper I3DA lascia al lavoro futuro; (3) la calibrazione come dichiarazione di ciò che deve restare, mostrata con un set di regole e due realizzazioni.
+
+Scartate per ora: *Uno o molti* (niente risultati prima del 21 nov; resta per Organised Sound, 15 maggio 2027); trascrizione dello spazio nei film dai metadati ADM (metodo e corpus non pronti); SNA (secondario). Riserva se il paper non è pronto: workshop di un'ora "dalla partitura all'ADM-OSC".
+
+Il paper congiunto con ICST previsto in §7 non è realistico in due settimane. Si può chiedere una lettura a Rama e a Toro Pérez; vale l'avvertenza tattica: la complementarità con SSMN prima di ogni limite. Possibile sviluppo: versione estesa per ECHO, proposta dagli organizzatori agli autori accettati.
+
+## 43. Dove proporre i lavori di Zurigo (5 novembre 2026, proposta non decisa)
+
+Call di Organised Sound rilette il 5 nov.
+
+**Uno o molti (timbro e spazio).** Organised Sound 33/1 *Phenomenologies of Electroacoustic Music and the Sonic Arts*, scadenza 15 maggio 2027, uscita aprile 2028: l'uno o molti è un fenomeno di ascolto in prima persona, e la call chiede metodi analitici e descrittivi. Il metodo (curva di apertura, descrittori, tre sale) può andare a parte a JNMR: invio libero, Classe A e Q1. Se servono prove con ascoltatori: Music Perception o JASA, da valutare. Timbre: conferenza triennale, la 4ª è stata nel 2026, quindi niente nel 2027.
+
+**Klavierautomat.** Tesi possibile: quando suona la macchina, la maestria passa dalle dita al microfono (la velocità è poco affidabile, la distanza fa da dinamica, le passate sono identiche). Organised Sound 32/3 *Art and Craft in Electroacoustic Music*, scadenza 15 gennaio 2027, uscita dicembre 2027: chiede dove risiede la maestria fra agente umano e sistema. Serve registrare entro metà dicembre. Alternative: Innovation in Music (abstract entro il 4 gen 2027, tema produzione e registrazione, poi capitolo); NIME 2027 (call attesa a inizio novembre, tema corpi, macchine e tempo); International Journal of Performance Arts and Digital Media, dove è uscito Giannoutakis e Kocher 2026 (peso da verificare); Journal on the Art of Record Production (procedure da verificare).
+
+**Attenzione.** Il Klavierautomat è anche fonte dell'étude e di *Uno o molti*: due paper devono avere domande diverse, non gli stessi dati raccontati due volte. Chiedere a Kocher e a Germán prima: eventuale coautorato, uso dello strumento, EP.
+
+
+## 44. CampusCard e accesso agli studi ICST (6 novembre 2026)
+
+CampusCard ritirata il 6 novembre. Non apre le aule del Composition Studio, e dall'account ZHdK non si possono prenotare. Il PhD Office non ha informazioni e rimanda a Toro Pérez, in linea con la risposta di Tom Luc del 6 ottobre (CampusCard per gli spazi generali, studi specifici da chiedere a Germán e ICST). Mail a Germán in `mail_risposte_ToroPerez_EN.md` §N.6: chiede se ICST ha una lista o un sistema interno per prenotare e accedere, e dove si trova l'altra aula con impianto a 8 diffusori di cui aveva parlato Germán. In attesa di risposta. Stato della mail §N.3 (studio con pianoforte per il Klavierautomat) da verificare.
+
+
+## 45. Accesso agli studi e presentazione all'istituto (7 novembre 2026)
+
+**Accesso.** Risposta di Germán del 6 novembre a §44: ICST ha un protocollo interno. Germán ha chiesto a Philippe Kocher e Peter Färber di abilitare Lorenzo a RaumRes (prenotazione), Labor, Kompositionsstudio e 4.D06. Da verificare: la CampusCard apre le aule? 4.D06 è l'aula con 8 diffusori?
+
+**Presentazione.** Institute meeting di martedì 10 novembre, ore 11:00, aula 5.F02, arrivo 5–10 minuti prima. Lorenzo si presenta e racconta il tema del dottorato: 10–15 minuti più domande, 15–20 in tutto. Dopo, colloquio con Germán, Johannes e Rama. Conferma inviata il 7 novembre; risposta finale in `mail_risposte_ToroPerez_EN.md` §N.7.
+
+**Sovrapposizione.** Academic English online, martedì 10 novembre 09:30–12:30: si accavalla alla presentazione. Va avvisato il docente.
+
+**Lunedì 9 novembre.** Lorenzo scrive in biblioteca ZHdK; Germán è all'ICST verso le 11:30, occasione per passare.
+
+## 46. Presentazione all'institute meeting: impostazione (9 novembre 2026, per martedì 10)
+
+**Obiettivo.** Presentarsi, non difendere. Alla fine ognuno deve sapere chi è Lorenzo, la domanda su cui lavora qui, che cosa ne esce in tre mesi, che cosa chiede e dove può incrociare il loro lavoro. I dettagli vanno al colloquio dopo con Germán, Johannes e Rama.
+
+**Scaletta, 12 minuti, 6 slide** (ricavate dal deck Miro "One or many", che ne ha 12):
+1. Chi sono (1'30"): compositore, dottorato a Vicenza, Zurigo poi Greenwich; 30–40" di musica propria.
+2. Il dottorato e da dove parto (2'30"): spazio come parametro compositivo nella musica per film; regole che ricavano metadati spaziali dalla musica (paper I3DA, Venezia 20 nov).
+3. La domanda (2'30"): gli strumenti decidono dove stanno i suoni, non quanti se ne sentono. Quando un suono spazializzato smette di essere uno e diventa molti?
+4. Come (2'30"): profilo del suono → indice di fusione → curva di apertura → automazioni dell'AmbiEncoder in Reaper → rifinitura a mano. Dire cosa funziona già e cosa si costruisce ora.
+5. Che cosa esce (2'): soglie in tre sale ICST, étude ≤10', strumento aperto per Reaper + laboratorio a fine gennaio.
+6. Che cosa chiedo (1'): 12–15 sessioni prenotate in anticipo, pochi ascoltatori per sessioni brevi a dic–gen, scambio. Chiusura sulla domanda.
+
+**Da tagliare:** letteratura in cinque campi, i sei risultati attesi, le sei relazioni di F, le calibrazioni I3DA, Klavierautomat, Salento, FluCoMa, TENOR. Restano per le domande.
+
+**Domande probabili e risposte (EN):**
+- *Spatial timbre (Rama).* Your work goes from space to timbre. I go the other way: I read the morphology of the sounds, and rules decide how far apart they sit. And I treat the threshold itself as material.
+- *How do you know it is one or many?* First my ear. Then short listening sessions with a few listeners and many trials, in each room. The fusion index steers the threshold. It is not a perceptual model.
+- *Spatial cues are weak for grouping.* Yes, and that is the point. Space alone does not open a coherent sound, so the curve has a ceiling. I have to compose coherence and separation together.
+- *Why automations and not OSC (Johannes)?* I want to edit the result by hand. The rules write a first draft on the curves, and I refine it. Real time can come later with the same rules.
+- *Different rooms, orders, WFS?* The angles will change. My question is whether the order of the openings survives. The three rooms here are the test.
+- *Who composes, you or the rules (Germán)?* Designing the rules is composing, like designing a synthesis patch. The rules give me a draft. I keep the last word.
+- *Film music?* In film, the border between score and sound design is a one-or-many question between layers. Here I build the tool. In London I add the image.
+- *SSMN?* SSMN gives the composer symbols for spatial behaviour. I write relations between sounds, and rules turn them into positions for each room.
+- *Se non si sa:* "I don't know yet. That is one of the things I came here to find out."
+
+**Colloquio dopo (Germán, Johannes, Rama), tre richieste:** sale e configurazioni (Kompositionsstudio, Labor, 4.D06 = 8 diffusori?) e calendario delle sessioni via RaumRes; riuso degli strumenti ICST per Reaper (AmbiEncoder, writer di Ambi Motion Map) e licenza; ritmo degli incontri e data del laboratorio di fine gennaio.
+
+**Pratico:** lunedì 9 alle 11:30 Germán è all'ICST: guardare 5.F02 (proiettore, attacco, audio). Esportare il deck Miro in PDF e tenere l'audio in locale. Provare a voce due volte col cronometro. Avvisare Academic English.
+
+**46.1 Canvas invece delle slide (9 nov, proposta).** Lorenzo aveva presentato il progetto a Germán con il canvas Obsidian `PhD/Visiting Overview/Overview Research.canvas`. Proposta: usarlo anche martedì, in una copia per la riunione, con un percorso fisso di 6 tappe (le 6 della scaletta sopra). I nodi fuori percorso restano pronti per le domande: letteratura (Smalley, Normandeau, Kim-Boyle, Barrett) per Rama, ramo ADM e Cineteca per il film, calibrazione e layout diversi per le sale. Narrazione: "ad agosto ho mostrato questa mappa a Germán; ecco dove è arrivato il ramo di Zurigo". Dei quattro comportamenti elencati ad agosto (convergence, opening, withdrawal, stillness), opening è diventato la domanda. Il canvas funziona senza rete, Miro no.
+Da aggiornare nel gruppo ICST: domanda uno o molti; catena profilo → indice di fusione → curva di apertura → automazioni AmbiEncoder in Reaper; piano novembre–gennaio (non ottobre–dicembre); étude elettronica (non 1–2 strumenti); "Why ICST?" e la richiesta della lettera d'invito diventano "cosa chiedo / cosa lascio"; nodo I3DA: demo ritirata, talk a Venezia il 20 novembre. Refusi: compositive → compositional, perfomance, demostration, SOUND/IMACE, "an an", "How if work…", "menage", Jóhann Jóhannsson, "sound control the space".
+
+**46.2 Il canvas rifatto su Miro (9 nov).** Board *ICST Zurich*, sotto i tre deck (y 3340–6800), titolo "ICST institute meeting, 10 November 2026". Sette frame 1920×1080 in fila, uno per tappa, numerati e con il tempo nel titolo: 1 Who I am (45 s), 2 Book of Waters (1 min, con audio; 6 foto), 3 My PhD, la mappa (1 min 30 s), 4 Score to space, I3DA (1 min 30 s), 5 Zurich, from sound to space (2 min 30 s), 6 Zurich, the work e why ICST (2 min), 7 Plan (1 min 30 s). Totale 10 min 45 s. Sotto, due frame di riserva per le domande: letteratura e analisi ADM; altri lavori (workshop, Kontakt, nastro di Jóhannsson, PRIN) e Londra con *Born of fire*. Link al frame 1: https://miro.com/app/board/uXjVHhC34uA=/?moveToWidget=3458764689841057904
+Contenuto del canvas di agosto con i refusi corretti, senza cambiare il senso. Esclusi: la tabella dei mesi superata (screenshot del 29 lug) e i PDF, citati per nome nelle riserve. Aggiunti da me e da approvare: "the I3DA paper" e "ICST, Zurich" sotto SCORE e SOUND to SPACE.
+Sopra ogni frame, 19 note gialle con le proposte di aggiornamento (le stesse di §46.1, più: riga sulla mobilità nel frame 1, audio e testo ridotto nel frame 2, calibrazione del 5 nov e catena in 5 blocchi nel frame 4, "opening" come ponte e domanda sulle tre sale nel frame 5). In attesa dell'approvazione di Lorenzo.
+
+**46.3 Copia esatta del canvas su Miro (9 nov).** Board nuovo *Overview Research* nello space Lorenzo: https://miro.com/app/board/uXjVEQNba2g=/ . Generato dal JSON del canvas (versione delle 10:29): stesse coordinate, misure, colori (rosso, ciano, viola), 5 gruppi, 47 frecce, testi originali con i refusi, 14 file (8 immagini + pagine dei PDF: I3DA a pagina 3, gli altri alla prima). Script riusabile: scratchpad di sessione `exact/build.py` (non conservato). Il percorso in 7 frame resta sul board *ICST Zurich*.
+
+**46.4 Saluto a Germán, lunedì 9 nov (prima della presentazione).** Proposto di chiedere solo due cose pratiche: aula 5.F02 (proiettore, attacco, audio per 30 s di esempio) e accesso agli studi (CampusCard abilitata da Färber/Kocher?). Facoltativa una terza: c'è qualcosa che il gruppo vuole sentire in particolare. Tutto il resto al colloquio di martedì con Johannes e Rama.
+
+### 46.5 La pipeline in breve, per la presentazione (9 nov)
+
+Una frase: *I write how open a group of sounds should be, and the rules work out where each sound goes, from what the sounds are like and from what each room lets you hear.*
+
+Trenta secondi: *The piece lives in Reaper. A Lua script exports each track as a mono stem. Python analyses every stem 25 times a second: brightness, roughness, noisiness, loudness, attacks. On a control track I draw one curve, the opening, from 0, one sound, to 1, many sounds. The rules compare the sounds and push them apart just enough to cross the threshold of the room, or pull them together. The positions come back into Reaper as X/Y/Z automation on your AmbiEncoder, only inside the time selection, so my manual edits stay. The same scene can also be written as ADM for Atmos. For each room I change only the decoder, a global zoom and rotation, and the thresholds measured there.*
+
+Schema: Reaper (stem) → Python (profilo) → regole + curva di apertura → AmbiEncoder X/Y/Z (o ADM) → tre sale.
+
+Gancio col lavoro precedente: nel paper I3DA l'ingresso era la partitura, qui è il suono. Gancio per Johannes: stesse convenzioni degli script ICST, ma la geometria nasce dal suono.
+
+Stato da dichiarare: profilo provato (12 ott), cerchio di prova sull'AmbiEncoder 3.2.0 funziona, convenzione X/Y/Z verificata; il giro completo (`scrivi_automazioni.lua` + regole) è in bozza e si chiude qui.
+
+Schema breve messo sul board *Overview Research* (9 nov), sotto la striscia della pipeline già presente (Reaper → Lua export → Python profile → Python rules → Lua write, con "Working at home already" / "Done at ICST"), non toccata: titolo "PIPELINE IN ONE LINE (for the talk)", cinque riquadri Reaper → Python: sound profile → Rules → AmbiEncoder X/Y/Z → Three rooms, riquadro giallo "I write the opening curve" che entra in Rules, frase I3DA (score → sound). https://miro.com/app/board/uXjVEQNba2g=/?moveToWidget=3458764689871451636
+
+### 46.6 Spiegare "uno o molti" in modo semplice (9 nov)
+
+Cinque passi, in inglese, per il talk:
+1. *Put two sounds in the same place. If they are very different, a voice and a drum, I already hear two. If they are very similar, two voices on the same note, I hear one.*
+2. *Now I move them apart. At some distance the similar pair splits: one becomes two. That distance is the threshold.*
+3. *The threshold depends on similarity. Similar sounds need a lot of distance to separate. Different sounds need little, or none.*
+4. *So I do not write positions. I write one curve, the opening: 0 means one sound, 1 means many. The rules compute how far apart each pair must be, given how similar they are.*
+5. *Each room has its own thresholds, so the same curve gives different distances in the studio, the dome and the WFS, and I measure those thresholds here.*
+
+Frase sola: *Similar sounds need more distance to be heard as two, so if I know how similar they are, I can decide whether space fuses them or separates them.*
+Il bordo, se serve: *Between one and two there is an edge, where you are not sure. That edge is the most interesting state to compose with.*
+Per le domande: la somiglianza non è solo timbro (suoni che attaccano insieme si fondono di più, conta anche il rapporto fra le altezze); sotto i 200 Hz circa lo spazio quasi non separa; le soglie valgono per ascoltatori esperti al centro.
+
+**46.7 Riquadri di Lorenzo su Miro (9 nov), revisione.** Struttura analisi → regole → esempio va bene. Correzioni: centroide ripetuto due volte e quasi uguale a brightness; "menage" → "manage"; "for split" → "to split"; strumenti offline = Python (librosa, MoSQITo), FluCoMa per il dal vivo. Punto di sostanza: non è una soglia *di somiglianza* (sopra = fondi, sotto = separa) ma una soglia *di distanza che dipende dalla somiglianza*. Testo proposto per l'esempio: "Similar sounds need more distance to be heard as two. For each pair, the rules find that distance, then split the sounds or merge them."
+
+**46.8 Cosa passa Python a ReaScript (9 nov).** Un file, non una chiamata: `posizioni.csv` nella cartella del progetto, una riga per punto `sorgente,tempo_s,x,y,z` (x, y, z fra −1 e 1, punti a 25 Hz). `scrivi_automazioni.lua` (bozza non provata) trova l'AmbiEncoder_64 sulla traccia selezionata, parametro = 10 + (s−1)·5 + asse, converte (v+1)/2 in 0..1, cancella i punti vecchi nell'intervallo, inserisce i nuovi, un solo passo annullabile. Da fare: escludere le regioni "manuale". Frase: *Python never touches Reaper. It writes a table of positions, source, time, X, Y, Z, and a Lua script turns it into encoder automation, as one undoable step.*
+
+**46.9 Deck PowerPoint per l'institute meeting (9 nov).** In `09_internship/presentazione ICST/`: `ICST2026_Marra_InstituteMeeting.pptx` + PDF, generati da `build_deck_icst.py` (python-pptx sul modello I3DA, stessa estetica del deck I3DA: Arial, INK/LIGHT, occhiello, numero in alto a destra; piè di pagina "ICST Institute Meeting · ZHdK · 10 November 2026"). Nove slide: 1 titolo (titolo della ricerca, nome, visiting nov–gen, supervisori; motivo uno/molti visto dall'alto), 2 Sound, space and form, 3 mappa metodologica (dal board Overview Research: ingressi → analisi in blu / composizione in arancio → score/sound/space, "Sound to space" evidenziato), 4 analisi dello spazio nei film (fonti → misure → relazioni; ascolto prima, 8 film, pilota Sicario, vuoto negli strumenti), 5 Book of Waters (3 foto dal vault), 6 I3DA (figura score_to_space, R1–R3, ponte "a score has no timbre"), 7 One or many (schema + 5 passi + esiti), 8 pipeline Reaper/Lua/Python (dal board, con curva di apertura e ADM-OSC), 9 Londra (spazio → suono, ciclo SOUND/SPACE/FORM, chiusura). Note del relatore in inglese con i tempi (~14 min) e, nell'ultima, le domande probabili. Verificato in PowerPoint (export PDF). Esclusi apposta: test su film non legittimo, Salento (spostato al 2027), richieste pratiche (vanno al colloquio dopo).
+
+## 47. Newsletter ICST di dicembre: testo sul visiting (10 novembre 2026)
+
+Presentazione all'institute meeting fatta il 10 novembre, andata bene. Lo stesso giorno (12:58) Hannah Mehler (Public Interfaces ICST, in ufficio mar 9–17 e mer 9–13) manda la bozza della voce per la newsletter di dicembre e chiede di riempire tre punti fra parentesi quadre: l'istituzione, una o due frasi sul tema della ricerca, cosa fa Lorenzo all'ICST (sistemi, studi, collaborazioni). La newsletter parte fra pochi giorni.
+
+**Testo scelto da Lorenzo il 10 novembre (versione finale, da inviare a Hannah):**
+
+> **Visiting Researcher Lorenzo Marra**
+> From November 2026 to January 2027, Lorenzo Marra is a visiting researcher at ICST as part of his PhD at the Conservatorio di Musica "Arrigo Pedrollo", Vicenza. His research project, "Space and Sound as a Compositional Process in Music for Media: Methodologies for Analysis and Creative Practice", investigates the use of space as a compositional medium in film music. It combines computational analysis with artistic practice to explore the relationship between sound and space. During his stay at ICST, he is developing tools for Ambisonics to research how sound morphology can shape spatial form.
+
+Nella versione finale Lorenzo non nomina interlocutori, né "One or many", l'étude o il Composition Studio. Unica nota aperta: "to research how" è corretto, "to study how" suona più naturale (scelta sua).
+
+**47.1 Come l'ICST presenta ospiti e progetti (10 nov, letto sul sito).** Residenti (Stine, Tremblay): prima frase con date e programma ("From 29 June to 6 July 2026, Eli Stine will be at ICST for his Studio Residency…"), poi bio in terza persona. Tirocinante (Okupnik, dottorando a Liechtenstein): una sola frase sul lavoro all'ICST con il nome del tema ("is currently doing an internship at ICST concerning the topic Generative Dance"). Progetti in home: una riga nominale ("Research on the artistic potential of a computer-controlled piano"). Lessico della casa nel bando Spatial Audio 2026: "spatialization as a core compositional principle, linked to sound generation, morphology, or temporal organization"; sale chiamate "ICST Composition Studio" (17 altoparlanti 5+8+4) e "ICST Labor" (WFS 256). Conseguenze per il testo: fatti e date, una frase per l'idea, un nome solo per il lavoro ("One or many"), nominare la sala e gli strumenti dell'istituto, niente bio (va nella scheda del database). Testo sopra aggiornato: punto 2 in due frasi (analisi del suono come strumento compositivo; forma dalla relazione suono–spazio), Composition Studio nominato.
+
+**47.2 Come si formula una ricerca artistica: modelli letti in rete e versione finale (10 nov).** Lorenzo ha proposto due versioni sue: (1) "…explores how data analysis can connect musical behaviours to spatial geometries" + frase ICST; (2) "…explores the relationship between sound and space" + frase ICST. Giudizio: nella (1) la frase generale e quella ICST dicono due volte la stessa cosa, e "geometries" all'ICST cade dalla parte sbagliata (vedi sotto); nella (2) "the relationship between sound and space" è troppo generica e ripete il titolo. Tenuta la struttura della (2), generale poi specifico, con una frase generale più precisa.
+
+Modelli:
+- ICST, Gottfried, *Animated Objects and Moving Sound Sources* (project summary SNSF): "this project investigates their potential to create new spatial relations between sonic and physical forms"; "synthesises artistic and scientific methodologies"; "a structured sequence of practice-based studies". Attenzione: lo stesso testo chiama "geometric, top-down, parametric approach to musical space" il paradigma storico (sorgenti puntiformi su traiettorie) e chiede di andare "beyond trajectory-based virtual sound projection". Per questo "spatial geometries" è da evitare all'ICST; "spatial form" e "spatial relations" sono il lessico della casa e dicono meglio l'idea di Lorenzo (spazio come relazione fra suoni, non come posizione).
+- Barrett, *Reconfiguring the Landscape* (Norwegian Artistic Research Programme; Knight-Hill co-investigator): "The project investigates how 3-D electroacoustic composition and sound-art can evoke and provoke a new awareness of outdoor sound environments." "The most important aspect of the project concerns practical artistic work." Barrett 2021 (EMS): "a practice that hybridises autoethnography with computational analysis" → il termine del campo è "computational analysis", non "data analysis".
+- Salazar, tesi Manchester (portfolio + commentary): "This thesis confronts and analyses the relationship between internal (compositional) spatial thinking and aspects of external (performance) space, with the intention of revealing new musical possibilities." → quando si scrive "relationship between X and Y", i due termini vanno precisati.
+
+Schema comune: (a) oggetto con "investigates how … can …"; (b) metodo che unisce pratica e analisi; (c) che cosa si produce. La voce della newsletter sopra segue (a)+(b), poi la frase ICST.
+
+**Formulazione generale della ricerca, versione estesa (per abstract, scheda del database, candidature; da confermare):**
+
+> This research investigates how space can function as a compositional medium in film music. Film sound is now produced and distributed in immersive formats, yet the placement of music in space is often decided at the mixing stage and has received little attention as a compositional question. The project combines the computational analysis of film soundtracks with compositional practice, and develops rule-based methods in which properties of the music, such as its harmony or its sound morphology, guide the composition of space. It aims to produce analyses, open-source tools and original works that test these methods on different loudspeaker systems.
+
+La seconda frase (lacuna) è quella da saper difendere con le fonti (Kerins 2011, Høier 2014: musica frontale come norma).
+
+## 48. Incontro con Johannes Schütt, AmbiPlugins 4.0 e Animator (10–11 novembre 2026)
+
+**10 novembre, incontro con Johannes Schütt.** Ha mostrato i plugin ICST e ha dato la versione 4 (la stessa pubblicata su GitHub il 9 novembre e documentata su ambisonics.ch). C'è un modulo nuovo, l'**Animator**: una timeline a cui si applicano movimenti e azioni. Johannes ha detto che il mio lavoro potrebbe esistere dentro l'Animator. Non ha precisato in che forma: è la prima cosa da chiedergli.
+
+**11 novembre, analisi.** Tutto il materiale è in `ICST Zurich/ICST AmbiPlugins v4/` (cartella alla radice del progetto): analisi (`01_analisi_plugin_v4.md`), formato dei file di scena (`02_animator_formato_XML.md`), un esempio XML, il sorgente al tag 4.0.0, 22 pagine di documentazione ufficiale, template Reaper, preset. Letto dal codice e dalla documentazione; all'ascolto non ancora provato.
+
+Che cosa è l'Animator:
+- vive nel Multi-AmbiEncoder_64 e segue il trasporto della DAW;
+- lavora solo sui **gruppi** (massimo 8), mai sulla singola sorgente;
+- ogni gruppo ha due tracce: **Movement** sposta il punto del gruppo (dieci tipi: MoveTo cartesiano e polare, Circle, Spiral, Spline, Polygon, Lissajous, Rose, Helix, Random Walk); **Action** trasforma le sorgenti attorno al punto (Rotation X/Y/Z, **Stretch**, Jitter);
+- ogni clip ha curva di velocità (Bézier), ripetizioni, palindromo;
+- le timeline si salvano nello stato del plugin e si scambiano come **file XML**, che l'ICST chiama "XML scores";
+- tempi in millisecondi assoluti, aggiornamento una volta per blocco audio, nessuna sincronizzazione alle battute;
+- l'automazione X/Y/Z delle singole sorgenti resta libera: Animator e script Motion Map (§38) possono convivere.
+
+Lettura mia, da verificare con Johannes:
+- la via più breve è far scrivere alle regole un **file di scena XML** invece delle automazioni, o accanto a esse. Si può fare oggi senza toccare il plugin;
+- lo **Stretch** del gruppo è già un parametro unico che porta un gruppo da un punto a una costellazione: corrisponde all'apertura di "uno o molti". Una curva di apertura diventa una fila di clip Stretch con valore iniziale definito;
+- la rampa di 250 ms che finisce sull'attacco (paper I3DA) diventa un clip MoveTo di 250 ms con partenza definita;
+- limiti: 8 gruppi, i punti di passaggio non portano tempo (serve un clip per evento), niente guadagno, la forma interna del gruppo non si anima;
+- la via lunga è un tipo di clip nuovo nel codice C++ (GPL v3, autore Christian Schweizer), da concordare con loro.
+
+Domande per Johannes: che cosa intende con "dentro l'Animator" (file di scena o codice); se il formato XML resterà stabile; se è previsto il controllo della singola sorgente, la sincronizzazione al tempo metronomico, una curva libera dello stretch; chi è l'interlocutore per il codice; se l'otto è un limite tecnico.
+
+**11 novembre, prova dell'importazione (fatta da me).** Ho caricato nell'Animator il file `esempi/scena_esempio_animator.xml`, scritto a mano fuori dal plugin: funziona. I due gruppi compaiono con i clip al posto giusto (tre MoveTo di 250 ms a 0,75, 2,75 e 4,75 s; "apre" 1–4 s e "richiude" 4–5 s; cerchio e "ruota e trema" 0–10 s), con nomi e colori giusti, e la validazione passa. La via breve è quindi aperta: uno script può scrivere la scena e l'Animator la legge. Aperto l'editor del primo clip ("verso sinistra"): tutti i campi coincidono con il file, e l'anteprima conferma gli assi (X negativo a sinistra, Y davanti). Regola pratica emersa: la scena deve fissare anche la posizione iniziale del gruppo, altrimenti il primo clip con partenza definita lo fa saltare da dove si trova.
+
+Da fare: far suonare l'esempio e controllare all'ascolto e nel radar (spostamenti, apertura da 0,05 a 1,5, rotazione, jitter); esportare la demo e confrontarla; parlare con Johannes.
+
+## 49. L'aspetto percettivo e la domanda scientifica (11 novembre 2026, proposta non decisa)
+
+**Il consiglio (10 novembre).** All'ICST mi hanno consigliato di pensare anche all'aspetto percettivo, cioè a come cambia la percezione, e hanno citato lavori dei loro dottorandi sulla percezione. Credo sia stata **Hanna Järveläinen** (ricordo dell'11 novembre, non certo). Premessa mia: la parte tecnica e la pipeline sono il mezzo per dimostrare la ricerca, non l'obiettivo.
+
+**Che cosa ho trovato online sui lavori ICST** (i nomi fatti a voce sono da confermare):
+- Papadimitriou, Meyer-Kahlen, Järveläinen, Xydis, Daro, Kohler, Gottfried (2026), *Assessing Efficient Auralization Methods in Architectural Virtual Environments*, AVARIG 2026 (zenodo.org/records/22272327). Georgios Papadimitriou è dottorando del progetto **Immersive Models** (SNSF, ICST con Gramazio Kohler Research dell'ETH; per l'ICST Rama Gottfried). Test a scelta forzata fra tre alternative in realtà virtuale con ascolto binaurale: risposte misurate di una sala contro cinque metodi di auralizzazione. Risultato: il solo metodo delle sorgenti immagine si riconosce subito; con una coda riverberante densa i metodi efficienti non si distinguono dalle simulazioni accurate; gli ascoltatori danno più peso al timbro della coda che all'esattezza geometrica delle prime riflessioni. Letto solo l'abstract.
+- **Hanna Järveläinen**, ICST dal 2012: percezione uditiva e multimodale; dottorato in ingegneria a Helsinki (oggi Aalto) e diploma di musicista alla Sibelius Academy; relazione a invito a DAFx 2023, *Sustainable Perceptual Evaluation for Digital Audio Applications: Motivation, Methods, and Best Practice*. È la persona a cui chiedere un parere sul disegno dell'ascolto.
+- Fontana, Järveläinen, Papetti, De Pra (2024), *Acoustic cues of keyboard mechanics enable auditory localization of upright piano tones*, JASA 156(1), 164–175, doi 10.1121/10.0026484. Un Disklavier verticale comandato a distanza; 23 musicisti esperti indicano la posizione angolare di sette note, ascoltando il suono completo oppure il solo rumore della meccanica. Risultato: il transitorio della meccanica, all'inizio di ogni nota, permette di localizzarla, probabilmente per l'effetto di precedenza. **Vicino al mio lavoro in due punti:** il Klavierautomat (stesso tipo di strumento e di domanda) e l'attesa A2 del paper (transitori e residui rumorosi si aprono prima degli strati tonali). Letto solo l'abstract.
+- Altri lavori suoi, meno vicini: feedback vibrotattile e ascolto musicale (Järveläinen & Larrieux, SMC 2023); audio-aptica con Papetti e Fontana.
+- Il progetto Immersive Models prevede anche un dottorato con sede all'ICST (pratiche sonore negli spazi architettonici): nome non trovato.
+- "Auditory Perception" è uno dei campi di ricerca dichiarati dell'istituto. L'ICST non pubblica un elenco dei dottorandi.
+
+**La domanda scientifica, proposta.** *In una sala, la separazione nello spazio fa sentire come due ciò che nello stesso punto si sente come uno? Per quali suoni, e l'effetto regge da una sala all'altra?*
+- Ciò che si misura è la risposta di chi ascolta (uno o due), non la posizione degli oggetti.
+- Ipotesi che può risultare falsa: lo spazio decide solo in una finestra intermedia di somiglianza. Fuori dalla finestra decidono timbro e attacchi.
+- Tre esiti negativi possibili, tutti pubblicabili: la finestra non esiste o è troppo stretta per comporci; esiste ma l'ordine delle aperture cambia fra le sale; si sente uno o due, ma non come articolazione della forma.
+- La pipeline è lo strumento che produce gli stimoli e il brano. La regola che scala la separazione sulla somiglianza è l'ipotesi, messa dentro lo strumento.
+- È la domanda del dottorato in piccolo: una relazione interna alla musica, scritta come relazione nello spazio, si sente?
+
+**Che cosa cambia nel paper** (annotato nel registro di `paper_spazio_timbro.md`, non applicato): una domanda sola con due conseguenze (portabilità, forma); la percezione da limite del codice a risultato; un confronto fra regole e separazioni uguali per tutte le coppie; fuori dall'articolo gli strati che non servono alla domanda.
+
+**Riformulazione di Lorenzo (11 novembre, sera).** La mia domanda è più vicina a: *l'analisi delle relazioni fra suoni (timbro) può guidare la geometria spaziale?* Lettura di Claude, da discutere: è una domanda di progetto ("si può"), che diventa scientifica quando si dice che cosa vuol dire guidare *bene*. La percezione entra come criterio. Forma proposta: *una geometria ricavata dalle relazioni timbriche cambia ciò che si sente, rispetto a una geometria della stessa ampiezza che non ne tiene conto?* Due misure possibili: leggibilità (chi ascolta raggruppa insieme i suoni che la geometria mette vicini?) e raggruppamento (quanti suoni o gruppi si sentono). Serve un controllo: stessi suoni, stessa dispersione complessiva, posizioni casuali o da forme geometriche (Motion Map, Animator). "Uno o molti" diventa il caso più forte della domanda generale: la relazione somiglianza → distanza, l'unica per cui la percezione prevede qualcosa (Bregman). L'obiezione di Barrett (lo spazio trae forza dai legami esterni, non dagli attributi intrinseci) è l'esito negativo possibile.
+
+Da fare: leggere per intero Papadimitriou et al. 2026 e Fontana et al. 2024; chiedere a Hanna un incontro sul disegno della mappa delle soglie e i riferimenti ai lavori dei dottorandi (bozza di mail in `mail_risposte_ToroPerez_EN.md` §P, non inviata).
+
+## 50. Practice-led: il ruolo artistico dell'analisi (16 novembre 2026, proposta non decisa)
+
+**Premessa di Lorenzo.** Il lavoro è practice-led: i test si fanno durante la composizione. Il focus è compositivo, non percettivo: il ruolo artistico dell'analisi audio (spazio-timbro) applicata all'ascolto immersivo. Non sono uno specialista di percezione; i test percettivi si possono fare, ma non sono l'obiettivo. Lo script per Reaper si fa comunque.
+
+**Proposta di Claude.** Domanda: *che cosa diventa comporre lo spazio quando l'analisi del timbro indica dove lo spazio può aprire un suono e dove no?* Spunto dalla lezione space-timbre (`ICST Zurich/lezione_space_timbre/`): l'analisi non dice dove mettere i suoni, dice dove lo spazio ha potere (il margine lasciato da armonicità, attacchi, modulazioni). Così l'analisi passa da automatismo a mappa delle possibilità: le regole propongono, il compositore sceglie.
+- **Tre forme di conoscenza (Nelson 2022):** saper fare = lo strumento (script Reaper + regole) lasciato all'ICST; sapere che cosa = l'étude nelle tre sale; sapere che = i concetti nati dalla pratica (chiuso / bordo / aperto; allargare o aprire; il margine dello spazio; regola e mano).
+- **Dati principali:** il registro delle correzioni (ogni volta che tengo, sposto o rifiuto ciò che propone la regola, e perché: è il punto esatto in cui analisi e giudizio artistico si toccano); il diario d'ascolto; versioni a confronto dello stesso passaggio (regole / mano / separazione uguale per tutti); pochi ascolti strutturati con colleghi nei momenti chiave ("uno / uno con un alone / due" più commenti liberi); le tre sale come tre esecuzioni.
+- **Da ridimensionare:** la mappa delle soglie con funzioni psicometriche e la validazione statistica di F diventano ascolti di taratura dentro la composizione. Il test MDS solo se costa poco. Restano parcheggiati: tempo reale, asse orizzontale, Animator.
+- **Lo script al servizio della domanda:** (a) mostrare l'analisi al compositore dentro Reaper (per esempio colore o nome delle regioni: si fonde / apribile / già separato); (b) registrare in automatico le correzioni a mano (differenza fra automazione generata e automazione modificata), così il registro nasce da solo.
+- **Pubblicazione:** il paper per Organised Sound (scelta del 9 ottobre) è la sede giusta; i risultati d'ascolto entrano come documentazione del processo, non come leggi percettive. Le affermazioni restano sul comporre ("nel brano, nelle tre sale…"), non sulla percezione in generale.
+- **Rapporto col consiglio ICST:** la percezione entra come ascolto documentato dentro il processo, che è già una risposta al consiglio del 10 novembre senza cambiare mestiere. La mail a Hanna (§P) resta utile per il disegno degli ascolti con i colleghi.
+
+Da decidere: adottare la domanda e riscrivere §0, §1, §3 di `paper_spazio_timbro.md`.
+
+**Titolo (16 novembre, discussione).** Proposta di Lorenzo: *Il ruolo artistico dell'analisi dei dati (descrittori) nella spazializzazione*. Osservazioni di Claude: "dati" è troppo generico (fa pensare alla sonificazione); "spazializzazione" suggerisce lo spazio aggiunto dopo, proprio ciò che Normandeau critica; catena di sostantivi (contro i principi di scrittura dei supervisori); descrive un tema e non dice il contributo. Proposta: *Uno o molti: l'analisi del timbro come strumento per comporre lo spazio immersivo* (EN: *One or Many: Timbre Analysis as a Compositional Tool for Immersive Space*); alternativa più netta: *Dove lo spazio apre il suono: comporre con l'analisi del timbro*. NON deciso.
+
+**Titolo deciso (16 novembre).** *L'analisi del timbro come strumento per comporre lo spazio immersivo* (EN *Timbre Analysis as a Tool for Composing Immersive Space*), senza "uno o molti". Spunto: l'abstract dell'intervento che precede il mio a I3DA, *Composing Hybrid Sonic Spaces Through Convolution* (autori da verificare). Vicini: quell'intervento e il progetto ACTOR *Space As Timbre* (2024) vanno dal timbro trasformato allo spazio percepito; il mio usa l'analisi del timbro per organizzare lo spazio. Titolo aggiornato in `paper_spazio_timbro.md`; §0, §1, §3 da riscrivere quando confermo l'impostazione.
+
+## 51. Proposta di ricerca: rassegna, obiettivi, fuoco, metodo (16 novembre 2026, non decisa)
+
+Documento: `ICST Zurich/proposta_ricerca_analisi_timbro_spazio.md`. Titolo: *L'analisi del timbro come strumento per comporre lo spazio immersivo*.
+
+- **Frase guida:** lo spettralismo ha fatto dell'analisi del suono un modo di scrivere l'armonia; qui l'analisi diventa un modo di scrivere lo spazio.
+- **Precedenti storici, quattro modi:** separare per far sentire (Varèse, Brant, Stockhausen, Xenakis); entrare nel suono (Scelsi, Grisey, Harvey, Saariaho); far dipendere lo spazio dal suono (Boulez, *Répons*: velocità di circolazione legata all'ampiezza; Chowning); comporre con la sala (Nono, Lucier). Tutti a orecchio, opera per opera.
+- **Strumenti esistenti:** mappe timbriche (Wessel, CataRT, FluCoMa); descrittore → posizione (Einbond, Schumacher e Giménez-Comas, Lee 2026); spettro distribuito (Kim-Boyle, Normandeau, James); effetti adattivi e missaggio automatico (Verfaille, Reiss, SPHERE); sciami (Schacher, Bisig, Kocher, ICST); sintesi spaziale e orchestrazione (OMPrisma, Orchidea, Space As Timbre).
+- **Vuoto:** rapporti fra morfologie invece di valori; regole scritte che il compositore può contraddire; un resoconto della pratica.
+- **Domanda:** l'analisi del timbro può diventare uno strumento per comporre lo spazio immersivo? D1 quali rapporti servono; D2 che cosa mostra l'analisi e dove sbaglia; D3 i rapporti reggono il cambio di sala meglio delle posizioni?
+- **Fuoco:** quattro descrittori (sharpness, rumorosità, attacco, loudness) → tre rapporti fra suoni (somiglianza, sincronia, salienza) → tre rapporti nello spazio (distanza fra i suoni, estensione, vicinanza). Niente traiettorie: il movimento è il passaggio di stato. Scelta compositiva: accordo o contraddizione. Prima la regola 1 (somiglianza → distanza).
+- **Metodo:** ciclo analizzo / leggo / le regole propongono / ascolto e decido / il registro annota. Dati: registro delle correzioni, diario, versioni a confronto, due ascolti con colleghi, tre sale.
+- **Brano:** tavola dei rapporti, tre schizzi (uno per regola), poi lo studio di 8–10 minuti.
+- **Calendario:** 23 nov – 6 dic script V1 e schizzo 1; 7–20 dic Klavierautomat, schizzi 2 e 3, primo ascolto; gennaio studio, tre sale, pacchetto ICST.
+
+Da decidere: adottare la proposta; in quel caso riscrivere §0, §1, §3 del paper e semplificare §4.
+
+**Proposta adottata (16 novembre, pomeriggio).** Lorenzo conferma il fuoco: quattro descrittori, tre rapporti, accordo o contraddizione. `paper_spazio_timbro.md` riscritto: abstract, §1, §2.7, §3 (D1 vocabolario, D2 pratica, D3 portabilità; quattro obiettivi), §4.1, §4.4 (tre regole con peso fra −1 e 1, stati e non traiettorie), §4.5 (lo script mostra l'analisi e registra le correzioni), §4.6–4.8, calendario. Fuori dall'articolo (nuovo §4.9): mappa psicometrica, validazione di F, catena di otto strati, asse orizzontale, strumento dal vivo. Versione "Uno o molti" conservata in `ICST Zurich/archivio/paper_spazio_timbro_2026-11-16_uno_o_molti.md`. Prossimo passo dopo I3DA: script V1 (regola 1 + registro delle correzioni) e tavola dei rapporti, 23 novembre – 6 dicembre.
+
+## 52. Regola 1, somiglianza → distanza: due pipeline per lo strumento (16 novembre 2026, non decisa)
+
+Documento: `ICST Zurich/pipeline_regola1_somiglianza_distanza.md`. Caso di prova: due triangolari simili, la prima fa da portante.
+
+- **Principio comune:** quattro curve separate sul pannello JSFX: *Apertura* (compositore, −1…+1), *Somiglianza* (Python, sola lettura), *Distanza* (uscita della regola), *Correzione* (compositore). Distanza finale = regola + correzione: la curva di correzione è il registro delle correzioni.
+- **Regola:** accordo, distanza = w·(1−s)·Dmax; contraddizione, distanza = |w|·s·Dmax. Con due suoni soli la somiglianza si calcola in unità assolute (acum, dB), non standardizzata.
+- **Pipeline A, portante e seguace:** Lua legge X/Y/Z della sorgente 1, sposta l'azimut della distanza, scrive X/Y/Z della sorgente 2. Gradi veri, portabile (ADM), non dal vivo.
+- **Pipeline B, gruppo e stretch:** i due suoni in un gruppo dell'AmbiEncoder_64; portante = punto del gruppo; distanza = G_Stretch collegato al cursore JSFX con il parameter link. Dal vivo, una curva sola; stretch in linea retta, legata all'encoder ICST.
+- **Consiglio:** costruire prima i passi comuni (esportazione, analisi con cache, pannello); poi mezz'ora di prova in Reaper sullo stretch decide. B per comporre, lo scrittore di A come esportazione.
+- **Da verificare per B:** automazione e scala di G_Stretch, parameter link da cursore JSFX calcolato, blocco dell'Animator, uscita dal raggio.
+- **Attesa:** due triangolari alla stessa altezza e con lo stesso attacco non si aprono, si allargano; serve la sincronia (dopo).
+- **Da chiedere a Johannes Schütt:** se l'automazione dello stretch è il modo previsto per ciò che intendeva con "dentro l'Animator".
+
+**Scelta e passo 1 (16 novembre, sera).** Lorenzo sceglie di partire dalla pipeline A, la più semplice. Scritti in `ICST Zurich/reaper/`: `regola1_pannello.jsfx` (nove cursori: apertura, somiglianza, correzione, distanza massima, lato, inerzia, distanza proposta, sorgente portante, sorgente seguace; mostra in tempo reale ciò che la regola propone), `regola1_applica.lua` (legge il pannello e X/Y/Z della portante, scrive X/Y/Z della seguace con punti diradati, la curva della distanza proposta e un CSV di registro), `regola1_LEGGIMI.md` (prima prova). Il pannello è copiato in `~/Library/Application Support/REAPER/Effects/ICST_regole/`. Lo script Lua supera dieci controlli con un Reaper simulato (geometria, inerzia, zenit, errori); **non è ancora provato in Reaper**, e il JSFX non è stato caricato. Passo 2: Python calcola la somiglianza e la scrive al posto del cursore manuale.
+
+**Prima prova in Reaper (16 novembre, sera).** Errore "Parametro inatteso per la portante: 'Y 2'": nell'encoder installato l'ordine dei parametri non segue più la formula 10 + (s−1)·5 verificata il 12 ottobre. Lo script ora cerca X/Y/Z per nome (prova simulata anche con un ordine diverso: passa) e in caso di errore stampa i primi 30 parametri. Le stesse formule fisse sono in `cerchio_prova.lua` e `scrivi_automazioni.lua`.
+
+**Passo 1 verificato in Reaper (16 novembre, sera).** Con portante ferma (sorgente 1, parametri 10/11/12), apertura −1 e somiglianza 0,9 lo script scrive la seguace (sorgente 2, parametri 15/16/17) a 81° a destra; il radar dell'encoder lo conferma. Pannello JSFX caricato senza errori. Progetto di prova: `ICST Ambisonic Reaper Setup/` (ICST Setup.RPP). Da provare: portante in movimento, curva di apertura, ascolto.
+
+**Seconda prova (16 novembre, sera).** Con la traccia S01 selezionata lo script ha usato un altro encoder ICST presente su quella traccia (parametri 0/9/18, nove sorgenti per asse): è la causa anche del primo errore 'Y 2'. Corretto: l'encoder si sceglie fra tutti quelli del progetto, il più grande (Multi_64), e la console lo nomina. La curva di apertura sul pannello funzionava (distanza da 1 a 81°).
+
+**Terza prova riuscita (16 novembre, sera).** Encoder giusto (Multi-AmbiEncoder_64ch_8x_IN, 398 parametri; due encoder ICST nel progetto). Portante in movimento (X, Y automatizzati), apertura da −1 a +1, somiglianza 0,9: la seguace segue la portante e si avvicina; distanza da 81° a 2,6° (minimo alzato dall'inerzia) e poi 9° in accordo pieno. Catena del passo 1 completa e verificata in Reaper. Prossimo: ascolto (uno o uno largo?), poi passo 2 (somiglianza da Python).
+
+**Due riflessioni di Lorenzo (16 novembre, sera).** (1) Un suono che cambia ha una somiglianza che cambia nel tempo: è il passo 2, e la distanza si muove anche ad apertura ferma. (2) I due suoni devono per forza seguirsi? No: nella pipeline A è una scelta di semplicità. Tre modelli proposti da Claude: (a) seguace, com'è ora; (b) coppia simmetrica, i due si allontanano da un centro comune; (c) legame variabile, la seguace ha un percorso proprio e la somiglianza decide quanto condivide il movimento della portante (destino comune, indizio di raggruppamento). Consiglio: tenere (a) per il passo 2, (c) come idea forte da provare dopo. Non deciso.
+
+**Passo 2 scritto (16 novembre, sera).** `reaper/regola1_somiglianza.lua` esporta l'audio delle due tracce selezionate, lancia `pipeline/somiglianza.py` (centroide in Bark + piattezza limitata a −60 dB, somiglianza exp(−d²), sigma 1 Bark e 15 dB, levigata 1 s) e scrive la curva Somiglianza del pannello. Suoni di prova in `ICST Zurich/suoni_prova/` (triangolo; filtro che si chiude: s da 1,00 a 0,16; rumore che entra: s a 0 in 6 s; copia identica: s = 1). Provato in simulazione con Python vero; da provare in Reaper. I tre modelli di movimento (seguace, coppia simmetrica, legame variabile) restano in memoria: Lorenzo trova molto interessante il (c); ordine confermato, (a) ora e (c) dopo.
+
+**Passo 2 verificato in Reaper (16 novembre, sera).** `regola1_somiglianza.lua` lancia Python da Reaper (percorsi con spazi accettati) e scrive la curva: 01 + 02 danno somiglianza da 1,00 a 0,15, mediana 0,74, come in simulazione. Lanciando Applica subito dopo la distanza era 0: l'apertura era un valore fisso a 0 (regola spenta). Aggiunto un avviso nella console di Applica per questo caso.
+
+**Prima prova completa (16 novembre, 16:13, registrazione schermo).** 01 + 02 (filtro), apertura da −1 a +1, somiglianza dall'audio da 1 a 0,16. La distanza proposta disegna una V: ~70° all'inizio (contraddizione: suoni uguali separati), ~2° a metà (regola quasi spenta, un solo punto nel radar), ~76° alla fine (accordo: suoni diversi separati). Il pannello mostra la regola in tempo reale durante la riproduzione. Osservazione: inizio e fine hanno la stessa separazione per ragioni opposte; domanda d'ascolto: a parità di angolo, a 2–4 s si sente uno (largo) e a 26–28 s due? Primo confronto per il registro.
+
+## 53. Recap del 16 novembre e prossimi passi (progettazione; l'ascolto in studio fra qualche giorno)
+
+**Fatto oggi.** (1) Lezione space-timbre in otto moduli (`ICST Zurich/lezione_space_timbre/`). (2) Impostazione practice-led e titolo *L'analisi del timbro come strumento per comporre lo spazio immersivo*; proposta adottata; paper riscritto (versione "Uno o molti" in archivio). (3) Strumento, regola 1 (somiglianza → distanza), pipeline A: passo 1 (pannello + Applica) e passo 2 (somiglianza da Python) funzionano in Reaper; prima prova completa con la distanza a V.
+
+**Aperto.** Ascolto in studio (uno o uno largo? confronto 2–4 s contro 26–28 s); modello (c) legame variabile; sincronia come secondo termine della regola 1; analisi dopo gli effetti; motivo delle correzioni nel registro; tavola dei rapporti; regole 2 e 3; citazioni da verificare (§10 della proposta); mail a Hanna (§P) non inviata; domanda a Johannes sullo stretch.
+
+**Ordine proposto.** Prima dello studio: scheda d'ascolto + progetto del modello (c), così in studio si confrontano (a) e (c). Dopo I3DA (dal 23 novembre): sincronia, tavola dei rapporti, registro col motivo, schizzo 1. Regole 2 e 3 a dicembre, come da calendario del paper.
+
+## 54. Schema su Miro, documento Word, analisi del modulo di somiglianza (16 novembre 2026)
+
+- **Miro**, board ICST Zurich, sotto il materiale esistente (y 8500–10280): tre riquadri, "1. La pipeline" (tre corsie: tu in Reaper, script e plugin, Python), "2. Che cosa misura Python", "3. La regola 1". Link al primo riquadro: https://miro.com/app/board/uXjVHhC34uA=/?moveToWidget=3458764690611448761 . Generato da uno script (SVG), font Plex Sans, arancio = compositore, viola = script ed encoder, blu = Python.
+- **Word**: `ICST Zurich/Ricerca_e_pipeline_2026-11-16.docx` (in italiano, circa 1700 parole): ricerca, vocabolario, strumento, misura della somiglianza con limiti, prossimi passi. Fatto con python-docx; controllata solo la prima pagina in anteprima.
+- **Analisi del modulo** in `ICST Zurich/analisi_modulo_somiglianza.md`. Verdetto: buon primo passo, non la misura migliore. Difetto dimostrato: un rumore 27 dB sotto il suono porta la somiglianza a 0,24 (il baricentro pesa troppo gli acuti). Proposta, non decisa: "colore in comune" sulle 24 bande uditive al posto di baricentro + piattezza; sincronia come seconda curva; un solo cursore di sensibilità; isteresi; taratura a orecchio. Distinzione chiave: somiglianza di colore e tendenza a fondersi sono due misure diverse.
+
+## 55. Nuova misura: colore in comune e sincronia, due curve (16 novembre 2026, deciso)
+
+**Decisione di Lorenzo:** si passa alla nuova misura del colore; la sincronia si aggiunge subito; per ora due curve separate, per osservare i descrittori.
+
+- `pipeline/somiglianza.py` versione 2. **Colore in comune**: profili di loudness sulle 24 bande Bark, normalizzati; somma dei minimi banda per banda; media mobile di 1 s. **Sincronia**: inviluppi d'energia a 200 Hz (passa-basso 25 Hz), confronto delle variazioni su 0,5 s, zona morta di 60 dB/s (le micro-fluttuazioni di un rumore non contano), caduta immediata e risalita in 2 s. Il CSV porta anche brillantezza e rumorosità come spiegazione.
+- Pannello versione 2: cursori nuovi in fondo (10 Sincronia, 11 Peso della sincronia, 12 Sensibilità del colore), così le automazioni esistenti restano valide. Copia reinstallata in Reaper.
+- **Affinità** = colore^sensibilità × (1 − peso × (1 − sincronia)). La regola usa l'affinità al posto della somiglianza. Con peso 0 la sincronia non conta.
+- Suoni di prova nuovi: 05 note, 06 le stesse note 80 ms dopo, 07 tremolo. Risultati: copia 1,00/1,00; filtro: colore 0,98 → 0,50, sincronia 1,00; rumore a −27 dB: colore 0,90; note sfasate: colore 0,97, sincronia 0,10; tremolo: colore 0,95, sincronia 0,07.
+- Limite visto: con rumore rosa forte la sincronia scende a tratti (minimo 0,19), perché il rumore ha fluttuazioni proprie.
+- Script Lua provati in simulazione (anche col pannello vecchio: funziona come prima e avvisa). **Da provare in Reaper**: il pannello va ricaricato (Edit…, Cmd+S, o riaprire il progetto).
+- Miro (riquadri 1–3) e Word aggiornati. Paper: §4.4 e registro.
+
+**Prima prova in Reaper della versione 2 (16 novembre, sera).** Coppia 05 + 06 (note sfasate di 80 ms): il pannello v2 funziona, le curve Colore in comune e Sincronia sono scritte. Colore a dente di sega fra ~0,75 e ~0,95 (cala per 80 ms a ogni attacco, quando suona una nota sola); sincronia bassa (~0,05) con picchi a ~0,25 durante i decadimenti paralleli. Difetto trovato: dopo l'ultima nota, nel silenzio, la sincronia saliva a 1. Corretto in `somiglianza.py`: nei silenzi anche la sincronia tiene l'ultimo valore valido. La distanza restava a 0 perché la curva Apertura era bypassata e vuota (valore fisso 0).
+
+## 56. Materiale dell'étude: solo sintesi modulare (16 novembre 2026, proposta non decisa)
+
+**Lorenzo:** per l'étude non crede di riuscire a registrare strumenti veri; potrebbe usare solo materiale di sintesi da un sistema modulare. All'ICST c'è un **Serge** (Random Source): due New Timbral Oscillator / Xfader, Triple+ Waveshaper / New Ring, SSG / Random Source, Variable Slope VCF / Variable Q VCF, Dual Slope Generator XL, Smooth / Stepped / Slopes, Variable Q VCF / Stereo Mixer, Dual PCO / P&T, VC Resonant EQ, Variable Bandwidth VCF (Siegfried), Extended ADSR / Stereo Mixer, Touch Activated Keyboard Sequencer. Il suo sistema: Endorphin.es Furthrrrr Generator, Make Noise Maths, Doepfer A-182-2 Quad Switch, Make Noise Optomix, Strymon Magneto, Moog Mother-32, Doepfer A-135-2 Quad VCA, Expert Sleepers FH-2 con espansione MIDI, Tiptop µZeus.
+
+**Lettura di Claude:** la sintesi non è un ripiego ma un vantaggio di metodo. Con un modulare si compongono separatamente le due grandezze che la regola misura: il **colore** (oscillatore, waveshaper, filtri, VC Resonant EQ) e il **tempo** (inviluppi e trigger: comuni = sincroni, separati o sfasati = non sincroni). E i parametri sono noti: se le curve di controllo partono da Reaper (MIDI → FH-2 → CV) o si registrano accanto all'audio, l'analisi si può confrontare con ciò che si è fatto davvero (verifica tecnica di §4.3, prima pensata con l'EaganMatrix; domanda D2).
+
+**Proposta:** voce = sorgente di colore × sorgente di tempo; una regola di patch, "due voci, stessa struttura", per avere famiglie a somiglianza graduata; stem mono asciutti, uno per voce, senza Magneto sugli stem (spalma colore e tempo); tre famiglie (tonale, rumorosa, percussiva) legate ai tre schizzi; a casa schizzi e prove col sistema piccolo, all'ICST il materiale principale col Serge; Klavierautomat facoltativo come unico riferimento acustico.
+
+Da chiarire: interfaccia audio (quanti ingressi, accoppiamento DC per registrare i CV); se l'FH-2 si può portare al Serge (servono adattatori da jack a banana); prenotazione del Serge.
+
+**Dubbio di Lorenzo (16 novembre): i suoni di sintesi sono troppo puri e si localizzano male? Li tratterebbe molto.** Risposta di Claude: il problema non è la sintesi ma quattro proprietà, sintetiche o no: suono tenuto senza attacchi, banda stretta, niente energia sopra i 4–5 kHz, nessuna fluttuazione. Un'onda triangolare a 220 Hz ferma è il caso peggiore (va bene come prova, non come materiale). Trattare sì, ma con una distinzione: i trattamenti nella sintesi o sul suono mono (waveshaping, FM, rumore d'aria, micro-modulazioni casuali, colpi del LPG, granulazione) aiutano la localizzazione; i trattamenti che spalmano (riverbero, delay stereo, chorus, allargamento) la peggiorano e confondono colore e sincronia, quindi fuori dagli stem e semmai come ritorno separato. La localizzabilità si può misurare dai descrittori (larghezza di banda, energia acuta, nitidezza degli attacchi): possibile terza curva più avanti. Prova breve proposta per lo studio: la stessa nota in quattro versioni (sinusoide, triangolo, triangolo con rumore d'aria, triangolo con colpi LPG) a 30°, e annotare quanto è nitida.
+
+## 57. Che cosa misura oggi la "somiglianza" (18 novembre 2026, discussione aperta)
+
+**Domanda di Lorenzo.** "Somiglianza" è un termine relativo: su quali aspetti si concentra ora, e con quali descrittori?
+
+**Stato del codice** (`pipeline/somiglianza.py` v2). La regola 1 usa due misure.
+- **Colore in comune.** Inviluppo spettrale su 24 bande Bark, compresso come la loudness e normalizzato, quindi indipendente dal livello. È la sovrapposizione dei due profili.
+- **Sincronia.** Variazioni comuni degli inviluppi d'energia: attacchi, decadimenti, modulazioni.
+
+Il pannello le combina nell'affinità. Brillantezza (baricentro Bark) e rumorosità (piattezza) compaiono solo nel CSV come spiegazione; il livello serve solo a scartare i silenzi.
+
+**Scarto con il paper.** L'abstract dice "quattro descrittori (brillantezza, rumorosità, attacco, intensità) → somiglianza, sincronia, salienza". Il codice, invece:
+- non usa né l'attacco né l'intensità;
+- non ha la salienza;
+- tiene brillantezza e rumorosità solo come spiegazione.
+
+**Che cosa la misura non vede:**
+- altezza e armonicità: rapporti armonici, battimenti;
+- tono contro rumore nella stessa banda: una sinusoide e un rumore stretto a 1 kHz danno colore ≈ 1;
+- la struttura fine dentro una banda Bark;
+- il carattere dell'attacco;
+- la differenza di livello, cioè il mascheramento e la salienza;
+- l'evoluzione nel tempo: la misura è istantanea, mediata su 1 s, mentre la morfologia è un'altra cosa.
+
+Le costanti (0,23, −60 dB, 60 dB/s, 2 s) sono scelte e non tarate.
+
+**Tre significati possibili (proposta di Claude, NON decisa):**
+- **(A) Somiglianza come tendenza a fondersi**, cioè "uno o molti": colore in comune, sincronia, più armonicità e modulazioni comuni.
+- **(B) Parentela timbrica**, cioè la stessa famiglia: le dimensioni degli spazi timbrici, attacco, brillantezza e flusso spettrale.
+- **(C) Somiglianza morfologica**: il confronto delle evoluzioni nel tempo, la spettromorfologia.
+
+Consiglio dato: (A) per la regola 1, perché la distanza serve ad aprire o chiudere un raggruppamento; (B) per costruire le famiglie dell'étude. In ogni caso va allineato l'abstract del paper.
+
+**Seguito (18 nov): come funziona il colore in comune.** Lorenzo chiede di lasciare da parte il paper (la proposta è un insieme di idee iniziali) e di procedere un passo alla volta, oggi solo sul colore in comune. Figura didattica in `pipeline/figura_colore_in_comune.png`, generata da `pipeline/figura_colore_in_comune.py`, che usa la funzione della pipeline.
+
+Valori misurati:
+
+| Coppia | Colore in comune |
+|---|---|
+| copia identica | 1,00 |
+| filtro chiuso | 0,51 |
+| rumore rosa forte | 0,53 |
+| La 220 e Si♭ 233 | 0,90 |
+| sinusoide 1 kHz e rumore stretto 1 kHz | 0,88 |
+
+**Scoperta: la misura dipende dall'altezza.** Lo stesso triangolo a due altezze diverse dà:
+
+| Coppia di triangoli | Colore in comune |
+|---|---|
+| 220 e 277 Hz | 0,66 |
+| 220 e 330 Hz | 0,32 |
+| 220 e 440 Hz, all'ottava | 0,16 |
+| 880 e 1320 Hz | 0,23 |
+
+Nei gravi le bande Bark sono più strette della distanza fra le armoniche, quindi il profilo registra dove cadono i parziali. La misura è quindi una **sovrapposizione in frequenza**: utile per il mascheramento e per l'utilità della separazione, ma non è una "somiglianza di colore" in senso musicale, che non cambia trasponendo.
+
+Effetto del rumore largo, per la compressione 0,23:
+
+| Rumore largo aggiunto | Colore in comune |
+|---|---|
+| −40 dB | 0,97 |
+| −30 dB | 0,85 |
+| −10 dB | 0,64 |
+
+**Proposta, NON decisa:** chiamarla "sovrapposizione spettrale" e affiancarle una misura del colore che non cambi con la trasposizione (inviluppo relativo alla fondamentale, oppure forma dello spettro).
+
+**Seguito (18 nov): la sovrapposizione è il modo migliore di confrontare due spettri? Ricerca online, letti solo estratti dei risultati.** La risposta dipende dalla domanda.
+
+- **Mascheramento.** Nel mixaggio automatico si usano modelli di mascheramento:
+  - Hafezi e Reiss 2015 (JAES), con una misura semplificata che dipende dai livelli di chi maschera e di chi è mascherato;
+  - Ronan e colleghi, sul modello psicoacustico MPEG;
+  - Liu e colleghi 2024, con PEAQ.
+
+  Hafezi e Reiss notano però che le misure oggettive prevedono male il mascheramento percepito nella musica a più tracce. La nostra normalizzazione toglie proprio il livello relativo, che per il mascheramento conta.
+- **Fusione.** Sandell 1995, Tardieu e McAdams 2012, Lembke e McAdams 2015, Antoine e colleghi 2021 (algoritmo sulle partiture), Maccarini e colleghi 2025 (apprendimento automatico).
+  - I fattori sono sincronia degli attacchi, armonicità e sovrapposizione spettrale.
+  - Gli indizi più forti sono un centroide d'insieme basso, una piccola differenza di centroide e formanti allineate.
+- **Somiglianza timbrica.**
+  - Le rappresentazioni spettrotemporali delle modulazioni correlano meglio con i giudizi di dissomiglianza: Patil e colleghi 2012; Thoret e colleghi 2018 (JASA, 7 studi) e 2021 (Nature Human Behaviour, 17 esperimenti).
+  - Nel recupero di informazioni musicali la prassi è MFCC con la divergenza di Kullback-Leibler (Aucouturier e Pachet; Jensen e colleghi 2009) e, in alternativa, la distanza EMD (lavori OFAI).
+  - L'invarianza all'altezza è solo approssimata (circa un'ottava: Duan, Pardo e Daudet 2014; Lembke e McAdams 2015). Anche la percezione non separa del tutto altezza e timbro (Marozeau e colleghi 2003).
+
+**Parentesi (18 nov): una traccia divisa in 24 bande, ogni banda un oggetto (idea di Lorenzo, NON decisa).** Per ogni banda si confrontano le due tracce, e la sovrapposizione decide se gli oggetti di quella banda si avvicinano o si allontanano.
+
+**Senso.** La sovrapposizione diventa locale, e il mascheramento avviene proprio dentro una banda critica. La separazione spaziale libera dal mascheramento soprattutto nei gravi e medi (circa 10 dB a 600 Hz, quasi niente a 4 kHz: Bremen 2013). Si lega all'asse "aprire un suono".
+
+**Precedenti nel mixaggio automatico** (scopo: chiarezza, sempre separare):
+- Pestana e colleghi, DAFx 2014: panning dei singoli contenitori tempo-frequenza delle tracce per ridurre il mascheramento;
+- Tom, Reiss e Depalle, AES 2019, e la tesi McGill di Tom: panning per frequenza, rilascio dal mascheramento, sottogruppi.
+
+**Differenza possibile:** qui si compone, e la regola può anche contraddire, cioè avvicinare per fondere.
+
+**Rischi:**
+- 48 oggetti;
+- le bande di una stessa traccia che si muovono in modo diverso spezzano l'identità del suono (destino comune);
+- i filtri adiacenti riprodotti da punti diversi colorano il suono, con filtraggio a pettine ai confini;
+- servono isteresi e smorzamento.
+
+**Prova minima proposta:** 4–6 zone invece di 24; si separa solo la banda in conflitto del suono più debole; il resto resta attaccato alla traccia; un limite all'apertura di ciascuna traccia.
+
+## 58. Sessione in sala del 18 novembre: solo il colore spettrale (preparazione)
+
+Lorenzo ha la sala test dalle 18 alle 21 e vuole lavorare solo sul colore, cioè sul confronto fra due spettri continui.
+
+**Preparato:**
+- `pipeline/genera_suoni_colore.py` → `suoni_prova/colore_2026-11-18/`, 15 suoni. Sintesi additiva continua, −23 LUFS, sincronia sempre 1. Fasi casuali e una deriva di ±1,5 cent per suono, così due spettri uguali non danno una copia coerente.
+- **Coppie statiche:**
+  - C1, controllo;
+  - C2a–c, filtro a 3000, 1200 e 500 Hz;
+  - C3a–c, semitono, quinta, ottava;
+  - C4, formante a 500 contro 1500 Hz;
+  - C5, sinusoide contro rumore stretto a 1 kHz.
+- **Coppie che cambiano:** S1, filtro che scende; S2, rumore che sale.
+- **Misure** in `misure_coppie.json` e `curve_S1_S2.png`. Sovrapposizione / spostamento in bande:
+
+| Coppia | Sovrapposizione | Spostamento |
+|---|---|---|
+| C1 | 1,00 | 0,0 |
+| C2a | 0,82 | 2,4 |
+| C2b | 0,64 | 4,8 |
+| C2c | 0,45 | 7,2 |
+| C3a | 0,93 | 0,3 |
+| C3b | 0,67 | 1,5 |
+| C3c | 0,68 | 2,3 |
+| C4 | 0,81 | 1,2 |
+| C5 | 0,87 | 0,1 |
+
+Con il dente di sega l'ottava dà 0,68: le armoniche pari coincidono, mentre il triangolo, che ha solo armoniche dispari, dava 0,16.
+
+- **Scheda** `SCHEDA_ascolto_colore.md`. Posizioni 0°, 30° e 90°. Due giudizi separati: **quanti** (1 / 1+ / 2), cioè la fusione, e **colore 1–5**, cioè la somiglianza. Per S1 e S2 si annotano gli istanti dei cambi di stato.
+
+Risultati: da registrare dopo la sessione.
+
+## 59. Plugin più minimale, solo differenza di spettro (18 novembre 2026, proposta NON decisa)
+
+**Richiesta di Lorenzo:** oggi solo la differenza di spettro; plugin più minimale, meno controlli, facile da provare.
+
+**Oggi:** pannello v2 con 12 cursori, due script Lua, Python fuori linea, modello portante/seguace.
+
+**Proposte:**
+- **A. Pannello a tre controlli**, sempre fuori linea:
+  - **Regola** ±90°: il segno decide accordo o contraddizione, il valore la distanza massima;
+  - **Misura**: sovrapposizione oppure spostamento;
+  - **Correzione**.
+
+  Sincronia, peso, sensibilità, lato e inerzia vanno nel parcheggio; soglia, esponente e lisciatura diventano costanti scritte nel CSV.
+- **B. Un tasto solo e apertura simmetrica:** un unico script fa analisi e applicazione; i due suoni si aprono simmetricamente attorno al fronte, come nella scheda d'ascolto (±15°, ±45°). Niente più portante e seguace.
+- **C. Plugin in tempo reale:** un JSFX con due ingressi (side-chain) che calcola i profili Bark e la differenza con la FFT di JSFX e scrive X/Y delle due sorgenti come propri cursori, collegati 1:1 ai parametri dell'encoder (parameter link).
+  - Vantaggi: niente Python né passi fuori linea, analisi dopo gli effetti, prova immediata.
+  - Rischio: lavoro più lungo e da verificare in Reaper.
+
+**Consiglio dato:** A + B subito, C come obiettivo.
+
+**Deciso (18 nov, ore 17:50): A + B, fatto.**
+- `reaper/spettro_pannello.jsfx` ("Differenza di spettro - regola minimale"). Tre controlli: Regola ±90°, Misura (sovrapposizione / spostamento), Correzione ±45°. Tre curve nascoste: le due differenze e l'apertura. Installato in Reaper (`Effects/ICST_regole/`).
+- `reaper/spettro_regola.lua`: un tasto solo, che esporta l'audio, analizza e apre A e B simmetricamente attorno al fronte (sorgenti 1 e 2, raggio 1, piano orizzontale). Scrive `spettro_ultima_applicazione.csv`.
+- `pipeline/differenza_spettro.py`: sovrapposizione e spostamento (Wasserstein in bande, 8 bande = 1), media di 1 s, costanti scritte nel CSV.
+- Istruzioni in `reaper/spettro_LEGGIMI.md`.
+- Provato con un Reaper simulato (lupa: Lua vero, Python vero, audio vero). Su SA+S1 con Regola +60: sovrapposizione 1° → 38°; spostamento 2° → 60°. Una curva di regola da +60 a −60 passa correttamente per 0. Manca la prova in Reaper.
+
+Il vecchio Regola 1 resta, ma scrive sulle stesse sorgenti: usarne uno alla volta.
+
+## 60. Argomentazione in inglese e mini-lezione per la classe di Toro Pérez (23 novembre 2026, per mercoledì 25)
+
+Chiuso il paper I3DA (consegnato il 23 nov), si torna su Zurigo. Mercoledì Lorenzo mostra dei lavori agli studenti di Master nella classe di Germán Toro Pérez e parla della ricerca ICST. Come guida, l'esercizio della slide 33 di Academic English (lezione 2, claim → evidence → assumption → counterargument → revised conclusion), ripreso dalla versione del 19 nov e aggiornato a quanto fatto dopo: impostazione practice-led, ipotesi scelta il 19 nov (lo spazio come dimensione legata ai suoni), due curve (colore in comune e sincronia), regola col segno (accordo/contraddizione), sessione colore del 18 nov (dipendenza dall'altezza), registro delle correzioni come prova.
+
+File: `PHD - VScode/Academic English/2026-11-25_ICST_argument_and_minilecture.md`.
+- Parte A: scheda in cinque caselle + paragrafo con i connettivi della lezione. Novità rispetto al 19 nov: precedenti divisi in composizione / percezione (Bregman 1990, Sandell 1995 sulla fusione) / strumenti (Einbond & Schwarz 2010, Normandeau 2009; SSMN e spatial timbre di Gottfried all'ICST) con il vuoto esplicito (relazioni fra suoni come regole modificabili); terza assunzione = le correzioni a orecchio documentano un sapere incorporato (aggancio ai tipi di conoscenza della lezione).
+- Parte B: presentazione di ~15' in otto punti (domanda d'apertura con due suoni, idea, genealogia Varèse/Boulez/Grisey/Smalley/Wessel, stato dell'arte e vuoto, demo Reaper, cosa ho imparato, che cosa conta come prova, tre domande agli studenti). Collegamento con I3DA: dalla partitura al suono.
+- Da chiarire con Lorenzo: durata reale dell'intervento e quali lavori mostra; la mail sulla lezione non è leggibile da qui (Gmail non collegato).
+
+## 61. Schwarz 2007, sintesi concatenativa per corpus: lettura e collegamenti (23 novembre 2026)
+
+Lorenzo ha aggiunto in Zotero Schwarz, *Corpus-Based Concatenative Synthesis* (IEEE Signal Processing Magazine 24(2), 2007, pp. 92–104), base teorica di CataRT e quindi di Einbond & Schwarz 2010, il precedente più vicino citato nel paper e nella mini-lezione. Letto per intero. Nota completa in `06_bibliography/literature_notes/schwarz2007.md`; voce in `bibliography.md`; frase in §2.3 del paper con registro.
+
+Collegamenti principali per spiegare la ricerca all'ICST:
+1. Schwarz oppone i dati alle regole ("the rules are induced from the data itself"); qui i dati descrivono e la regola la scrive il compositore.
+2. Stessa catena d'analisi del profilo morfologico (unità, descrittori, valori caratteristici; 24 bande Bark e sharpness).
+3. Problema aperto nel 2007 (p. 103): dai descrittori a una somiglianza percepita, quello trovato il 18 novembre.
+4. Costo di bersaglio e costo di concatenazione ↔ rapporto fra suoni simultanei e continuità della posizione nel tempo; selezione locale/globale ↔ regole per accordo/calibrazione globale di I3DA.
+5. Comporre è iterativo (bloccare e scartare unità): da noi le correzioni diventano dati.
+6. Bersaglio da partitura simbolica o audio ↔ percorso del dottorato da I3DA a ICST.
+7. CataRT naviga lo spazio dei descrittori; Einbond & Schwarz lo proiettano nella sala (posizione = timbro); qui la distanza fra due suoni = il loro rapporto, e lo spazio può contraddire il timbro.
+8. Limite di gestibilità a mano ↔ argomento della scala.
+Spunti parcheggiati: spettro del descrittore come misura del destino comune; attacco e sostegno separati nello spazio; corpus delle registrazioni modulari per l'étude.
+- 23 nov: aggiunti in Parte B, punto 4, i collegamenti 1 (dati contro regole) e 7 (CataRT/Einbond & Schwarz: posizione = timbro; qui distanza = rapporto) + Schwarz 2007 nei riferimenti.
+
+## 62. Cacciatore & Schwarz 2013, *Tamonontamo*: concatenativa e spazializzazione (23 novembre 2026)
+
+Secondo paper aggiunto da Lorenzo in Zotero (metadati sbagliati, copiati da Schwarz 2007: correggere in Cacciatore, M., Schwarz, D., 2013, *Emille* 11, 19–26). Letto per intero. CataRT collegato a Spat~ per *Tamonontamo* (2012): prima lo spazio dei descrittori coincide con la sala (risultato "lineare"), poi due display separati, analisi e diffusione; in sala il compositore disegna forme e Unispring (Lallemand & Schwarz 2011) ridistribuisce i grani con molle repulsive conservando l'ordine dei descrittori; interpolazioni fra forme e cambi di descrittori nel tempo; 2D, una sorgente, uscita in file multicanale. Tesi: l'estetica del compositore sta nella scelta dei descrittori, non nel singolo suono.
+
+Per la ricerca: precedente più vicino (citato in §2.1 del paper); differenza = posizione per grano contro distanza come rapporto fra suoni, niente fusione/separazione né contraddizione; due spazi separati per progetto (utile per spiegare spazio timbrico ≠ sala); argomento L1 di I3DA detto da un compositore; spunto NON deciso: rete di molle con lunghezza a riposo dalla somiglianza = regola 1 estesa a molti suoni (riprende §17 di space-sound_research, relazioni come forze). Nota in `06_bibliography/literature_notes/cacciatore2013.md`.
+
+## 63. WÆnderer installato per la lezione (23 novembre 2026)
+
+Lorenzo vuole mostrare WÆnderer (Thibault, github.com/LFO-lab/WAEnderer) nella classe di Toro Pérez come esempio di sintesi concatenativa. Installato nel clone di ottobre (`PhD Tesis/strumenti/esterni/WAEnderer/`, ambiente `.venv` Python 3.12 via uv) e verificato: encode, train, server web, decodifica sulla GPU (risintesi fedele: −21,5/−21,8 dBFS, correlazione spettrale 0,93). Istruzioni e lettura in `WAEnderer_LEGGIMI_lezione.md`. Punto da dire in classe: la selezione è concatenativa (unità, descrittori, costo di bersaglio e di concatenazione come in Schwarz 2007), la resa è neurale (decoder del VAE), quindi un ibrido; Mosaïque era concatenativo in senso stretto. Da decidere con Lorenzo: il corpus da preparare per la lezione.
+
+## 64. Idee per un poster della ricerca ICST (23 novembre 2026, proposta NON decisa)
+
+Lorenzo chiede come farebbe un poster da conference chiaro e semplice. Proposta: titolo come domanda ("One sound or two?") + sottotitolo con il titolo della ricerca; una sola figura centrale leggibile da 3 m; al massimo ~350 parole. Idea guida: la **matrice 2×2** (suoni simili/diversi × vicini/lontani nella sala): diagonale = lo spazio conferma il timbro (fusione, separazione), antidiagonale = lo contraddice (un suono largo, attrito); il peso −1…+1 come cursore sotto la matrice. Intorno: striscia in alto con la catena analisi → rapporto → spazio (due colori fissi per i due suoni, vista dall'alto come la Fig. 4 di I3DA); riquadro "posizione = timbro (CataRT, Einbond & Schwarz) contro distanza = rapporto"; riquadro "proposta e orecchio" con la curva di correzione come dato; riquadro con il limite onesto (ottava triangolo 0,16, dente di sega 0,68); QR agli esempi binaurali e cuffie. Alternative: impianto a tre colonne (catena) o poster "prima/dopo la correzione". Offerta: bozza A0 in HTML/SVG o sul board Miro ICST Zurich.
+
+## 65. Schema della pipeline ICST sul modello della figura I3DA (23 novembre 2026, proposta NON decisa)
+
+Lorenzo riorganizza su Miro uno schema generale (SOUND to SPACE: AUDIO input → audio descriptors → rule engine → automation) e vuole un grafico come la slide I3DA "Methodology / The case study". Proposta: stessa grafica, due righe. Riga 1 (metodo): Audio signals → Sound analyser (Python, eventi e curve a 25 Hz) → [riquadro Python scuro: Relations between sounds + Rule engine con peso −1…+1] → Composer's ear (curva di correzione, al posto della calibrazione globale, con freccia di ritorno sulle regole) → ADM-OSC / AmbiPlugins in Reaper. Riga 2 (caso): due suoni → c colour in common, s synchrony, (salience) → R1 distanza fra i suoni, R2 estensione, R3 vicinanza all'ascoltatore (stessi colori rosso/blu/verde di I3DA) → correzione a orecchio registrata → studi ICST. Nota: lo schema di Miro usa ancora le categorie di Schwarz e i comportamenti convergence/opening/withdrawal/stillness; da allineare con la proposta del 16 nov (4 descrittori, 3 rapporti, 3 rapporti nello spazio).
+
+## 66. Come descrivere la pipeline in modo accademico (23 novembre 2026, consiglio, NON deciso)
+
+Lorenzo non vuole la figura identica a I3DA: chiede il modo più accademico per far capire che cosa succede a ogni passo (per esempio il confronto dei colori). Consiglio: due figure distinte (concetto, già su Miro; pipeline tecnica). La pipeline come catena di trasformazioni in cinque stadi, ognuno con ingresso → operazione → uscita e il tipo di dato sulle frecce: (1) analisi per suono, segnale x_i(t) → profilo Bark P_i(b,t) e inviluppo E_i(t); (2) confronto per coppia, k_ij colore in comune, c_ij sincronia, salienza; (3) regola, a_ij = k^γ(1−p(1−c)), peso w ∈ [−1, 1] → distanza proposta; (4) orecchio del compositore, correzione Δ(t) e registro; (5) resa, X/Y/Z → AmbiEncoder/ADM-OSC → decodifica per sala. Grammatica visiva: riquadri pieni = calcolo, riquadri tratteggiati o con altro colore = decisioni del compositore (posizione di casa, w, γ, p, Δ); parentesi "for each sound i" / "for each pair (i, j)". Sotto ogni stadio un pannello d'esempio con dati veri della stessa coppia (profili Bark sovrapposti con l'area del minimo campita = k; grafico d contro a per w = +1 e −1; proposta contro correzione; vista dall'alto). Didascalia autosufficiente con i simboli definiti. Offerta: pannelli generati in Python dai suoni di prova del 18 nov.
+
+## 67. Slide della pipeline con dati veri (23 novembre 2026)
+
+Fatta su richiesta di Lorenzo: deck Slides https://claude.ai/artifact/9r4cTaUgSrMRVh6AtDHLXY (privato, una slide, in inglese, note per il relatore). Cinque stadi (Analysis per suono, Comparison per coppia, Rule, Listening, Rendering per sala), riquadri pieni = calcolo, corsia tratteggiata viola = decisioni del compositore, freccia di ritorno "corrections refine the rule" da 4 a 3. Esempio: coppia del 18 nov SA_dente220_40s / S1_dente220_filtro_scende, calcolata con somiglianza.py v2: k 0,97 → 0,39 in 40 s (0,64 a 25 s), sincronia ≈ 1 (suoni tenuti), distanza proposta con w = +1 e Dmax 90°: 3° → 55°. Pannello della sincronia dalla coppia 05/06 (note sfasate 80 ms, mediana 0,05). La correzione Δ del pannello 4 è disegnata come esempio, non è un dato. File, pannelli e script in `ICST Zurich/figure/slide_pipeline_2026-11-23/`. Anteprima non fatta (Playwright assente): da controllare a occhio.
+
+## 68. La ricerca in cinque minuti per chi non conosce l'argomento (23 novembre 2026)
+
+Testo parlato in inglese (~600 parole, 5' a 120 parole/min) costruito sulla catena di Language focus 1 della lezione di Academic English: claim → reason (because) → evidence (the findings suggest) → contrast/cause/effect/examples → conclusion, con le parole di collegamento in grassetto. Claim = domanda e ipotesi di Lorenzo alla lettera; evidenze: Grisey, Boulez *Répons*, Bregman, CataRT (posizione per suono contro rapporto fra due suoni), prototipo Reaper; limiti: ottava triangolo 0,16 / dente di sega 0,68, lo spazio cambia il timbro, "uno largo" come stato intermedio (detto con "may", non verificato all'ascolto); conclusione: proposta, non prescrizione; correzioni come dati; tre studi ICST. In `Academic English/2026-11-25_ICST_argument_and_minilecture.md`, Parte C.
+
+## 69. Regola 1, modello (c): legame variabile (23 novembre 2026, fatto, da provare in Reaper)
+
+Richiesta di Lorenzo: sempre la differenza di spettro fra due suoni, ma con il legame variabile. Ogni suono ha il suo movimento; la somiglianza decide quanto movimento condividono; spettri più simili → i due suoni si raggruppano.
+- **Pannello** `reaper/legame_pannello.jsfx` ("Legame variabile - regola 1c"): Legame ±1 (segno = accordo/contraddizione), Misura (sovrapposizione/spostamento), Che cosa condividono (movimento e posizione / solo movimento), Correzione del legame ±1, Percorso proprio di A e di B (azimut, curve disegnate dal compositore). Curve nascoste: due differenze, legame applicato, azimut applicati. Radar nella finestra del pannello. Installato in `Effects/ICST_regole/`.
+- **Script** `reaper/legame_regola.lua`, un tasto: esporta, analizza con `differenza_spettro.py` (invariato), calcola L = w·s oppure |w|·(1−s) più la correzione; centro = media dei percorsi, separazione (1−L)·D oppure (1−L)·D + L·D₀; scrive X/Y/Z delle sorgenti 1 e 2; registro `legame_ultima_applicazione.csv`. Percorsi resi continui dietro l'ascoltatore.
+- **Scelta mia, da confermare:** "raggruppa" letto come *movimento e posizione* (default: legati = stesso punto); la variante *solo movimento* (destino comune puro, moto parallelo) è un controllo.
+- **Provato** con un Reaper simulato (`reaper/prove/finto_reaper_legame.py`, lupa + Lua 5.4, Python e audio veri) su SA + S1: legame 0 → percorsi identici (errore 0); accordo con percorsi che si aprono ±30°→±150°: separazione da 1° a 190°; solo movimento con moto nella stessa direzione: parallelo a 60° all'inizio, poi strade proprie; contraddizione: separazione 59° → 133° → 110°; continuità dietro l'ascoltatore ok. Non provato in Reaper. Istruzioni in `reaper/legame_LEGGIMI.md`. Paper: paragrafo "Chi muove chi" in §4.4.
+- **23 nov sera, prima prova in Reaper (screenshot di Lorenzo):** curve del pannello scritte; curve X/Y/Z dell'encoder scritte ma piatte (X1 0,25, Y1 0,93, X2 0,75 = A −30°, B +30°), legame applicato variabile. Il Reaper simulato riproduce esattamente questo stato con percorsi senza curve e "Solo movimento" (nessun movimento da condividere); con "Movimento e posizione" la distanza avrebbe dovuto scendere. Causa probabile, da confermare con la riga "Condividono:" della console. Aggiunti allo script due avvisi: senza curve dei percorsi propone di creare due percorsi di prova (Sì/No/Annulla); con "Solo movimento" e percorsi fermi avvisa che non cambia nulla. Visto anche: dopo ~21 s la differenza scende a 0 (code quasi silenziose?) e il legame va a 1, da controllare.
+
+## 70. Legame variabile v2: quattro controlli, in inglese, sensibilità come contrasto (24 novembre 2026, fatto, da provare in Reaper)
+
+Richiesta di Lorenzo: una seconda versione con meno controlli (Link, Spectral difference measure, What they share) più una Sensitivity, tutto in inglese, senza la parte grafica nera. Scelte di Lorenzo (domande del 24 nov): percorsi propri come **curve nascoste** del pannello (non più cursori, si disegnano come corsie di automazione); sensibilità come **contrasto** attorno al legame medio della selezione: L = clamp(m + k·(Lr − m), 0, 1), con m = media di Lr nella selezione. k = 0 → legame fermo alla media (lo spettro non muove più nulla), k = 1 → come la v1, k > 1 → piccoli cambi di spettro diventano grandi cambi di spazio. Range 0…5. Tolta la correzione a orecchio.
+- File: `reaper/legame_v2_pannello.jsfx` ("Variable link v2 - rule 1c", installato in `Effects/ICST_regole/`), `reaper/legame_v2_regola.lua`, `reaper/legame_v2_README.md`, prova `reaper/prove/finto_reaper_legame_v2.py`. La v1 resta invariata; le due versioni scrivono le stesse sorgenti dell'encoder, una alla volta.
+- Prova simulata su SA + S1, percorsi ±30°→±150°, Link +1: k = 1 identico alla v1 (differenza 0,0 su 801 punti); k = 0 legame fisso 0,71, distanza ±9° → ±43°; k = 3 legame da 1 a 0, ±0° → ±150°, ma saturato in 441 punti su 801 (movimento quasi tutto-o-niente); Link 0 → percorsi identici; contraddizione con k = 2: da ±30° a ±4°.
+- Limiti: m dipende dalla selezione; la saturazione con k alto; l'analisi Python condivisa resta in italiano e la v2 non ne mostra i messaggi. Non ancora caricato in Reaper.
+
+## 71. Versione LaTeX in inglese del paper, impostazione generale senza risultati (24 novembre 2026)
+
+Richiesta di Lorenzo: una versione LaTeX breve, semplice e comprensibile, con obiettivo, metodo e lavori correlati, senza risultati (il brano non c'è ancora), sul modello del saggio "a imbuto" (introduzione → corpo → conclusione). File in `ICST Zurich/paper_latex/`: `timbre_space_outline.tex`, `references.bib`, `timbre_space_outline.pdf` (6 pagine, una colonna, 11 pt; Lorenzo: "anche di 6 pagine va bene"). Si compila con `tectonic timbre_space_outline.tex`.
+- Struttura: abstract con la tesi centrale (i rapporti fra suoni, non le posizioni, sono l'unità con cui l'analisi serve la composizione); 1 Introduzione (Grisey *Partiels* come esempio di apertura e chiusura, definizioni di immersive e timbre); 2 Lavori correlati (analisi → posizione di ogni suono; rapporti sentiti e descritti ma non scritti; ICST); 3 Metodo (practice-led secondo Candy 2006, ciclo di lavoro, quattro descrittori, tre rapporti, tre regole con peso −1…+1, esempio del clarinetto che diventa sinusoide, strumento, brano, tre sale, documentazione); 4 Contributo atteso e limiti; 5 Conclusione.
+- Figure: mappa 2×2 dei lavori correlati (chi decide: analisi o compositore × lo spazio segue ogni suono o i rapporti fra suoni; questo progetto in alto a destra, unico vicino il missaggio automatico) e ciclo di lavoro; tabella delle tre regole.
+- Fonti nuove trovate online e aggiunte: Gatti & Fiorini 2025 (SMC, spazializzazione automatica del corpus in Somax2, letto solo l'annuncio IRCAM), Lee 2026 (Timbre 2026, *Resonance and Depth*, letto per intero: spazio guidato anche dai gesti dell'esecutore), Wolstanholme, Vahidi, McPherson 2023 (AES Spatial and Immersive Audio, *Hearing from within a Sound*, letto solo l'abstract), Candy 2006 (practice-based contro practice-led), ACTOR *Space as Timbre* (rapporto 2024).
+- Riletto come uno studente che non conosce l'argomento: spiegati nel testo spettro, fondamentale, fusione, curva sul timeline, sintesi concatenativa, Somax2, approccio indipendente dagli altoparlanti.
+- Da verificare prima di diffonderlo: titolo esatto di Kim-Boyle 2008, pagine di Schacher et al. 2014, numero del rapporto di Candy 2006, testo completo di Gatti & Fiorini 2025 e di Wolstanholme et al. 2023.
+
+## 72. I tre lavori più vicini letti per intero; versione da studio del paper LaTeX (24 novembre 2026)
+
+Lorenzo ha scaricato e chiesto di leggere bene Wolstanholme, Vahidi & McPherson 2023 (AES), Gatti & Fiorini 2025 (SMC, Somax2) e Lee 2026 (Timbre). Note in `06_bibliography/literature_notes/` (wolstanholme2023, gatti2025, lee2026), voci in `ICST Zurich/bibliography.md`.
+- **In comune:** spazio come materiale compositivo e non come mixaggio finale (tutti e tre); descrittori del timbro che guidano lo spazio con metafore percettive esplicite (Gatti & Fiorini: "sinusoide = spazio contratto, rumore = volume", che è già la regola 2); fusione contro separazione, ascolto olistico contro analitico (Wolstanholme); cornice research-creation (Lee).
+- **Che cosa resta mio:** l'unità è il rapporto fra due suoni (colore in comune, sincronia, salienza), non le caratteristiche di un suono; il peso con segno che permette di contraddire il timbro; stati invece di traiettorie (Gatti usa cerchi, Lee traiettorie e moti stocastici, Wolstanholme uno schema fisso); composizione in studio con registro delle correzioni invece di improvvisazione in tempo reale o demo di tecniche; prova in tre sale. Valutazione: loro ascolto degli autori (Wolstanholme), feedback informale (Gatti), nessuna (Lee).
+- **Da tenere:** Wolstanholme conferma che un inviluppo comune tiene la fusione anche nello spazio (sincronia della regola 1) e che il bordo della sala separa le parti (limite da annotare negli ascolti); il loro metodo di note d'ascolto organizzate da tre domande fisse è un modello per il diario.
+- **Paper LaTeX:** testo corretto in §2.1 (descrizioni precise dei tre lavori; Gatti e Fiorini sono i più vicini ai rapporti, ma solo di ruolo e d'angolo), §2.2 (risultato di Wolstanholme), §3.1 (Lee come modello research-creation), §3.3 (la regola 2 ha un precedente in Gatti e Fiorini; la novità è il peso e i rapporti), §3.5 (come valutano gli altri), limiti (posizione dell'ascoltatore). Aggiunti **riquadri "From the literature"** con citazioni letterali (fonte e paragrafo) per lo studio: descrittori (Gatti §2.2), metafore (§2.4, §3.2–3.3), influencer (§5.3), ascolto olistico/analitico (Wolstanholme §2), inviluppo comune (§5.2), posizione (§5.3), object-based audio (§2), domande d'ascolto (§5), research-creation (Lee p. 1, p. 3). `timbre_space_outline.tex` = versione da studio (9 pp.); `timbre_space_outline_clean.tex` = stessa versione senza riquadri (7 pp.).
+
+## 73. Schema generale della pipeline, verticale a stadi numerati (24 novembre 2026, fatto)
+
+Lorenzo ha chiesto uno schema come quello di Gatti e Fiorini (SMC 2025, stadi numerati in verticale), partendo dalla sua bozza orizzontale (Sources → Analysis → Sound relations → Spatial relations → Ambisonic Encoder), ma più accademico.
+
+- **File:** `ICST Zurich/figure/pipeline_general/pipeline_vertical.tex` (TikZ standalone, stessi colori del paper LaTeX) → `.pdf`, `.png` a 300 dpi (1938×1985), `.svg`. Compilare con `tectonic pipeline_vertical.tex`.
+- **Sette stadi:** 1 Sources (una traccia mono asciutta per suono); 2 Audio analysis, quattro descrittori per suono (temporali: attacco, loudness ISO 532-1; spettrali: brillantezza, rumorosità); 3 Relations between sounds, per coppia (colore in comune su 24 bande critiche, sincronia, salienza); 4 Rules con peso w(t) ∈ [−1, +1] (regola 1 affinità = colore × sincronia, regola 2 rumorosità, regola 3 salienza; w > 0 accordo, 0 spenta, w < 0 contraddizione); 5 Relations in space, la proposta come stati (distanza, estensione, vicinanza: together/apart, point/field, near/far); 6 Ambisonic encoding (curve di automazione dell'ICST AmbiEncoder in Reaper); 7 Rendering nelle tre sale (studio 17 canali, dome, WFS 256 altoparlanti).
+- **Rispetto alla bozza:** aggiunti lo stadio delle regole (mancava, ed è il contributo), il compositore a destra (disegna i pesi, corregge le curve, ascolta in sala) e il registro delle correzioni; colori per funzione (grigio-blu = misurato dall'audio, sabbia = calcolato nello spazio, rosso = deciso dal compositore); frecce a colonna solo fra regole e rapporti nello spazio, dove la corrispondenza è vera (la regola 2 legge un descrittore, non un rapporto, ed è scritto nella casella).
+- **Didascalia proposta:** "General pipeline. The analysis describes each sound with four descriptors (2) and compares every pair of sounds (3). Three rules, each with a weight set by the composer, turn these relations into relations in space (4–5), which are written as encoder automation (6) and rendered in three rooms (7). The rules only propose: the composer listens, keeps, corrects or reverses each proposal, and the correction log records every change."
+- **Da decidere:** se metterla nel paper LaTeX (al posto della figura 2, il ciclo di lavoro, che in parte ripete) e se serve una versione orizzontale 16:9 per le slide.
+
+## 74. Mappa dei lavori correlati, versione autonoma senza il progetto (24 novembre 2026, fatto)
+
+Copia della figura 1 del paper LaTeX (matrice 2×2: chi decide, analisi o compositore × lo spazio segue le caratteristiche di ogni suono o i rapporti fra suoni), su richiesta senza: ICST Motion Maps, Boulez (*Répons*) e il riquadro rosso "This project". File in `ICST Zurich/figure/related_work_map/related_work_map.{tex,pdf,png,svg}` (sillabazione disattivata). La figura nel paper resta com'era. Senza il riquadro, in alto a destra rimane solo il mixaggio automatico: la casella vuota è lo spazio della ricerca.
+
+## 75. Schema della pipeline ridotto, su Miro nel frame 3 (24 novembre 2026, fatto)
+
+Versione ridotta dello schema di §73, richiesta da Lorenzo e costruita con elementi Miro modificabili (non immagine) nel **frame 3** del board ICST Zurich, in basso a destra (sotto la mappa 2×2, accanto a "From sound to relations"); sporge sotto il bordo del frame, Lorenzo lo sistema. Tutto raggruppato (un solo gruppo), Plex Sans come il resto del frame. Link: https://miro.com/app/board/uXjVHhC34uA=/?moveToWidget=3458764691466752535
+
+- **Tolti rispetto a §73:** "(ISO 532-1)" dalla loudness; la salienza negli stadi 3–5 (quindi anche la regola 3 e "Closeness"); in Rules la frase sul peso w(t) e la riga w > 0 / 0 / w < 0; "of the ICST AmbiEncoder in Reaper"; tutto lo stadio 7 Rendering; la corsia del compositore con il registro e le frecce rosse.
+- **Restano sei stadi:** Sources → Audio analysis (Temporal: attack, loudness; Spectral: brightness, noisiness) → Relations between sounds (shared colour, synchrony) → Rules (Rule 1 affinità = colore × sincronia, Rule 2 rumorosità) → Relations in space (distance, extent) → Ambisonic encoding.
+- **Colori del board:** blu = misurato dall'audio (1–3), arancio = deciso dal compositore (4), viola = calcolato nello spazio (5–6), con legenda in fondo.
+- Il file TikZ di §73 resta la versione completa.
+
+## 76. Figura "come si misura lo shared colour" (24 novembre 2026, fatto)
+
+Figura semplice in stile LaTeX che spiega il colore in comune di `somiglianza.py` v2, con dati veri della coppia di prova del 18 novembre (SA_dente220_40s contro S1_dente220_filtro_scende). Cartella `ICST Zurich/figure/shared_colour_scheme/`: `make_panels.py` (usa `colore()` della pipeline, quindi i numeri sono quelli veri; lanciare con `ADM RESEARCH/.venv`), `shared_colour.tex` (impaginazione e testi in Latin Modern, `tectonic`), `shared_colour.pdf` e `.png` a 300 dpi.
+
+Cinque pannelli in fila, ciascuno con titolo e una didascalia breve in inglese: (a) i due suoni; (b) spettri a breve termine (STFT 4096 punti, 25 frame al secondo, frequenza logaritmica); (c) profili di colore a t = 30 s (24 bande critiche, compressione E^0,23, somma 1: il colore senza il livello); (d) sovrapposizione, in grigio la parte comune, c(t) = Σ min(pA, pB) = 0,55; (e) c nel tempo, da 0,98 a 0,37 mentre il filtro si chiude. Blu = A, arancio = B, rosso tratteggiato = l'istante t in tutti i pannelli. Lo spettrogramma è raccolto su 120 righe logaritmiche (massimo per riga) solo per la lettura: l'analisi resta sui bin della FFT.
+
+## 77. Frame 5 su Miro: la ricerca I3DA "score to space" in solo testo (24 novembre 2026, fatto)
+
+Nel board ICST Zurich Lorenzo ha disposto una fila di frame (Frame 1–5; i frame 3 e 4 sono SOUND to SPACE e SCORE / SPACE con immagini e video). Nel **Frame 5**, accanto al riquadro esistente "SCORE / SPACE, I3DA paper", ho scritto lo schema testuale della ricerca I3DA, ricavato dal deck di Venezia del 18 novembre (`i3da conference /I3DA2026_Presentation 16 Lorenzo Marra.pptx`, testo e note), senza lavori correlati e senza limiti. Stile del frame 3: Plex Sans, riquadri a bordo arancio, pipeline a riquadri bianchi con bordo #9b4a08 e frecce arancio. Link: https://miro.com/app/board/uXjVHhC34uA=/?moveToWidget=3458764691473615059
+
+- **Domanda:** "Can the score itself drive the spatial scene, through rules that the composer designs?"
+- **Tre riquadri:** The problem (lo spazio arriva per ultimo, nel mix; mancano metodi che leghino scrittura e spazio) · The idea (la regola compositiva deriva una dimensione da un'altra, come contrappunto e spettralismo; progettare la regola è un atto compositivo) · Objectives (posizioni da una partitura semplice senza simboli spaziali; ogni legame esplicito come regola; lo spazio come dato per operazioni sull'intera scena; uscita verso strumenti a oggetti, un oggetto per strumento).
+- **Methodology:** Score (MusicXML) → Score analyser (Python, music21: tensione armonica, dinamica, registro per accordo) → Compositional rule engine (R1, R2, R3) → Global calibration (facoltativa; nel caso di studio attira le voci verso il fronte) → Renderer (ADM-OSC, Dolby Atmos in Nuendo, 7.1.4), con una didascalia sotto ogni riquadro.
+- **Riga finale:** The three rules (R1 tensione → forma, R2 dinamica → distanza, R3 registro → altezza) · Three levels of composition (L1 patch design, L2 partitura, L3 esecuzione; fra disegno manuale e sistemi generativi) · Case study (dodici accordi per quartetto, quattro oggetti in Atmos 7.1.4) con la frase "the score drives the spatial scene, under rules the composer designs".
+
+## 78. Master colloquium di Germán, 25 novembre 17–19: come usare i 55 minuti (25 novembre 2026, proposta)
+
+Mail di Germán del 22 nov e risposta di Lorenzo del 23 in `mail_risposte_ToroPerez_EN.md` §R. **Correzione rispetto a §60:** la mini-lezione del 23 nov (Parte B, 15' di argomentazione e riferimenti) era pensata per una presentazione della ricerca. Germán chiede altro: un ritratto da compositore, con biografia breve, un paio di brani ascoltati per intero (meglio se multicanale) e il dottorato solo come ultima parte. Della mini-lezione resta utile la Parte C (5') e le domande per gli studenti. WÆnderer (§63) non è un lavoro di Lorenzo: fuori, al massimo come risposta a una domanda.
+
+**Scaletta proposta (55'):**
+1. Chi sono (4–5'): elettronica applicata e musica per film al Martini, film e documentari, synth e film muti dal vivo (Lostatobrado), il filo suono–immagine–spazio. Niente elenco di titoli.
+2. Primo brano (≈12'): contesto 2', ascolto, poi come è fatto e lo strumento costruito (3').
+3. Secondo brano, quello multicanale (≈15'): stessa forma. Candidato naturale *Book of Waters* in quadrifonia: Germán ne ha sentito ad agosto solo un estratto stereo, in studio lo sentirebbe come è stato pensato.
+4. Il dottorato (5–6'): dal brano alla domanda. Tesi (lo spazio come parametro nella musica per film) → I3DA (dalla partitura allo spazio) → ICST (dal timbro allo spazio). Testo base: Parte C del file Academic English del 25 nov. Demo Reaper solo se avanza tempo.
+5. Discussione (15'), con le tre domande della Parte B §8.
+
+**Regole pratiche:** ascolto totale ≤ 20'; se un brano è più lungo, un tratto continuo dichiarato come tale; non parlare sopra la musica, dire prima una cosa da ascoltare; demo preparate, con registrazione dello schermo come riserva; non sforare (secondo slot dopo). Arrivo verso le 16:30 per il routing della quadrifonia sul 17 canali (file mono separati + riduzione stereo di riserva).
+
+**Da decidere con Lorenzo:** quali due brani e quanto durano.
+
+**78.1 Dottorato all'inizio o alla fine? (25 nov, consiglio).** Germán lascia libertà (tono informale), ma la sua mail mette il dottorato per ultimo. Consiglio: alla fine, con una frase d'aggancio all'inizio ("sono qui tre mesi per capire se l'analisi del timbro può aiutare a comporre lo spazio: tenetelo in mente mentre ascoltate"). Motivi: i brani fanno nascere la domanda (coerente con practice-led); gli studenti ascoltano la musica come musica, non come esempi di una tesi; la discussione parte subito dalla ricerca. Germán e Rama il tema lo conoscono già.
+
+## 79. Frame 1 su Miro: la frase sulla forma (25 novembre 2026, fatto)
+
+Nel Frame 1 del board ICST Zurich (titolo della tesi, testo introduttivo, triangolo SOUND–SPACE–IMAGE con FORM in cima, i quattro riquadri ANALYSIS / SCORE / SOUND / SPACE-SOUND-IMAGE) aggiunta sotto il testo introduttivo, stesso carattere (Noto Sans 30), una textArea separata con la frase di Lorenzo tradotta: "Musical form can emerge from the way we relate the spatial dimension to the elements that make up music and sound." Link: https://miro.com/app/board/uXjVHhC34uA=/?moveToWidget=3458764691520492547
+
+**Giudizio (consiglio):** la frase regge ed è utile, perché spiega perché nel triangolo FORM sta in cima, e nessun testo del frame lo diceva. È coerente con la cornice suono–spazio–forma, con il paper Organised Sound (forma che emerge da regole locali) e con i due rami (partitura → spazio in I3DA, morfologia del suono → spazio a ICST). Tenere "can": è l'ipotesi, non un risultato. Limiti: "the elements that make up music and sound" è vago (alternativa che ricalca i riquadri: "...relate space to the musical score and to the morphology of sound"); manca l'immagine, che nel triangolo c'è ed è il tema della tesi (musica per film), quindi eventualmente "...music, sound and image". L'idea di una forma spaziale non è nuova (Smalley 2007, Barrett 2002/2010): in tesi va con le fonti, sul board basta così.
+
+## 80. *L'ultima cerchia* (ArtCity 2025) nel Master colloquium: come raccontarla in poche frasi (25 novembre 2026, proposta)
+
+**Fonte:** Silvia Malacarne, "«L'ultima cerchia» | Tra stupore e meraviglia", *Biancoscuro*, febbraio 2025 (https://www.biancoscuro.it/site/lultima-cerchia-tra-stupore-e-meraviglia/). Performance-installazione di Armenia Panfolklorica, a cura di Arianna Bettarelli, ArtCity Bologna 2025, Stile Bottega Architettura (vicolo Bianchetti 8), 7–9 febbraio. L'artista sta immobile come una statua sotto un cappello ovale di cartone largo circa 4 m che raffigura Bologna medievale a pianta poligonale; porte e varchi sul cappello e sull'abito; martello, compasso e squadra (Hiram). Musica di Lorenzo, composta per l'occasione. L'artista: "L'unico respiro che attraversa questa 'me scultorea' è la musica di Lorenzo Marra". Lorenzo: "La mia audio-installazione è caratterizzata da circolarità, da ripetizioni che offrono diverse prospettive", come guardare la città da vicino e da lontano. L'articolo non dice nulla su organico, impianto, canali, dal vivo o registrata.
+
+**Tre frasi proposte (EN, parlato):**
+> *L'ultima cerchia* was a performance-installation by the artist Armenia Panfolklorica at ArtCity Bologna 2025. She sat still for hours, like a statue, under a four-metre cardboard hat that maps medieval Bologna, and my music was the only thing moving in the room: "its only breath", as she put it. I built it on circular repetitions, so the same material keeps coming back from a different perspective, the way you look at a city from close up and from far away.
+
+**Collocazione consigliata:** ponte di circa un minuto prima di *Book of Waters* (stessa artista e stesso festival, un anno dopo), con una foto e 30 s d'ascolto. **Da chiarire con Lorenzo:** organico e impianto (stereo, quad?), se "ultima cerchia" va spiegata come l'ultima cerchia di mura (lettura nostra, l'articolo non lo dice). **CV:** la voce "*Ultima Cerchia* — sound installation" va corretta in *L'ultima cerchia*, musica per la performance-installazione di Armenia Panfolklorica.
+
+**80.1 Scheda sul modello del Frame 4 (25 nov).** Lorenzo vuole una descrizione più generale, come quella di *Book of Waters* nel Frame 4 (titolo e crediti in grassetto, tipo di lavoro, luogo, soggetto, musica). Proposta:
+
+> **L'ultima cerchia** (ArtCity Bologna, 7–9 February 2025), with Armenia Panfolklorica, curated by Arianna Bettarelli
+>
+> **2025, performance-installation with original music** ([durata])
+>
+> **Performance at Stile Bottega Architettura, an architecture studio in the centre of Bologna.**
+> The artist sits still under an oval cardboard hat four metres wide, which depicts medieval Bologna and its polygonal plan. Doors and openings on the hat and on her dress let the gaze enter the city.
+>
+> The subject of the work is the city, offered as a gift and as a sacrifice: the weight of the hat and the stillness turn the performer into a statue.
+> The music is the only breath of this statue. It is built on circular repetitions that show the same material from different perspectives, like a city seen from close up and from far away.
+>
+> **Music** [organico, elettronica, impianto]
+
+Da completare con Lorenzo: durata, organico, impianto. Nel Frame 4 due refusi: "perfomance" → "performance", "The cistern have" → "The cistern has".
+
+## 81. Consigli per il Master colloquium (25 novembre 2026)
+
+Per ogni brano raccontare una decisione e un problema, non una descrizione. Ascolto: una cosa da ascoltare detta prima, niente parole sopra, qualche secondo di silenzio dopo. Livelli provati in sala alle 16:30 (quad sul 17 canali, stereo, video del Frame 3); audio e PDF del board in locale (Miro senza rete non va). Inglese: non leggere, a memoria solo le prime due frasi e l'ultima. Demo: mostrare il risultato, non l'interfaccia, con una registrazione di riserva. Tempo: orologio sul tavolo, sapere prima che cosa tagliare (prima la demo, poi la parte sul dottorato ridotta alla frase di aggancio), 15' di domande intatti. Domande probabili: "chi compone, tu o le regole?" (risposta in §46), Rama sullo spatial timbre, gli studenti sugli strumenti e sulla collaborazione con Armenia Panfolklorica. Chiudere con una domanda alla classe. **Ordine dei frame su Miro:** da sinistra 5 (I3DA), 1 (tesi), 2, 3 (ICST), 4 (*Book of Waters*): la ricerca viene prima dei brani, il contrario di §78.1; riordinare o scegliere consapevolmente.
+
+## 82. Che cosa deve dimostrare lo studio in una ricerca practice-based (25 novembre 2026, consiglio)
+
+Domanda di Lorenzo: l'étude che cosa dimostra? Basta usare l'analisi del timbro nel comporre? Risposta: no. Lo studio non dimostra che le regole sono giuste: rende osservabile che cosa cambia quando l'analisi entra nelle decisioni. Diventa ricerca con quattro cose che il paper ha già in gran parte: una domanda (D1–D3), un contesto con practice review (Grisey, *Répons*, CataRT nello spazio, Normandeau, *Tamonontamo*), tracce confrontabili (registro tenuto/corretto/rovesciato con il motivo, versioni regole/a mano/casuali di due o tre passaggi, ascolti con colleghi, tre sale), affermazioni utili ad altri compositori. Nelson: know-how (registro), know-what (versioni, ascolti), know-that (articolo). Borgdorff: le sette domande come autoverifica. Lo studio come "studio" in senso strumentale: un solo problema, passaggi (a)(b)(c) che isolano i casi. Il legame con la forma (accordo e contraddizione come dimensione formale, A4) è la cosa più forte da far sentire. Paragrafo aggiunto in `paper_spazio_timbro.md` §4.1 "Il ruolo dello studio".
+
+## 83. Un esempio reale di brano come studio: Sharma, Zotter, Frank 2014 (25 novembre 2026)
+
+Lorenzo chiede un esempio reale. Letto per intero il paper ICMC|SMC 2014 (nota `06_bibliography/literature_notes/sharma2014.md`): due brani per l'altoparlante icosaedrico IEM (*grrawe* 2010, *firniss* 2012) usati come "exploratory works"; domande nate dalle esecuzioni (gli oggetti uditivi esistono o sono nell'immaginazione del compositore?); 7 ascoltatori, 8 estratti di 10–60 s, tre domande aperte (quanti oggetti, che cosa li caratterizza, dove); confronto con un modello geometrico delle riflessioni e uno binaurale; risultati e limiti dichiarati; seguito nel progetto OSIL (FWF AR 328, dieci brani). Lezioni per l'étude: estratti invece del brano intero, domande aperte, campione piccolo dichiarato esplorativo, la domanda A = "uno o molti". Differenza: nel paper non c'è la traccia delle decisioni del compositore, che è il registro delle correzioni. Paper ICST aggiornato in §4.7.
+
+## 84. E nel paper di Fiorini? (25 novembre 2026)
+
+Gatti & Fiorini 2025 (SMC, Somax2): paper di sistema, ricerca *per* le arti. La pratica entra solo come demo pubblica (IRCAM Forum 2025, Studio 2) con riscontro informale ("intuitive to use"); gli autori stessi scrivono che "it did not constitute a structured evaluation" e rinviano a uno studio formale con utenti. Nella tesi di Fiorini (dagli appunti sulla discussione, il PDF della tesi è danneggiato) la pratica diventa prova: ogni contributo con un articolo e un'opera eseguita (Improtech, Parigi, dic 2025) e interviste con analisi tematica su dimensioni fenomenologiche dichiarate prima (agentività, identità collettiva, integrazione, dipendenza, riflessività, carattere, sorpresa). Lezione per l'étude: non presentarlo come demo; dichiarare prima le categorie del registro (tenuto/corretto/rovesciato e i motivi) e dell'ascolto (uno/molti, punto/campo, davanti/sfondo). Contrasto aggiunto in `paper_spazio_timbro.md` §4.1.
+
+## 85. Più di un valore di differenza fra quattro suoni (26 novembre 2026, proposta)
+
+Lorenzo: un solo valore di differenza (colore in comune 0–1) è poco; con quattro suoni ognuno si rapporta agli altri tre; solo timbro, efficace nella percezione; tre possibilità. Documento: `ICST Zurich/proposte_differenze_timbro_2026-11-26.md`.
+
+Prove che un valore non basta, dai suoni del 18 novembre: C5 sinusoide/rumore stretto a 1000 Hz → sovrapposizione 0,87 (la misura non vede la rumorosità); quinta 0,67 e ottava 0,68 (non vede l'armonicità comune); il numero non dice in che cosa né in che verso.
+
+Tre proposte, **non decise**:
+1. **Quattro qualità con il segno:** brillantezza (sharpness), rumorosità (armonicità), forma fine dello spettro (irregolarità, dispari/pari), tessitura (ruvidità o attacco); differenze in passi percepiti (scale di Kazazis 2022); 24 numeri + 6 distanze; il menu Misura del pannello si allarga. 1–2 giorni.
+2. **Costellazione dei quattro:** distanze globali (MFCC / modulazioni spettrotemporali, CLAP come controllo) → MDS (4 punti esatti in 3D) → intervalli come vettori, isolamento, forma del raggruppamento (tutti uno, 3+1, 2+2, 2+1+1, quattro); Procrustes verso l'impianto, accordo = stessa forma, contraddizione = forma rovesciata. ~1 giorno sopra la 1.
+3. **Suoni simultanei:** mascheramento orientato (12 valori), allineamento dei formanti principali (Lembke & McAdams), armonicità comune, colore in comune; categorie della tassonomia (aumento, emergenza, eterogeneità). 2–3 giorni.
+
+Raccomandazione: 1 come base; 2 se i suoni si alternano, 3 se suonano insieme. Domande a Lorenzo: simultanei o alternati; continui o eventi; altezza; valore per passaggio o curve a 25/s; scheda del 18 novembre compilata? Paper aggiornato (§2.3, §4.3 "Più di un valore", registro, otto riferimenti).
+
+**§85, seguito (26 novembre, sera).** Risposte di Lorenzo: suoni a volte insieme a volte alternati; eventi con attacco; altezza che cambia; valore o curve: non sa; scheda del 18 novembre non compilata. Proposto il disegno combinato (§6 del documento): evento come unità; attacco, brillantezza dall'inviluppo, armonicità, dispari/pari, con f0 solo come controllo; differenze con il segno sempre; mascheramento orientato e armonicità comune solo sulle sovrapposizioni; isolamento e forma del gruppo dalle stesse qualità; valori tenuti fino all'evento successivo (curva a gradini = stati). La taratura passa agli eventi sintetici della verifica in §4.3. In attesa del via per lo script.
+
+## 86. GUI del plugin delle differenze di timbro: tre modelli (26 novembre 2026, proposta)
+
+Lorenzo: prima dello script pensare alla GUI; semplice come i plugin ICST, ma che faccia capire i controlli; tre modelli, ragionando da compositore, con un visualizzatore. Tela interattiva con dati di esempio: https://claude.ai/artifact/7igYrFfZyArtz5hnPbgjmp (privata).
+
+- **A · Quadrante:** vista dall'alto della sala come l'AmbiEncoder; i quattro suoni nelle posizioni proposte, linee di spessore = somiglianza, frecce tratteggiate = chi copre chi (solo se suonano insieme); controlli Regola (contraddizione ↔ accordo), Che cosa conta (Tutte / una qualità), Soglia dei legami, Correzione (rotazione), Suonano insieme. Domanda del compositore: *dove vanno e perché*.
+- **B · Tavola delle qualità:** righe = quattro qualità con il peso "quanto conta", barre per A–D; matrice 4×4 delle somiglianze; forma del gruppo (2 + 2…), Sensibilità, Regola. Domanda: *che cosa conta per me in questo passaggio*. Niente spazio.
+- **C · Timbro e spazio:** mappa del timbro (due qualità scelte come assi, aloni per i gruppi) → mappa dello spazio (posizioni della regola, linee tratteggiate fra i membri di un gruppo: unite = accordo, strappate = contraddizione); striscia degli stati nel tempo (cambiano solo a un attacco); posizioni in gradi. Domanda: *che rapporto voglio fra timbro e spazio*: rende visibile l'asse accordo/contraddizione.
+- In tutti: riga "Perché" in parole (coppia più simile, qualità che le distingue, in passi).
+
+Raccomandazione di Claude: C come plugin principale. Fattibilità: JSFX con @gfx; i valori per evento li scrive lo script come curve a gradini. Non deciso.
+
+**§86, seguito: scelto il modello C; il problema delle automazioni esistenti (26 novembre).** Lorenzo sceglie C. Domanda: le tracce dei 4+ suoni hanno già automazioni; il plugin le riscrive o le usa come target e i descrittori le modificano? Parere di Claude (non deciso): **non riscrivere.** L'automazione del compositore resta come *base* (intenzione, posizioni e gesti); la regola aggiunge uno *scarto* che agisce sui rapporti; finale = base + scarto. Principio: la regola sposta il meno possibile (dalle posizioni di base, solo quanto serve ad avvicinare o allontanare i simili). Cursore *Forza* (0 = la tua automazione, 1 = decide la regola: riscrivere diventa il caso limite); *Transizione* per i salti agli attacchi; modo *Mostra* che misura quanto l'automazione esistente è in accordo o in contraddizione con il timbro, senza toccarla (dato per D1/D2). Registro automatico: base / proposta / finale. In Reaper: (a) parameter modulation dei cursori di scarto del pannello sulle X/Y/Z dell'encoder, con l'inviluppo come baseline (da verificare con una prova); (b) ripiego: lo script copia l'automazione in una corsia "base" del pannello e scrive il finale nell'encoder. Senza automazione la base è la disposizione di partenza. Domande aperte: X/Y/Z o azimut/elevazione/distanza; quanti suoni al massimo; aggiornare C sulla tela.
+
+**§86, seguito: DECISO base + scarto, coordinate cartesiane, fino a 8 suoni; GUI C2 (26 novembre).** Lorenzo: automazioni in X/Y/Z (cartesiane); al massimo 8 suoni per ora; base + scarto lo convince. Perché le cartesiane vanno bene: lo scarto si somma componente per componente, niente salto a ±180° dell'azimut, la distanza fra due suoni è quella euclidea, il 3D viene da sé. Effetto collaterale: uno spostamento in X/Y cambia anche la distanza dall'ascoltatore, da qui l'opzione "Solo l'angolo". Nuova tavola C2 sulla tela (https://claude.ai/artifact/7igYrFfZyArtz5hnPbgjmp): 8 suoni; mappa del timbro con aloni; mappa dello spazio con ○ automazione, ● dopo la regola e il segmento dello scarto, linee fra i membri di un gruppo, scia del gesto di A; Mostra / Applica; indicatori "la tua automazione" e "dopo la regola" (correlazione fra distanze di timbro e distanze nello spazio, −1 contraddizione … +1 accordo); forma del gruppo; quanto sposta la regola per ogni suono; cursori Regola, Forza, Transizione, Sensibilità; Solo l'angolo; stati nel tempo su 8 corsie; riga Perché. Algoritmo dello scarto: distanze obiettivo = miscela (|regola|) fra distanze di timbro scalate e distanze della base; minimizzazione dello stress partendo dalla base con un'ancora debole; finale = base + Forza × (soluzione − base).
+
+**§86, seguito: GUI C3 con l'aspetto ICST (26 novembre).** Lorenzo vuole l'aspetto dei plugin ICST, colori compresi. Colori e stile presi dal sorgente 4.0.0 (`ICST Zurich/ICST AmbiPlugins v4/sorgente_4.0.0/Common/`: RadarColors.h, TrackColors.h, Radar2D.cpp, ColorDefinition.h, AmbiLookAndFeel) e dagli screenshot della documentazione: finestra tema scuro JUCE LookAndFeel_V4 (#323E44, campi #263238, contorni #8E989B, riempimento #42A2C8); cornici titolate; radar grigio chiaro (lightgrey #D3D3D3), anelli e griglia darkgrey #A9A9A9 con valori, assi spessi, caselle X/Y verde scuro (#006400), area valida verde chiaro al 20 %, scritte di bordo (Fronte/Retro/Sinistra/Destra); sorgenti a punto pieno con etichetta nera, colori di traccia ICST (1 blue, 2 darkgreen, 3 darkred, 4 magenta, 5 cyan, 6 darkblue, 7 darkgrey, 8 darkorange); selezione = cerchio bianco; gruppi = stella a 8 punte con linee tratteggiate verso i membri (come i gruppi dell'encoder); tabella Sorgenti con intestazione grigio chiaro e riga selezionata blueviolet; barra di stato in basso con icona verde; timeline Stati nello stile dell'Animator (clip colorate, cursore ciano). Convenzione degli assi verificata in Radar2D.cpp: X destra, Y fronte, Z alto. Tavola C3 sulla tela, accanto alla C2. Etichette lasciate in italiano (ICST usa l'inglese).
+
+## 87. Strumento "timbro e spazio" costruito (26 novembre 2026)
+
+Lorenzo: modello C3, etichette in italiano, colori ICST originali, "costruiamolo". Istruzioni: `ICST Zurich/reaper/timbro_spazio_LEGGIMI.md`.
+
+**File:** `pipeline/timbro_spazio.py` (`analizza`: eventi + 4 qualità; `applica`: stati, gruppi, scarto minimo), `reaper/timbro_spazio.lua` (un tasto), `reaper/timbro_spazio_ripristina.lua`, `reaper/timbro_spazio_pannello.jsfx` (grafica C3 in @gfx, dati via gmem "ICST_timbro_spazio"; copia installata in Effects/ICST_regole), `pipeline/genera_eventi_prova.py` + `prova_qualita_eventi.py` (8 tracce di prova in `suoni_prova/eventi_2026-11-26/`), `reaper/prove/finto_reaper_timbro_spazio.py`.
+
+**Misure:** attacco 10–90 % log (500 ms → 0, 3 ms → 1); brillantezza = baricentro Bark^0,3, per i suoni armonici sulla ricetta delle armoniche portata a 220 Hz ("riferita", default; "assoluta" in opzione); rumorosità = HNR dall'autocorrelazione (30 dB → 0, −5 dB → 1); forma fine = quota delle armoniche pari (dente 1, quadra 0, sinusoide vuota). Attacchi = salita di 9 dB in 30 ms (librosa sovrasegmentava gli attacchi lenti: 102 eventi invece di 12). Fondamentale = primo picco dell'autocorrelazione ≥ 90 % del massimo (evita l'ottava sotto, che rendeva "piena" l'onda quadra).
+
+**Regola:** distanze di timbro sulle due qualità scelte, transizione lineare agli attacchi; distanze obiettivo = |regola| × (timbro scalato sulla media della base, rovesciato se contraddizione) + (1 − |regola|) × base; minimizzazione dello stress partendo dalla base con ancora debole; finale = base + forza × (soluzione − base); solo l'angolo in opzione; rampa di 0,1 s ai bordi; accordo = correlazione distanze timbro/spazio.
+
+**Base:** copia delle curve X/Y/Z in `timbro_spazio_analisi/base_automazione.txt` (ExtState "stato" = base/finale, "firma" per accorgersi delle modifiche a mano); ripristino con lo script apposito. Registro di ogni lancio in `timbro_spazio_analisi/registro/`.
+
+**Prove:** analisi su 8 tracce (91 eventi) corretta; REAPER simulato: Mostra non scrive, Applica solo dentro la selezione e continuo ai bordi, accordo da −0,04 a +0,69 (regola +0,8) e −0,46 (−0,8), regola 0 = base (errore 0,0007), base salvata e analisi riusata, modifica a mano riconosciuta, ripristino corretto. Calcolo < 1 s. **Il JSFX non è mai stato caricato in REAPER**: è la prossima prova (prima apertura, errori di compilazione, lettura di play_position a trasporto fermo).
+
+**§87, seguito: prima apertura in REAPER (26 novembre).** Il pannello si carica, ma il codice grafico non compila: `@gfx:228: syntax error ... tt + 1 <!> e-6`. EEL2 non accetta i numeri in notazione scientifica (`1e-6`): sostituiti con `0.000001` (3 casi). Tolto anche il formato `%+.2f` (segno messo a mano con una funzione), per prudenza. Copia reinstallata; per ricaricare: Edit… → Cmd+S, oppure togliere e rimettere il plugin. Senza @gfx valido REAPER mostra solo i cursori (come nello screenshot di Lorenzo).
+
+**§87, seguito: prima prova vera (26 novembre, pomeriggio).** Il pannello si apre e disegna (screenshot di Lorenzo). Applica non cambiava niente: le due tracce S01/S02 (`ICST Ambisonic Reaper Setup`, 28 s) sono suoni continui già in corso a 0 s, che cambiano timbro senza cambiare livello (sinusoide → brillante → rumore → ...): zero attacchi, zero eventi, qualità mancanti, scarto nullo. Correzioni: (1) evento d'inizio se la traccia suona già all'inizio della selezione (attacco sconosciuto); (2) cambi di timbro dentro i suoni lunghi (finestre di 0,25 s, spostamento ≥ 0,15 stabile per due finestre): S01 1 + 4 stati, S02 1 + 8; (3) difetto di progetto: con due suoni la regola si annullava (distanze obiettivo scalate sulla media della base); riscritta per coppia, obiettivo = base × (1 − r(2w − 1)), w = 1 − d/0,5; accordo = media di (2w − 1)(1 − distanza). Con S01/S02, accordo +1: uguali 0,90 → 0,17, diversi 0,90 → 1,63; accordo +0,01 → +0,54 (−0,53 in contraddizione). (4) versione dell'analisi nella chiave della cache, per non riusare l'analisi vuota. Prove ripetute (8 tracce, REAPER simulato): tutto torna. La Sensibilità ora decide solo i gruppi mostrati, non la regola: da chiedere a Lorenzo.
+
+**§87, seguito: mappa 3D al posto della mappa 2D e della striscia degli stati (26 novembre, sera).** Lorenzo: la striscia degli Stati serve poco; a sinistra una sola mappa 3D, come la mappa della sintesi concatenativa su corpus (Mosaïque, nota `06_bibliography/literature_notes/thibault2025.md`). Fatto: mappa 3D ruotabile (trascinare; viste 3D/Fronte/Alto/Lato), assi X/Y/Z = tre delle quattro qualità (Z anche "nessuno"; cursore nuovo slider11), corpus = tutti gli eventi e cambi delle tracce (punti piccoli, casella Corpus), stato attuale = punti grandi con linea al pavimento, gruppi = stelle e linee tratteggiate in 3D. Differenza voluta da Mosaïque: assi nominati invece di UMAP (stessa mappa a ogni analisi, leggibile) e la regola usa gli stessi tre assi (`--az` in Python, gmem 15 e qualità degli eventi da 270000). Nuova disposizione 1180 × 700: mappa 3D | spazio + tabella Sorgenti | Regola, Accordo, Sorgente selezionata (quattro qualità della sorgente). Registro: colonna asse_z (l'intestazione vecchia si aggiorna da sola). Prove nel REAPER simulato ripetute: tutto torna.
+
+**§87, seguito: video della prova (26 novembre, 16:18) e due correzioni.** Il pannello funziona in REAPER (mappa 3D, corpus, rotazione, spazio con lo scarto, sorgente selezionata). Dai dati del lancio (60 s, materiale reale): 126 attacchi + 22 cambi, uno stato ogni 0,29 s (mediana); distanza di timbro fra le due tracce intorno a 0,26 → con la soglia fissa (0,5) la coppia era "a metà" e lo scarto piccolo (mediana 0,07); Sensibilità a 1,00 → mai gruppi. Lorenzo approva due modifiche, fatte: (1) la Sensibilità è la soglia della regola: w = 0,5 + ((1 − d) − soglia)/0,3, fra 0 e 1; gruppi = coppie avvicinate; (2) Tenuta minima (slider12, default 500 ms): uno stato dura almeno tanto, i cambi troppo vicini si rimandano. Sulle due tracce, Sensibilità 0,75 e tenuta 500: 100 stati invece di 149, scarto medio 0,11 (max 0,27), accordo −0,01 → +0,14; con Sensibilità 1,00 la regola allontana sempre (scarto fisso 0,26). Prove ripetute: tutto torna.
+
+**§87, nota: gli AmbiPlugins hanno un riverbero? (26 novembre).** No (verificato nel sorgente 4.0.0 e nella documentazione). Per la profondità l'encoder offre: codifica della distanza (None, Standard, Advanced, Exponential, Inverse Proportional; in Standard e Advanced verso il centro calano le componenti direzionali e resta W), assorbimento dell'aria (passa-basso), Doppler, filtro Blauert. La documentazione suggerisce di usare l'uscita OSC dell'encoder per guidare un riverbero esterno. Possibile terzo rapporto nello spazio (vicinanza all'ascoltatore) guidato dal timbro: NON deciso.
+
+**§87, nota: riverberi a convoluzione per Ambisonics (26 novembre).** Punto chiave per il nostro caso: una mandata mono convoluta con una IR Ambisonics misurata riverbera dalle direzioni della misura, non segue la sorgente. Consiglio: Blue Ripple O7A Reverb – Shaped Convolution sul bus HOA dopo l'encoder (la direzione del riverbero segue l'ingresso, quindi anche i movimenti della regola). Alternativa gratis: mcfx_convolver o SPARTA MatrixConv con IR BBC Maida Vale (3° ordine) o OpenAIR (1° ordine, da portare su con SPARTA HO-SIRR). Altre: Audio Ease 360reverb (fino al 3°), HARP/HiFi-HARP (7°, simulate), Motus (Aalto). Da verificare la normalizzazione dei canali dell'encoder ICST. Dettagli in memoria (reference_ambisonic_ir_reverbs).
+
+**§87, nota: e i riverberi IRCAM? (26 novembre).** Non convoluzione ma modello di sala per sorgente, guidato da fattori percettivi (presenza della sala, riverberanza, avvolgimento, vivacità della coda): le prime riflessioni seguono la posizione della sorgente. Spat5 (Max, IRCAM Forum; anche `spat5.conv~`), `spat5.hybrid~` (convoluzione + FDN, Carpentier DAFx 2014; sperimentale, sconsigliato dagli sviluppatori), Spat Revolution (Flux/Harman, v25.12, fino a 3 sale, accanto a REAPER via OSC), IRCAM Verb v3 (Flux; canali da verificare). Nella catena REAPER + ICST resta più semplice Blue Ripple shaped convolution; con Spat il terzo rapporto potrebbe essere presenza della sorgente / presenza della sala guidata dal timbro (non deciso). Da chiedere a Kocher/Färber se l'ICST ha licenze Spat Revolution o accesso al Forum IRCAM.
+
+## 88. Colore in comune in tempo reale in Max, 4 ingressi, OSC (26 novembre 2026)
+
+Lorenzo: lo shared colour in tempo reale, in Max, con 4 ingressi, che manda OSC. Fatto in `ICST Zurich/max_colore_comune/`: `colore_comune_4.maxpat` (adc~ 1-4 o quattro sfplay~ → `fluid.melbands~ 24` (40 Hz–16 kHz, FFT 4096, hop 1024) → `[js colore_comune.js]` → `udpsend 127.0.0.1 9001` + multislider e numeri), `colore_comune.js` (energia, soglia −60 dB, ^0,23, normalizzazione, somma dei minimi per le 6 coppie, spostamento Wasserstein/8, silenzio sotto −70 dBFS tiene l'ultimo profilo, lisciatura esponenziale 1 s), `genera_patch.py`, `ricevi_osc.py`, `LEGGIMI.md`. OSC: `/colore/12` … `/colore/34` e `/spostamento/12` … (0..1), ~47 al secondo. Differenze dall'offline: bande mel invece di Bark, lisciatura esponenziale. Prove: lo script, eseguito con JavaScriptCore fuori da Max, coincide con Python alla quarta cifra; connessioni della patch coerenti; attributi di fluid.melbands~ verificati sulla documentazione installata. Patch mai aperta in Max.
+
+## 89. La direzione è giusta? Piano per dicembre e gennaio (30 novembre 2026, proposta NON decisa)
+
+Dubbio di Lorenzo: sto andando nella direzione giusta perché il lavoro ICST diventi uno studio accademico e parte della tesi? Piano completo in `ICST Zurich/piano_dic2026_gen2027.md`.
+
+**Diagnosi.** La domanda e il metodo del 16 novembre reggono. Il lavoro reale si è spostato sullo strumento: sei strumenti o versioni in dieci giorni, nessuno schizzo, registro delle correzioni vuoto, scheda del 18 novembre non compilata, nessun ascolto con colleghi in calendario, sale grandi e Klavierautomat non fissati nei file. Le prove dello strumento sono però già risultati per D2 (colore in comune cieco a rumorosità e armonicità, dipendenza dall'altezza, attacchi sovrasegmentati, regola nulla con suoni continui o con due suoni): da scrivere come tali.
+
+**Tre scelte proposte.** (1) Una regola sola, somiglianza → distanza con il segno; *timbro e spazio* congelato come v1; regole 2 e 3 fuori dal paper. (2) Materiale di sintesi modulare; Klavierautomat fuori dal periodo se non già fissato. (3) Strumento modificato solo se blocca uno schizzo, e la modifica entra nel registro.
+
+**Calendario.** 1–6 dic protocollo datato + prenotazioni + data dell'ascolto; 7–20 dic tre schizzi (a, b, c) e tre versioni regola/mano/caso di due passaggi; pausa: §5 in bozza; 4–24 gen studio di 6–8 minuti, cupola e WFS, ascolto con 4–6 colleghi; 25–29 gen strumento v1.0, presentazione, §5–6 in bozza. Versione minima: tre schizzi, una sala, registro, ascolto con 2–3 persone.
+
+**Tesi.** Capitolo "Ricavato": metodo per comporre lo spazio dai rapporti fra suoni, categoria accordo/contraddizione, rapporti portabili fra sale; ponte con il film (musica e sound design che si fondono o si separano) in un paragrafo.
+
+### 89.1 Il protocollo di una pagina, spiegato (30 novembre 2026)
+
+Pagina scritta e datata prima del primo schizzo: che cosa osservo, come lo annoto, che cosa conterà come risposta (pre-registrazione leggera). Serve perché compositore e giudice coincidono: categorie fissate prima evitano di trovare ciò che si cerca; rende confrontabili le sessioni; scrive già il metodo; si manda a Rama come testimone esterno.
+
+Nove blocchi: (1) domanda + D1–D3; (2) che cosa resta fisso (regola 1, strumento *timbro e spazio* copiato in cartella datata, Sensibilità 0,75, tenuta 500 ms, sintesi modulare, studio 17 canali, ascolto dal centro); (3) passaggi a, b, c; (4) registro: unità = un lancio di Applica; lo script annota già controlli, accordo prima/dopo e scarto in `registro.csv`, a mano si aggiungono decisione (tenuto/corretto/rovesciato) e motivo da lista chiusa M1 non si sente, M2 si sente troppo, M3 l'analisi sbaglia, M4 scelta formale, M5 limite della sala, M6 altro; (5) diario con tre domande fisse; (6) controllo: due passaggi × regola / a mano scritta prima di vedere la proposta / casuale con la stessa quantità di movimento, stesso volume; (7) ascolto: 4–6 colleghi, 6–8 estratti 10–60 s in ordine casuale e alla cieca, quanti suoni (uno / uno con alone / due o più), punto o campo, chi sta davanti, descrizione libera; (8) attesa A4 e che cosa la smentirebbe (regola non distinta dal caso); (9) modifiche datate senza cancellare. Da scrivere come file (IT + EN) se Lorenzo adotta le tre scelte di perimetro.
+
+### 89.2 Piano adottato e protocollo scritto (30 novembre 2026)
+
+Lorenzo dice sì e chiede il protocollo in italiano e in inglese: le tre scelte di perimetro sono **adottate** (una regola sola con il segno, strumento *timbro e spazio* congelato, sintesi modulare; Klavierautomat e regole 2–3 fuori).
+
+**File:** `ICST Zurich/protocollo/protocollo_studio_IT.md` e `protocol_study_EN.md` (v1.0, dieci blocchi); strumento congelato in `ICST Zurich/strumento_v1_2026-11-30/` con `SHA256.txt` (pannello identico alla copia installata in REAPER); cartelle `ICST Zurich/studio_dati/` (registro, diario, render, ascolto) e modello `registro/registro_decisioni.csv` (quando, schizzo, passaggio, decisione, motivo, nota), con chiave `quando` uguale al registro automatico dello script.
+
+**Scelte nel protocollo rispetto al §89.1:** quarta categoria *scartato* (ritorno alla base con Ripristina), distinta da *rovesciato* (segno cambiato); le tre versioni del controllo partono dalla stessa base (mano = base scritta senza analisi; regola = base dopo Applica senza ritocchi; caso = scarto casuale di pari ampiezza, script da scrivere entro il 20 dicembre); domande d'ascolto ridotte alla regola 1 (quanti suoni; posizioni con / contro / senza rapporto rispetto al suono; descrizione libera), tolte punto/campo e davanti/sfondo perché regole 2–3 sono fuori; nelle altre sale prima lo studio com'è, poi solo ritocchi globali annotati.
+
+**Paper aggiornato** (abstract, §3, §4.2, §4.4, §4.7, §4.9, calendario, registro). Copia del paper prima delle modifiche nello scratchpad della sessione (temporanea). **Mail a Rama** con il protocollo: bozza in `mail_risposte_ToroPerez_EN.md` §S, non inviata.
+
+## 90. *Otto archi*: synth in Max per il primo schizzo (30 novembre 2026)
+
+Lorenzo vuole comporre un pezzo breve oggi e ascoltare il confronto domani. Prima chiede un synth in Max: 8 oscillatori con morph della forma d'onda (sinusoide, triangolo, quadra, "come i synth classici o il Serge"), suono organico "quasi una sezione d'archi", uno Slop come l'Osc Slop del Prophet Rev2 che stona le voci a poco a poco e al massimo le mette sui gradi di una scala microtonale (.scl), aprendole molto in frequenza; cursori a schermo; 8 uscite separate più stereo. Esempio: estratto di Alva Noto (18 s), analizzato: grappolo su Fa (~350 Hz, ottava, quinta, doppia ottava), stonatura che si allarga da ~60 a ~150 cent fino a 12 s e poi si richiude, crescendo di ~30 dB, solo suono tonale, stereo largo (correlazione 0,29).
+
+**Fatto** in `PHD - VScode/Max/otto_archi/` (istruzioni in `LEGGIMI.md`): `gen~` con codice incorporato (`otto_archi.genexpr`), `otto_archi.js` (scala .scl o 24-EDO, gradi, registro dei parametri, registrazione), `make_patch.py`, `prototipo.py` (numba). Scelte: Morph sinusoide → triangolo → dente di sega → quadra (il dente di sega in mezzo perché è la forma della corda strofinata), polyBLEP, forme allineate in fase e a pari valore efficace; Spread = scarto di Morph e Brillantezza per voce (serve alla regola, che misura il timbro senza l'altezza); Brillantezza = passa-basso SVF che segue l'altezza; Arco = rumore sincrono col periodo; Vibrato e Vita per l'organicità; attacchi un po' sfasati fra le voci. Slop: deriva casuale fino a ±60 cent entro 0,6, scivolamento verso i gradi da 0,45 a 1. Ambito: le voci si aprono su altezze equidistanti dentro l'ambito, centrate sulla fondamentale, ciascuna sul grado libero più vicino. Registrazione: file a 8 canali + mix + `_parametri.csv` con ogni movimento dei controlli.
+
+**Verificato fuori da Max:** forme d'onda, volume costante nel Morph, unisono a Slop 0, gradi esatti a Slop 1 (< 0,5 cent), nessun valore non numerico; scala provata in JavaScriptCore con Archytas Enharmonic. Esempio di 40 s in `Max/otto_archi/prove/demo_otto_archi_mix.wav` (e `_voci.wav`). **Mai aperta in Max.** Protocollo, blocco 10: primo schizzo con *Otto archi* invece della sintesi modulare. Prossimo: lo script della versione *caso* per il confronto di domani.
+
+### 90.1 Le 8 voci in REAPER dal vivo con BlackHole (30 novembre 2026)
+
+BlackHole 16ch è installato (anche 2ch), a 44,1 kHz; Audient iD44 a 44,1 kHz; progetto ICST a 48 kHz. In `reaper.ini` ingresso **e** uscita di REAPER sono su BlackHole 16ch: va rimessa l'uscita sull'Audient. Patch aggiornata: interruttore *Uscite separate* (voci 1–8 e mix 9–10 su `dac~ 1…10`; spento = mix sui canali 1–2 come prima). Procedura in `Max/otto_archi/LEGGIMI.md`: tutto a 48 kHz, Max in uscita su BlackHole, REAPER ingresso BlackHole e uscita Audient, tracce sorgente con ingresso mono 1…8 armate e in monitoraggio; aggregato con correzione della deriva se ci sono click. Il `_parametri.csv` resta in Max: accendere Registra anche lì.
+
+### 90.2 Ascolto in cuffia da REAPER con BlackHole in ingresso (30 novembre 2026)
+
+Verificato: ICST AmbiPlugins = ACN, SN3D (AmbiX); encoder del progetto a 64 canali (7° ordine). In `ICST Setup.RPP` l'unica traccia che manda al master è *ICST-Decoder*, che però contiene un *AmbiEncoder_64* (AU), non un decoder: da verificare con Lorenzo se è voluto. Per le cuffie: uscita di REAPER sull'Audient (o sul jack del Mac), mai su BlackHole (anello con l'ingresso); sulla traccia *ICST-Decoder* bypass dell'AU e **IEM BinauralDecoder** (installato) con ordine 7 e SN3D. La documentazione ICST consiglia proprio un decoder binaurale separato per le cuffie (`Bformat Master → Binaural Decoder → Headphones`). Istruzioni in `Max/otto_archi/LEGGIMI.md`.
+
+### 90.3 REAPER offre un solo dispositivo audio: aggregato Audient + BlackHole (30 novembre 2026)
+
+Nelle preferenze di REAPER Lorenzo vede un solo dispositivo, non ingresso e uscita separati. Soluzione: dispositivo aggregato in Configurazione MIDI Audio, prima l'Audient iD44 (sorgente clock, uscite 1–2 = cuffie), poi BlackHole 16ch (correzione della deriva), 48 kHz. In REAPER i canali di BlackHole diventano gli ingressi 23–30 (l'iD44 ne ha 22); Max resta in uscita su BlackHole 16ch, canali 1–8. LEGGIMI aggiornato.
+
+## 91. *Otto grani*: lo strumento a campioni per il primo schizzo (30 novembre 2026)
+
+BlackHole e cuffie funzionano (§90.1–90.3). Lorenzo vuole che lo strumento usi campioni audio e lo progettiamo insieme. Scelte di Lorenzo: motore **granulare**; **fino a 4 campioni** con il Morph fra loro; materiali **con altezza**; lo schizzo di oggi **aspetta** lo strumento a campioni.
+
+**Fatto** in `PHD - VScode/Max/otto_grani/` (istruzioni in `LEGGIMI.md`): `gen~` incorporato, 8 voci × 6 grani, finestra di Hann, ogni grano miscela i due campioni vicini lungo il Morph; velocità di lettura = altezza della voce / nota del campione (Slop, vibrato e Vita agiscono anche dentro il grano); controlli Posizione, Scorrimento, Dispersione, Grano, Densità, Irregolarità, Spread (Morph, Posizione, Brillantezza per voce). `otto_grani.js`: carica nei `buffer~ og_A…D`, rileva la nota con YIN (9 finestre fra 20 e 80 %, mediana), **normalizza** ogni campione a −12 dBFS efficaci, con A imposta la Fondamentale; scala, registro dei parametri, registrazione come Otto archi.
+
+**Verificato fuori da Max:** nota del violoncello 110,0 Hz e del flauto 523,1 Hz (pYIN 110,3 e 524,8); trasposizione esatta dentro il grano (−0,35 cent, dalla stima a 220,05 Hz del campione sintetico); voci sui gradi entro 10 cent; il primo controllo con il picco dello spettro dava +29/+58 cent, ma con grani brevi e fasi casuali lo spettro è una banda larga ~1/grano e il picco cade a caso (106–114 Hz fra le voci): la misura giusta è dentro un grano lungo. Il flauto era 29 dB più forte del violoncello e il Morph pendeva verso di lui: da qui la normalizzazione. Esempio `prove/demo_otto_grani_mix.wav`. **Mai aperta in Max.** Protocollo, blocco 10, riga (2): il timbro dei campioni non è un parametro noto, quindi la verifica con valori noti copre Morph, Spread e Brillantezza.
+
+### 91.1 Livello basso da BlackHole in REAPER (30 novembre 2026)
+
+Causa trovata leggendo i volumi CoreAudio (piccolo programma C nello scratchpad): **BlackHole 16ch aveva il volume master a 0,38 = −40 dB**, in ingresso e in uscita. Riportato a 1,0 (0 dB) con `AudioObjectSetPropertyData`. Probabile origine: BlackHole usato come uscita di sistema e abbassato con i tasti del volume. L'aggregato di Lorenzo si chiama *Dispositivo combinato*; Audient, BlackHole 16ch e aggregato sono tutti a 44,1 kHz (il progetto ICST dichiara 48 kHz): va bene purché anche Max sia a 44,1 kHz. LEGGIMI di Otto archi aggiornato.
+
+## 92. *Otto nastri*: grani lunghi in fase e passaggio fra gli spettri (30 novembre 2026)
+
+Lorenzo: Otto grani funziona, ma vuole un suono più fermo e musicale, spunto Instruō Arbhar, senza l'effetto grani, più "tape"; un cross fra due file come cross synthesis, con il passaggio fra gli spettri e non fra i volumi; strumenti simili online. Scelte di Lorenzo: **grani lunghi alla Arbhar**, **trasporto ottimo (FluCoMa)**, **varispeed**, comandi **Freeze, Scorrimento, Wow/flutter/saturazione, Strike**.
+
+**Fatto** in `PHD - VScode/Max/otto_nastri/` (`LEGGIMI.md`, con la ricerca): gen~ di lettura (16 flussi, A e B per voce) → 8 `fluid.audiotransport~` → gen~ d'uscita. Due scoperte nelle prove: (1) con grani sovrapposti letti dallo stesso punto le fasi si cancellano (oscillazione del livello 20–30 dB con una sinusoide): è l'effetto "grani"; cura = **grani in fase** (il grano nuovo parte spostato di un numero intero di periodi del campione rispetto al grano in corso) e somma normalizzata sulle finestre → 0,6 dB; (2) il trasporto ottimo **perde livello a metà passaggio** (−2,7/−4,5/−8 dB a 0,25/0,5/0,75, con tutte le FFT, nessuna perdita a 0 e 1) → **compensazione** automatica per voce verso il livello atteso fra A e B (±0,2 dB). La CLI di FluCoMa vuole 4 valori in `-fftsettings`.
+
+Ricerca: Morphagene il più "a nastro"; MORPH 2, MMorph, Transmutator, Morphex per il morphing spettrale; FluCoMa audiotransport (Henderson e Solomon 2019) e nmfmorph (Roma, Green, Tremblay 2020). **Mai aperta in Max.** Esempio in `prove/demo_otto_nastri_mix.wav`.
+
+### 92.1 Otto nastri fa clic e buchi in Max (30 novembre 2026)
+
+Lorenzo: in Max il suono va a scatti, clic o buchi (non l'esempio). Diagnosi: gli 8 `fluid.audiotransport~` calcolano le FFT negli stessi istanti su un solo processore, e la prima versione usava 8 finestre sovrapposte (`2048 256 4096`), quattro volte il carico dell'impostazione di serie di FluCoMa. Correzioni: FFT con 4 sovrapposizioni (`1024 256 2048`, `2048 512 4096` predefinita, `4096 1024 8192`); i trasporti in un **`poly~ nastri_trasporto 8 @parallel 1`** (ogni voce sceglie A e B con `thispoly~` e `selector~`, scrive con `gate~`; lo script manda `target k` + `interpolation`); indicatore **CPU %** nella patch (`adstatus cpu`). Da fare in Max: Parallel Processing acceso, I/O Vector 1024, Signal Vector 512. Nell'esempio (prototipo) c'era a parte una modulazione a 2 Hz dovuta ai blocchi di 1 s: rifatto con trasporto continuo a 11 valori (modulazione da 26,9 a 7,2 dB sopra il fondo).
+
+### 92.2 I saltelli di volume dei grani: causa e rimedi (30 novembre 2026)
+
+CPU al 20 % dopo il poly~ parallelo. Lorenzo: restano i saltelli di volume dei grani; sceglie il livellamento e di provare anche un motore additivo. Misure: oscillazione piccola (1–3 dB) ma periodica al ritmo dei grani. Il livellamento (per grano e sulla somma) quasi non cambia nulla, e nemmeno la giuntura cercata da sola (anzi peggiora il flauto, 9 dB). Causa vera, verificata con un suono sintetico: **i grani sovrapposti leggono punti del file con intonazioni diverse e battono fra loro** (intonazione ferma 0,0 dB, deriva ±20 cent 2,5 dB). Rimedio: **Appiattisci**, cioè `fluid.bufpitch~` (YIN 4096/256, 40–2000 Hz) + pulizia in `otto_nastri.js` + lettura a velocità secondo la nota locale. Risultati: deriva 2,5 → 0,0 dB; flauto 10 → 0,6 dB (con la giuntura cercata WSOLA sul periodo locale); violoncello 3,8 → 2,3 dB (resto: rumore d'arco, timbro che cambia). Con finestre di 1024 il violoncello a 110 Hz non veniva riconosciuto. Patch rigenerata (Appiattisci, Livella). Prossimo: motore additivo.
+
+### 92.3 Otto nastri non suona più (1 dicembre 2026)
+
+Lorenzo: Otto nastri non suona più. Controllato senza Max: patch rigenerata il 30 alle 19:11 integra (294 oggetti, nessun cavo rotto, gen~ incorporati identici ai `.genexpr`), lettura della traccia d'intonazione coerente fra script (canale 1) e gen~ (canale 0). Dall'ultimo ascolto in Max (CPU 20 %, §92.2) sono cambiati Appiattisci/WSOLA/Livella e il caricamento (§93.1). Sospetto principale: il Max aperto ora è quello dentro Ableton Live (§93.1), dove le patch normali con `dac~` probabilmente non arrivano alla scheda (né a BlackHole); il problema è comparso insieme a quello del caricamento di Otto armonici. Secondo sospetto: un valore non numerico nel gen~ d'uscita resta per sempre nei filtri della Brillantezza (`s1`, `s2`) e zittisce la voce. Chiesto a Lorenzo: quale Max, CPU % e misuratori, testo rosso della Max Console.
+
+**92.3, controlli (1 dicembre 2026).** Lorenzo: continua a non suonare. Max usato oggi è lo standalone (impostazioni scritte alle 10:34, `temp64-Max`), quindi il sospetto "Max dentro Live" cade. Trovato nel percorso dell'audio: (1) uscita di Max = **BlackHole 16ch** a **44 100 Hz** (BlackHole e tutte le schede sono a 48 000); (2) rimappatura rimasta dall'Audient iD44: uscite logiche 1→5, 2→6 (cuffia dell'Audient), quindi il mix dell'`ezdac~` finisce sui canali 5–6; (3) **REAPER** (10:41) ha come ingresso e uscita **Yamaha TF** da solo, quindi non riceve BlackHole: quello che Max manda a BlackHole non arriva a nessuno. Esiste già il **Dispositivo combinato** = BlackHole 16ch + Yamaha TF. Rimedio: prova diretta Max → Yamaha TF a 48 kHz con mappature azzerate; per la catena ambisonica, Max → BlackHole 16ch a 48 kHz e REAPER sul Dispositivo combinato (ingressi BlackHole 1–16, uscite Yamaha TF).
+
+**92.3, causa (1 dicembre 2026).** Lorenzo: Otto grani suona, Otto nastri no, quindi il percorso dell'audio va bene. Causa trovata nel gen~ di lettura: nella giuntura cercata (WSOLA, aggiunta in §92.2 e mai compilata in Max) `x1` e `x2` nascevano solo dentro i rami di un `if/else` e venivano usate fuori; in GenExpr una variabile nata in un blocco non esiste fuori, il gen~ non compila e tutta la catena tace. Otto grani dichiara sempre le variabili prima dell'`if`. Corretto (`x1 = 0; x2 = 0;` prima dell'`if`), patch rigenerata (1 dic 10:56). Da riprovare; se tace ancora, guardare la Max Console subito dopo l'apertura (errori di gen~).
+
+## 93. *Otto armonici*: sintesi additiva dagli armonici dei campioni (30 novembre 2026)
+
+Scelte di Lorenzo: lo spettro segue il file lentamente; armonici + aria; strumento a parte. Fatto in `PHD - VScode/Max/otto_armonici/` (LEGGIMI): analisi nello script (YIN, intonazione con `fluid.bufpitch~`, FFT 4096 ogni 2048, 32 armonici alla nota locale + quota di rumore, buffer `oa_X_harm`), gen~ con 8 × 32 oscillatori a rotazione complessa, controllo ogni 32 campioni, Lentezza, Aria, Vita per armonico; gen~ d'uscita di Otto nastri senza compensazione. Verifiche: analisi uguale a numpy, fondamentale esatta, morph 537 → 327 → 237 Hz, volume stabile (0,64 dB con Vita), 0,7 s per 12 s di audio. Esempio `prove/demo_otto_armonici_mix.wav`. Protocollo, blocco 10, riga (4). **Mai aperto in Max.**
+
+### 93.1 In Max i campioni non si caricano (30 novembre 2026, sera)
+
+Lorenzo: negli ultimi strumenti (es. Otto armonici) non riesce più a caricare i campioni. Max aperto è quello dentro Ableton Live (9.0.10); cablaggio della patch e pulsanti controllati, giusti. Causa più probabile, ricostruita senza la Max Console: (1) lo script faceva la FFT degli armonici e il [js] di Max è SpiderMonkey 1.8.5 (`libmozjs185`): su *Alva noto2.wav* (70 s) servono 5,7 s già in JavaScriptCore, molti di più in Max, con Max bloccato; i file di prova erano corti (violoncello 4 s, flauto 8 s); (2) il ripiego a 1,5 s rilanciava l'analisi quando `buffer~` aveva già avvisato (due blocchi di fila); (3) `fluid.bufpitch~` di serie lavora sul thread principale (`@blocking 1`). Correzioni: in Otto armonici la catena `fluid.bufpitch~` → `fluid.bufsinefeature~` (128 picchi più forti, `@order 1`) → `fluid.bufloudness~`, tutta `@blocking 0`, e lo script assegna solo i picchi agli armonici (0,17 s sul file di 70 s); in Otto nastri `@blocking 0` e scrittura dell'intonazione in una chiamata; in Otto nastri e Otto grani il ripiego corretto. Verifiche con la CLI di FluCoMa: armonici uguali alla FFT entro 0,5–1 dB (flauto fino al 16°, violoncello fino al 32°); quota di rumore un po' più alta (0,064 → 0,096; 0,005 → 0,016: la vecchia contava il rumore attorno agli armonici assenti), quindi più soffio a parità di Aria; demo rigenerata, livello −17,7…−22,8 dB. Da riprovare in Max; se non carica ancora, serve il testo rosso della Max Console.
+
+## 94. Altri strumenti per un brano ambisonico: tre proposte (30 novembre 2026, NON decise)
+
+Richiesta di Lorenzo: ragionare sullo studio e proporre tre strumenti innovativi di sintesi o elaborazione per un brano ambisonico, con ricerca sul web. File: `ICST Zurich/strumenti_ambisonici_proposte_2026-11-30.md` (con fonti). Osservazione: i quattro strumenti di oggi producono 8 voci e lo spazio arriva dopo dalla regola; mancano la freccia spazio → timbro (asse di Greenwich) e strumenti che lavorano nel campo ambisonico. Proposte: (1) **gravità timbrica** (la vicinanza fra sorgenti, letta via OSC dall'AmbiEncoder, avvicina o allontana gli spettri in *Otto armonici*; nessun precedente trovato; attenzione: confonde la regola nei passaggi di controllo); (2) **modulazione spaziale** a velocità audio in HOA (McGee, ICMC 2015: il movimento diventa timbro; soglia movimento/timbro; encoder in gen~ ordine 3); (3) **spazio latente come spazio della sala** (RAVE/nn~, Latent Terrain IRCAM 2025, NEBULA SMC 2025; rischioso). Tenuto da parte: risonatore modale spaziale (tocca la spazializzazione delle parti di un suono, esclusa il 19 ottobre). Consiglio: nessuno strumento nuovo per lo studio di dicembre; 1 dopo lo studio, 2 a Greenwich, 3 in parcheggio.

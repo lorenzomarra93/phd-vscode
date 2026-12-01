@@ -1,0 +1,8 @@
+quando,t0,t1,modo,regola,forza,transizione_ms,sensibilita,asse_oriz,asse_vert,solo_angolo,brillantezza,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,asse_z
+2026-11-26_154223,0.000,28.000,applica,0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-2,0.000,0.000,0.000,0.000,2026-11-26_154223_risultato.csv
+2026-11-26_155106,0.000,28.000,applica,0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-2,0.007,0.318,0.170,0.212,2026-11-26_155106_risultato.csv
+2026-11-26_155536,0.000,152.000,mostra,0.80,0.60,300,0.80,rumorosita',forma fine,0,riferita,1-2,-0.003,-0.003,0.000,0.000,2026-11-26_155536_risultato.csv
+2026-11-26_160957,0.000,60.000,applica,-1.00,0.60,300,0.80,attacco,forma fine,0,assoluta,1-2,-0.001,-0.160,0.107,0.265,2026-11-26_160957_risultato.csv,attacco
+2026-11-26_161210,0.000,60.000,applica,-1.00,0.60,300,1.00,attacco,brillantezza,0,assoluta,1-2,-0.005,-0.054,0.054,0.265,2026-11-26_161210_risultato.csv,rumorosita'
+2026-11-26_161248,0.000,60.000,applica,-1.00,0.60,0,1.00,attacco,brillantezza,0,assoluta,1-2,-0.005,-0.060,0.058,0.265,2026-11-26_161248_risultato.csv,rumorosita'
+2026-11-26_161535,0.000,60.000,applica,1.00,0.60,0,1.00,brillantezza,attacco,0,assoluta,1-2,-0.007,0.078,0.078,0.265,2026-11-26_161535_risultato.csv,nessuno

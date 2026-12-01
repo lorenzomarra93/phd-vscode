@@ -1,0 +1,10 @@
+{
+  "id": "y_cello",
+  "description": "Vc va DIETRO completamente (y +1 → -1) come Vln1, ma con traiettoria distinta su X e Z. Vc 'precipita' nel retro.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_y",
+  "mapping_function": "linear(0.24->0.43 : 1.0 -> -1.0)",
+  "objects": ["cello"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

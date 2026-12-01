@@ -1,0 +1,104 @@
+# Protocollo dello studio ICST
+
+**Versione 1.0 · 30 novembre 2026 · Lorenzo Marra**
+Ricerca: *L'analisi del timbro come strumento per comporre lo spazio immersivo* (ICST, ZHdK, 2 novembre 2026 – 29 gennaio 2027).
+
+Ho scritto questo protocollo prima del primo schizzo. Fissa che cosa osservo e come lo annoto, e dice prima che cosa conterà come risposta. Le modifiche si aggiungono in fondo, con data e motivo, senza cancellare il testo.
+
+## 1. Domanda
+
+Che cosa cambia nel comporre lo spazio quando una regola propone i rapporti fra i suoni a partire dal loro timbro? Quando conviene seguirla, correggerla o rovesciarla?
+
+- **D1.** Il rapporto fra distanza di timbro e distanza nello spazio, in accordo o in contraddizione, si sente e serve a comporre? Con quali materiali?
+- **D2.** Che cosa mi fa sentire l'analisi che non avevo sentito, e dove sbaglia?
+- **D3.** I rapporti reggono il passaggio a un'altra sala?
+
+## 2. Che cosa resta fisso
+
+- **Una regola.** La distanza di timbro diventa distanza nello spazio, con un segno: in accordo i suoni simili si avvicinano, in contraddizione si allontanano. Estensione e vicinanza all'ascoltatore restano fuori da questo studio.
+- **Uno strumento.** *Timbro e spazio* (REAPER, Python, pannello JSFX), copiato il 30 novembre in `strumento_v1_2026-11-30/` con le impronte SHA-256. Il codice non cambia, salvo un errore che blocca uno schizzo; la correzione va nel blocco 10 e nel registro, come dato per D2.
+- **Valori di partenza del pannello:** Regola ±0,8; Forza 0,6; Transizione 300 ms; Sensibilità 0,75; Tenuta 500 ms; assi brillantezza (X), rumorosità (Y), attacco (Z); brillantezza riferita; Solo l'angolo no. Cambiarli mentre compongo è una scelta compositiva, e il registro automatico la annota.
+- **Materiale:** sintesi modulare (il Serge dell'ICST e il mio sistema), stem mono e asciutti. Per ogni suono annoto i parametri principali del patch.
+- **Ascolto di lavoro:** studio di composizione a 17 canali, dal centro.
+
+## 3. Che cosa compongo
+
+Tre schizzi di 1–2 minuti, poi uno studio di 6–8 minuti costruito su di essi. Un progetto REAPER per schizzo.
+
+- **(a)** timbro fermo, spazio che cambia: isola lo spazio;
+- **(b)** timbro e spazio che cambiano insieme, in accordo o in contraddizione;
+- **(c)** timbro che cambia, spazio fermo: isola il timbro.
+
+## 4. Registro delle decisioni
+
+L'unità è un lancio di *Applica* su una selezione. Lo script annota da solo l'ora (`quando`), i controlli, l'accordo prima e dopo e lo scarto, in `timbro_spazio_analisi/registro/registro.csv`. Io aggiungo una riga in `studio_dati/registro/registro_decisioni.csv`, con la stessa chiave `quando`:
+
+- **decisione:** *tenuto* (la proposta resta com'è); *corretto* (ritocco a mano, oppure cambio Forza o Sensibilità e rilancio); *rovesciato* (cambio il segno della regola); *scartato* (torno alla base con *Ripristina*);
+- **motivo**, da questa lista:
+  - M1 non si sente: la proposta non produce un effetto udibile;
+  - M2 si sente troppo;
+  - M3 l'analisi sbaglia: la misura dice una cosa, l'orecchio un'altra;
+  - M4 scelta formale: in questo punto voglio altro, per la forma;
+  - M5 limite della sala o della diffusione;
+  - M6 altro, da descrivere;
+- **nota:** una riga libera. Per *tenuto* il motivo è facoltativo; la nota dice che cosa si sente.
+
+## 5. Diario
+
+Dopo ogni sessione, dieci minuti, sempre le stesse tre domande:
+
+1. Che cosa ho sentito che non mi aspettavo?
+2. Dove l'analisi mi ha mostrato qualcosa che non sentivo, e dove ha sbagliato?
+3. Che cosa cambio la prossima volta?
+
+Un file al giorno in `studio_dati/diario/`.
+
+## 6. Controllo
+
+Due passaggi, uno in accordo e uno in contraddizione, ciascuno in tre versioni costruite sulla stessa base:
+
+- **mano:** la base, scritta senza guardare l'analisi (pannello chiuso, nessun *Mostra*);
+- **regola:** la base dopo *Applica* con i valori di partenza e il segno del passaggio, senza ritocchi;
+- **caso:** la base con uno scarto casuale di pari ampiezza (stesso scarto medio per sorgente, stessi istanti di cambio, direzione a caso, seme annotato).
+
+Le versioni si rendono allo stesso volume, con nomi in codice; la chiave resta in un file a parte fino all'ascolto. Lo script della versione *caso* va scritto entro il 20 dicembre e non tocca lo strumento.
+
+## 7. Ascolto con i colleghi (gennaio)
+
+- Quattro-sei colleghi dell'ICST che non hanno lavorato al brano, uno o due per volta, al centro dello studio, circa trenta minuti ciascuno.
+- Otto estratti di 10–60 s: le sei versioni del controllo e due passaggi dello studio, in ordine casuale. Chi ascolta non sa quale versione sente.
+- Per ogni estratto, tre domande con risposta scritta, prima di qualsiasi discussione:
+  1. Quanti suoni distinti senti?
+  2. Mentre il suono cambia, le posizioni cambiano con lui, contro di lui o senza rapporto? (con / contro / senza rapporto / non so)
+  3. In una o due frasi, che cosa succede nello spazio?
+- Segue una discussione libera, registrata con il consenso. Le risposte hanno codici anonimi (P1…P6).
+
+Il formato riprende Sharma, Zotter e Frank (2014).
+
+## 8. Che cosa mi aspetto e che cosa mi smentirebbe
+
+L'analisi è descrittiva: conteggi ed esempi, nessun test statistico, campione piccolo e dichiarato come tale.
+
+- **D1.** Mi aspetto che le versioni *regola* ricevano più risposte "con" o "contro" delle versioni *caso*. Se le due ricevono risposte simili, su questo materiale e a queste distanze la regola non produce rapporti udibili.
+- **D2.** Mi aspetto più correzioni e rovesciamenti nei passaggi in contraddizione che in quelli in accordo, soprattutto per M2 e M4 (attesa A4 del paper). Una prevalenza di M1 mi smentirebbe: la regola sarebbe troppo debole per servire.
+- **D2.** Le voci M3 dicono dove l'analisi sbaglia e con quali materiali. Qui non ho un'attesa: il risultato è un elenco.
+- **D3.** In ogni altra sala ascolto prima lo studio così com'è; poi posso ritoccare solo i controlli globali (Sensibilità, Forza) e la decodifica della sala, e annoto ogni ritocco. Mi aspetto che i rapporti restino riconoscibili con soli ritocchi globali. Se devo riscrivere dei passaggi, la sala diventa coautrice del brano.
+
+## 9. Dove stanno i dati
+
+`ICST Zurich/studio_dati/`:
+- `registro/`: a fine sessione, copia del registro automatico di ogni progetto, più `registro_decisioni.csv`;
+- `diario/`: un file al giorno;
+- `render/`: versioni in codice e `chiave.csv`;
+- `ascolto/`: schede, consensi, note.
+
+Copia di sicurezza a fine settimana.
+
+## 10. Modifiche
+
+| Data | Che cosa cambia | Perché |
+|---|---|---|
+| 30 nov 2026 | Primo schizzo: materiale da *Otto archi*, synth in Max (8 oscillatori, una uscita per voce, `Max/otto_archi/`), invece della sintesi modulare. | Lorenzo vuole comporre oggi; il synth registra i suoi parametri in un file accanto all'audio, quindi la ragione del blocco 2 (parametri noti) resta valida. |
+| 30 nov 2026 (2) | Il primo schizzo usa *Otto grani* (granulare su campioni con altezza, `Max/otto_grani/`) al posto di *Otto archi*. | Lorenzo vuole materiale da campioni. I parametri della sintesi restano registrati (con nota e guadagno di ogni campione), ma il timbro dei file non è un parametro noto: la verifica dell'analisi con valori noti (D2) vale per Morph, Spread e Brillantezza, non per il timbro proprio dei campioni. |
+| 30 nov 2026 (3) | Il primo schizzo usa *Otto nastri* (grani lunghi in fase, varispeed, passaggio fra gli spettri di due campioni con `fluid.audiotransport~`, `Max/otto_nastri/`) al posto di *Otto grani*. | Lorenzo vuole un suono più fermo, "a nastro", e un passaggio fra due timbri. Il valore del passaggio (interpolazione per voce) è un parametro noto e registrato: dà alla regola una differenza di timbro composta e misurabile fra le voci. |
+| 30 nov 2026 (4) | Accanto a *Otto nastri* c'è *Otto armonici* (sintesi additiva dagli armonici dei due campioni, `Max/otto_armonici/`); lo schizzo può usare l'uno o l'altro, e il registro dei parametri dice quale. | Con i grani il violoncello conservava saltelli di ~2,3 dB. Gli armonici sono misurati e registrati: per D2 il timbro diventa un parametro noto. |

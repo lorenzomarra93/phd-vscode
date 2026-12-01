@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CC11 Reshape: quartetdebussy",
+      "type": "shell",
+      "command": "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python",
+      "args": [
+        "src/cc11_curve_reshaper.py",
+        "--input",
+        "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/03_parameter_space_mapping_pipeline/data/midi/quartetdebussy.mid",
+        "--output",
+        "data/output/quartetdebussy_log.mid",
+        "--base", "10",
+        "--min-points", "6"
+      ],
+      "options": { "cwd": "${workspaceFolder}/04_score_automation" },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CC11 Reshape: custom file",
+      "type": "shell",
+      "command": "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python",
+      "args": [
+        "src/cc11_curve_reshaper.py",
+        "--input", "${input:midiInput}",
+        "--base", "${input:logBase}",
+        "--min-points", "6"
+      ],
+      "options": { "cwd": "${workspaceFolder}/04_score_automation" },
+      "group": "build",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "midiInput",
+      "type": "promptString",
+      "description": "Path al file MIDI input (relativo a 04_score_automation/)",
+      "default": "data/midi/miofile.mid"
+    },
+    {
+      "id": "logBase",
+      "type": "promptString",
+      "description": "Base logaritmo (default 10, più alto = ginocchio più marcato)",
+      "default": "10"
+    }
+  ]
+}

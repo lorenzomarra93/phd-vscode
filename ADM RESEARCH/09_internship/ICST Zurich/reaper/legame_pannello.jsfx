@@ -1,0 +1,93 @@
+desc: Legame variabile - regola 1c (ICST 2026)
+// 23 novembre 2026. Regola 1, modello (c): ogni suono ha il suo percorso; la somiglianza di spettro
+// decide quanto movimento condividono. Non elabora l'audio. Le curve nascoste le scrive legame_regola.lua.
+//
+// Somiglianza s = 1 - differenza di spettro (sovrapposizione o spostamento, come il pannello del 18 nov).
+// Legame L (0 = ognuno per conto suo, 1 = un gruppo solo):
+//   Legame w > 0  accordo:        L = w * s        spettri simili -> i suoni si raggruppano
+//   Legame w < 0  contraddizione: L = |w| * (1-s)  spettri simili -> i suoni si muovono indipendenti
+//   w = 0         regola spenta:  ognuno segue il proprio percorso
+// L finale = regola + correzione (0..1).
+// Geometria (azimut, piano orizzontale): centro c = media dei due percorsi, D = distanza fra i percorsi.
+//   Movimento e posizione: separazione applicata = (1-L) * D               (L = 1: stesso punto)
+//   Solo movimento:        separazione applicata = (1-L) * D + L * D0      (L = 1: moto parallelo,
+//                          con la distanza D0 che avevano all'inizio della selezione)
+//   A = c - separazione/2,  B = c + separazione/2
+
+slider1:legame=1<-1,1,0.01>Legame (+ accordo: simili insieme, - contraddizione)
+slider2:misura=0<0,1,1{Sovrapposizione,Spostamento}>Misura della differenza di spettro
+slider3:condividono=0<0,1,1{Movimento e posizione,Solo movimento}>Che cosa condividono
+slider4:correzione=0<-1,1,0.01>Correzione del legame a orecchio
+slider5:perc_a=-30<-180,180,1>Percorso proprio di A (azimut, gradi)
+slider6:perc_b=30<-180,180,1>Percorso proprio di B (azimut, gradi)
+slider7:d_sovr=0<0,1,0.001>-Differenza con la sovrapposizione (scritta dallo script)
+slider8:d_spost=0<0,1,0.001>-Differenza con lo spostamento (scritta dallo script)
+slider9:legame_app=0<0,1,0.001>-Legame applicato (scritto dallo script)
+slider10:az_a=0<-180,180,0.1>-Azimut applicato di A (scritto dallo script)
+slider11:az_b=0<-180,180,0.1>-Azimut applicato di B (scritto dallo script)
+
+in_pin:none
+out_pin:none
+
+@init
+ext_noinit = 1;
+
+@gfx 520 300
+d = misura < 0.5 ? d_sovr : d_spost;
+s = 1 - d;
+
+gfx_r = 0.12; gfx_g = 0.12; gfx_b = 0.12; gfx_a = 1;
+gfx_rect(0, 0, gfx_w, gfx_h);
+
+gfx_setfont(1, "Arial", 16);
+gfx_r = 0.75; gfx_g = 0.75; gfx_b = 0.75;
+gfx_x = 12; gfx_y = 10;
+legame > 0 ? gfx_drawstr("ACCORDO: spettri simili -> movimento condiviso") :
+legame < 0 ? gfx_drawstr("CONTRADDIZIONE: spettri simili -> movimenti indipendenti") :
+             gfx_drawstr("Regola spenta: ognuno segue il proprio percorso");
+gfx_x = 12; gfx_y = 32;
+condividono < 0.5 ? gfx_drawstr("Condividono movimento e posizione") : gfx_drawstr("Condividono solo il movimento");
+
+gfx_x = 12; gfx_y = 62;
+sprintf(#r0, "Somiglianza %.2f", s);
+gfx_drawstr(#r0);
+gfx_setfont(2, "Arial", 24);
+gfx_r = 1; gfx_g = 1; gfx_b = 1;
+gfx_x = 12; gfx_y = 88;
+sprintf(#r1, "Legame %.2f", legame_app);
+gfx_drawstr(#r1);
+gfx_setfont(1);
+gfx_r = 0.75; gfx_g = 0.75; gfx_b = 0.75;
+gfx_x = 12; gfx_y = 124;
+sprintf(#r2, "A %.0f  B %.0f gradi", az_a, az_b);
+gfx_drawstr(#r2);
+gfx_x = 12; gfx_y = 146;
+sprintf(#r3, "percorsi propri A %.0f  B %.0f", perc_a, perc_b);
+gfx_drawstr(#r3);
+
+// radar: vista dall'alto, davanti in alto, destra a destra
+cx = gfx_w - 150; cy = 150; R = 110;
+gfx_r = 0.45; gfx_g = 0.45; gfx_b = 0.45;
+gfx_circle(cx, cy, R, 0, 1);
+gfx_line(cx, cy - R - 8, cx, cy - R + 8);
+gfx_circle(cx, cy, 4, 1, 1);
+// percorsi propri: cerchi vuoti
+pax = cx + R * sin(perc_a * $pi / 180); pay = cy - R * cos(perc_a * $pi / 180);
+pbx = cx + R * sin(perc_b * $pi / 180); pby = cy - R * cos(perc_b * $pi / 180);
+gfx_r = 0.35; gfx_g = 0.6; gfx_b = 1;
+gfx_circle(pax, pay, 8, 0, 1);
+gfx_r = 1; gfx_g = 0.6; gfx_b = 0.2;
+gfx_circle(pbx, pby, 8, 0, 1);
+// posizioni applicate: cerchi pieni, legati da una linea tanto piu' chiara quanto piu' forte e' il legame
+ax = cx + R * sin(az_a * $pi / 180); ay = cy - R * cos(az_a * $pi / 180);
+bx = cx + R * sin(az_b * $pi / 180); by = cy - R * cos(az_b * $pi / 180);
+gfx_r = 0.3 + 0.7 * legame_app; gfx_g = gfx_r; gfx_b = gfx_r;
+gfx_line(ax, ay, bx, by);
+gfx_r = 0.35; gfx_g = 0.6; gfx_b = 1;
+gfx_circle(ax, ay, 7, 1, 1);
+gfx_r = 1; gfx_g = 0.6; gfx_b = 0.2;
+gfx_circle(bx, by, 7, 1, 1);
+
+gfx_r = 0.6; gfx_g = 0.6; gfx_b = 0.6;
+gfx_x = 12; gfx_y = gfx_h - 24;
+gfx_drawstr("Selezione + due tracce selezionate, poi legame_regola.lua");

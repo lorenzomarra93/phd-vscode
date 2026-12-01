@@ -1,0 +1,10 @@
+{
+  "id": "z_vln1",
+  "description": "Vln1 resta a terra (Main layer, z=0). Pilastro inferiore sinistro.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_z",
+  "mapping_function": "linear(0.24->0.43 : 0.0 -> 0.0)",
+  "objects": ["violin_1"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

@@ -1,0 +1,286 @@
+// otto_archi.genexpr - 8 oscillatori "ad arco" per lo studio ICST (Max 9, gen~)
+// Uscite 1-8: una voce per uscita (mono, una sorgente dell'AmbiEncoder ciascuna).
+// Uscite 9-10: mix stereo per l'ascolto.
+//
+// Timbro: Morph sinusoide -> triangolo -> dente di sega -> quadra (antialiasing polyBLEP);
+//   Spread sposta ogni voce lungo il Morph e la Brillantezza (timbri diversi fra le voci);
+//   Brillantezza = passa-basso a 12 dB/ott che segue l'altezza; Arco = rumore sincrono col periodo.
+// Altezza: Slop 0 = unisono; poi deriva lenta casuale per voce (come l'Osc Slop del Prophet Rev2),
+//   che cresce fino a +-60 cent; da 0,45 le voci scivolano verso i gradi della scala (deg1..deg8,
+//   in cent dalla fondamentale, calcolati da otto_archi.js); a 1 stanno esattamente sui gradi.
+// Vita: piccole instabilita' di altezza (+-7 cent, ~60 ms) e d'ampiezza (+-2,5 dB, ~0,3 s).
+// Nuovo caso (seed): nuove fasi, velocita' del vibrato, scarti di timbro e di attacco.
+
+Param morph(0.6667, min=0, max=1);
+Param spread(0.25, min=0, max=1);
+Param bright(0.55, min=0, max=1);
+Param bow(0.08, min=0, max=1);
+Param slop(0, min=0, max=1);
+Param vib(0.25, min=0, max=1);
+Param life(0.4, min=0, max=1);
+Param freq(174.614, min=20, max=2000);
+Param suona(0, min=0, max=1);
+Param attacco(1500, min=1, max=30000);
+Param rilascio(3000, min=1, max=30000);
+Param volume(0.5, min=0, max=1);
+Param larghezza(0.8, min=0, max=1);
+Param seed(1);
+Param deg1(0);
+Param deg2(0);
+Param deg3(0);
+Param deg4(0);
+Param deg5(0);
+Param deg6(0);
+Param deg7(0);
+Param deg8(0);
+
+Data ph(8);
+Data rng(8);
+Data drift(8);
+Data dtar(8);
+Data dtim(8);
+Data jit(8);
+Data jtar(8);
+Data jtim(8);
+Data flut(8);
+Data ftar(8);
+Data ftim(8);
+Data vph(8);
+Data vrate(8);
+Data toff(8);
+Data eoff(8);
+Data s1(8);
+Data s2(8);
+Data envv(8);
+Data degs(8);
+Data degt(8);
+Data vout(8);
+
+History lastseed(-1);
+History sm_morph(0.6667);
+History sm_spread(0.25);
+History sm_bright(0.55);
+History sm_bow(0.08);
+History sm_slop(0);
+History sm_freq(174.614);
+History sm_vol(0.5);
+History sm_wid(0.8);
+
+M = 2147483647;
+sr = samplerate;
+c30 = 1 - exp(-1 / (0.03 * sr));
+c150 = 1 - exp(-1 / (0.15 * sr));
+cdr = 1 - exp(-1 / (0.9 * sr));
+cj = 1 - exp(-1 / (0.06 * sr));
+cf = 1 - exp(-1 / (0.3 * sr));
+
+// ---------------------------------------------------------------- nuovo caso
+if (seed != lastseed) {
+	for (i = 0; i < 8; i += 1) {
+		x = (floor(abs(seed)) * 7919 + (i + 1) * 104729) % (M - 1) + 1;
+		for (w = 0; w < 4; w += 1) {
+			x = (x * 16807) % M;
+		}
+		x = (x * 16807) % M;
+		poke(ph, x / M, i);
+		x = (x * 16807) % M;
+		poke(vrate, 4.6 + 1.2 * x / M, i);
+		x = (x * 16807) % M;
+		poke(toff, x / M - 0.5, i);
+		x = (x * 16807) % M;
+		poke(eoff, 0.6 + 0.8 * x / M, i);
+		x = (x * 16807) % M;
+		poke(vph, x / M, i);
+		poke(rng, x, i);
+		poke(dtim, 0, i);
+		poke(jtim, 0, i);
+		poke(ftim, 0, i);
+	}
+	lastseed = seed;
+}
+
+// ---------------------------------------------------------------- controlli levigati
+mo = sm_morph + (morph - sm_morph) * c30;
+sm_morph = mo;
+sp = sm_spread + (spread - sm_spread) * c30;
+sm_spread = sp;
+br = sm_bright + (bright - sm_bright) * c30;
+sm_bright = br;
+bw = sm_bow + (bow - sm_bow) * c30;
+sm_bow = bw;
+sl = sm_slop + (slop - sm_slop) * c30;
+sm_slop = sl;
+fr0 = sm_freq + (freq - sm_freq) * c30;
+sm_freq = fr0;
+vo = sm_vol + (volume - sm_vol) * c30;
+sm_vol = vo;
+lw = sm_wid + (larghezza - sm_wid) * c30;
+sm_wid = lw;
+
+poke(degt, deg1, 0);
+poke(degt, deg2, 1);
+poke(degt, deg3, 2);
+poke(degt, deg4, 3);
+poke(degt, deg5, 4);
+poke(degt, deg6, 5);
+poke(degt, deg7, 6);
+poke(degt, deg8, 7);
+
+// Slop: ampiezza della deriva (cent) e quota verso la scala
+t1 = clamp(sl / 0.6, 0, 1);
+amp_dr = 60 * t1 * t1 * (3 - 2 * t1);
+t2 = clamp((sl - 0.45) / 0.55, 0, 1);
+q = t2 * t2 * (3 - 2 * t2);
+
+cr = 1 - exp(-4 / (max(rilascio, 1) * 0.001 * sr));
+
+dl = 0;
+dr = 0;
+for (i = 0; i < 8; i += 1) {
+	x = peek(rng, i);
+
+	// deriva lenta: nuovo bersaglio ogni 0,4-2 s
+	tm = peek(dtim, i) - 1;
+	if (tm <= 0) {
+		x = (x * 16807) % M;
+		poke(dtar, 2 * x / M - 1, i);
+		x = (x * 16807) % M;
+		tm = sr * (0.4 + 1.6 * x / M);
+	}
+	poke(dtim, tm, i);
+	dv = peek(drift, i);
+	dv = dv + (peek(dtar, i) - dv) * cdr;
+	poke(drift, dv, i);
+
+	// instabilita' veloce dell'altezza: nuovo bersaglio ogni 40-120 ms
+	tm = peek(jtim, i) - 1;
+	if (tm <= 0) {
+		x = (x * 16807) % M;
+		poke(jtar, 2 * x / M - 1, i);
+		x = (x * 16807) % M;
+		tm = sr * (0.04 + 0.08 * x / M);
+	}
+	poke(jtim, tm, i);
+	jv = peek(jit, i);
+	jv = jv + (peek(jtar, i) - jv) * cj;
+	poke(jit, jv, i);
+
+	// instabilita' dell'ampiezza: nuovo bersaglio ogni 0,2-0,8 s
+	tm = peek(ftim, i) - 1;
+	if (tm <= 0) {
+		x = (x * 16807) % M;
+		poke(ftar, 2 * x / M - 1, i);
+		x = (x * 16807) % M;
+		tm = sr * (0.2 + 0.6 * x / M);
+	}
+	poke(ftim, tm, i);
+	fv = peek(flut, i);
+	fv = fv + (peek(ftar, i) - fv) * cf;
+	poke(flut, fv, i);
+
+	// grado della scala (levigato, per non saltare quando cambia l'ambito)
+	dg = peek(degs, i);
+	dg = dg + (peek(degt, i) - dg) * c150;
+	poke(degs, dg, i);
+
+	// vibrato
+	vp = peek(vph, i) + peek(vrate, i) / sr;
+	vp = vp - floor(vp);
+	poke(vph, vp, i);
+
+	cents = (1 - q) * amp_dr * dv + q * dg + vib * 18 * sin(twopi * vp) + life * 7 * jv;
+	f = clamp(fr0 * pow(2, cents / 1200), 1, sr * 0.45);
+	dt = f / sr;
+	p = peek(ph, i) + dt;
+	p = p - floor(p);
+	poke(ph, p, i);
+
+	// forme d'onda allineate in fase (fondamentale come sin), polyBLEP sui salti
+	sn = sin(twopi * p);
+	tr = 1 - 2 * abs(2 * fract(p + 0.25) - 1);
+	b0 = 0;
+	if (p < dt) {
+		u = p / dt;
+		b0 = u + u - u * u - 1;
+	}
+	else if (p > 1 - dt) {
+		u = (p - 1) / dt;
+		b0 = u * u + u + u + 1;
+	}
+	sw = 1 - 2 * p + b0;
+	p2 = fract(p + 0.5);
+	b1 = 0;
+	if (p2 < dt) {
+		u = p2 / dt;
+		b1 = u + u - u * u - 1;
+	}
+	else if (p2 > 1 - dt) {
+		u = (p2 - 1) / dt;
+		b1 = u * u + u + u + 1;
+	}
+	sq = ((p < 0.5) ? 1 : -1) + b0 - b1;
+
+	// morph: stesso valore efficace per le quattro forme
+	m = clamp(mo + sp * peek(toff, i), 0, 1);
+	xx = m * 3;
+	k = min(floor(xx), 2);
+	fk = xx - k;
+	wv = 0;
+	if (k < 1) {
+		wv = mix(sn, tr * 1.2247, fk);
+	}
+	else if (k < 2) {
+		wv = mix(tr * 1.2247, sw * 1.2247, fk);
+	}
+	else {
+		wv = mix(sw * 1.2247, sq * 0.7071, fk);
+	}
+
+	// rumore d'arco, piu' forte nella parte del periodo in cui l'arco "scivola"
+	x = (x * 16807) % M;
+	nz = 2 * x / M - 1;
+	pm = 0.5 + 0.5 * cos(twopi * p);
+	nz = nz * pm * pm;
+	src = wv * (1 - 0.5 * bw) + bw * 1.6 * nz;
+
+	// brillantezza: passa-basso a variabili di stato (Simper), taglio che segue l'altezza
+	fc = clamp(f * pow(2, 0.5 + 5.5 * br + 1.5 * sp * peek(toff, i)), 20, sr * 0.45);
+	g = tan(pi * fc / sr);
+	a1 = 1 / (1 + g * (g + 1.2));
+	a2 = g * a1;
+	a3 = g * a2;
+	ic1 = peek(s1, i);
+	ic2 = peek(s2, i);
+	v3 = src - ic2;
+	v1 = a1 * ic1 + a2 * v3;
+	v2 = ic2 + a2 * ic1 + a3 * v3;
+	poke(s1, 2 * v1 - ic1, i);
+	poke(s2, 2 * v2 - ic2, i);
+
+	// inviluppo: attacco un po' diverso per ogni voce (entrate non perfettamente insieme)
+	ev = peek(envv, i);
+	ce = cr;
+	if (suona > ev) {
+		ce = 1 - exp(-4 / (max(attacco * peek(eoff, i), 1) * 0.001 * sr));
+	}
+	ev = ev + (suona - ev) * ce;
+	poke(envv, ev, i);
+
+	y = v2 * ev * dbtoa(life * 2.5 * fv) * vo;
+	poke(vout, y, i);
+	th = 0.785398 + lw * (i / 7 - 0.5) * 1.570796;
+	dl = dl + y * cos(th);
+	dr = dr + y * sin(th);
+	poke(rng, x, i);
+}
+
+out1 = peek(vout, 0);
+out2 = peek(vout, 1);
+out3 = peek(vout, 2);
+out4 = peek(vout, 3);
+out5 = peek(vout, 4);
+out6 = peek(vout, 5);
+out7 = peek(vout, 6);
+out8 = peek(vout, 7);
+out9 = dl * 0.25;
+out10 = dr * 0.25;

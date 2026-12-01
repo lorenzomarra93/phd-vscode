@@ -1,0 +1,10 @@
+{
+  "id": "x_cello",
+  "description": "Vc: consonanza=destra (+0.43, semicerchio), dissonanza=sinistra estrema (-1.00). Crossing completo con Vln1.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_x",
+  "mapping_function": "linear(0.24->0.43 : 0.43 -> -1.00)",
+  "objects": ["cello"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

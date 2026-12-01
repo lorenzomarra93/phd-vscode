@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EncoderPreset>
+  <AmbiSourceSet>
+    <GroupMode Enable="0"/>
+    <DistanceScaler Factor="1.0"/>
+    <MasterGain Value="0.0"/>
+    <Sources>
+      <Source Uuid="a6832c483a024c94a7a371c3f037808c" X="0.0" Y="0.0" Z="0.0"
+              Name="1" ColorCode="ff0000ff" Gain="1.0" Mute="0" Enabled="1"/>
+    </Sources>
+    <Groups/>
+  </AmbiSourceSet>
+</EncoderPreset>

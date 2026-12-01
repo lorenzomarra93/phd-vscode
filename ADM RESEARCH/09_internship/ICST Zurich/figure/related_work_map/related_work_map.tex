@@ -1,0 +1,39 @@
+% Map of related work (2x2), standalone version of Figure 1 of the LaTeX paper (24 Nov 2026),
+% without ICST Motion Maps, without Boulez (Repons) and without the "This project" box.
+% Compile: tectonic related_work_map.tex
+% PNG: pdftoppm -png -r 300 -singlefile related_work_map.pdf related_work_map
+
+\documentclass[11pt,tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning,calc}
+
+\definecolor{ink}{HTML}{1F2A44}
+\definecolor{soft}{HTML}{EEF1F6}
+\definecolor{mid}{HTML}{8A94A6}
+\newcommand{\nohyph}{\hyphenpenalty=10000 \exhyphenpenalty=10000 }
+
+\begin{document}
+\begin{tikzpicture}[
+  quad/.style={draw=mid, fill=soft, rounded corners=3pt, minimum width=7.35cm, minimum height=2.85cm},
+  lab/.style={font=\footnotesize\nohyph, align=left, text width=6.85cm, anchor=north west},
+  axl/.style={font=\small\bfseries, text=ink}
+]
+\node[quad] (tl) at (0,3.05) {};
+\node[quad] (tr) at (7.6,3.05) {};
+\node[quad] (bl) at (0,0) {};
+\node[quad, fill=white] (br) at (7.6,0) {};
+\node[lab] at ($(tl.north west)+(0.2,-0.12)$) {\textbf{Each sound $\rightarrow$ its own position}\\[1pt]
+Normandeau 2009; Kim-Boyle 2008; Wolstanholme et al.\ 2023; Einbond \& Schwarz 2010; Cacciatore \& Schwarz 2013; Gatti \& Fiorini 2025 (perceptual metaphors); adaptive audio effects};
+\node[lab] at ($(tr.north west)+(0.2,-0.12)$) {\textbf{Relations between sounds $\rightarrow$ space}\\[1pt]
+Automatic mixing (Perez Gonzalez \& Reiss 2010): hidden rules, separation only};
+\node[lab] at ($(bl.north west)+(0.2,-0.12)$) {\textbf{One sound at a time}\\[1pt]
+Point panning in a digital audio workstation; Catena \& Frisk 2024 (movement, location, occupation); symbolic notation (Ellberger et al.\ 2016); Lee 2026 (performer's gestures)};
+\node[lab] at ($(br.north west)+(0.2,-0.12)$) {\textbf{Relations, by ear}\\[1pt]
+Smalley 2007 (behavioural space); Barrett 2002; Kendall \& Ardila 2008 (grouping as material); Frisk \& Schacher 2025 (space as relational)};
+\node[axl, below=0.12cm of bl] {Space follows the features of each sound};
+\node[axl, below=0.12cm of br] {Space follows relations between sounds};
+\node[axl, rotate=90, anchor=south, align=center] at ($(tl.west)+(-0.12,0)$) {Analysis\\decides};
+\node[axl, rotate=90, anchor=south, align=center] at ($(bl.west)+(-0.12,0)$) {Composer\\decides};
+\end{tikzpicture}
+\end{document}

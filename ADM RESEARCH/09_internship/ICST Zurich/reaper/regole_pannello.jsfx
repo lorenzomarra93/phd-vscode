@@ -1,0 +1,16 @@
+desc: Regole spaziali - pannello di controllo (bozza, ICST 2026)
+// Non elabora l'audio: espone i parametri delle regole come cursori automatizzabili.
+// Si mette su una traccia di controllo; le curve di automazione sono la "partitura delle regole".
+// L'azione ReaScript legge valori e curve e li passa a Python prima di rigenerare la scena.
+
+slider1:distinzione=0.5<0,1,0.01>Distinzione (suoni simili si respingono)
+slider2:affinita=0.5<0,1,0.01>Affinita (le famiglie si attraggono)
+slider3:imitazione=0<0,1,0.01>Imitazione (chi imita segue la traiettoria)
+slider4:figura=0.5<0,1,0.01>Figura e sfondo (il saliente viene avanti)
+slider5:inerzia=0.5<0,1,0.01>Inerzia (lentezza dei movimenti)
+slider6:verticale=1<0,2,0.01>Scala verticale
+slider7:priorita=0<0,3,1{Distinzione,Affinita,Imitazione,Figura}>Regola che vince nei conflitti
+slider8:transizione=4<0,10,0.5>Transizione fra regioni (s)
+
+@sample
+// nessuna elaborazione: l'audio passa invariato

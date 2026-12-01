@@ -1,0 +1,264 @@
+1
+00:00:00,000 --> 00:00:02,460
+in the possibilities of music.
+
+2
+00:00:02,920 --> 00:00:08,140
+And so in that sense, that tool to me works quite well,
+
+3
+00:00:08,180 --> 00:00:10,520
+where we improvise with sounds.
+
+4
+00:00:10,900 --> 00:00:14,240
+I'll go back to my slides because I'm going to forget things.
+
+5
+00:00:16,500 --> 00:00:23,460
+So we go back to the idea of musical data sets.
+
+6
+00:00:23,700 --> 00:00:28,880
+So now we're hoping that we have a tool that allows us fast iteration
+
+7
+00:00:30,000 --> 00:00:35,000
+recording sounds, hearing what it sounds like in a generative engine.
+
+8
+00:00:36,580 --> 00:00:43,020
+And if it doesn't sound good, like the percussions, where things are kind of two-segregated,
+
+9
+00:00:43,260 --> 00:00:49,420
+and they will not go from one another, then you go back and perform other improvisations.
+
+10
+00:00:49,820 --> 00:00:55,260
+And so what we should have done with our percussion data set
+
+11
+00:00:55,260 --> 00:01:00,600
+is probably not have one improv with just the Reco Reco
+
+12
+00:01:00,600 --> 00:01:02,860
+and one improv with just the bells.
+
+13
+00:01:03,160 --> 00:01:05,520
+We should have had one long improv
+
+14
+00:01:05,520 --> 00:01:10,980
+where we go from Reco Reco to the bells to the demon.
+
+15
+00:01:11,460 --> 00:01:14,440
+And so that they all kind of blend together
+
+16
+00:01:14,440 --> 00:01:17,340
+and so that the model is capable of jumping
+
+17
+00:01:17,340 --> 00:01:19,960
+from one to the other in a seamless way.
+
+18
+00:01:20,520 --> 00:01:20,820
+Right?
+
+19
+00:01:21,080 --> 00:01:24,520
+And as right now, my different recordings,
+
+20
+00:01:25,720 --> 00:01:31,360
+to segregate it and segment it. So there will be a way of doing that. You can add a recording
+
+21
+00:01:31,360 --> 00:01:37,380
+of the piece itself, right? And all of a sudden, because this is a piece we actually play live,
+
+22
+00:01:37,580 --> 00:01:42,280
+we take percussion instruments and we go from one to the other, and our whole goal is to
+
+23
+00:01:42,280 --> 00:01:47,680
+blend them actually. And so it will kind of be perfect. Because if I note on top of my
+
+24
+00:01:47,680 --> 00:01:54,340
+individual recordings the performance, then probably the model will find ways of going
+
+25
+00:01:55,260 --> 00:02:03,140
+to the other. And so this is kind of what I have for you. There's lots more to say.
+
+26
+00:02:03,240 --> 00:02:14,660
+This is not the right one. There's lots more to say. It asks questions in terms of morphologies,
+
+27
+00:02:14,960 --> 00:02:18,720
+in terms of term diversity that you want to put in, in terms of how much and how many
+
+28
+00:02:18,720 --> 00:02:23,720
+hours that you need to put in. And also it asks questions whether can we do AI on our
+
+29
+00:02:25,260 --> 00:02:39,460
+I think we are in that era where, for sure, large companies, they want to delocalize GPUs, and they want you to be dependent on their services because they're going to sell it to you as fast as they can, right?
+
+30
+00:02:39,460 --> 00:02:50,340
+So as citizens and academics, it's kind of our challenge that we need to find alternative realities, alternative possibilities of what that world is.
+
+31
+00:02:50,480 --> 00:02:55,900
+And so we're very lucky because we depend on a VE called Staple Audio.
+
+32
+00:02:56,320 --> 00:03:00,040
+So this company, Stability AI, they're relatively nice.
+
+33
+00:03:00,220 --> 00:03:01,820
+They share their models open source.
+
+34
+00:03:01,820 --> 00:03:10,340
+And I think a fraction of a second to say we're in this era where we need to legislate or we need to pass laws on AI.
+
+35
+00:03:10,840 --> 00:03:20,020
+And I think large companies, if they build their model, business models on the knowledge of all humanity, it should go back to the humanity.
+
+36
+00:03:20,400 --> 00:03:30,060
+So it seems to me logical that large companies that profit from the knowledge of humanity should make it available to humanity.
+
+37
+00:03:32,260 --> 00:03:43,000
+If ChagPT wants to continue their venture, good, but it would be required in my vision that they share their models so that we can use it in alternative ways.
+
+38
+00:03:43,340 --> 00:03:44,860
+So that's one thing that I'm thinking.
+
+39
+00:03:45,840 --> 00:03:50,880
+I think having CC0 data sets is quite important.
+
+40
+00:03:51,140 --> 00:03:53,480
+So we started sharing around data sets.
+
+41
+00:03:53,980 --> 00:03:57,880
+But navigation is a new paradigm for me in terms of music.
+
+42
+00:03:57,880 --> 00:04:03,780
+So we need to learn to move around sounds and improvise with them and what does it mean navigating sounds.
+
+43
+00:04:04,000 --> 00:04:07,880
+Okay? I'll stop there. I have to say one last thing.
+
+44
+00:04:08,820 --> 00:04:19,400
+Obviously, my research is funded, so thank you to the Fonds de Recherche de Québec and the Social Sciences and Humanities Research Council of Canada that funded this.
+
+45
+00:04:19,560 --> 00:04:21,760
+The beginning of this research is it's not over.
+
+46
+00:04:21,760 --> 00:04:29,160
+and all that to say, if you want to use the things, it's free, it's open source, it's on GitHub.
+
+47
+00:04:30,060 --> 00:04:35,720
+You scan that QR code and basically you need Python installed on your machine.
+
+48
+00:04:37,000 --> 00:04:42,820
+So Google it, Python, you'll find the installer and once you have the installer,
+
+49
+00:04:43,180 --> 00:04:49,000
+help yourself with that element, we're in that area where, oh, I have this repo, I want to install it, I want it to work.
+
+50
+00:04:49,000 --> 00:04:57,160
+We tried as hard as we could to make the installation as easy as possible.
+
+51
+00:04:57,660 --> 00:05:02,440
+That's a mission on my part because I teach musicians, I don't teach coders.
+
+52
+00:05:03,160 --> 00:05:06,740
+And so if you go and make it up, you'll be able to see the procedure.
+
+53
+00:05:07,260 --> 00:05:09,460
+It is literally like three stages.
+
+54
+00:05:10,180 --> 00:05:16,640
+You create your, you drop the repo, you create a virtual environment,
+
+55
+00:05:17,200 --> 00:05:23,220
+you install the dependencies and you're good to go you started okay so it's
+
+56
+00:05:23,220 --> 00:05:28,860
+relatively for a fan for work if you use it reach out I want to know what you do
+
+57
+00:05:28,860 --> 00:05:32,880
+with it I want to know how you use it what's wrong with it we're in this
+
+58
+00:05:32,880 --> 00:05:36,580
+development phase I didn't talk about the methodology but to me it's super
+
+59
+00:05:36,580 --> 00:05:41,180
+important as a community and that's why I come and talk to you we need to
+
+60
+00:05:41,180 --> 00:05:49,060
+exchange what works what doesn't work how we want it to work right and I my job is to develop new code
+
+61
+00:05:49,060 --> 00:05:55,520
+play music with it and see how it interacts but one person is not enough like we need to be a large
+
+62
+00:05:55,520 --> 00:06:11,160
+community that exchange on how it can be okay so that's about it yes absolutely it's not it's not a
+
+63
+00:06:11,180 --> 00:06:12,260
+what can we do with it?
+
+64
+00:06:12,620 --> 00:06:15,360
+And since it's open source, use it and modify it
+
+65
+00:06:15,360 --> 00:06:17,000
+and change everything you want in it, okay?
+
+66
+00:06:18,740 --> 00:06:19,560
+That's it tonight.
+

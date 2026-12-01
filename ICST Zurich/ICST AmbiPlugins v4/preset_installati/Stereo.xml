@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<EncoderPreset>
+  <AmbiSourceSet>
+    <GroupMode Enable="0"/>
+    <DistanceScaler Factor="1.0"/>
+    <MasterGain Value="0.0"/>
+    <Sources>
+      <Source Uuid="c3f33b316b714930a27b92ff119b0337" X="-0.2668470973369521"
+              Y="0.2723260158893507" Z="0.0" Name="1" ColorCode="ff0000ff"
+              Gain="1.0" Mute="0" Enabled="1"/>
+      <Source Uuid="6ecbf064dd594e989ef27bc474b02de6" X="0.2832618544940256"
+              Y="0.277782935941627" Z="0.0" Name="2" ColorCode="ff0000ff" Gain="1.0"
+              Mute="0" Enabled="1"/>
+    </Sources>
+    <Groups>
+      <Group Uuid="85a8d020474a4294a7044a56d2a3e507" X="0.0" Y="0.0" Z="0.0"
+             Name="G1" ColorCode="ffff4500" Gain="1.0" Mute="0" Enabled="1">
+        <SubPoints>
+          <SubPoint Id="c3f33b316b714930a27b92ff119b0337"/>
+          <SubPoint Id="6ecbf064dd594e989ef27bc474b02de6"/>
+        </SubPoints>
+        <Rotation Q0="0.0" Q1="0.0" Q2="0.0" Q3="1.0"/>
+        <Stretch Factor="1.0"/>
+      </Group>
+    </Groups>
+  </AmbiSourceSet>
+</EncoderPreset>

@@ -1,0 +1,57 @@
+desc: Differenza di spettro - regola minimale (ICST 2026)
+// 18 novembre 2026. Versione minimale della regola 1: solo la differenza di spettro fra due suoni.
+// Non elabora l'audio. Tre controlli; tre curve nascoste scritte da spettro_regola.lua.
+//
+// Differenza d (0 = stesso spettro, 1 = spettri diversissimi), con la misura scelta:
+//   Sovrapposizione: d = 1 - somma dei minimi dei due profili Bark
+//   Spostamento:     d = bande di spostamento medio / 8 (limitata a 1)
+// Regola R (gradi):
+//   R > 0  accordo:         apertura = R * d         i suoni diversi si separano
+//   R < 0  contraddizione:  apertura = |R| * (1 - d) i suoni simili si separano
+//   R = 0  regola spenta
+// Apertura finale = regola + correzione (0..180). I due suoni si aprono simmetricamente attorno
+// al fronte: suono A a -apertura/2 (sinistra), suono B a +apertura/2 (destra).
+
+slider1:regola=60<-90,90,1>Regola (gradi: + accordo, - contraddizione)
+slider2:misura=0<0,1,1{Sovrapposizione,Spostamento}>Misura
+slider3:correzione=0<-45,45,0.5>Correzione a orecchio (gradi)
+slider4:d_sovr=0<0,1,0.001>-Differenza con la sovrapposizione (scritta dallo script)
+slider5:d_spost=0<0,1,0.001>-Differenza con lo spostamento (scritta dallo script)
+slider6:apertura=0<0,180,0.1>-Apertura applicata (scritta dallo script)
+
+in_pin:none
+out_pin:none
+
+@init
+ext_noinit = 1;
+
+@gfx 460 140
+d = misura < 0.5 ? d_sovr : d_spost;
+r = regola >= 0 ? regola * d : -regola * (1 - d);
+fin = min(180, max(0, r + correzione));
+
+gfx_r = 0.12; gfx_g = 0.12; gfx_b = 0.12; gfx_a = 1;
+gfx_rect(0, 0, gfx_w, gfx_h);
+
+gfx_setfont(1, "Arial", 16);
+gfx_r = 0.75; gfx_g = 0.75; gfx_b = 0.75;
+gfx_x = 12; gfx_y = 10;
+regola > 0 ? gfx_drawstr("ACCORDO: spettri diversi -> suoni separati") :
+regola < 0 ? gfx_drawstr("CONTRADDIZIONE: spettri simili -> suoni separati") :
+             gfx_drawstr("Regola spenta (regola = 0)");
+
+gfx_x = 12; gfx_y = 36;
+misura < 0.5 ? sprintf(#m, "Sovrapposizione") : sprintf(#m, "Spostamento");
+sprintf(#r0, "Differenza di spettro %.2f  (%s)", d, #m);
+gfx_drawstr(#r0);
+
+gfx_setfont(2, "Arial", 22);
+gfx_r = 1; gfx_g = 1; gfx_b = 1;
+gfx_x = 12; gfx_y = 64;
+sprintf(#r1, "Apertura %.0f gradi   A %.0f / B +%.0f", fin, -fin / 2, fin / 2);
+gfx_drawstr(#r1);
+
+gfx_setfont(1);
+gfx_r = 0.6; gfx_g = 0.6; gfx_b = 0.6;
+gfx_x = 12; gfx_y = 104;
+gfx_drawstr("Selezione + due tracce selezionate, poi spettro_regola.lua");

@@ -1,0 +1,2728 @@
+1
+00:00:01,220 --> 00:00:09,260
+in composers work who are with spatial audio, especially with ambisonics, but also other
+
+2
+00:00:09,260 --> 00:00:18,160
+planning mechanisms, is that they have a point sound and they move it around. And you know,
+
+3
+00:00:18,240 --> 00:00:24,060
+we've got patterns, circles, and a lot of the software we now have encourages you to work that way.
+
+4
+00:00:27,980 --> 00:00:37,140
+and what I want to do is to let's start back at the beginning of why we are working with
+
+5
+00:00:37,140 --> 00:00:42,400
+spatial audio what we're trying to achieve and I want us to think about these things
+
+6
+00:00:42,400 --> 00:00:49,740
+so sitting in the studio looking at a visual interface doesn't help you compose spatial audio
+
+7
+00:00:49,740 --> 00:00:55,380
+you've got to listen, you've got to if possible be at concerts, you've got to see what happens
+
+8
+00:00:55,380 --> 00:00:59,760
+when you're actually in an audience space and you're not only in your laboratory studio.
+
+9
+00:01:00,520 --> 00:01:08,000
+So it's about listening, it's about experiencing and it's about understanding why the result
+
+10
+00:01:08,000 --> 00:01:09,840
+you hear is as it is.
+
+11
+00:01:12,540 --> 00:01:17,900
+And to really sort of bring this home I actually want to go back to stereo sound diffusion
+
+12
+00:01:19,740 --> 00:01:24,740
+what the aquasmonium is and you understand at least what stereo sound diffusion is even if you
+
+13
+00:01:24,740 --> 00:01:30,120
+haven't practiced that now how many of you here have worked through stereo sound diffusion over
+
+14
+00:01:30,120 --> 00:01:37,720
+last speaker orchestra one two three yes we should be together for many hours okay three so for the
+
+15
+00:01:37,720 --> 00:01:44,200
+rest of you do you understand how it works kind of okay i'm going to go through very just to
+
+16
+00:01:44,200 --> 00:01:49,280
+summarize this so you've got a stereo composition in that composition is a lot
+
+17
+00:01:49,280 --> 00:01:55,420
+of spatial information already and what you're trying to do is to perform the
+
+18
+00:01:55,420 --> 00:02:00,020
+qualities of that composition over a loudspeaker array for an audience in a
+
+19
+00:02:00,020 --> 00:02:06,600
+large space and the way this is done is that you've got pairs of loudspeakers
+
+20
+00:02:06,600 --> 00:02:09,340
+and they're not necessarily going to be symmetrical they might be split in
+
+21
+00:02:09,340 --> 00:02:14,200
+diagonals in different types of configuration and you're using tricks of
+
+22
+00:02:14,200 --> 00:02:19,340
+perception you're using room acoustics you're using proximity you're using
+
+23
+00:02:19,340 --> 00:02:23,920
+speaker coloration you're using room reflections by pointing speakers against
+
+24
+00:02:23,920 --> 00:02:34,460
+walls and as the sound moves it actually moves appears to move not only because
+
+25
+00:02:34,460 --> 00:02:37,840
+you're changing the volume of the sound going to combinations of loudspeakers
+
+26
+00:02:39,820 --> 00:02:44,700
+the room acoustics and the speaker acoustics or the radiation pattern of
+
+27
+00:02:44,700 --> 00:02:48,100
+the frequency coming from the loudspeakers so that's why our cosmoniums
+
+28
+00:02:48,100 --> 00:02:52,840
+are often set up with different sizes of speakers because they give different
+
+29
+00:02:52,840 --> 00:02:59,700
+kinds of results so spatialization and communicating the space in music
+
+30
+00:02:59,700 --> 00:03:03,460
+traditionally was this way now the thing about this is that all you can do is
+
+31
+00:03:03,460 --> 00:03:07,180
+listen and then learn what happens when you push that oh can I get this result
+
+32
+00:03:07,180 --> 00:03:12,680
+So it's very much about listening and understanding how to control the sound via faders on a mixer.
+
+33
+00:03:13,140 --> 00:03:16,960
+And there were different principles. So this is the Beast set up from the mid-90s.
+
+34
+00:03:17,280 --> 00:03:25,180
+Totally immersive all around you. They also now combine multi-channel configurations in these setups to accommodate multi-channel pieces as well as sound diffusion.
+
+35
+00:03:26,340 --> 00:03:34,720
+This is the old Gimébophones, the Bourges Accusmonium in France, where you get more speakers on stage.
+
+36
+00:03:35,420 --> 00:03:39,520
+So you're creating pictures on stage with different configurations and then there are
+
+37
+00:03:39,520 --> 00:03:42,000
+less loudspeakers around the audience.
+
+38
+00:03:42,500 --> 00:03:47,200
+Jerem Sarkozymonian is very similar, a lot of interesting speakers on stage with different
+
+39
+00:03:47,200 --> 00:03:48,640
+colours and different characteristics.
+
+40
+00:03:49,040 --> 00:03:53,960
+And it's all about the performance of the sound in the music, which is incredibly different
+
+41
+00:03:53,960 --> 00:03:58,840
+from you sitting in a studio with a spatialiser and a point-sand-a-day, you're moving around
+
+42
+00:03:58,840 --> 00:03:59,340
+like this.
+
+43
+00:04:00,500 --> 00:04:06,940
+and how do we reconcile these two things because one of the problems is that there are very few of
+
+44
+00:04:06,940 --> 00:04:13,620
+these that still exist and are running but 3d sound systems 2d sound systems dolby atmos
+
+45
+00:04:13,620 --> 00:04:17,460
+multi-channelized speaker rays there's an evenly spaced array around the room
+
+46
+00:04:17,460 --> 00:04:24,940
+is where spatial audio is going in concert halls so we need to find a way to take the qualities we
+
+47
+00:04:24,940 --> 00:04:29,640
+understand from composition and from acrismatic music and listening into the
+
+48
+00:04:29,640 --> 00:04:35,140
+spatial audio world that is where we actually are now if you can play on
+
+49
+00:04:35,140 --> 00:04:39,400
+these systems do it it's great fun it's amazing what you learn about how the
+
+50
+00:04:39,400 --> 00:04:43,920
+sound is behaving and moving in space and it's all about tricking the ear okay
+
+51
+00:04:43,920 --> 00:04:51,700
+so what I because I started on this I was studying in Birmingham in 94 so I
+
+52
+00:04:51,700 --> 00:04:55,580
+played with the system there we made many concerts and I learned a lot
+
+53
+00:04:55,580 --> 00:05:03,540
+actually with spatial audio and music from this process am I talking too fast
+
+54
+00:05:03,540 --> 00:05:16,980
+are you okay should I slow down all right loud loud do you want to come
+
+55
+00:05:16,980 --> 00:05:17,920
+forward a little bit.
+
+56
+00:05:19,100 --> 00:05:19,740
+You're okay.
+
+57
+00:05:20,840 --> 00:05:21,760
+Oh, I see you're on.
+
+58
+00:05:23,260 --> 00:05:24,360
+You're locked to the table.
+
+59
+00:05:24,580 --> 00:05:24,660
+Okay.
+
+60
+00:05:25,420 --> 00:05:28,200
+If you're also at the back though and you want to come forward, then
+
+61
+00:05:28,880 --> 00:05:30,540
+it doesn't, yeah, just come forward.
+
+62
+00:05:32,340 --> 00:05:34,500
+Because I've talked to you for a long time, so I'm not going to
+
+63
+00:05:34,500 --> 00:05:35,640
+raise my voice too much.
+
+64
+00:05:40,520 --> 00:05:42,000
+Okay, later if we need to.
+
+65
+00:05:42,200 --> 00:05:42,340
+Okay.
+
+66
+00:05:45,000 --> 00:05:45,400
+So,
+
+67
+00:05:48,900 --> 00:05:53,500
+So now we're going to talk about composition, not thinking about tools or anything. And
+
+68
+00:05:53,500 --> 00:06:00,580
+I thought also it would be interesting to drag out one of the ways I started composing.
+
+69
+00:06:00,720 --> 00:06:05,840
+Again, this is from the mid-90s. It's from a composition called Racing Unseen. And this
+
+70
+00:06:05,840 --> 00:06:10,380
+is an analysis of the composition. It had two parts to it. And this is before digital
+
+71
+00:06:10,380 --> 00:06:17,280
+tools so it's all handwritten um you know it's timer stopwatch waveform then working out i don't
+
+72
+00:06:17,280 --> 00:06:22,080
+want to draw the waveform i want to know what materials are most present mid and background
+
+73
+00:06:22,080 --> 00:06:28,720
+in our spatial focus not oral focus and although this was an analysis of the composition to help
+
+74
+00:06:28,720 --> 00:06:34,380
+me compose so i could help work for my own sake find out what's happening in the piece and then
+
+75
+00:06:34,380 --> 00:06:39,480
+i would change the music based on the analysis it would be continual cyclical process of analyzing
+
+76
+00:06:40,460 --> 00:06:45,180
+composing, forming musical structures. This then became very useful also in sound diffusion,
+
+77
+00:06:45,840 --> 00:06:50,280
+because it would help me understand then how to perform the piece in space. So materials which
+
+78
+00:06:50,280 --> 00:06:55,100
+were supposed to be in the background, I would find ways to set them in the background using
+
+79
+00:06:55,100 --> 00:06:59,240
+the room acoustics and using certain speaker configurations, and when those sounds were
+
+80
+00:06:59,240 --> 00:07:02,840
+supposed to come into the foreground, then I would know I would try to spatialise those back
+
+81
+00:07:02,840 --> 00:07:09,400
+into the foreground. So finding ways to unfold the space in the musical structure into the
+
+82
+00:07:10,380 --> 00:07:16,620
+in the room. I don't draw these anymore they take forever but that was there yes.
+
+83
+00:07:17,240 --> 00:07:23,680
+Oral focus? Oral focus in the ears focus the main thing that you're drawing attention to
+
+84
+00:07:23,680 --> 00:07:33,080
+because perceptually we can there's a limited amount we can attain our perception to at any
+
+85
+00:07:33,080 --> 00:07:39,060
+one point in time so something which is most in our foreground perception although oh there's
+
+86
+00:07:40,380 --> 00:07:47,260
+to this thing in the foreground. So it's a level of attention. More than foreground.
+
+87
+00:07:47,480 --> 00:07:51,140
+Yes. So it's more than spatial foreground, it's perceptual foreground. It's how we are
+
+88
+00:07:51,140 --> 00:07:58,100
+hearing the materials in the music. Okay. And then, so, but it is also connected with
+
+89
+00:07:58,100 --> 00:08:02,980
+space, it's connected with tondra. It's what is it that makes that sound appear in the
+
+90
+00:08:02,980 --> 00:08:08,960
+foreground? What is it that captures my attention? And this other material seems to fall back
+
+91
+00:08:10,380 --> 00:08:20,600
+there but I'm not consciously really focusing on it I'm focusing on this so
+
+92
+00:08:22,180 --> 00:08:25,380
+let's make another little I'm just going to click through this because it's easier
+
+93
+00:08:25,380 --> 00:08:33,100
+let's do that sorry that now what I'm thinking about now is also one of the
+
+94
+00:08:33,100 --> 00:08:37,140
+things I'm focusing on this talk is starting from reality the real world
+
+95
+00:08:37,660 --> 00:08:39,440
+and moving into the abstract world.
+
+96
+00:08:41,720 --> 00:08:44,860
+And if we're working with sound recordings rather than synthesis,
+
+97
+00:08:45,280 --> 00:08:46,980
+this is, of course, the direction we're going.
+
+98
+00:08:48,160 --> 00:08:49,460
+If we're working with synthesis,
+
+99
+00:08:49,880 --> 00:08:51,860
+we still might have reality as our source
+
+100
+00:08:51,860 --> 00:08:53,120
+because it's in our mind,
+
+101
+00:08:53,260 --> 00:08:56,960
+what we're trying to take qualities from through synthesis.
+
+102
+00:08:58,200 --> 00:09:01,020
+Or we might be actually starting in the abstract world and staying there.
+
+103
+00:09:01,300 --> 00:09:03,980
+But one of the things which I find is very useful
+
+104
+00:09:03,980 --> 00:09:11,280
+is understanding how can we actually extend this space as far as possible. Where are the
+
+105
+00:09:11,280 --> 00:09:17,420
+extremes? Because if we can extend the extremes, we've got more flexibility. We've got more
+
+106
+00:09:17,420 --> 00:09:25,420
+options then in the compositional process. So it's just a sort of general sort of background,
+
+107
+00:09:25,560 --> 00:09:30,000
+which will also make sense when I'm talking about ambisonics recordings and how to use those,
+
+108
+00:09:30,660 --> 00:09:34,720
+finding ways to capture more of reality than a stereo recording does.
+
+109
+00:09:36,800 --> 00:09:39,500
+And I also wanted, still going back in time,
+
+110
+00:09:39,640 --> 00:09:40,800
+things that we forget, I think,
+
+111
+00:09:41,920 --> 00:09:46,320
+some very relevant work from Simon Everson.
+
+112
+00:09:46,880 --> 00:09:49,740
+Again, from the, I think it was just, 89,
+
+113
+00:09:50,280 --> 00:09:52,440
+his book called The Language of Electrocusic Music.
+
+114
+00:09:52,460 --> 00:09:54,600
+If you haven't read it, do so.
+
+115
+00:09:54,600 --> 00:09:57,500
+It's old, but his chapter is still extremely important,
+
+116
+00:09:57,540 --> 00:09:59,700
+where he talks about the language of sounds
+
+117
+00:10:00,000 --> 00:10:02,440
+and the structural organisations of materials.
+
+118
+00:10:03,380 --> 00:10:05,560
+And he talks about discourse and syntax,
+
+119
+00:10:05,880 --> 00:10:09,040
+and discourse being the language of the sounds
+
+120
+00:10:09,040 --> 00:10:10,920
+and syntax being the structural organisation.
+
+121
+00:10:11,300 --> 00:10:13,240
+I don't have time to go into this in depth,
+
+122
+00:10:13,360 --> 00:10:16,440
+maybe later if you want to know more, we can go there.
+
+123
+00:10:16,480 --> 00:10:19,660
+But if you don't know this, it's very good to take a look at it.
+
+124
+00:10:20,500 --> 00:10:22,540
+It's interestingly still relevant now,
+
+125
+00:10:22,940 --> 00:10:25,000
+even though it was from the 80s.
+
+126
+00:10:25,400 --> 00:10:27,180
+There are many chapters in that book as well,
+
+127
+00:10:27,180 --> 00:10:32,180
+but his I think is the one that survived time most of all.
+
+128
+00:10:33,980 --> 00:10:35,900
+I'm going to skip that slide and that one.
+
+129
+00:10:37,220 --> 00:10:39,600
+And now I'm going to ask some questions then.
+
+130
+00:10:39,820 --> 00:10:43,380
+So let's move into now and away from stereo sound diffusion.
+
+131
+00:10:43,780 --> 00:10:47,060
+And let's think more what is 3D sound.
+
+132
+00:10:48,300 --> 00:10:50,400
+Okay, this is what I think 3D sound is.
+
+133
+00:10:50,560 --> 00:10:53,400
+So we can discuss it if you want to or you can disagree.
+
+134
+00:10:53,560 --> 00:10:54,220
+That's absolutely fine.
+
+135
+00:10:54,220 --> 00:10:57,560
+but for me 3D sound is sound that is all around us
+
+136
+00:10:58,440 --> 00:11:00,120
+so that's everyday sound
+
+137
+00:11:00,740 --> 00:11:02,380
+everyday sound is all around you
+
+138
+00:11:05,560 --> 00:11:07,360
+it's sound that is directional
+
+139
+00:11:07,360 --> 00:11:09,280
+to different extents
+
+140
+00:11:10,440 --> 00:11:13,460
+so some sound is going to be highly focused
+
+141
+00:11:13,460 --> 00:11:14,220
+in one direction
+
+142
+00:11:14,220 --> 00:11:16,800
+and some sound is going to be immersive
+
+143
+00:11:19,740 --> 00:11:22,820
+and there can be clearly a continuum between these things
+
+144
+00:11:24,220 --> 00:11:30,140
+point sound in space it has different types of directionality and radiation
+
+145
+00:11:32,680 --> 00:11:38,780
+it's sound where the directional feature is informative of the source okay well
+
+146
+00:11:38,780 --> 00:11:47,060
+what do we mean by this well let's say you hear the sound of footsteps
+
+147
+00:11:47,060 --> 00:11:53,720
+approaching you because you identify footsteps then you will put them in a
+
+148
+00:11:54,220 --> 00:12:00,480
+in the room. If you hear a bird flying or a bird chirping you will put it somewhere in the room
+
+149
+00:12:01,100 --> 00:12:05,820
+even though it might not really be there. You will find a place for it based on your
+
+150
+00:12:06,360 --> 00:12:15,400
+understanding of the sound. If you don't recognize the source then the spatial location can actually be
+
+151
+00:12:15,400 --> 00:12:23,240
+more difficult to establish to agree on so in the real world we are surrounded
+
+152
+00:12:23,240 --> 00:12:28,280
+by sources that do have information content and that's how we understand our
+
+153
+00:12:28,280 --> 00:12:31,380
+world and as soon as we get into the music there we start abstracting that
+
+154
+00:12:32,720 --> 00:12:38,780
+we can remove those features but I think it's even with completely abstract
+
+155
+00:12:38,780 --> 00:12:45,960
+electronic music is difficult not to listen and try to find connections to
+
+156
+00:12:45,960 --> 00:12:52,260
+what you're hearing even if it is imagining your favorite pop artist on
+
+157
+00:12:52,260 --> 00:13:00,240
+stage I mean that's still actually it has a spatial scene you know so okay the
+
+158
+00:13:00,240 --> 00:13:05,860
+next is it's a sound field that we are part of okay so you sitting in the room
+
+159
+00:13:05,860 --> 00:13:13,580
+changes things. Both whether you're playing back from sound, from loudspeakers or not.
+
+160
+00:13:13,840 --> 00:13:19,020
+If you're in a concert hall with a large loudspeaker in, the audience changes how it sounds.
+
+161
+00:13:19,280 --> 00:13:23,900
+It changes the space. You change the space. You occlude sound, you absorb sound.
+
+162
+00:13:29,580 --> 00:13:31,760
+do you understand what parallax is
+
+163
+00:13:33,600 --> 00:13:40,040
+yes no okay so parallax is where we've got two things let's take visual analogy it's easier
+
+164
+00:13:40,040 --> 00:13:45,740
+which are different distance apart like you're on a train for example and you've got
+
+165
+00:13:47,080 --> 00:13:51,780
+trees very close by on the track and then the distance you've got a tree very far away
+
+166
+00:13:52,420 --> 00:13:57,400
+the angular relationship as you move is actually constant.
+
+167
+00:13:57,680 --> 00:13:59,160
+You've got these things moving very, very fast,
+
+168
+00:13:59,180 --> 00:14:01,520
+and that one is stable, and it's not moving at all.
+
+169
+00:14:03,100 --> 00:14:06,400
+So it's where, and the same as with sound.
+
+170
+00:14:07,920 --> 00:14:09,980
+So in sound in the real world,
+
+171
+00:14:10,160 --> 00:14:13,520
+it's where we hear stable source locations and parallax as we move.
+
+172
+00:14:13,820 --> 00:14:16,740
+So if we're moving around, I've got a sound here and here,
+
+173
+00:14:17,520 --> 00:14:20,240
+your angular relationship to those sounds will be correct.
+
+174
+00:14:21,960 --> 00:14:24,240
+very difficult to produce on loudspeakers.
+
+175
+00:14:25,780 --> 00:14:27,540
+The only way you can do that on loudspeakers
+
+176
+00:14:27,540 --> 00:14:29,980
+is if you put a sound on a loudspeaker
+
+177
+00:14:30,520 --> 00:14:32,300
+and only on that one loudspeaker
+
+178
+00:14:32,300 --> 00:14:34,040
+and then the loudspeaker becomes the source.
+
+179
+00:14:34,680 --> 00:14:36,580
+If you're working with a fountain image
+
+180
+00:14:36,580 --> 00:14:39,060
+or any other kinds of spatialisation technology,
+
+181
+00:14:39,440 --> 00:14:41,720
+as you move, those angular relationships
+
+182
+00:14:41,720 --> 00:14:45,600
+do not maintain the laws of parallax.
+
+183
+00:14:46,080 --> 00:14:48,500
+But the real world, that's how things are.
+
+184
+00:14:48,700 --> 00:14:50,600
+That's how you would hear things in the real world.
+
+185
+00:14:56,340 --> 00:15:02,640
+To say this is impossible isn't true. You can achieve this to some extent with wave
+
+186
+00:15:02,640 --> 00:15:08,140
+field synthesis. I'll mention wave field synthesis a little bit later because even though you
+
+187
+00:15:08,140 --> 00:15:12,920
+might not get the opportunity to use it, it's good to know what it is and how it works because
+
+188
+00:15:12,920 --> 00:15:21,320
+you might then encounter it. Okay, so how we experience the real spatial sound world
+
+189
+00:15:21,320 --> 00:15:26,320
+and how does this experience differ from that of the composed spatial sound world of electroclusive
+
+190
+00:15:26,320 --> 00:15:32,840
+music? So these are different things. The real world 3D sound and our musical 3D sound
+
+191
+00:15:32,840 --> 00:15:36,640
+are different and I'm trying to find ways to draw them as tightly together as possible,
+
+192
+00:15:38,620 --> 00:15:42,560
+which is also why we are definitely going to talk about decoders this afternoon when
+
+193
+00:15:43,720 --> 00:15:45,740
+go into your little sphere.
+
+194
+00:15:47,580 --> 00:15:49,540
+Okay, a few other quick things then.
+
+195
+00:15:49,800 --> 00:15:52,760
+So all sound, you could say, is 3D sound
+
+196
+00:15:52,760 --> 00:15:55,060
+and that it occupies and propagates through a space,
+
+197
+00:15:55,300 --> 00:15:56,980
+whether it's played from a loudspeaker or not.
+
+198
+00:15:58,600 --> 00:16:01,920
+In music and sound art, 3D has been used to describe sound
+
+199
+00:16:01,920 --> 00:16:03,960
+played back from loudspeakers surrounding the audience,
+
+200
+00:16:04,660 --> 00:16:07,320
+but nobody can agree on what that actually is
+
+201
+00:16:07,320 --> 00:16:08,920
+when it comes to loudspeaker arrays.
+
+202
+00:16:12,920 --> 00:16:20,500
+And if we focus on composition, let's just focus on composition then and not on loudspeaker arrays when we talk about 3D sound in music.
+
+203
+00:16:21,080 --> 00:16:28,300
+And then we can say 3D sound is where musical ideas explore the complete dimensionality of our musical space.
+
+204
+00:16:30,560 --> 00:16:33,460
+Okay, so I said let's not talk about loudspeakers.
+
+205
+00:16:33,560 --> 00:16:35,700
+Now we can talk about loudspeakers, loudspeaker arrays.
+
+206
+00:16:37,740 --> 00:16:43,400
+So for us, we cannot avoid the fact that your music is going to be reproduced on loudspeakers
+
+207
+00:16:43,400 --> 00:16:44,780
+or binarially over headphones.
+
+208
+00:16:49,300 --> 00:16:54,020
+So, back to something I've already mentioned, if the sound is played through one loudspeaker,
+
+209
+00:16:54,280 --> 00:16:59,940
+its spatial state is stable, regardless of where we are.
+
+210
+00:17:01,060 --> 00:17:04,800
+But there are some important restrictions to that, which are pretty obvious,
+
+211
+00:17:05,420 --> 00:17:11,480
+way, the loudspeaker's spatial frequency radiation pattern will impose itself on the spatial image.
+
+212
+00:17:13,600 --> 00:17:18,020
+That's why your music sounds different wherever you play your music on different loudspeakers.
+
+213
+00:17:19,080 --> 00:17:28,240
+So you've got your nice Genelecs in the studio and you go to a concert hall with a not very good PA and you're going to be a little bit unhappy with the result unless you work hard on the EQ.
+
+214
+00:17:29,960 --> 00:17:34,540
+The loudspeaker itself becomes the source, so you no longer actually really have the
+
+215
+00:17:34,540 --> 00:17:37,980
+sound of the chirping bird, you've got a chirping bird coming through a loudspeaker, so the speaker
+
+216
+00:17:37,980 --> 00:17:44,680
+becomes the source. And space should be which is impossible unless the speaker is itself
+
+217
+00:17:44,680 --> 00:17:49,880
+in motion. I think Stockhausen has some pieces where he's got moving loudspeakers. Oh, back
+
+218
+00:17:49,880 --> 00:17:56,280
+in the Schiffer, of course, he had his loudspeakers on rotary devices to move him around. Well,
+
+219
+00:17:59,780 --> 00:18:01,700
+Yes, physical spatial ribbons.
+
+220
+00:18:05,040 --> 00:18:11,240
+OK. But the loudspeak actually as a sound object can be interesting in certain contexts.
+
+221
+00:18:11,440 --> 00:18:16,300
+So if you're making a sound installation, for example, and you actually want to have the sound coming up in this little box,
+
+222
+00:18:16,600 --> 00:18:22,540
+then you put a speaker in the box. So it's not something to ignore, but it's something you've got to understand,
+
+223
+00:18:22,540 --> 00:18:26,440
+when is the best time to use that technique.
+
+224
+00:18:28,960 --> 00:18:29,560
+Okay.
+
+225
+00:18:30,260 --> 00:18:33,420
+All other speaker-based reproduction methods
+
+226
+00:18:33,420 --> 00:18:35,000
+involve tricking our perception.
+
+227
+00:18:41,780 --> 00:18:44,300
+Yeah, I'm going to skip that.
+
+228
+00:18:44,840 --> 00:18:45,960
+Because we...
+
+229
+00:18:45,960 --> 00:18:47,860
+Actually, I'm not going to skip it completely.
+
+230
+00:18:47,940 --> 00:18:50,080
+I'm just going to mention the last point.
+
+231
+00:18:50,300 --> 00:18:51,160
+This is your enemy.
+
+232
+00:18:53,020 --> 00:19:12,500
+Okay, the precedent effect. The perceived spatial location is dominated by the direction of the first arriving wavefront and outweighs the phantom image, which is why when you go to a concert where there's lots of loudspeakers, you know where to sit, don't you? You find the seat in the middle and then you spread outwards.
+
+233
+00:19:12,500 --> 00:19:16,920
+When I'm talking about ambisonics, I'll discuss ways of making that audience area as big as possible,
+
+234
+00:19:17,100 --> 00:19:22,660
+because again, it's to do with decoding and loudspeaker arrays and what you have available, how to optimise things.
+
+235
+00:19:24,340 --> 00:19:27,280
+This was one of the biggest problems for me in stereo sound diffusion,
+
+236
+00:19:28,200 --> 00:19:32,480
+because it was very difficult to get over this problem.
+
+237
+00:19:32,700 --> 00:19:35,280
+With ambisonics, I'm getting closer to getting over that problem.
+
+238
+00:19:37,440 --> 00:19:37,880
+Yeah.
+
+239
+00:19:39,000 --> 00:19:42,040
+But that is always going to be a problem with the technology we have.
+
+240
+00:19:42,500 --> 00:19:46,980
+but the more loudspeakers you have and the correct decoding methods,
+
+241
+00:19:47,220 --> 00:19:53,240
+you can make very large audience coverage without this being such a problem.
+
+242
+00:19:54,880 --> 00:20:00,320
+Okay, so I'm going to look at our choices then for sound reproduction.
+
+243
+00:20:00,740 --> 00:20:05,000
+And I'll start off with this one because it's maybe the one that you probably haven't used.
+
+244
+00:20:05,080 --> 00:20:06,480
+Has anybody used grapheosynthesis?
+
+245
+00:20:07,000 --> 00:20:07,600
+Grapheosynthesis.
+
+246
+00:20:08,180 --> 00:20:08,900
+A dish.
+
+247
+00:20:10,900 --> 00:20:22,400
+There's a room in Parma set by Angela Farina. I listened to some concerts. They did a remake
+
+248
+00:20:22,400 --> 00:20:28,040
+of, I don't remember, classical electronic music in the way we've seen this.
+
+249
+00:20:29,540 --> 00:20:31,360
+Yeah, cool. Right. Is it still running?
+
+250
+00:20:31,920 --> 00:20:38,400
+Yes, yes. After the death of Farina, they are starting now to reset the space.
+
+251
+00:20:38,900 --> 00:20:51,900
+I wondered about that when he was a big cheese in spatial audio, if you don't know who he is.
+
+252
+00:20:52,420 --> 00:20:58,660
+He knew what he was doing in ambisonics and wafer synthesis, and he was a mathematician engineer, not a composer.
+
+253
+00:20:59,200 --> 00:21:02,920
+But he was very supportive of arts and music.
+
+254
+00:21:05,040 --> 00:21:08,300
+Okay, I want to actually add something about wave field synthesis.
+
+255
+00:21:08,820 --> 00:21:11,040
+You will see some people saying they're doing wave field synthesis,
+
+256
+00:21:11,120 --> 00:21:14,880
+and they've got 10 loudspeakers, a range in a row, maybe 50 centimetres apart.
+
+257
+00:21:15,400 --> 00:21:19,400
+You cannot create wave field synthesis results if that is a panic system.
+
+258
+00:21:20,680 --> 00:21:24,520
+For wave field synthesis to properly work, you need a highly dense loudspeaker array.
+
+259
+00:21:25,800 --> 00:21:28,940
+So, but how it works is that you've got lots of loudspeakers,
+
+260
+00:21:28,940 --> 00:21:31,520
+then you have a mathematical principle
+
+261
+00:21:31,520 --> 00:21:33,660
+which I wrote for you, you can read it up online
+
+262
+00:21:33,660 --> 00:21:34,920
+if you want to use this principle
+
+263
+00:21:34,920 --> 00:21:38,120
+which recreates
+
+264
+00:21:38,120 --> 00:21:38,640
+the
+
+265
+00:21:39,740 --> 00:21:42,180
+movie wavefront of a sound
+
+266
+00:21:42,180 --> 00:21:44,440
+based on its distance, virtual distance
+
+267
+00:21:44,440 --> 00:21:46,100
+away from the listener
+
+268
+00:21:46,100 --> 00:21:48,220
+now, what's
+
+269
+00:21:48,220 --> 00:21:49,960
+exciting about beta synthesis
+
+270
+00:21:49,960 --> 00:21:52,100
+is that you can make a sound
+
+271
+00:21:52,100 --> 00:21:53,380
+appear in free space
+
+272
+00:21:53,380 --> 00:21:55,520
+inside the loudspeaker array
+
+273
+00:21:56,600 --> 00:21:57,200
+so
+
+274
+00:21:59,060 --> 00:22:02,400
+If I put a point there, so the last speaker is here,
+
+275
+00:22:02,520 --> 00:22:05,100
+the speaker is pointing forwards, and I'm standing here,
+
+276
+00:22:05,280 --> 00:22:08,140
+I will hear that sound there and not here.
+
+277
+00:22:09,120 --> 00:22:13,120
+If I move forwards closer, the parallax is correct.
+
+278
+00:22:13,560 --> 00:22:15,660
+If I've got, say, two of them, the parallax is correct.
+
+279
+00:22:16,500 --> 00:22:19,520
+If I walk here, I walk into it, and it's really loud.
+
+280
+00:22:20,720 --> 00:22:22,780
+Then I walk away, and the sound trails off.
+
+281
+00:22:22,940 --> 00:22:27,440
+However, it's not perfect, because that area of listening
+
+282
+00:22:28,940 --> 00:22:34,160
+based in a certain zone it's actually a triangular zone so if you've got a source
+
+283
+00:22:34,160 --> 00:22:38,420
+here you could draw a triangular zone and this is the listening area where you
+
+284
+00:22:38,420 --> 00:22:42,360
+hear that focus sound so as soon as you move up here you just hear something
+
+285
+00:22:42,360 --> 00:22:45,460
+weird happening over here which is actually kind of cool actually because
+
+286
+00:22:45,460 --> 00:22:48,260
+you've got this really focused thing it's very clear you move up one side
+
+287
+00:22:48,260 --> 00:22:52,300
+disappears. Likewise if you move around the back.
+
+288
+00:22:53,060 --> 00:22:54,740
+Excuse me, I have a question.
+
+289
+00:22:55,420 --> 00:22:57,940
+I was convinced that it was based
+
+290
+00:22:58,880 --> 00:23:00,780
+especially on difference in phase.
+
+291
+00:23:01,860 --> 00:23:04,460
+Yeah, the wave fronts are
+
+292
+00:23:04,460 --> 00:23:08,120
+due to the combination of the speaker phase and their phases, yes.
+
+293
+00:23:08,440 --> 00:23:09,700
+And delays. Phases and delays.
+
+294
+00:23:09,980 --> 00:23:12,780
+The thing you were saying is that it's also about volume.
+
+295
+00:23:13,700 --> 00:23:16,480
+No, it's phase and delays and so you've got
+
+296
+00:23:18,660 --> 00:23:23,860
+So it's phase and delay interaction creating a physically loud point in space.
+
+297
+00:23:26,680 --> 00:23:30,820
+Of course when you put the speaker sound behind then you get the correct planar wave.
+
+298
+00:23:32,560 --> 00:23:38,060
+So when the sound is infinitely distant it's a flat wave front.
+
+299
+00:23:39,940 --> 00:23:44,220
+And so if you put the sound behind the wave flow synthesis array, what's also interesting
+
+300
+00:23:44,220 --> 00:23:50,240
+with this that is not what you get with a normal panning system is that wherever you are you'll get
+
+301
+00:23:50,240 --> 00:23:56,060
+a stable source position because it's a flat wave front to what we call a plane away and as the source
+
+302
+00:23:56,060 --> 00:24:00,860
+gets close to the speedway you get the curved wave front until it comes in front and then you get the
+
+303
+00:24:00,860 --> 00:24:09,480
+focused source and luckily we don't really need to you know do the math because the software which
+
+304
+00:24:09,480 --> 00:24:17,720
+does it for you. There are three main softwares I think at the moment. There's SPAT5, Waffle
+
+305
+00:24:17,720 --> 00:24:24,720
+Synthesis package, which I use. There's WFS Collider if you use Super Collider. And there's
+
+306
+00:24:24,720 --> 00:24:30,460
+another one made in Python, I think, by TU in Berlin. I forget what it's called, but
+
+307
+00:24:30,460 --> 00:24:33,900
+it's a Windows-based software. But all the math is under the hood. You don't need to
+
+308
+00:24:33,900 --> 00:24:37,840
+you know that you just decide where you're going to put your sound so you need to have access to
+
+309
+00:24:37,840 --> 00:24:46,760
+this is one of the newer ones uh actually it's not first this is from 2022 it was built this
+
+310
+00:24:46,760 --> 00:24:54,640
+is from mpac um high density array surrounding the audience that's another picture close up um
+
+311
+00:24:54,640 --> 00:25:16,620
+I just got back from France last week and I was using one the same as this, because it was the engineers at Erkan that built the ones for MPAC in America, which was one wall, highly dense, 160 speakers in a 5 meter stretch.
+
+312
+00:25:18,300 --> 00:25:25,540
+yeah that's right and but in addition the concert hall at air can this faster projection they have
+
+313
+00:25:26,360 --> 00:25:33,070
+inbuilt weightless synthesis arrays down the walls and they are less dense that's 64 speakers in
+
+314
+00:25:34,740 --> 00:25:45,280
+9 meters I think maybe 9 or 10 meter lengths and you can't really make the same focused sounds so
+
+315
+00:25:46,620 --> 00:25:48,780
+you need the loudspeakers to get these focus sources.
+
+316
+00:25:50,240 --> 00:25:51,960
+The less dense array, we'll call it,
+
+317
+00:25:52,020 --> 00:25:53,620
+the 64 channels over 10 meters.
+
+318
+00:25:55,180 --> 00:25:57,660
+You can do some cool things.
+
+319
+00:25:57,700 --> 00:25:59,160
+You can do this and you can do this.
+
+320
+00:26:00,120 --> 00:26:01,760
+And you kind of do this,
+
+321
+00:26:01,820 --> 00:26:03,320
+but it's definitely not so clear.
+
+322
+00:26:03,480 --> 00:26:04,840
+You hear it's not on the speakers.
+
+323
+00:26:05,040 --> 00:26:06,060
+You hear it's in space,
+
+324
+00:26:06,520 --> 00:26:10,260
+but you don't get this clarity of the very dense arrays.
+
+325
+00:26:10,800 --> 00:26:12,460
+Okay, but if you get the opportunity,
+
+326
+00:26:12,640 --> 00:26:14,360
+you get an invite, you just go to do it.
+
+327
+00:26:14,620 --> 00:26:16,060
+Because it's one of these things
+
+328
+00:26:16,620 --> 00:26:24,620
+hear it to believe it. Okay, good. So, wait for synthesis. Let's put that to one side.
+
+329
+00:26:25,860 --> 00:26:31,780
+This is what most people are used to. It's a channel-based approach where you have a
+
+330
+00:26:31,780 --> 00:26:38,160
+defined loudspeaker array, 4 channel, 5.1, 8 channel, 16 channel, and you compose for
+
+331
+00:26:38,160 --> 00:26:49,620
+that fixed loudspeaker array. One of the problems of course is that let's say you compose for an
+
+332
+00:26:49,620 --> 00:26:54,240
+eight channel loudspeaker array with a certain configuration. Maybe you've got the stereo front
+
+333
+00:26:54,240 --> 00:27:00,660
+going in a circle. Okay you go to a concert and they have six loudspeakers. What do you do? Okay
+
+334
+00:27:00,660 --> 00:27:06,580
+they've got ten loudspeakers for you. What do you do? You are stuck with the format that you composed
+
+335
+00:27:08,180 --> 00:27:12,300
+quad or four channels where you could kind of fold it out into eight maybe but it's not going to sound
+
+336
+00:27:12,300 --> 00:27:19,140
+as it did in the studio um if you've got dolby atmos source the dolby atmos renderer could
+
+337
+00:27:19,140 --> 00:27:22,360
+render out the different format but then you've got to encode and decode in real time
+
+338
+00:27:22,360 --> 00:27:29,740
+you can't pre-render so channel-based approaches they they have their problems for portability
+
+339
+00:27:31,660 --> 00:27:34,640
+and that's now where we move on to ambisonics
+
+340
+00:27:37,300 --> 00:27:41,880
+and ambisonics is an object-based and a scene-based approach
+
+341
+00:27:48,840 --> 00:27:49,440
+yes
+
+342
+00:27:50,360 --> 00:27:52,860
+shall I explain yes
+
+343
+00:27:52,860 --> 00:27:58,840
+so object-based is where you have a sound, a source
+
+344
+00:28:00,260 --> 00:28:04,860
+or many, many channels, and each channel you control spatially with data.
+
+345
+00:28:05,280 --> 00:28:07,120
+So it's a sound object.
+
+346
+00:28:08,060 --> 00:28:10,800
+I don't like using the word object because then it gets confused with Shiffer.
+
+347
+00:28:11,720 --> 00:28:13,280
+But let's forget Shiffer for now.
+
+348
+00:28:13,400 --> 00:28:14,420
+Let's just think about the sound.
+
+349
+00:28:14,540 --> 00:28:16,140
+We'll call it an object, but it's a sound source.
+
+350
+00:28:16,720 --> 00:28:21,400
+And you control where it is with data and lose it in space or place it in positions.
+
+351
+00:28:21,800 --> 00:28:25,940
+And you could have a whole scene based with hundreds of objects.
+
+352
+00:28:26,380 --> 00:28:27,980
+So that's the object-based approach.
+
+353
+00:28:29,740 --> 00:28:35,920
+where instead of composing your spatial material with hundreds of objects you have an encapsulated
+
+354
+00:28:35,920 --> 00:28:42,160
+recording a scene a recorded scene and that contains all that information plus a lot more
+
+355
+00:28:43,820 --> 00:28:49,980
+and but we'll talk about some of the main differences to do with accuracy and to do with
+
+356
+00:28:49,980 --> 00:28:56,860
+content in a moment but you have these two options objects and scenes if you're in the stereo world
+
+357
+00:28:56,860 --> 00:29:00,740
+that would be a mono sound and a stereo recording.
+
+358
+00:29:01,040 --> 00:29:07,600
+So your stereo recording, nice, perfect XY pair, for example, outdoors,
+
+359
+00:29:07,920 --> 00:29:13,180
+that would be a scene-based recording just as a chunk from the one angle.
+
+360
+00:29:16,360 --> 00:29:21,620
+Okay, so you basically record or you encode your information
+
+361
+00:29:21,620 --> 00:29:24,120
+and you decode this to loudspeakers.
+
+362
+00:29:24,760 --> 00:29:28,680
+and the advantage of ambison is that these two stages are independent.
+
+363
+00:29:29,960 --> 00:29:32,400
+Okay, so you know this, sorry if I'm boring you,
+
+364
+00:29:32,520 --> 00:29:36,520
+but that's what's most critical here.
+
+365
+00:29:37,060 --> 00:29:40,980
+This means that you can compose in the studio
+
+366
+00:29:40,980 --> 00:29:44,400
+and you don't need to know anything about your loudspeaker array for the concert
+
+367
+00:29:44,400 --> 00:29:47,120
+and then you can decode it for your concert array.
+
+368
+00:29:50,320 --> 00:29:55,540
+It also means that in your studio you can encode, we're going to talk about high-order
+
+369
+00:29:55,540 --> 00:29:59,820
+arm solutes in a minute, but you can encode in a very high resolution spatial format,
+
+370
+00:30:00,300 --> 00:30:05,800
+but you don't have to monitor that. You can monitor lower order decoding. So when we talk
+
+371
+00:30:05,800 --> 00:30:09,600
+about decoders you'll understand that when you decode you have to have the correct decoder
+
+372
+00:30:09,600 --> 00:30:15,200
+to match your loudspeaker array. So you encode in one format, but you monitor in a different
+
+373
+00:30:19,020 --> 00:30:23,280
+Okay, so very quickly then for the people who don't know ambisonics, let's show the pictures,
+
+374
+00:30:23,440 --> 00:30:30,100
+kind of pictures. I won't read the text, you can read that while I talk about this. So
+
+375
+00:30:30,100 --> 00:30:34,260
+it's composed of channels which are spherical harmonics representations of the sound field.
+
+376
+00:30:34,420 --> 00:30:38,620
+What is a spherical harmonic? Well, if you think, let's get this as an analogy, if you've
+
+377
+00:30:38,620 --> 00:30:47,380
+got a sound in the frequency domain. It's composed of harmonics or sign tones. You could
+
+378
+00:30:47,380 --> 00:30:53,040
+say spatially, the spatial world is also composed of these elements, but they're called spatial
+
+379
+00:30:53,040 --> 00:30:59,500
+harmonics or spherical harmonics. The simplest ambisonics format is what we call first order,
+
+380
+00:30:59,500 --> 00:31:06,740
+It's four channels. The W, this is an omnidirectional channel or a pressure channel.
+
+381
+00:31:07,780 --> 00:31:12,440
+The louder this is, the more immersive the result, actually the more omnidirectional the result is.
+
+382
+00:31:12,720 --> 00:31:20,780
+And then you have three dipoles or three directional components where plus, minus, plus, minus, plus, minus on XYZ.
+
+383
+00:31:21,600 --> 00:31:24,480
+And so these are the first four channels of your ambisonics format.
+
+384
+00:31:29,000 --> 00:31:35,320
+this is not very accurate spatially okay you can think of it as you know each of
+
+385
+00:31:35,320 --> 00:31:45,080
+them has a 45 degree because it's just because you've just got dipoles in XYZ
+
+386
+00:31:45,080 --> 00:31:50,980
+just one but we can improve this however you do need to know this because this is
+
+387
+00:31:50,980 --> 00:31:57,400
+what a lot of the ambisonics microphones still produce first order. We'll look at microphones
+
+388
+00:31:57,400 --> 00:32:05,920
+in a minute as well and then you'll understand why things are like that. But we can improve
+
+389
+00:32:05,920 --> 00:32:13,800
+in our object-based world or our spatial synthesis world. We can go up in order of ambisonics
+
+390
+00:32:13,800 --> 00:32:18,160
+and then the higher the order you can see the patterns get more complex. But actually
+
+391
+00:32:18,160 --> 00:32:25,120
+it just means that because we've got a smaller angle in the lobe of your dipole,
+
+392
+00:32:25,600 --> 00:32:32,160
+you're going to capture or be able to reproduce a tighter angle of spatial scene or spatial audio.
+
+393
+00:32:32,940 --> 00:32:36,640
+So ideally, you want to compose as higher order as possible.
+
+394
+00:32:39,740 --> 00:32:43,780
+And Reaper is your friend who uses Reaper as your door.
+
+395
+00:32:44,040 --> 00:32:45,740
+If you don't, go there now.
+
+396
+00:32:47,620 --> 00:32:51,100
+that's the only door which will give you 128 channel bus
+
+397
+00:32:52,400 --> 00:32:57,700
+7th order ambisonics is a 64 channel format you don't listen to each of those channels it's real
+
+398
+00:32:57,700 --> 00:33:02,340
+sound but you don't send them out to the speakers you decode back to your speakers but it means you
+
+399
+00:33:02,340 --> 00:33:08,080
+can encode in 7th order and it's kind of invisible to you really you just have these big sound files
+
+400
+00:33:09,660 --> 00:33:15,360
+and yeah I used to use protols in the old days then I started working with ambisonics moved
+
+401
+00:33:15,740 --> 00:33:19,340
+innuendo just before Reaper existed because new ended it gave you a 12
+
+402
+00:33:19,340 --> 00:33:24,160
+channel bus which was second order Amisodix plus a bit of extra and then
+
+403
+00:33:24,160 --> 00:33:28,220
+finally Reaper came along and it could do it in one big bus before that I had to
+
+404
+00:33:28,220 --> 00:33:32,380
+split my new endo tracks into groups of 12 channel buses to be able to get
+
+405
+00:33:32,380 --> 00:33:37,880
+enough of the higher order channels out and but I think everybody uses
+
+406
+00:33:37,880 --> 00:33:42,160
+reaper if they're working with spatial audio it's incredibly flexible if you
+
+407
+00:33:42,160 --> 00:33:45,140
+don't use it it's a learning curve in the first couple of weeks to actually
+
+408
+00:33:45,740 --> 00:33:49,700
+it works because it's different with the way you route sand in and out of the channels
+
+409
+00:33:49,700 --> 00:33:51,180
+and the buses compared to project games.
+
+410
+00:33:51,180 --> 00:33:52,980
+The routing is quite different.
+
+411
+00:33:53,340 --> 00:33:56,080
+Yeah, it's quite different, but once you get into the process.
+
+412
+00:33:57,380 --> 00:34:02,680
+You can think of it as being anything you want to do in a DAW, you can do it in Reaper.
+
+413
+00:34:05,680 --> 00:34:10,960
+And if the menus don't have it, it's there, just ask the internet and it will tell you
+
+414
+00:34:10,960 --> 00:34:15,700
+where to find it or how to turn on that function in the keyboard commands list
+
+415
+00:34:15,700 --> 00:34:19,860
+okay so just imagine what do you want and then you ask the internet and
+
+416
+00:34:19,860 --> 00:34:26,180
+they'll tell you how to do it I haven't actually found any limitations yet
+
+417
+00:34:27,520 --> 00:34:34,560
+there's always ways to get around and do things okay so we will talk later about
+
+418
+00:34:34,560 --> 00:34:39,680
+decoders but I'll show a few loudspeaker arrays this is a 24 channel
+
+419
+00:34:41,060 --> 00:34:47,440
+performance group use so we have 24 channels 2d surrounding the audience so
+
+420
+00:34:47,440 --> 00:34:52,820
+we'll talk about how to decode your 3d scenes to 2d it's not as simple as sticking
+
+421
+00:34:52,820 --> 00:34:57,080
+into the IM decoder and pretending you don't have any vertical information it
+
+422
+00:34:57,080 --> 00:35:01,660
+doesn't work very well so we use special decoders for this they are of course free
+
+423
+00:35:01,660 --> 00:35:05,260
+everything is free of antisonics apart from two pieces of software which I'll
+
+424
+00:35:07,020 --> 00:35:10,180
+That's another variant of it, so they set up 24 channels around.
+
+425
+00:35:10,500 --> 00:35:12,560
+This is a dome, so it's a bit like your dome.
+
+426
+00:35:13,380 --> 00:35:15,140
+There are quite a few people that make these now.
+
+427
+00:35:15,360 --> 00:35:19,740
+It's just a geodesic plastic pipe dome.
+
+428
+00:35:19,740 --> 00:35:23,120
+You can buy them online, different sizes, and then it's usually your geometry,
+
+429
+00:35:23,220 --> 00:35:26,060
+and then you fix your loudspeakers at different points.
+
+430
+00:35:26,220 --> 00:35:30,180
+It's a nice intimate ambisonics listening zone.
+
+431
+00:35:30,320 --> 00:35:34,020
+It's cool if you've got enough space and place to store the structure.
+
+432
+00:35:35,260 --> 00:35:41,160
+it's a nice uh it's a nice solution and uh yes close up of that one
+
+433
+00:35:43,360 --> 00:35:50,620
+that is a picture of the cube at virginia tech i think they have about 185 loudspeakers
+
+434
+00:35:52,440 --> 00:35:59,340
+they weren't very ambisonics driven but then i went there and i built them
+
+435
+00:35:59,340 --> 00:36:06,600
+an abisonics decoder and then it works quite nicely. This is an older space, this is from
+
+436
+00:36:07,240 --> 00:36:14,380
+the Mumut in Graz which is connected to the Art Academy. It's been for long time now,
+
+437
+00:36:14,520 --> 00:36:25,240
+that's maybe almost 15 years, 20 years old. And the speakers are on mechanical structures
+
+438
+00:36:25,240 --> 00:36:28,040
+so you can pull them up and down and angle them
+
+439
+00:36:28,040 --> 00:36:30,260
+so you can program them where you want the speakers
+
+440
+00:36:30,260 --> 00:36:30,800
+and then it will.
+
+441
+00:36:31,160 --> 00:36:35,280
+But I think they have a default setup
+
+442
+00:36:35,280 --> 00:36:37,740
+which is like a squash dome.
+
+443
+00:36:38,400 --> 00:36:39,380
+It's a very nice space.
+
+444
+00:36:39,480 --> 00:36:40,140
+It sounds very nice.
+
+445
+00:36:41,520 --> 00:36:42,320
+Yes, okay.
+
+446
+00:36:44,400 --> 00:36:44,800
+Microphones.
+
+447
+00:36:45,380 --> 00:36:45,940
+A little drink.
+
+448
+00:36:46,160 --> 00:36:50,980
+So if you want to make scene-based recordings
+
+449
+00:36:51,840 --> 00:36:53,520
+in Amazonics, you need a microphone.
+
+450
+00:36:56,220 --> 00:37:01,860
+And there are now many microphones. Have you heard of Soundfield, the company?
+
+451
+00:37:02,680 --> 00:37:02,960
+Yeah.
+
+452
+00:37:03,160 --> 00:37:07,780
+Yeah, so Soundfield, they made these, the first anthesonic microphones back in the 70s.
+
+453
+00:37:08,260 --> 00:37:17,700
+And the problem about those was that not only were they shockingly expensive, they were a bit noisy.
+
+454
+00:37:17,700 --> 00:37:24,780
+and you had to have an outboard big electronic decoder,
+
+455
+00:37:24,800 --> 00:37:30,140
+huge 3U rack heavy thing, which connected to the microphone
+
+456
+00:37:30,140 --> 00:37:33,140
+because the microphone consists of, this is an ambisonics,
+
+457
+00:37:33,220 --> 00:37:34,560
+this is what's called A format
+
+458
+00:37:34,560 --> 00:37:39,160
+and it's four cardioid capsules arranged in a tetrahedron
+
+459
+00:37:39,160 --> 00:37:43,940
+and then you have two processes to get that into first order ambisonics
+
+460
+00:37:43,940 --> 00:37:45,060
+and that's what this box did.
+
+461
+00:37:45,060 --> 00:37:47,920
+one is a very simple matrix conversion
+
+462
+00:37:47,920 --> 00:37:49,600
+plus and minus the channels
+
+463
+00:37:49,600 --> 00:37:50,920
+gives you your dipoles
+
+464
+00:37:50,920 --> 00:37:53,800
+your xyz plus minus with the omni
+
+465
+00:37:54,580 --> 00:37:56,100
+and then it also had this
+
+466
+00:37:56,100 --> 00:37:57,860
+mysterious thing going on
+
+467
+00:37:57,860 --> 00:38:00,200
+which was supposed to be some kind of
+
+468
+00:38:00,200 --> 00:38:02,120
+filter thing to compensate
+
+469
+00:38:02,120 --> 00:38:04,240
+for the fact that these are not in exactly
+
+470
+00:38:04,240 --> 00:38:06,280
+the same infinitesimally close position
+
+471
+00:38:06,280 --> 00:38:08,200
+they are spaced, they have a
+
+472
+00:38:08,200 --> 00:38:10,000
+spacing which means there is a phase
+
+473
+00:38:10,000 --> 00:38:10,980
+and filter difference
+
+474
+00:38:12,760 --> 00:38:14,140
+and so this box
+
+475
+00:38:15,500 --> 00:38:22,580
+that when the patient ran out in soundfield then we don't know the box anymore then everything was
+
+476
+00:38:22,580 --> 00:38:29,120
+done in software so this is the first microphone where you could send these four channels as xlr
+
+477
+00:38:29,120 --> 00:38:33,980
+cables into your hard disk recorder and carry it around without needing a mains power supply
+
+478
+00:38:33,980 --> 00:38:40,240
+about needing 240 volts so that was actually very cool and then you've got your four channel
+
+479
+00:38:40,240 --> 00:38:44,360
+recording and then you stick it through a piece of software which does this conversion into b
+
+480
+00:38:45,060 --> 00:38:51,760
+first order ambisonics. This is a very nice microphone, quite low noise. Now, Rode bought
+
+481
+00:38:51,760 --> 00:38:57,760
+Samfield some years ago and they make S, oh I forgot what it's called now, well they made a clone of this.
+
+482
+00:38:58,020 --> 00:39:05,220
+NTS. Thank you, NTS. I've used one recently. Yeah, okay. We two in Piacenza. Yes, here we go.
+
+483
+00:39:05,280 --> 00:39:14,540
+Do you have one? One is Luca Frigo and is another PhD guy and we have
+
+484
+00:39:16,200 --> 00:39:17,520
+You have an Ambio as well, yes.
+
+485
+00:39:17,620 --> 00:39:22,060
+Yes, and also the personal Zoom H3.
+
+486
+00:39:22,760 --> 00:39:23,620
+You have this image there, yes.
+
+487
+00:39:23,860 --> 00:39:28,120
+Okay, so the Roelda and the Ambio, same principle as this.
+
+488
+00:39:28,940 --> 00:39:31,440
+The Roelda is noisier because it uses Roelda capsules,
+
+489
+00:39:31,580 --> 00:39:33,900
+and the Ambio is kind of somewhere in between.
+
+490
+00:39:34,160 --> 00:39:35,320
+They're okay sometimes a capsule.
+
+491
+00:39:35,440 --> 00:39:39,660
+So it's a shame this isn't in production anymore because this is DPA quality.
+
+492
+00:39:40,080 --> 00:39:42,200
+But it was, you know, the price tag went up.
+
+493
+00:39:42,300 --> 00:39:45,620
+So the price tag went down a bit when they changed the capsules for cheap capsules.
+
+494
+00:39:49,160 --> 00:39:51,760
+I've got the H3 as well actually, the little zoom thing.
+
+495
+00:39:52,140 --> 00:39:52,800
+Have you seen this?
+
+496
+00:39:54,340 --> 00:39:58,040
+It's like on a little pyramid and it has a SD card inside.
+
+497
+00:39:58,320 --> 00:39:59,000
+Very handy.
+
+498
+00:39:59,360 --> 00:39:59,960
+Yeah, it's very handy.
+
+499
+00:40:00,280 --> 00:40:04,060
+Again, it's noisy, but if you don't want to take your expensive microphone up a cliff
+
+500
+00:40:04,060 --> 00:40:06,720
+or something, then you chuck your H3 in your backpack.
+
+501
+00:40:08,720 --> 00:40:12,540
+Now the problem about this though, when this came out, was that the decoders didn't work
+
+502
+00:40:12,540 --> 00:40:12,980
+very well.
+
+503
+00:40:12,980 --> 00:40:15,320
+But I won't talk about that because they work well now.
+
+504
+00:40:15,580 --> 00:40:18,780
+But things improved a couple of years later.
+
+505
+00:40:20,380 --> 00:40:21,940
+And this is the latest.
+
+506
+00:40:22,420 --> 00:40:26,520
+This is the Iger Mike made by MH Acoustics.
+
+507
+00:40:26,600 --> 00:40:27,900
+It's called the EM64.
+
+508
+00:40:28,320 --> 00:40:31,700
+And this has 64 captures on the surface of a sphere.
+
+509
+00:40:31,940 --> 00:40:34,280
+And this gives you sixth order andersonics output.
+
+510
+00:40:39,060 --> 00:40:40,100
+The advantages.
+
+511
+00:40:40,700 --> 00:40:42,500
+Of course, you get a very high resolution.
+
+512
+00:40:42,980 --> 00:40:50,100
+recording it is still portable it uses Dante output over ethernet to record onto your computer
+
+513
+00:40:50,780 --> 00:40:57,980
+so it's nice and portable microphone computer you need one power power over ethernet box which
+
+514
+00:40:58,700 --> 00:41:03,520
+has to be driven unfortunately made it so it took mains power but you get batteries now which
+
+515
+00:41:03,520 --> 00:41:09,200
+outputs 220 volts so i have two of these batteries so i have to carry two batteries with me well one
+
+516
+00:41:09,200 --> 00:41:10,800
+but if I want to recall for a long time too
+
+517
+00:41:12,640 --> 00:41:13,140
+disadvantage
+
+518
+00:41:14,480 --> 00:41:14,980
+price
+
+519
+00:41:15,780 --> 00:41:17,460
+I don't know how much it costs now
+
+520
+00:41:17,460 --> 00:41:18,660
+20,000
+
+521
+00:41:18,660 --> 00:41:19,440
+it's 20,000
+
+522
+00:41:21,540 --> 00:41:22,880
+plus tax probably
+
+523
+00:41:27,260 --> 00:41:28,580
+I have one
+
+524
+00:41:30,040 --> 00:41:32,260
+but I didn't have to pay
+
+525
+00:41:32,260 --> 00:41:32,880
+20,000
+
+526
+00:41:35,460 --> 00:41:37,060
+that's an older
+
+527
+00:41:38,300 --> 00:41:38,800
+EM32
+
+528
+00:41:39,200 --> 00:41:40,680
+In Cremona, in Cremona.
+
+529
+00:41:40,720 --> 00:41:40,980
+Yes, that's right.
+
+530
+00:41:40,980 --> 00:41:44,940
+The campus we used for recording some vocal.
+
+531
+00:41:44,960 --> 00:41:46,700
+I think they've got one in Parma, haven't they?
+
+532
+00:41:47,940 --> 00:41:52,520
+Maybe, in Parma, maybe some built by Farina directly.
+
+533
+00:41:52,840 --> 00:41:58,080
+No, Farina has one because he did cross tests for HM Acoustics.
+
+534
+00:41:58,260 --> 00:41:58,420
+Yes.
+
+535
+00:41:58,940 --> 00:42:02,800
+Yeah, so that has its younger version, which was the EM32,
+
+536
+00:42:03,220 --> 00:42:05,920
+which 32 captions gave you a four-footer output.
+
+537
+00:42:05,920 --> 00:42:14,660
+this is lower noise than the em32 because it uses MEMS capsules it's a different capsule technology
+
+538
+00:42:17,560 --> 00:42:22,000
+does it use MEMS capsules no maybe this no maybe this one doesn't use MEMS capsules I take it back
+
+539
+00:42:22,000 --> 00:42:28,000
+I'm going a little bit forward in time because they have a new one coming out which is delayed
+
+540
+00:42:28,000 --> 00:42:32,280
+of course because this was delayed by nearly a year and a half because of the COVID and the
+
+541
+00:42:32,280 --> 00:42:36,120
+production problems of everything including the parts because you have to make sure all the
+
+542
+00:42:36,120 --> 00:42:39,640
+capsules are matched they all have so they buy you hundreds of capsules and then you have to find
+
+543
+00:42:39,640 --> 00:42:47,720
+those which are perfectly matched um yes so a problem is price um it does get a bit hot
+
+544
+00:42:50,220 --> 00:42:56,860
+um but i'm in norway so it's heat is not normally the biggest problem uh yeah but mainly the price
+
+545
+00:42:56,860 --> 00:43:01,920
+and it i mean it's not quite as portable i'd like it to be a bit more portable um because this
+
+546
+00:43:02,880 --> 00:43:07,280
+box power of ethernet to drive it and to give the mics the preamps they need.
+
+547
+00:43:08,460 --> 00:43:13,400
+It means that you do have to sort of sit down and set it up and with the laptop you don't
+
+548
+00:43:13,400 --> 00:43:16,860
+really walk around with it. I have walked around one but I need somebody with me carrying the
+
+549
+00:43:16,860 --> 00:43:21,320
+laptop and the gear while somebody else carries the microphone. So it's not as portable as it could be.
+
+550
+00:43:23,600 --> 00:43:30,040
+This is the next technology which is more reasonably priced. I forget how much it is but you can find it online.
+
+551
+00:43:30,040 --> 00:43:38,420
+this is the SPC mic forget that now it's actually a fifth order this is I have
+
+552
+00:43:38,420 --> 00:43:43,860
+one of these well it's some flat plate and it has 84 MEMS capsules
+
+553
+00:43:45,680 --> 00:43:50,800
+distributed on two sides and it's a completely different way of
+
+554
+00:43:50,800 --> 00:43:55,260
+transcoding the recordings into ambisonics because this is a ball so this
+
+555
+00:43:55,260 --> 00:43:59,480
+looks at the approaching sound on the ball and has a special decoder which is
+
+556
+00:44:00,040 --> 00:44:06,320
+different from the sound field for the microphone technique. This is a plate so again it's different
+
+557
+00:44:06,320 --> 00:44:12,780
+again it looks at the soundfield approaching the plate. One of the nice things about this is that
+
+558
+00:44:12,780 --> 00:44:19,240
+it is a USB-C connection to your laptop or actually it's USB 2 but it's USB cable so you go straight
+
+559
+00:44:19,240 --> 00:44:26,700
+into your laptop and that's it you don't need anything extra and this is incredibly low noise
+
+560
+00:44:26,700 --> 00:44:30,960
+really good if you're outdoors because you've got so much noise in the
+
+561
+00:44:30,960 --> 00:44:35,480
+environment you don't want a confusion between the noise floor of the microphone
+
+562
+00:44:35,480 --> 00:44:42,920
+and the noise floor of the world and then I was shocked actually how low noise
+
+563
+00:44:42,920 --> 00:44:50,500
+floor this is it's really quite incredible software driven yeah price
+
+564
+00:44:50,500 --> 00:44:52,080
+I forget how much.
+
+565
+00:44:52,520 --> 00:44:52,960
+Yes?
+
+566
+00:44:53,260 --> 00:44:55,840
+Just like a phone with 2,000 euros.
+
+567
+00:44:56,040 --> 00:44:56,840
+You found this one, did you?
+
+568
+00:44:57,080 --> 00:44:57,340
+Yep.
+
+569
+00:44:57,980 --> 00:45:01,460
+It's just a little bit more expensive than the Zillia.
+
+570
+00:45:01,620 --> 00:45:02,000
+Exactly.
+
+571
+00:45:02,540 --> 00:45:03,240
+You got it.
+
+572
+00:45:03,460 --> 00:45:05,960
+The shape doesn't influence.
+
+573
+00:45:06,120 --> 00:45:06,840
+No, it's great.
+
+574
+00:45:07,000 --> 00:45:07,440
+There's no problem.
+
+575
+00:45:07,500 --> 00:45:08,580
+The sound field is brilliant.
+
+576
+00:45:08,940 --> 00:45:09,760
+It's fifth order.
+
+577
+00:45:10,300 --> 00:45:12,660
+Yes, it's now because it's software decoding.
+
+578
+00:45:13,240 --> 00:45:14,460
+And initially, he made it third order
+
+579
+00:45:14,460 --> 00:45:17,400
+because there are challenges making the software decoding
+
+580
+00:45:17,400 --> 00:45:18,220
+from these names captures.
+
+581
+00:45:18,220 --> 00:45:20,660
+and then he solved the mathematical formula
+
+582
+00:45:20,660 --> 00:45:22,100
+so he gets fifth order out of it,
+
+583
+00:45:22,180 --> 00:45:24,820
+which is the maximum he can get out of it.
+
+584
+00:45:24,920 --> 00:45:26,940
+And it's much quieter than the Xylia.
+
+585
+00:45:27,280 --> 00:45:30,200
+I've used the Xylia, and I don't like the Xylia.
+
+586
+00:45:30,300 --> 00:45:32,640
+It's noisy, and then they have this noise reduction software.
+
+587
+00:45:32,780 --> 00:45:35,000
+You get artifacts, and it's...
+
+588
+00:45:35,440 --> 00:45:38,660
+I've decided not to waste my money on the Xylia.
+
+589
+00:45:40,520 --> 00:45:41,240
+Xylia, yeah.
+
+590
+00:45:43,240 --> 00:45:44,680
+Yeah. Do you know the Xylia?
+
+591
+00:45:45,360 --> 00:45:46,720
+I haven't got a picture of the Xylia.
+
+592
+00:45:54,160 --> 00:45:56,200
+I mean, I don't have anything better.
+
+593
+00:45:56,920 --> 00:45:58,380
+Yeah, to compare it with a track.
+
+594
+00:45:58,700 --> 00:46:00,800
+I mean, spatially it's okay, absolutely.
+
+595
+00:46:03,840 --> 00:46:06,900
+Is it a third order output or do they have third order?
+
+596
+00:46:07,100 --> 00:46:09,140
+It's an 18-captions, MEMS.
+
+597
+00:46:09,200 --> 00:46:10,820
+They have MEMS capsules as well, yes.
+
+598
+00:46:11,120 --> 00:46:11,720
+So that's the same.
+
+599
+00:46:11,920 --> 00:46:15,200
+These are MEMS capsules, but they're much smaller than the Xylea capsules.
+
+600
+00:46:15,200 --> 00:46:22,660
+it's a surf this is surface mount on a plate so very very tiny members yeah so
+
+601
+00:46:22,660 --> 00:46:26,520
+you didn't mention it third-order microphone again it's very portable it's
+
+602
+00:46:26,520 --> 00:46:31,580
+nice microphone it has a HUD it has an SD card doesn't it to record to like it's
+
+603
+00:46:31,580 --> 00:46:39,220
+connected through USB yes you're right yes yes because there's a software
+
+604
+00:46:39,220 --> 00:46:46,900
+but it's not standalone you need to give power by usb i think yeah but the power goes usb here
+
+605
+00:46:46,900 --> 00:46:54,360
+so the power power usb on this as well it's the same in fact um before uh the guy that made this
+
+606
+00:46:54,360 --> 00:46:59,960
+before he made his own recorder you could record into the xylo recorder okay with this because the
+
+607
+00:46:59,960 --> 00:47:05,300
+xylo would record you know as many channels as you wanted it to as well um but he has an hour
+
+608
+00:47:05,300 --> 00:47:09,660
+recorder for this which is better you can even use it on your phone so you can record into your phone
+
+609
+00:47:09,660 --> 00:47:13,060
+with this um yeah so a compromise
+
+610
+00:47:20,740 --> 00:47:28,760
+there's also um a big zeppelin windshield that you can buy also to go with it
+
+611
+00:47:28,760 --> 00:47:34,180
+um yeah oh that's the eigenmike um recording
+
+612
+00:47:38,500 --> 00:47:39,620
+Okay, decoding.
+
+613
+00:47:40,080 --> 00:47:42,000
+Okay, so just again, this is more history really.
+
+614
+00:47:43,360 --> 00:47:45,980
+Decoding in 2000 wasn't easy.
+
+615
+00:47:46,240 --> 00:47:49,480
+You could only decode over regular polyhedrons.
+
+616
+00:47:49,800 --> 00:47:53,080
+So dodecahedron was the largest speaker you could decode over.
+
+617
+00:47:54,360 --> 00:47:57,480
+And a very small listening area for people.
+
+618
+00:47:57,720 --> 00:48:02,380
+So this is a piece which I made in 2003, decoding over dodecahedron.
+
+619
+00:48:03,020 --> 00:48:05,100
+Things changed quite a lot since then.
+
+620
+00:48:05,300 --> 00:48:11,840
+So this is a 66-channel dome at Pompidou Centre, which is quite nice.
+
+621
+00:48:12,140 --> 00:48:15,660
+OK, so let's quickly move on so we can then play something soon.
+
+622
+00:48:17,820 --> 00:48:19,700
+Yeah, the point in space problem.
+
+623
+00:48:20,540 --> 00:48:23,460
+You know, have I... maybe I have...
+
+624
+00:48:23,460 --> 00:48:27,760
+Yeah, I'm going to... maybe I should play something, actually.
+
+625
+00:48:29,980 --> 00:48:33,180
+Actually, I'm going to close this presentation and open up a different one,
+
+626
+00:48:33,180 --> 00:48:39,180
+which has because I've mixed and matched some slides the last time.
+
+627
+00:48:39,480 --> 00:48:40,220
+Let's get rid of that one.
+
+628
+00:48:42,660 --> 00:48:44,440
+Let's go back to this one.
+
+629
+00:48:45,780 --> 00:48:46,420
+Yeah.
+
+630
+00:48:47,160 --> 00:48:48,040
+Okay, this one here.
+
+631
+00:48:51,200 --> 00:48:51,840
+Yeah.
+
+632
+00:48:53,480 --> 00:48:54,120
+Okay.
+
+633
+00:48:55,020 --> 00:48:55,860
+That's right.
+
+634
+00:48:59,820 --> 00:49:00,980
+One moment.
+
+635
+00:49:02,400 --> 00:49:13,200
+I think it was this one. No, actually I put some extra notes here didn't I as well. Okay,
+
+636
+00:49:13,600 --> 00:49:22,840
+I might hop back to the other one in a moment. Let's go back where we were. We were here.
+
+637
+00:49:23,640 --> 00:49:25,440
+that's right I skipped over the formats
+
+638
+00:49:25,440 --> 00:49:26,020
+okay
+
+639
+00:49:27,040 --> 00:49:27,920
+but that's good
+
+640
+00:49:31,580 --> 00:49:33,140
+so let's just
+
+641
+00:49:33,140 --> 00:49:35,140
+remind ourselves then of this
+
+642
+00:49:35,140 --> 00:49:36,460
+point in space problem
+
+643
+00:49:37,460 --> 00:49:38,860
+could have had this slide earlier
+
+644
+00:49:38,860 --> 00:49:39,900
+but I'll put it here now
+
+645
+00:49:42,300 --> 00:49:43,480
+it's a bit obvious isn't it
+
+646
+00:49:44,000 --> 00:49:45,560
+real world images are complex
+
+647
+00:49:46,120 --> 00:49:47,600
+so you don't make the sound of a truck
+
+648
+00:49:47,600 --> 00:49:48,800
+by putting a point in space
+
+649
+00:49:48,800 --> 00:49:50,400
+so okay how
+
+650
+00:49:50,400 --> 00:49:56,760
+how can we create this scene
+
+651
+00:49:57,220 --> 00:50:01,000
+I don't get my presenter notes anymore
+
+652
+00:50:01,000 --> 00:50:01,960
+sorry I'm messing things up
+
+653
+00:50:01,960 --> 00:50:06,420
+I do play
+
+654
+00:50:11,000 --> 00:50:12,820
+sorry I have
+
+655
+00:50:15,440 --> 00:50:17,160
+I've lost my notes
+
+656
+00:50:17,160 --> 00:50:18,700
+Yeah, that's a shame.
+
+657
+00:50:21,200 --> 00:50:22,080
+Why is that?
+
+658
+00:50:23,700 --> 00:50:24,140
+Sorry.
+
+659
+00:50:37,280 --> 00:50:37,720
+No.
+
+660
+00:50:38,280 --> 00:50:44,080
+Okay, something as weird as going to happen now with my presenter notes, which is a shame in case I can't see what I'm telling you.
+
+661
+00:50:48,660 --> 00:50:49,920
+I know what I can do.
+
+662
+00:50:50,260 --> 00:51:00,360
+If I do this, that's not good.
+
+663
+00:51:02,100 --> 00:51:04,240
+Why have I lost my performance?
+
+664
+00:51:06,360 --> 00:51:09,200
+Okay, I'll sort this out later, then we'll have a break.
+
+665
+00:51:09,200 --> 00:51:13,380
+For now, I'll pop up this here, which means I don't see the rest.
+
+666
+00:51:15,080 --> 00:51:15,560
+There.
+
+667
+00:51:16,360 --> 00:51:17,460
+I'm going to open this one.
+
+668
+00:51:18,960 --> 00:51:19,440
+Okay.
+
+669
+00:51:23,580 --> 00:51:26,300
+I'm going to talk more about this later,
+
+670
+00:51:26,880 --> 00:51:29,660
+because I'm talking about moving into higher-order ambisonics.
+
+671
+00:51:32,440 --> 00:51:34,260
+And one of the...
+
+672
+00:51:37,020 --> 00:51:49,680
+One of the problems that higher ambisonics gives us is that because the angle is sharper,
+
+673
+00:51:51,760 --> 00:51:55,340
+this means that hearing a point in space gets worse.
+
+674
+00:51:56,960 --> 00:52:01,280
+So if you have a lower order ambisonics, you get what's called ambisonics blur and it
+
+675
+00:52:01,280 --> 00:52:05,700
+automatically spreads the sound but as soon as you move into higher order
+
+676
+00:52:05,700 --> 00:52:08,260
+I'm sorry it's which we want because we have much better control
+
+677
+00:52:08,260 --> 00:52:12,840
+compositional control in our space hearing a point in space gets even more
+
+678
+00:52:12,840 --> 00:52:13,480
+pronounced
+
+679
+00:52:15,560 --> 00:52:16,700
+bear in mind
+
+680
+00:52:23,160 --> 00:52:27,720
+The fact that I've now lost my presenter notes is a little bit of a problem.
+
+681
+00:52:28,480 --> 00:52:33,240
+Yeah, let's take a five minute break and I can try to get this back up again.
+
+682
+00:52:34,300 --> 00:52:37,500
+Because when I play examples I need to be able to hop back and forth.
+

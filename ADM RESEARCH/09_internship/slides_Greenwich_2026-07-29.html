@@ -1,0 +1,572 @@
+<title>Sound and Space — Greenwich, 29 July 2026</title>
+
+<style>
+  /* ---------------------------------------------------------------
+     Single visual world: a darkened listening room. The deck is only
+     ever shown full-screen on a call, so it commits to one theme.
+     Warm amber carries sound and space; cool slate carries image.
+     --------------------------------------------------------------- */
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    --ground:      #0B0E14;
+    --ground-up:   #141A24;
+    --rule:        #232B38;
+    --ink:         #E9E6E0;
+    --ink-soft:    #9AA2AF;
+    --ink-faint:   #5C6472;
+    --sound:       #D99A3C;
+    --image:       #6E9EBF;
+    --serif:  ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans:   -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --mono:   ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Stage keeps a 16:9 frame and scales every unit inside it. */
+  .stage {
+    --u: min(1vw, 1.7778vh);
+    position: relative;
+    width: min(100vw, 177.78vh);
+    aspect-ratio: 16 / 9;
+    font-size: calc(var(--u) * 2.1);
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 3.4em 4em 3.2em;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.1em;
+  }
+  .slide[data-active="true"] { display: flex; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.62em;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sound);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 2.9em;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 2.2em;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0;
+    max-width: 19ch;
+  }
+
+  .lede {
+    font-size: 1.05em;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 34ch;
+    margin: 0;
+  }
+
+  .caption {
+    font-size: 0.78em;
+    line-height: 1.5;
+    color: var(--ink-faint);
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  .meta {
+    font-family: var(--mono);
+    font-size: 0.66em;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    line-height: 1.9;
+  }
+
+  /* --- title slide ------------------------------------------------ */
+  .title-rule {
+    width: 6em;
+    height: 1px;
+    background: var(--sound);
+    margin: 0.4em 0 0.2em;
+  }
+
+  /* --- pull quote (slide 5) --------------------------------------- */
+  blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.75em;
+    line-height: 1.2;
+    color: var(--sound);
+    max-width: 20ch;
+    border-left: 2px solid var(--rule);
+    padding-left: 0.7em;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.5em;
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 0.34em;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+  }
+
+  /* --- two column ------------------------------------------------- */
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3em;
+    margin-top: 0.6em;
+  }
+  .col h3 {
+    font-family: var(--mono);
+    font-size: 0.62em;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 0.9em;
+  }
+  .col ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.65em; }
+  .col li { font-size: 0.92em; line-height: 1.35; color: var(--ink); padding-left: 1em; position: relative; }
+  .col li::before {
+    content: "";
+    position: absolute; left: 0; top: 0.55em;
+    width: 0.32em; height: 0.32em; border-radius: 50%;
+    background: var(--sound);
+  }
+  .col--image li::before { background: var(--image); }
+
+  /* --- numbered questions ----------------------------------------- */
+  ol.qs {
+    margin: 0.4em 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75em 3em;
+    counter-reset: q;
+  }
+  ol.qs li {
+    counter-increment: q;
+    font-size: 0.86em;
+    line-height: 1.32;
+    padding-left: 1.9em;
+    position: relative;
+    color: var(--ink);
+  }
+  ol.qs li::before {
+    content: counter(q, decimal-leading-zero);
+    position: absolute; left: 0; top: 0.15em;
+    font-family: var(--mono);
+    font-size: 0.72em;
+    letter-spacing: 0.06em;
+    color: var(--sound);
+  }
+
+  /* --- diagrams ---------------------------------------------------- */
+  .fig { width: 100%; margin-top: 0.5em; }
+  .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .fig text {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    fill: var(--ink-soft);
+  }
+  .fig text.lg {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+    fill: var(--ink);
+  }
+  .fig text.amber { fill: var(--sound); }
+  .fig text.slate { fill: var(--image); }
+  .fig text.faint { fill: var(--ink-faint); }
+  .fig .stroke { fill: none; stroke: var(--rule); stroke-width: 1.25; }
+  .fig .stroke-amber { fill: none; stroke: var(--sound); stroke-width: 1.25; }
+  .fig .stroke-slate { fill: none; stroke: var(--image); stroke-width: 1.25; }
+  .fig .box { fill: var(--ground-up); stroke: var(--rule); stroke-width: 1; }
+
+  /* --- chrome ------------------------------------------------------ */
+  .rail {
+    position: fixed;
+    left: 0; bottom: 0;
+    height: 2px;
+    background: var(--sound);
+    transition: width 260ms cubic-bezier(.4,0,.2,1);
+  }
+  @media (prefers-reduced-motion: reduce) { .rail { transition: none; } }
+
+  .folio {
+    position: absolute;
+    top: 2.2em; right: 4em;
+    font-family: var(--mono);
+    font-size: 0.6em;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+  }
+  .clock {
+    position: absolute;
+    bottom: 2.2em; right: 4em;
+    font-family: var(--mono);
+    font-size: 0.6em;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+  }
+
+  /* --- speaker notes: hidden by default so screen-sharing is safe -- */
+  .notes {
+    position: fixed;
+    inset: auto 0 0 0;
+    max-height: 46vh;
+    overflow-y: auto;
+    background: #070910;
+    border-top: 1px solid var(--rule);
+    padding: 1.6rem 2rem 2rem;
+    display: none;
+  }
+  .notes[data-open="true"] { display: block; }
+  .notes-inner { max-width: 62rem; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
+  .notes h4 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sound);
+  }
+  .notes p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink); max-width: 65ch; }
+  .notes .cue { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; max-width: 65ch; }
+
+  .help {
+    position: fixed;
+    left: 1.2rem; bottom: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: #2E3644;
+    pointer-events: none;
+  }
+
+  :focus-visible { outline: 2px solid var(--sound); outline-offset: 3px; }
+</style>
+
+<div class="stage" id="stage" tabindex="0">
+
+  <!-- 1 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="I am a composer and a doctoral researcher at the Conservatorio di Vicenza, in my second year. I work on spatial audio, mostly in immersive formats, and my background is composition rather than engineering. Thank you both for the time."
+           data-cue="45 secondi. Non elencare il curriculum. Chiedi subito: «I have a few slides, about twelve minutes. Would you like me to go through them, or would you rather just talk?»">
+    <div class="eyebrow">Centre for Sound and Image · 29 July 2026</div>
+    <h1>Sound and space<br>as a compositional process</h1>
+    <div class="title-rule"></div>
+    <p class="meta">
+      Lorenzo Marra · Composer, doctoral researcher<br>
+      Conservatorio di Vicenza · Year 2
+    </p>
+  </section>
+
+  <!-- 2 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="My research starts from something that annoys me as a composer. In immersive production, space is almost always decided at the end. The music is written, then it is mixed, and then someone moves it around. Space becomes a finishing operation. My question is what happens if space is a compositional parameter instead. Not where the music is put, but something derived from the music itself, decided while the piece is being written."
+           data-cue="1:15. È la sola tesi che devi lasciare in testa. Se la call si accorcia, questa slide non si taglia mai.">
+    <div class="eyebrow">The question</div>
+    <h2>Space is usually decided last.</h2>
+    <p class="lede">What happens if it is derived from the music instead?</p>
+    <div class="fig">
+      <svg viewBox="0 0 620 96" role="img" aria-label="Above: a pan automation lane drawn after the music. Below: space derived from the musical material.">
+        <text x="0" y="12" class="faint">Usual practice</text>
+        <rect x="0" y="20" width="620" height="22" class="box" rx="2"></rect>
+        <path class="stroke" d="M0 38 L120 38 L180 24 L300 30 L380 25 L470 39 L620 33"></path>
+        <text x="0" y="58" class="faint">pan automation, drawn after the music</text>
+        <text x="0" y="80" class="amber">This research</text>
+        <path class="stroke-amber" d="M0 88 L620 88"></path>
+        <text x="0" y="96" class="amber">the musical material derives the space</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="The theoretical frame I work with I call Timbre, Space, Form. The claim is that the relation between timbre and space is what generates musical form, rather than a property added to a form that already exists. The shift I am after is from music diffused in space to music generated by space. The piece I made this year already works that way. Book of Waters is a site-specific performance for four voices and electronics, in the Bagni di Mario, a sixteenth century underground cistern in Bologna. There was no score. The material came from improvisation on the timbre of the instruments in the studio, and I recorded impulse responses of the cistern and composed with them. So the input was timbre from the start."
+           data-cue="1:45. Niente bibliografia. Se chiedono da dove viene la TSF, Smalley è il nome che ti colloca. Book of Waters qui non è un credito da curriculum: è la prova che lavori già così, e prepara la slide 7. Le IR del luogo sono la stessa mossa di coccolith nei tunnel di Ramsgate: se lui la riconosce, lasciagliela riconoscere.">
+    <div class="eyebrow">Theoretical frame</div>
+    <h2>Timbre and space generate form.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 620 132" role="img" aria-label="Timbre and space converge to generate form.">
+        <text x="30" y="34" class="lg amber">Timbre</text>
+        <text x="228" y="34" class="lg amber">Space</text>
+        <path class="stroke-amber" d="M74 48 C110 88, 150 96, 172 102"></path>
+        <path class="stroke-amber" d="M262 48 C230 88, 195 96, 172 102"></path>
+        <text x="146" y="126" class="lg">Form</text>
+        <path class="stroke" d="M370 4 L370 128"></path>
+        <text x="404" y="30" class="faint">Already made this way</text>
+        <text x="404" y="58" class="lg">Book of Waters</text>
+        <text x="404" y="82" class="faint">four voices and electronics</text>
+        <text x="404" y="98" class="faint">Bagni di Mario, Bologna, 2026</text>
+        <text x="404" y="122" class="amber">no score · improvisation on timbre · IRs of the site</text>
+      </svg>
+    </div>
+    <p class="caption">From music diffused in space, to music generated by space.</p>
+  </section>
+
+  <!-- 4 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="This is how the research is laid out. It runs in two lanes, and they share one material, which is spatial metadata. The analytical lane reads object-based film mixes. Those mixes carry their spatial decisions in the file, object by object, as data, and I have access to the archive of the Cineteca di Bologna for the material. The compositional lane writes explicit rules that derive the spatial layer from the musical material. The rule is the thing I compose. It is inspectable, and anyone can disagree with it and read why. That lane splits in two. One branch is score to space, and that is the published work. The other branch is timbre to space, and on my own map it is an empty box. That box is why I asked to speak with you."
+           data-cue="2:00. La mappa è la tua, dal canvas Obsidian, e il riquadro vuoto fa tutto il lavoro: non stai chiedendo ospitalità, stai indicando un buco nella tua ricerca. Se obietta sulla riduzione a parametri: «Your fellowship went after the tacit spatial knowledge of sound designers through interviews. This is a second route to the same material.»">
+    <div class="eyebrow">Method</div>
+    <h2>The map, and the box that is still empty.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 620 214" role="img" aria-label="Three inputs feed two lanes. The analytical lane reads ADM and multichannel film mixes. The creative lane leads to timbre, space and form, which splits into score to space, already published, and timbre to space, which is still empty.">
+        <text x="0" y="24" class="faint">literature</text>
+        <text x="0" y="82" class="faint">technical research</text>
+        <text x="0" y="96" class="faint">metadata</text>
+        <text x="0" y="154" class="faint">artistic research</text>
+        <path class="stroke" d="M84 20 C112 20, 116 44, 140 44"></path>
+        <path class="stroke" d="M84 78 C112 78, 116 44, 140 44"></path>
+        <path class="stroke-amber" d="M84 86 C112 86, 116 150, 140 150"></path>
+        <path class="stroke-amber" d="M84 150 L140 150"></path>
+
+        <rect x="146" y="28" width="150" height="32" class="box" rx="2"></rect>
+        <text x="160" y="48">analysis</text>
+        <path class="stroke" d="M304 44 L338 44"></path>
+        <path class="stroke" d="M330 40 L338 44 L330 48"></path>
+        <text x="346" y="34" class="faint">film mixes and my own works</text>
+        <text x="346" y="56" class="faint">ADM · multichannel · Cineteca di Bologna</text>
+
+        <rect x="146" y="134" width="150" height="32" class="box" rx="2"></rect>
+        <text x="160" y="154" class="amber">composition</text>
+        <path class="stroke-amber" d="M304 150 L338 150"></path>
+        <path class="stroke-amber" d="M330 146 L338 150 L330 154"></path>
+        <text x="346" y="154" class="lg amber">Timbre — Space — Form</text>
+
+        <path class="stroke-amber" d="M394 162 C394 182, 400 186, 420 186"></path>
+        <path class="stroke-amber" d="M394 162 C394 196, 400 206, 420 206"></path>
+        <rect x="426" y="172" width="194" height="26" rx="2" fill="var(--ground-up)" stroke="var(--sound)" stroke-width="1"></rect>
+        <text x="438" y="189" class="amber">score → space · I3DA 2026</text>
+        <rect x="426" y="204" width="194" height="26" rx="2" fill="none" stroke="var(--ink-faint)" stroke-width="1" stroke-dasharray="4 4"></rect>
+        <text x="438" y="221" class="faint">timbre → space · ?</text>
+      </svg>
+    </div>
+    <p class="caption">This is my own research map, drawn before this call. One branch is published. The other is an empty box, and it is why I asked to speak with you.</p>
+  </section>
+
+  <!-- 5 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="This got to a first result. A paper accepted at I3DA 2026, where the rules derive space from the score: harmony, dynamics, register. It works, and it has a limit that I did not choose, I inherited. It is notation-based, so its inputs are the parameters that notation carries well. You wrote that traditional notation foregrounds pitch and duration at the expense of timbre. Reading that put a name on the problem I already had, because my theory is called Timbre, Space, Form, and there is no timbre in my published result."
+           data-cue="2:00. È il momento della presentazione. Dichiarare il limite con le sue parole, prima che lo faccia lui, ribalta la conversazione. Asciutto, nessun compiacimento, poi avanti.">
+    <div class="eyebrow">Where it stands</div>
+    <h2>I3DA 2026: rules derive space from the score.</h2>
+    <p class="lede">Harmony, dynamics, register. It works, and it inherits a limit.</p>
+    <blockquote>
+      pitch and duration, at the expense of timbre
+      <cite>Knight-Hill, Audiovisual Spaces, 2020</cite>
+    </blockquote>
+    <p class="caption">My theory is called Timbre, Space, Form. There is no timbre in the published result.</p>
+  </section>
+
+  <!-- 6 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="Between October and March I will be at ICST in Zurich. There I extend the analysis stage from the score to the audio, so that spectral descriptors feed the same rules. That is the technical prerequisite for what I want to do here, and it is also where the notation lineage belongs, because of their work on spatial notation."
+           data-cue="1:00, non di più. Serve solo a dire che arrivi con lo strumento costruito e che non chiedi a loro di fartelo costruire.">
+    <div class="eyebrow">Before London</div>
+    <h2>The tool gets built in Zurich.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 620 104" role="img" aria-label="Timeline: Zurich October 2026 to March 2027, then Greenwich April to June 2027.">
+        <path class="stroke" d="M0 46 L620 46"></path>
+        <circle cx="70" cy="46" r="4" fill="var(--sound)"></circle>
+        <circle cx="400" cy="46" r="4" fill="var(--image)"></circle>
+        <text x="70" y="30" class="amber">Oct 2026 — Mar 2027</text>
+        <text x="70" y="68" class="lg">ICST Zurich</text>
+        <text x="70" y="88" class="faint">score to audio: spectral descriptors feed the rules</text>
+        <text x="400" y="30" class="slate">Apr — Jun 2027 · 3 months</text>
+        <text x="400" y="68" class="lg">Greenwich</text>
+        <text x="400" y="88" class="faint">the tool meets the image</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 7 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="So this is the box, and this is what I would put in it. An audiovisual composition. No score at all. The rules read timbre, and they derive the spatial layer from it. And I would like the image to come from that same source, rather than composing the sound and then fitting picture to it. You argue that sound and image are not opposing strands but complementary dimensions of one audiovisual space. One set of rules deriving both the spatial behaviour and the visual parameters from the same material is my attempt to build that, instead of writing about it. There is one more thing I take from your chapter. You use Cutting and Vishton's three fields, personal, action and vista, and you read GONG as a trajectory through them. I would like to write rules that target those fields. Instead of mapping a musical feature onto an angle, map it onto distance, onto the move from vista into personal space. In object-based audio distance is simply another parameter of the object. One thing about how it would run. I do not want to analyse a finished recording and place it afterwards, because that would put space back at the end. The system listens while the players improvise, and derives the space and the image as the material is being made. That is how Book of Waters was built, and it is the loop I want to close here. On the image I would not want to work alone. Your own audiovisual practice is mostly your sound with someone else's image, and I would like to ask whether there is a filmmaker or a video artist here I could work with."
+           data-cue="3:00. Il cuore. Tre parti: cosa faccio, perché risponde alla tua teoria, e la richiesta di un collaboratore. Fai la terza, non rimandarla.">
+    <div class="eyebrow">The proposal</div>
+    <h2>Filling the empty box.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 620 156" role="img" aria-label="Timbre feeds one rule layer, which derives both the spatial layer and the visual parameters. There is no timeline in this diagram.">
+        <text x="0" y="82" class="lg amber">Timbre</text>
+        <path class="stroke-amber" d="M96 78 L186 78"></path>
+        <path class="stroke-amber" d="M178 74 L186 78 L178 82"></path>
+        <rect x="194" y="52" width="180" height="52" class="box" rx="2"></rect>
+        <text x="222" y="76" class="lg">one rule</text>
+        <text x="222" y="94" class="lg">layer</text>
+        <path class="stroke-amber" d="M382 74 C420 74, 424 38, 462 38"></path>
+        <path class="stroke-amber" d="M454 34 L462 38 L454 42"></path>
+        <path class="stroke-slate" d="M382 82 C420 82, 424 118, 462 118"></path>
+        <path class="stroke-slate" d="M454 114 L462 118 L454 122"></path>
+        <text x="472" y="44" class="lg amber">Space</text>
+        <text x="472" y="124" class="lg slate">Image</text>
+        <text x="194" y="132" class="faint">no timeline. no synchronisation points.</text>
+      </svg>
+    </div>
+    <p class="caption">Not analysis after the fact: the system listens while the players improvise, and derives space and image as the material is being made. Rules that target personal, action and vista rather than an angle.</p>
+  </section>
+
+  <!-- 8 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="I could test all of this in a lab. I do not want to. The Loudspeaker Orchestra is the reason I am asking Greenwich rather than a technical centre. I want the piece heard by an audience, in a room, and I want it diffused by people who do that as a practice. That raises a question I cannot answer on my own, and it is one for you, Dr Margetson. My system fixes spatial decisions at the level of the rule. Diffusion performs them, live, differently every night. I do not think one replaces the other, and I do not know where the boundary sits. That is the tension I would like to work inside, and I suspect it is a paper."
+           data-cue="1:30. Qui parli a lei, e le riconosci un'expertise che il tuo sistema non ha. È la slide che decide se lei ti vuole.">
+    <div class="eyebrow">Why Greenwich</div>
+    <h2>Because it ends in a room, with people in it.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 620 128" role="img" aria-label="A ring of loudspeakers around a listening position.">
+        <circle cx="310" cy="64" r="52" class="stroke"></circle>
+        <circle cx="310" cy="12" r="3.5" fill="var(--sound)"></circle>
+        <circle cx="355" cy="38" r="3.5" fill="var(--sound)"></circle>
+        <circle cx="355" cy="90" r="3.5" fill="var(--sound)"></circle>
+        <circle cx="310" cy="116" r="3.5" fill="var(--sound)"></circle>
+        <circle cx="265" cy="90" r="3.5" fill="var(--sound)"></circle>
+        <circle cx="265" cy="38" r="3.5" fill="var(--sound)"></circle>
+        <circle cx="310" cy="64" r="4" fill="none" stroke="var(--ink-soft)" stroke-width="1.25"></circle>
+        <text x="0" y="60" class="faint">the rule</text>
+        <text x="0" y="76" class="faint">fixes the decision</text>
+        <text x="470" y="60" class="faint">diffusion performs it,</text>
+        <text x="470" y="76" class="faint">differently every night</text>
+      </svg>
+    </div>
+    <p class="caption">Where does the boundary sit? I do not know, and I would like to work inside that question.</p>
+  </section>
+
+  <!-- 9 ------------------------------------------------------------ -->
+  <section class="slide" data-notes="What I would need is modest. Scheduled access to the Spatial Audio Studio, on a calendar agreed in advance, and a space where sound and image work together, and I would ask you which of yours is the right one. A desk. A contact person. What I bring: the stay is funded by my doctoral scholarship, I have my own laptop and codebase, and I am not asking for funding. My Italian supervisors keep the doctoral supervision. I would be glad to give a seminar to the MA students, and I would like to bring the piece to SOUND/IMAGE in 2027."
+           data-cue="1:00. La brevità è il messaggio: costo basso. Non elaborare. Tre mesi, aprile-giugno 2027, come nei tuoi appunti: il minimo dottorale di sei mesi lo copre Zurigo, quindi qui la durata la scegli tu.">
+    <div class="eyebrow">Practicalities</div>
+    <h2>Three months. Low demand.</h2>
+    <div class="cols">
+      <div class="col">
+        <h3>I would need</h3>
+        <ul>
+          <li>Scheduled studio access, calendar agreed in advance</li>
+          <li>A space where sound and image work together — you would know which</li>
+          <li>A desk and a contact person</li>
+        </ul>
+      </div>
+      <div class="col col--image">
+        <h3>I bring</h3>
+        <ul>
+          <li>Self-funded through my doctoral scholarship</li>
+          <li>My own laptop and codebase. No funding request</li>
+          <li>Doctoral supervision stays in Italy</li>
+          <li>A seminar for the MA students, and the piece at SOUND/IMAGE 2027</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 ----------------------------------------------------------- -->
+  <section class="slide" data-notes="I have some questions for you, and I would rather spend the rest of the time on them than on me."
+           data-cue="1:15 per introdurle, poi la conversazione è loro. La 5 è la più importante: falla presto se il tempo stringe.">
+    <div class="eyebrow">Over to you</div>
+    <h2>My questions.</h2>
+    <ol class="qs">
+      <li>What is the route for a visiting doctoral researcher, and is there a bench fee?</li>
+      <li>Would Composers in Residence fit better, or are they different things?</li>
+      <li>How are studios booked April to June? I assume that is assessment season.</li>
+      <li>How does the Loudspeaker Orchestra programme its concerts, and how far ahead?</li>
+      <li>Is there someone here working with image who might want to collaborate?</li>
+      <li>I am in Zurich from October. Could I come to SOUND/IMAGE in November?</li>
+    </ol>
+  </section>
+
+  <div class="folio" id="folio">01 / 10</div>
+  <div class="clock" id="clock">≈ 15 min</div>
+</div>
+
+<div class="rail" id="rail"></div>
+
+<div class="notes" id="notes">
+  <div class="notes-inner">
+    <h4 id="notesLabel">Speaker notes — slide 01</h4>
+    <p id="notesText"></p>
+    <p class="cue" id="notesCue"></p>
+  </div>
+</div>
+
+<div class="help">← → move · N notes · F full screen</div>
+
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var rail = document.getElementById('rail');
+    var folio = document.getElementById('folio');
+    var notes = document.getElementById('notes');
+    var notesLabel = document.getElementById('notesLabel');
+    var notesText = document.getElementById('notesText');
+    var notesCue = document.getElementById('notesCue');
+    var stage = document.getElementById('stage');
+    var i = 0;
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function render() {
+      slides.forEach(function (s, n) { s.setAttribute('data-active', n === i ? 'true' : 'false'); });
+      rail.style.width = ((i + 1) / slides.length * 100) + '%';
+      folio.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+      notesLabel.textContent = 'Speaker notes — slide ' + pad(i + 1);
+      notesText.textContent = slides[i].getAttribute('data-notes') || '';
+      notesCue.textContent = slides[i].getAttribute('data-cue') || '';
+    }
+
+    function go(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      render();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(i + 1); }
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+      else if (k === 'Home') { e.preventDefault(); go(0); }
+      else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+      else if (k === 'n' || k === 'N') {
+        notes.setAttribute('data-open', notes.getAttribute('data-open') === 'true' ? 'false' : 'true');
+      }
+      else if (k === 'f' || k === 'F') {
+        if (document.fullscreenElement) { document.exitFullscreen(); }
+        else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+      }
+    });
+
+    stage.addEventListener('click', function (e) {
+      go(e.clientX < window.innerWidth / 2 ? i - 1 : i + 1);
+    });
+
+    render();
+    stage.focus();
+  })();
+</script>

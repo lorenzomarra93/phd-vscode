@@ -1,0 +1,217 @@
+// Bent Buffer: buffer "circuit-bent" per Max for Live.
+// Ispirato al comportamento descritto nel manuale di Qu-Bit Data Bender (fw 1.4.5); codice scritto da zero.
+// in1/in2 = audio L/R, in3 = fase del beat di Live (plugphasor~). out1/out2 = audio L/R.
+
+// ------------------------------------------------------------------ utilità
+uni() { return (noise() + 1) * 0.5; }
+
+// scelte casuali a ogni colpo di clock (modo Macro)
+decide(b, b_on, k, k_on, rbase) {
+	spd = 1; stop = 0; slew = 0; rep = rbase; selfrac = 0; sil = 0;
+	if (b_on > 0.5 && b > 0 && uni() < b) {
+		ne = 1 + (b > 0.17) + (b > 0.33) + (b > 0.5);
+		ev = floor(uni() * ne);
+		if (ev == 0) spd = -1;                                   // reverse
+		else if (ev == 1) spd = (uni() < 0.5) ? 0.5 : 2;         // un'ottava
+		else if (ev == 2) spd = selector(floor(uni() * 4) + 1, 0.25, 0.5, 2, 4);   // due ottave
+		else stop = 1;                                           // tape stop
+		if (b > 0.67) slew = (uni() < 0.5);                      // glissando fra le velocità
+		if (b > 0.83 && uni() < 0.5) spd = -spd;                 // tutto insieme
+	}
+	if (k_on > 0.5 && k > 0 && uni() < k) {
+		ne = 1 + (k > 0.17) + (k > 0.33) + (k > 0.5) + (k > 0.67);
+		ev = floor(uni() * ne);
+		if (ev == 0) rep = rbase * 2;                            // due sottosezioni
+		else if (ev == 1) selfrac = uni();                       // salto
+		else if (ev == 2) { rep = rbase * (2 + floor(uni() * 4)); selfrac = uni(); }   // più sottosezioni
+		else if (ev == 3) sil = uni() * 0.9;                     // silenzio
+		else rep = 16 + floor(uni() * 112);                      // velocità audio
+		if (k > 0.83) { selfrac = uni(); sil = max(sil, uni() * 0.5); }
+	}
+	return spd, stop, slew, rep, selfrac, sil;
+}
+
+// lettore di un canale
+engine(tick, T, seg, ch, rbase, mode, bk, bon, kk, kon, win, d_spd, d_stop, d_slew, d_rep, d_sel, d_sil) {
+	History t(0), rp(0), spd(1), spd0(1), tcur(48000), segc(0), lastrep(-1);
+	History m_spd(1), m_stop(0), m_slew(0), m_rep(1), m_sel(0), m_sil(0);
+	if (tick) {
+		t = 0; tcur = max(T, 64); segc = seg; lastrep = -1;
+		m_spd = d_spd; m_stop = d_stop; m_slew = d_slew; m_rep = d_rep; m_sel = d_sel; m_sil = d_sil;
+		spd0 = spd;
+	}
+	R = 1; target = 1; sel = 0; sil = 0; stp = 0; slw = 0;
+	if (mode < 0.5) {                                            // Macro
+		R = max(rbase, m_rep);
+		target = m_spd; stp = m_stop; slw = m_slew;
+		sel = clip(floor(m_sel * R), 0, R - 1);
+		sil = m_sil;
+	} else {                                                     // Micro
+		R = rbase;
+		target = pow(2, bk * 6 - 3) * ((bon > 0.5) ? -1 : 1);   // velocità ±3 ottave, reverse
+		if (kon < 0.5) sel = clip(floor(kk * R), 0, R - 1);      // traverse
+		else sil = kk * 0.9;                                     // silence
+	}
+	sublen = tcur / R;
+	repidx = floor(t / sublen);
+	if (repidx != lastrep) {                                     // nuova ripetizione: la testina riparte
+		lastrep = repidx;
+		rp = (target >= 0) ? 0 : sublen - 1;
+	}
+	if (stp > 0.5) spd = spd0 * max(0, 1 - t / tcur) * ((target < 0) ? -1 : 1);
+	else if (slw > 0.5) spd = spd + (target - spd) * (1 / max(sublen * 0.25, 1));
+	else spd = target;
+	rp += spd;
+	if (rp >= sublen) rp -= sublen;
+	if (rp < 0) rp += sublen;
+	idx = segc + sel * sublen + rp;
+	trep = t - repidx * sublen;
+	active = sublen * (1 - sil);
+	env = 0;
+	if (trep < active) {
+		ph = trep / active;
+		f = max(win * 0.5, 0.0005);
+		ee = clip(min(ph, 1 - ph) / f, 0, 1);
+		env = 0.5 - 0.5 * cos(ee * pi);
+	}
+	t += 1;
+	return idx, env;
+}
+
+// fine catena "Corrupt"
+corrupt(x, mode, amt) {
+	History hold(0), cnt(0), drop(0), dlen(0), dg(1), ic1(0), ic2(0), lp1(0), hp1(0), lp2(0), click(0);
+	if (amt <= 0.001) return x;
+	y = x;
+	if (mode < 0.5) {                                            // Decimate: riduzione di bit e di campionamento
+		ds = 1 + floor(amt * amt * 40);
+		cnt += 1;
+		if (cnt >= ds) { cnt = 0; hold = x; }
+		bits = 16 - amt * 13;
+		q = pow(2, bits - 1);
+		y = floor(hold * q + 0.5) / q + noise() * amt * 0.004;
+	} else if (mode < 1.5) {                                     // Dropout: meno e lunghi a sinistra, tanti e corti a destra
+		if (drop <= 0) {
+			rt = 0.3 + amt * 20;
+			if (uni() < rt / samplerate) { drop = 1; dlen = samplerate * (0.6 - amt * 0.55) * (0.3 + 0.7 * uni()); }
+		} else {
+			dlen -= 1;
+			if (dlen <= 0) drop = 0;
+		}
+		dg += ((drop > 0 ? 0 : 1) - dg) * 0.01;
+		y = x * dg;
+	} else if (mode < 2.5) {                                     // Destroy: saturazione morbida poi clip duro
+		if (amt < 0.5) {
+			d = 1 + amt * 2 * 6;
+			y = tanh(x * d) / tanh(d);
+		} else {
+			d = 1 + (amt - 0.5) * 2 * 60;
+			y = clip(x * d, -1, 1);
+			y = (y > 0 ? 1 : -1) * pow(abs(y), 0.6);
+		}
+	} else if (mode < 3.5) {                                     // DJ filter: passa-basso sotto metà, passa-alto sopra
+		fc = 20000; hp = 0;
+		if (amt < 0.5) fc = 20000 * pow(80 / 20000, (0.5 - amt) * 2);
+		else { hp = 1; fc = 20 * pow(8000 / 20, (amt - 0.5) * 2); }
+		if (abs(amt - 0.5) < 0.01) return x;
+		g = tan(pi * min(fc, samplerate * 0.45) / samplerate);
+		kq = 1 / 1.6;
+		a1 = 1 / (1 + g * (g + kq)); a2 = g * a1; a3 = g * a2;
+		v3 = x - ic2;
+		v1 = a1 * ic1 + a2 * v3;
+		v2 = ic2 + a2 * ic1 + a3 * v3;
+		ic1 = 2 * v1 - ic1; ic2 = 2 * v2 - ic2;
+		y = hp ? (x - kq * v1 - v2) : v2;
+	} else {                                                     // Vinyl: polvere, crepitii, colore
+		if (uni() < (2 + amt * 40) / samplerate) click = (uni() - 0.5) * 2 * (0.2 + amt * 0.8);
+		click *= 0.6;
+		dust = noise() * amt * amt * 0.02;
+		cl = 20000 * pow(2500 / 20000, amt);                     // passa-basso che scende fino a 2,5 kHz
+		ch = 20 + amt * amt * 280;                               // passa-alto che sale fino a 300 Hz
+		a = 1 - exp(-twopi * cl / samplerate);
+		b = 1 - exp(-twopi * ch / samplerate);
+		lp1 += a * (x + dust + click - lp1);
+		hp1 += b * (lp1 - hp1);
+		y = lp1 - hp1;
+	}
+	return y;
+}
+
+// ------------------------------------------------------------------ stato globale
+Data buf(2880000, 2);                 // 60 s a 48 kHz, stereo
+History w(0), cnt(0), beats(0), lastph(0), lastslot(-1), spb(24000);
+History seg(0), T(48000), mixs(0.5);
+History dL_spd(1), dL_stop(0), dL_slew(0), dL_rep(1), dL_sel(0), dL_sil(0);
+History dR_spd(1), dR_stop(0), dR_slew(0), dR_rep(1), dR_sel(0), dR_sil(0);
+
+Param time_k(0.55, min=0, max=1);     // tempo: 16 s ... 80 Hz (libero) o divisioni del beat (sync)
+Param syncmode(0, min=0, max=1);
+Param repeats_k(0, min=0, max=1);
+Param wet(0.5, min=0, max=1);
+Param pmode(0, min=0, max=1);         // 0 Macro, 1 Micro
+Param bend_k(0, min=0, max=1);
+Param bend_on(0, min=0, max=1);       // Macro: attiva; Micro: reverse
+Param break_k(0, min=0, max=1);
+Param break_on(0, min=0, max=1);      // Macro: attiva; Micro: 0 traverse, 1 silence
+Param cmode(0, min=0, max=4);         // 0 decimate, 1 dropout, 2 destroy, 3 DJ filter, 4 vinyl
+Param camt(0, min=0, max=1);
+Param freeze(0, min=0, max=1);
+Param window(0.02, min=0, max=1);
+Param width(0, min=0, max=1);
+Param unique(1, min=0, max=1);        // casualità diversa per i due canali
+
+N = dim(buf);
+
+// scrittura continua (ferma in freeze)
+if (freeze < 0.5) {
+	poke(buf, in1, w, 0);
+	poke(buf, in2, w, 1);
+	w = wrap(w + 1, 0, N);
+}
+
+// clock
+tick = 0;
+rbase = 1 + floor(repeats_k * repeats_k * 31);
+if (syncmode < 0.5) {
+	T = floor(samplerate * 16 * pow(1 / 1280, time_k));
+	cnt += 1;
+	if (cnt >= T) { cnt = 0; tick = 1; }
+} else {
+	ph = in3;
+	d = ph - lastph;
+	if (d < -0.5) beats += 1;
+	else if (d > 0 && d < 0.5) spb = spb + (1 / d - spb) * 0.001;
+	lastph = ph;
+	dv = selector(floor(time_k * 8.999) + 1, 16, 8, 4, 2, 1, 0.5, 0.33333333, 0.25, 0.125);
+	slot = floor((beats + ph) / dv);
+	if (slot != lastslot) { lastslot = slot; tick = 1; }
+	T = floor(dv * spb);
+}
+if (tick) {
+	seg = wrap(w - T, 0, N);
+	dL_spd, dL_stop, dL_slew, dL_rep, dL_sel, dL_sil = decide(bend_k, bend_on, break_k, break_on, rbase);
+	if (unique > 0.5) {
+		dR_spd, dR_stop, dR_slew, dR_rep, dR_sel, dR_sil = decide(bend_k, bend_on, break_k, break_on, rbase);
+	} else {
+		dR_spd = dL_spd; dR_stop = dL_stop; dR_slew = dL_slew; dR_rep = dL_rep; dR_sel = dL_sel; dR_sil = dL_sil;
+	}
+}
+
+iL, eL = engine(tick, T, seg, 0, rbase, pmode, bend_k, bend_on, break_k, break_on, window, dL_spd, dL_stop, dL_slew, dL_rep, dL_sel, dL_sil);
+iR, eR = engine(tick, T, seg, 1, rbase, pmode, bend_k, bend_on, break_k, break_on, window, dR_spd, dR_stop, dR_slew, dR_rep, dR_sel, dR_sil);
+wl = peek(buf, wrap(iL, 0, N), 0, interp="linear") * eL;
+wr = peek(buf, wrap(iR, 0, N), 1, interp="linear") * eR;
+
+wl = corrupt(wl, cmode, camt);
+wr = corrupt(wr, cmode, camt);
+
+// allargamento stereo (mid/side)
+m = (wl + wr) * 0.5;
+s = (wl - wr) * 0.5 * (1 + width * 2);
+wl = m + s; wr = m - s;
+
+// mix; con mix tutto dry, freeze porta tutto wet (come sul modulo)
+mx = (freeze > 0.5 && wet < 0.001) ? 1 : wet;
+mixs += (mx - mixs) * 0.001;
+out1 = in1 * (1 - mixs) + wl * mixs;
+out2 = in2 * (1 - mixs) + wr * mixs;

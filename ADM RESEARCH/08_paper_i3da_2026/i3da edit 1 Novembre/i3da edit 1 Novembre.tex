@@ -1,0 +1,1024 @@
+% =====================================================================
+% I3DA 2026 -- paper #16 -- versione "i3da edit 1 Novembre"
+% Camera-ready in preparazione (scadenza IEEE: 4 dicembre 2026).
+%
+% PRIMA DELLA CONSEGNA:
+%   1. mettere \notefalse (riga sotto): spariscono tutti i commenti blu;
+%   2. sostituire ogni testo rosso \dacompletare{...} con il dato vero;
+%   3. inserire la riga di copyright IEEE (\IEEEpubid, in fondo al preambolo)
+%      quando gli organizzatori comunicano il codice.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% --- commenti per paragrafo (spiegazione, funzionamento, difesa) -----
+\newif\ifnote
+\notetrue   % \notefalse per la camera-ready
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\renewcommand{\citepunct}{,} % group multiple cites compactly: [6,7] not [6], [7]
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\ifnote
+  \usepackage[textsize=scriptsize]{todonotes}
+\else
+  \usepackage[disable]{todonotes}
+\fi
+\newcommand{\nota}[1]{\todo[inline,color=blue!7,bordercolor=blue!45,caption={}]{\scriptsize #1}}
+
+% dati da completare prima della consegna: compaiono in rosso
+\newcommand{\dacompletare}[1]{\textcolor{red}{#1}}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Score-Driven Spatial Automation:\\A Rule-Based Pipeline for Object-Based Audio Composition}
+
+\author{\IEEEauthorblockN{Lorenzo Marra}
+\IEEEauthorblockA{\textit{PhD in Arte e patrimonio culturale come strumenti di ricerca pratica per progetti di innovazione di rilevanza internazionale} \\
+\textit{Conservatorio di Musica ``Arrigo Pedrollo'' di Vicenza}\\
+Vicenza, Italy}
+}
+
+\maketitle
+
+% Riga di copyright IEEE: decommentare e completare quando arriva il codice.
+%\IEEEpubid{\makebox[\columnwidth]{979-8-XXXX-XXXX-X/26/\$31.00~\copyright2026 IEEE \hfill}
+%\hspace{\columnsep}\makebox[\columnwidth]{ }}
+
+\begin{abstract}
+Spatial decisions in object-based music production are usually made at
+the mixing stage, apart from the score. We present a pipeline in which
+the score itself drives spatial automation. A rule engine reads a
+MusicXML file, computes each voice's pitch class and three
+descriptors for every chord (harmonic tension, mean dynamics and mean
+pitch), and maps them through three deterministic rules onto Cartesian
+ADM-OSC coordinates, one object per voice. Harmonic tension opens the chord from a frontal arc toward a
+full circle and lifts it off the horizontal plane, dynamics scales its
+distance from the listener, and register shifts its height. A global
+calibration stage then enforces a piece-level constraint that no
+single rule can see. On a 13-chord string-quartet excerpt, every voice
+of the ten triads stays in the frontal half-plane, while the tension
+peak (0.39 on a 0--1 scale) places three of its four voices behind the
+listener. Calibration removes a leftward bias of $-0.41$ in the mean
+horizontal position, at the cost of compressing the horizontal axis by
+22\% and moving azimuths by up to 29\textdegree. The paper
+specifies every equation, constant and output timing. The results describe
+geometry, not perception: no listening test has been run.
+\end{abstract}
+
+\nota{\textbf{Spiegazione.} L'abstract dice il problema (lo spazio si decide al mix, lontano dalla partitura), il metodo (tre descrittori, tre regole, una calibrazione) e il risultato con i numeri, come chiede il tuo supervisore: un abstract non è un teaser. \textbf{Funzionamento.} Ogni numero viene dai dati rigenerati con la pipeline corretta: tutte le voci delle dieci triadi nel semipiano frontale; tre voci su quattro dietro a b.~19, dove $t = 0.39$; media di $x$ da $-0.41$ a 0; compressione del 22 per cento; azimut spostati fino a 29\textdegree. L'uscita è dichiarata cartesiana: il paper inviato parlava di azimut, elevazione e distanza, ma la pipeline scrive $x, y, z$. \textbf{Difesa.} L'ultima frase disinnesca il main~4 prima che qualcuno lo sollevi: il paper dichiara di parlare di geometria. Se ti chiedono che cosa si sente, la risposta è: questo è un contributo di metodo e di specifica; la verifica percettiva è il passo successivo, dichiarato.}
+
+\begin{IEEEkeywords}
+spatial audio, object-based audio, ADM, ADM-OSC, music composition,
+rule-based systems, symbolic music analysis, MusicXML
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+Spatial audio usually enters music production late. As
+Dobos~\cite{dobos_spatial} observes, it arrives after the music has
+been written and before it is performed or played back, at the mixing
+stage, often without a spatial--musical concept behind it. Object-based standards such as the
+Audio Definition Model (ADM)~\cite{itu_bs2076} and the Immersive Audio
+Bitstream for cinema~\cite{smpte_atmos} make per-object automation
+technically straightforward, yet the score, where the composer's intent
+is written down, plays no part in the spatial result. We propose to
+derive space from the score. An explicit rule, designed by the
+composer, converts musical features such as harmony and dynamics into
+the positions of sounds. We call such a rule a \emph{compositional
+formula}: a rule that derives one musical dimension from another.
+
+\nota{\textbf{Spiegazione.} Apre con il problema e lo attribuisce subito a Dobos. Nel paper inviato la prima frase ricalcava quasi parola per parola l'abstract di Dobos senza citarlo in quel punto: era il rischio più delicato dell'introduzione. \textbf{Funzionamento.} Tre mosse. Il problema: lo spazio arriva tardi. Il paradosso: l'ADM rende facile l'automazione, ma la partitura non conta. La proposta: una regola esplicita, la \emph{formula compositiva}. \textbf{Difesa.} La definizione di formula compositiva è stretta (una regola che deriva una dimensione musicale da un'altra). Nessuno può accusare il paper di chiamare composizione qualunque mappatura: lo è solo se la regola la progetta il compositore.}
+
+Composing through formulas has a long history. Fux's counterpoint
+treatise~\cite{fux_gradus} derived whole voices from a \textit{cantus
+firmus} through strict rules on intervals, motion and dissonance.
+Stockhausen's \textit{Formelkomposition}~\cite{maconie_stockhausen}
+projected one melodic kernel across every time scale of a work, the
+spectral composers~\cite{grisey_spectral,murail_complex} derived
+harmony from the analysis of a sound, and P\"art's
+\textit{tintinnabuli} technique~\cite{hillier_part} derives a second
+voice from the first through a triadic rule. Xenakis~\cite{xenakis_formalized}
+went further and recast composition itself as a mathematical
+operation. Styles and aesthetics differ, but these approaches share
+one move: one musical dimension follows from another through an
+explicit formula. We
+extend that move to space.
+
+\nota{\textbf{Spiegazione.} Genealogia della formula compositiva, da Fux a Xenakis. \textbf{Funzionamento.} Non serve a nobilitare il lavoro. Mostra che derivare una dimensione musicale da un'altra è un gesto compositivo antico, e il paper lo estende allo spazio. Ho accorciato l'elenco e messo Xenakis in fondo, come caso estremo. \textbf{Difesa.} Se un revisore trova l'elenco ornamentale, il punto da tenere è la frase finale (\emph{one musical dimension follows from another}): è la tesi che lega il livello L1 alla tradizione e che regge l'analogia con P\"art più avanti.}
+
+Can the musical features already written in a score drive the
+placement and movement of its individual instruments, or ``voices''?
+Three paradigms shape spatial control in immersive music
+(Fig.~\ref{fig:paradigms}). \textit{Manual} authoring is the default:
+the composer draws every gesture by hand, with full control but at a
+cost that grows with every object and every bar. \textit{Generative}
+methods, algorithmic or learning-based, scale far better, yet they
+hide the link between score and space, and their output is hard to
+trace back to a compositional decision. \textit{Rule-based}
+spatialization lies between the two: the composer designs explicit
+mappings from musical descriptors to spatial parameters once, and the
+system applies them to the whole score. In a manual workflow the
+spatial parameter easily drifts apart from the rest of the musical
+material; designing rules instead of drawing curves keeps it tied to
+that material by construction.
+
+\nota{\textbf{Spiegazione.} I tre paradigmi (manuale, generativo, a regole) e la domanda di ricerca. \textbf{Funzionamento.} La domanda è posta in forma interrogativa, come suggerisce il tuo supervisore al posto degli \emph{advance organizers}. Il paradigma a regole sta in mezzo: il compositore scrive le mappature una volta, il sistema le applica a tutta la partitura. \textbf{Difesa.} Obiezione tipica: anche un sistema generativo può essere trasparente. Risposta: il criterio non è l'algoritmo, è la tracciabilità dalla scelta compositiva al risultato. Nel paradigma a regole ogni posizione si ricostruisce da una formula scritta e da una nota della partitura.}
+
+This paper contributes:
+\begin{itemize}
+  \item a three-level model of rule-based spatialization (L1 patch
+    design, L2 score writing, L3 rule execution) that treats rule
+    design as a compositional act distinct from note writing, placed
+    between manual and generative control;
+  \item a pipeline that reads a plain MusicXML score, extracts
+    per-voice and per-chord descriptors with music21, and emits
+    ADM-OSC through three serial rules: harmonic tension shapes the
+    chord's 3D voicing (R1), mean dynamics scales its distance (R2),
+    and mean pitch shifts its height (R3);
+  \item a global calibration stage that enforces a piece-level
+    constraint the per-chord rules cannot see, demonstrated on
+    horizontal balance, with an account of what it preserves and what
+    it changes;
+  \item a fully specified case study on a string-quartet excerpt
+    (equations, constants, output timing and resulting geometry), so
+    that the spatial scene can be regenerated from the score alone.
+\end{itemize}
+
+\nota{\textbf{Spiegazione.} I contributi passano da sei a quattro, uno per idea. \textbf{Funzionamento.} Modello a tre livelli; pipeline con le tre regole; calibrazione con il suo costo; caso di studio completamente specificato. \textbf{Difesa.} Ogni punto è verificabile nel testo. Il quarto risponde ai main~1 e~3 (riproducibilità) e promette solo ciò che il paper dà davvero (equazioni, costanti, temporizzazione), non effetti percettivi. Tolta la frase del paper inviato \emph{spatial tension follows harmonic tension}, che era percettiva.}
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}[
+    font=\scriptsize, node distance=4mm,
+    para/.style={rectangle, draw, rounded corners=2pt, align=center,
+                 text width=1.85cm, minimum height=2.0cm, inner sep=3pt},
+    hi/.style={para, very thick, fill=black!5}
+  ]
+    \node[para] (man) {\textbf{Manual}\\[4pt] hand-drawn\\ automation\\[4pt]
+      \textit{full control,\\ poor scaling}};
+    \node[hi, right=of man] (rule) {\textbf{Rule-based}\\ \textit{(this work)}\\[4pt]
+      design the\\ mapping once\\[4pt] \textit{control \&\\ scale}};
+    \node[para, right=of rule] (gen) {\textbf{Generative}\\[4pt] algorithm\\ decides\\[4pt]
+      \textit{scales,\\ opaque}};
+    \draw[-{Stealth[length=2.5mm]}, thick]
+      ([yshift=-3mm]man.south west) -- ([yshift=-3mm]gen.south east);
+    \node[anchor=north west, text=black!60]
+      at ([yshift=-3.5mm]man.south west) {compositional transparency};
+    \node[anchor=north east, text=black!60]
+      at ([yshift=-3.5mm]gen.south east) {automation \& scale};
+  \end{tikzpicture}
+  \caption{Three paradigms of spatial control. Rule-based
+    spatialization lies between manual authoring and generative
+    algorithms: the composer keeps authorship of the mapping, and the
+    mapping scales to the whole score.}
+  \label{fig:paradigms}
+\end{figure}
+
+\nota{\textbf{Spiegazione.} La figura colloca il lavoro fra manuale e generativo. \textbf{Funzionamento.} L'asse sotto i riquadri va dalla trasparenza compositiva alla scala dell'automazione. Figura invariata. \textbf{Difesa.} La didascalia dice cosa resta al compositore (l'autorialità della mappatura) e cosa guadagna (la scala), senza aggettivi valutativi.}
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{Space as a Compositional Parameter}
+
+The idea that space is a primary compositional dimension, not a
+staging choice made after composition, has run through
+electroacoustic music since the mid-twentieth century. Wishart~\cite{wishart_sonicart}
+argues that spatial motion has its own grammar of gesture,
+transformation and counterpoint, and places it beside pitch, timbre
+and rhythm as a primary parameter of sonic art. Smalley embedded
+spatial motion in the notion of sound-shape through
+spectromorphology~\cite{smalley_spectromorphology} and later argued
+that space should become the primary structural category of
+acousmatic music, the pivot around which temporal organization is
+arranged~\cite{smalley_spaceform}. Br\"ummer~\cite{bruemmer_composition}
+describes parameter mapping, the translation of musical attributes
+onto spatial position, as a ``highly efficient and variable way of
+exploiting the space'' (p.~52), and calls for systems that ``implement
+specific rules as software agents for the distribution and movement of
+sounds'' (p.~58). Dobos~\cite{dobos_spatial} proposes space as a
+fifth intrinsic quality of the note, after pitch, timbre, duration and
+loudness, and as an element of compositional rather than production
+design. He reports that location and movement alone can convey
+distinct emotional content, and notes that spatial audio
+technologies are still used, ``with an overwhelmingly wide margin,''
+in the recording, mixing and mastering stages rather than in
+composition.
+
+\nota{\textbf{Spiegazione.} La linea teorica: Wishart, Smalley, Br\"ummer, Dobos. \textbf{Funzionamento.} Le citazioni di Br\"ummer sono verificate sul PDF (p.~52 e p.~58). Quelle di Dobos sono verificate sul suo testo: lo spazio come quinta qualità intrinseca della nota, dopo altezza, timbro, durata e intensità, e la frase \emph{with an overwhelmingly wide margin}. \textbf{Difesa.} Br\"ummer è il precedente più utile: chiede letteralmente sistemi che implementino regole come agenti software per distribuire e muovere i suoni. Il paper risponde a quella richiesta, e lo puoi dire a voce.}
+
+\subsection{Score-Based Spatial Notation}
+
+Inscribing spatial intent in a conventional score meets a
+representational asymmetry: staff notation reduces musical
+information to a plane (pitch against time), while spatial parameters
+(azimuth, elevation, distance, spread) are continuous,
+multi-dimensional and dependent on the reproduction environment.
+Merlier~\cite{merlier_space_notation} traces this tension across
+decades of electroacoustic practice and notes that by 2005 virtually
+all digital audio workstation (DAW) software was judged inadequate for
+spatial notation, for lack of readability, of graphic abstraction and
+of convenient trajectory editing.
+
+\nota{\textbf{Spiegazione.} Perchè lo spazio entra male nella notazione su pentagramma. \textbf{Funzionamento.} Asimmetria fra il piano altezza--tempo e parametri spaziali continui e multidimensionali; Merlier documenta i limiti dei DAW. \textbf{Difesa.} Il paper non dice che la notazione spaziale sia impossibile, dice che è costosa. E' la premessa per proporre di derivare lo spazio invece di scriverlo.}
+
+Composers have long devised workarounds. Xenakis added seating plans
+and performance instructions to works such as
+\textit{Terretektorh}~\cite{xenakis_terretektorh}; Stockhausen and
+Brant used separate annotations and stage layouts for their spatial
+works. Later work explored animated and electronic
+scores~\cite{hope_animated} that move spatial display to a dynamic
+graphical layer. The most systematic solution is the Spatialization
+Symbolic Music Notation (SSMN)~\cite{ellberger_ssmn_2014,ellberger_ssmn_2015},
+a library of graphical symbols (trajectories,
+source placements, room descriptors) that composers insert into a
+MuseScore-based editor and transmit as OSC to a dedicated rendering
+engine.
+
+\nota{\textbf{Spiegazione.} Le soluzioni storiche, fino a SSMN. \textbf{Funzionamento.} SSMN è verificato sui due paper dell'ICST: simboli inseriti in un editor basato su MuseScore e inviati via OSC a un motore di rendering dedicato. \textbf{Difesa.} A Zurigo SSMN è di casa (Ellberger, Toro P\'erez), quindi la differenza va detta con rispetto: SSMN scrive lo spazio, questo lavoro lo deriva. Le due cose sono complementari, non concorrenti.}
+
+These approaches share an \emph{inscription} logic: spatial behaviour
+originates in symbols, graphics or patch objects that the composer
+places one by one. The notational overhead is comparable to drawing
+automation curves in a DAW; in effect, a second compositional layer is
+authored in parallel with the score. Inscription also \emph{freezes}
+the spatial interpretation: once placed, a symbol behaves identically
+whatever the surrounding musical context.
+
+\nota{\textbf{Spiegazione.} La critica alla logica di inscrizione. \textbf{Funzionamento.} Due argomenti: il doppio lavoro (un secondo strato compositivo parallelo) e il congelamento (un simbolo non reagisce al contesto musicale). \textbf{Difesa.} SSMN prevede operazioni sulle traiettorie (ripetizione, scala), quindi qualcuno può obiettare che non tutto è congelato. Ma quelle operazioni agiscono sui simboli spaziali, non leggono armonia o dinamica: l'argomento regge.}
+
+A complementary view treats the DAW timeline itself as a spatial
+score: automation lanes encode trajectories in a time-aligned,
+machine-executable format, arguably better suited to continuous
+spatial parameters than any staff representation. The question then
+becomes what produces those curves. In current practice they are drawn
+by hand during post-production, and, as Dobos~\cite{dobos_spatial}
+observes, they are absent from the composition phase. The system
+presented here generates them from the score's existing content,
+without supplementary notation.
+
+\nota{\textbf{Spiegazione.} Il DAW come partitura spaziale e la domanda su chi genera le curve. \textbf{Funzionamento.} Chiude la sezione con la lacuna: oggi le curve si disegnano a mano in post-produzione. \textbf{Difesa.} La frase finale descrive cosa fa il sistema, senza dire che supera gli altri: genera le curve dal contenuto della partitura, senza notazione aggiuntiva.}
+
+\subsection{Rule-Based and Algorithmic Spatialization}
+
+Algorithmic methods produce spatial behaviour from formal procedures.
+At the rendering substrate, vector-base amplitude
+panning~\cite{pulkki_vbap}, distance-based amplitude
+panning~\cite{lossius_dbap}, Wave Field Synthesis~\cite{baalman_wfs}
+and Ambisonic encoding~\cite{zotter_frank_ambisonics} provide
+loudspeaker-agnostic positioning on top of which higher-level spatial
+logic can be built. Above the substrate, computer-aided composition
+environments such as OpenMusic~\cite{schumacher_bresson_cac} treat
+spatial parameters as musical material and drive spatialization from
+compositional processes, while Barrett's spatio-musical
+strategies~\cite{barrett_spatiomusical} relate musical structure to
+spatial deployment from a primarily aesthetic standpoint. Some systems
+derive space from the sound itself: spectral spatialization
+distributes the frequency content of a signal across
+loudspeakers~\cite{kimboyle_spectral,normandeau_timbre}, and Yang and
+von Coler~\cite{yang_autogenous} map audio features, extracted in real
+time, onto the geometry of the loudspeaker array. Generative systems,
+finally, drive trajectories from autonomous, often probabilistic
+algorithms whose logic is not exposed at the score level.
+
+\nota{\textbf{Spiegazione.} Il panorama algoritmico, dal substrato di rendering ai sistemi generativi. \textbf{Funzionamento.} Nuovi precedenti: Kim-Boyle e Normandeau (spazializzazione spettrale) e Yang e von Coler, presentato proprio a I3DA~2023, che mappa descrittori audio estratti in tempo reale sulla geometria dei diffusori. \textbf{Difesa.} Citare un paper di I3DA mostra che conosci la comunità della conferenza e rende netta la differenza: loro leggono il segnale, tu leggi la partitura, dove funzione armonica e forma sono esplicite. E' anche la tua prior art timbro--spazio (memoria del progetto ICST).}
+
+Each of these approaches makes a trade-off that the present work
+seeks to avoid. Substrate libraries spatialize whatever signal they
+receive, without inspecting the score that produced it.
+Signal-driven mappings read the sound, not the harmonic or formal
+function it has in the piece. Computer-aided composition environments
+sit closer to the composer, but the spatial logic must be coded in a
+programming environment, apart from the conventional score. Generative
+systems hide the rule layer entirely. The pipeline described here is
+rule-based and explicit, and it operates directly on a plain MusicXML
+score, with no patch or parallel spatial program to author.
+
+\nota{\textbf{Spiegazione.} Perchè nessuno dei quattro approcci basta. \textbf{Funzionamento.} Quattro limiti in quattro frasi. Il substrato è cieco alla partitura; la mappatura dal segnale legge il suono, non la sua funzione; la composizione assistita richiede programmazione; il generativo nasconde le regole. \textbf{Difesa.} La posizione del paper è stretta e difendibile: regole esplicite su una partitura MusicXML semplice, senza patch parallele. Non pretende di essere migliore in assoluto.}
+
+% =====================================================================
+\section{System Architecture}\label{sec:system}
+
+\subsection{Design Foundations}
+
+The pipeline rests on three commitments. First, the score defines
+every spatial decision: there is no parallel annotation layer and no
+dedicated spatial symbol, so the spatial result stays tied to the
+compositional choices that produced the score. Second, each rule is a
+compositional act, a deterministic function from a musical feature to
+a spatial parameter that the composer designs; throughout this paper,
+\emph{rule} means exactly that. Space thereby becomes an object of
+design, related to musical form and open to calibration from a single
+rule layer. Third, ADM-OSC connects the rule engine, a Python program,
+to the renderer, carrying time-varying $(x, y, z)$ coordinates for
+each object.
+
+\nota{\textbf{Spiegazione.} I tre impegni di progetto. \textbf{Funzionamento.} La partitura decide tutto; la regola è un atto compositivo (con la definizione di regola usata in tutto il paper); ADM-OSC collega motore e renderer. \textbf{Difesa.} Tolta la frase del paper inviato secondo cui le regole esprimono gradi di complessità che l'automazione a mano non può raggiungere: non era dimostrata e un revisore poteva contestarla.}
+
+Three technical choices follow.
+
+\textbf{Object-based audio.} Channel-based formats commit spatial
+information to a specific loudspeaker configuration at production
+time. Object-based audio carries per-object metadata (position,
+extent) beside the signal, so the same content can be rendered on
+different reproduction systems~\cite{ebu_audio_types}. As data, the
+metadata also lend themselves to analysis and transformation.
+
+\nota{\textbf{Spiegazione.} Perchè l'audio a oggetti. \textbf{Funzionamento.} I metadati viaggiano separati dal segnale: la scena si adatta a impianti diversi e i metadati si possono analizzare come dati. \textbf{Difesa.} La frase è prudente (\emph{can be rendered on different systems}), coerente con la sezione dei limiti: adattabile non vuol dire identica su ogni impianto.}
+
+\textbf{ADM as interchange format.} The Audio Definition Model
+(ITU-R BS.2076~\cite{itu_bs2076}) is the ITU metadata model for
+channel-, scene- and object-based audio. Adopting it instead of a
+proprietary schema keeps
+the pipeline portable across renderers and aligned with production
+practice, where ADM travels as an XML chunk in Broadcast Wave files
+or, serialized, alongside broadcast streams~\cite{zbyszynski_admosc}.
+
+\nota{\textbf{Spiegazione.} Perchè l'ADM come formato di scambio. \textbf{Funzionamento.} Corretto un errore del paper inviato: l'ADM non è il formato canonico del cinema, e copre audio a canali, scene e oggetti. Le forme concrete (XML dentro un file BWF, ADM seriale per lo streaming) sono citate dal paper ADM-OSC presentato a I3DA~2023. \textbf{Difesa.} Il paper ADM-OSC di I3DA (L-Acoustics, Radio France, BBC) appoggia le affermazioni sull'industria a una fonte della stessa conferenza, non solo a una pagina GitHub.}
+
+\textbf{ADM-OSC as control layer.} ADM-OSC carries ADM positioning
+data over Open Sound Control (OSC) for real-time exchange between
+controllers, DAWs and renderers~\cite{adm_osc,zbyszynski_admosc}. The
+rule engine sits at this interface: it emits ADM-aligned positions as
+OSC messages and leaves rendering to existing tools that accept
+ADM-OSC, such as Nuendo with its Dolby Atmos renderer, used here, or
+SPAT Revolution~\cite{zbyszynski_admosc}.
+
+\nota{\textbf{Spiegazione.} ADM-OSC come strato di controllo. \textbf{Funzionamento.} Il motore manda posizioni ADM via OSC e lascia il rendering a strumenti che accettano ADM-OSC: Nuendo, usato qui, o SPAT Revolution. Entrambi sono nell'elenco delle implementazioni del paper ADM-OSC. \textbf{Difesa.} Ho tolto Ircam Spat: non riceve ADM-OSC in modo nativo (nella tua architettura è lo strato esteso via OSC proprio). Dirlo davanti a un pubblico tecnico sarebbe stato un punto debole. La citazione di Carpentier non è più usata.}
+
+\subsection{Pipeline Overview}
+
+A standard MusicXML score feeds the system (Fig.~\ref{fig:pipeline}).
+The score analyser extracts a descriptor table from what the composer
+has already notated: pitches, pitch classes, dynamics. The
+Compositional Rule Engine converts that table into a per-voice
+timeline of positions. An optional calibration stage enforces
+piece-level constraints on the finished timeline, and a dispatcher
+sends it to the renderer as ADM-OSC. Inside a DAW, each message
+updates the panner of the corresponding object, and the updates can
+be recorded as standard automation.
+
+\nota{\textbf{Spiegazione.} Il flusso dalla partitura al renderer. \textbf{Funzionamento.} Analizzatore, motore delle regole, calibrazione opzionale, dispatcher ADM-OSC, panner del DAW. \textbf{Difesa.} La calibrazione ora compare anche in Fig.~2, mentre prima mancava: figura e testo dicono la stessa cosa.}
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}[
+    node distance=3.2mm,
+    block/.style={rectangle, draw, rounded corners=2pt,
+                  text width=0.87\columnwidth, align=center,
+                  minimum height=0.8cm, font=\small},
+    arr/.style={->, >=Stealth, thick},
+    lbl/.style={font=\scriptsize, right=1.5mm, text=black!50}
+  ]
+    \node[block] (xml)  {MusicXML Score};
+    \node[block, below=of xml]  (sa)  {Score Analyser \textit{(music21)}\\[1pt]
+      {\scriptsize per voice: $\mathrm{pc}_i$, $p_i$, $v_i$\quad
+       per chord: tension $t$, $\bar v$, $\bar p$}};
+    \node[block, below=of sa]   (cre) {Compositional Rule Engine\\[1pt]
+      {\scriptsize R1:\;$(\mathrm{pc}_i,\,p_i,\,t)$ $\to$ angle\,+\,height\quad
+                   R2:\;$\bar v$ $\to$ distance\quad
+                   R3:\;$\bar p$ $\to$ height shift}};
+    \node[block, below=of cre]  (cal) {Global Calibration \textit{(optional)}\\[1pt]
+      {\scriptsize piece-level constraint, here: time-weighted mean of $x$ $=0$}};
+    \node[block, below=of cal]  (osc) {ADM-OSC Dispatcher\\[1pt]
+      {\scriptsize \texttt{/adm/obj/$n$/xyz} at each chord onset, held until the next}};
+    \node[block, below=of osc]  (pan) {DAW Object Panners\\[1pt]
+      {\scriptsize per-object $(x, y, z)$, recorded as automation}};
+    \node[block, below=of pan]  (ren) {Object-Based Renderer \textit{(e.g.~Dolby Atmos)}};
+    \draw[arr] (xml) -- node[lbl]{parse} (sa);
+    \draw[arr] (sa)  -- node[lbl]{descriptor table} (cre);
+    \draw[arr] (cre) -- node[lbl]{per-voice timeline} (cal);
+    \draw[arr] (cal) -- node[lbl]{timeline} (osc);
+    \draw[arr] (osc) -- node[lbl]{OSC over UDP} (pan);
+    \draw[arr] (pan) -- (ren);
+  \end{tikzpicture}
+  \caption{End-to-end pipeline. A plain MusicXML score is the only
+    input. The analyser extracts musical descriptors, the rule engine
+    maps them to per-voice positions, the calibration stage enforces
+    piece-level constraints, and the dispatcher streams the result as
+    ADM-OSC to the object panners of a DAW and on to the renderer.}
+  \label{fig:pipeline}
+\end{figure}
+
+\nota{\textbf{Spiegazione.} Lo schema a blocchi della pipeline. \textbf{Funzionamento.} Aggiunti il blocco della calibrazione e il dispatcher con la sua regola temporale (un messaggio a ogni attacco, tenuto fino al successivo). \textbf{Difesa.} La figura risponde da sola a metà del main~3: si vede dove nasce il flusso e con quale cadenza.}
+
+\subsection{Score Analyser}\label{sec:score_analyser}
+
+The analyser turns the score into the descriptor table the rules
+need. Its central quantity is the chord's harmonic tension $t$, a
+scalar in $[0, 1]$ that measures how dissonant the simultaneity is. The
+path from notes to $t$ runs through two abstractions standard in
+post-tonal set theory: pitch class and interval class.
+
+\nota{\textbf{Spiegazione.} La grandezza centrale è la tensione armonica $t$. \textbf{Funzionamento.} Passa per due astrazioni della teoria post-tonale: classe di altezze e classe di intervalli. \textbf{Difesa.} Niente centro tonale: il metodo vale per musica tonale e non tonale e non dipende da un'analisi armonica interpretativa.}
+
+For each voice $i$ active at a chord event, the analyser extracts
+three quantities. The \textbf{pitch class}
+$\mathrm{pc}_i \in \{0, \ldots, 11\}$ is the MIDI pitch modulo~12
+($0 = \mathrm{C}$, $1 = \mathrm{C}\sharp$, \ldots, $11 = \mathrm{B}$),
+the symbolic counterpart of the note's chroma. The \textbf{dynamic
+velocity} $v_i \in [0, 1]$ maps each marking to a fixed level
+(\textit{pp} $= 0.25$, \textit{p} $= 0.375$, \textit{mp} $= 0.5$,
+\textit{mf} $= 0.625$, \textit{f} $= 0.75$, \textit{ff} $= 0.875$,
+\textit{fff} and \textit{ffff} $= 1$; \textit{pppp} $= 0$,
+\textit{ppp} $= 0.083$) and
+holds it until the next marking; a voice with no marking yet counts as
+\textit{mp}. A hairpin ramps the value linearly
+toward a fixed target, \textit{ff} for a crescendo and \textit{p} for
+a diminuendo; in the case study both hairpins start on a chord onset
+and change no chord's value. The \textbf{absolute MIDI pitch} $p_i$
+keeps the octave. Two quantities derive from it, and they feed
+different rules: R1 uses each voice's own $p_i$, through its distance
+from the chord's mean pitch, to order the voices vertically
+\emph{within} the chord; R3 uses only the chord mean $\bar p$ and
+moves the whole chord as a rigid block. No rule maps the pitch of a
+single voice directly to its absolute height. The lowest and highest
+pitches of the piece, $p_{\min}$ and $p_{\max}$, anchor R3.
+
+\nota{\textbf{Spiegazione.} Le grandezze per voce e la risposta al main~2. \textbf{Funzionamento.} Tabella completa delle dinamiche, una voce senza indicazione vale \emph{mp}, comportamento delle forcelle. Poi la frase chiave: $p_i$ serve a R1 (ordine interno all'accordo), $\bar p$ serve a R3 (traslazione rigida), nessuna regola mappa la singola voce sull'altezza assoluta. \textbf{Difesa.} Due insidie disinnescate. Il paper inviato diceva pianissimo $= 0$ e fortissimo $= 1$, mentre il codice usa 0.25 e 0.875. E le forcelle hanno un target fisso (\emph{ff} o \emph{p}): è una scelta strana, ma ora è dichiarata, e nel caso di studio non cambia nessun valore.}
+
+Harmonic tension aggregates the chord's intervallic content. For
+every unordered pair of voices sounding at the event, the analyser
+computes the interval between their pitch classes and reduces it to
+one of six \emph{interval classes} (ICs)~\cite{forte_atonal}, in which
+inversionally related intervals (e.g., a minor second and a major
+seventh) collapse into one category. The reduction is invariant under
+octave displacement and revoicing. Each IC carries a dissonance weight
+$w_k$ (Table~\ref{tab:weights}); unison and octave pairs (IC~0) carry
+zero. The tension $t$ is the arithmetic mean of the weights over all
+voice pairs, octave pairs included as zeros, which keeps $t$ in
+$[0, 1]$ whatever the number of voices; a single sounding voice gives
+$t = 0$. The analyser is built on
+music21~\cite{cuthbert_music21}, which supplies the pitch-class
+machinery.
+
+\nota{\textbf{Spiegazione.} Come si calcola $t$. \textbf{Funzionamento.} Media dei pesi su tutte le coppie di voci, con le ottave contate come zeri, così $t$ resta fra 0 e 1 qualunque sia il numero di voci; con una voce sola $t = 0$. \textbf{Difesa.} Il calcolo è descritto com'è nel codice, che non usa \emph{intervalVector} di music21. Contare le ottave come zeri abbassa la tensione delle triadi raddoppiate (0.108 invece di 0.133): un dettaglio che un replicatore deve conoscere.}
+
+\begin{table}[!t]
+\caption{Dissonance weight $w_k$ assigned to each interval class. The
+  weights are a compositional choice (L1), not a perceptual
+  measurement.}
+\label{tab:weights}
+\centering
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}clcl@{}}
+\toprule
+IC & Intervals & $w_k$ & Character \\
+\midrule
+1 & m2, M7   & 1.00 & semitone (sharpest dissonance) \\
+2 & M2, m7   & 0.70 & whole tone \\
+3 & m3, M6   & 0.20 & minor third / major sixth \\
+4 & M3, m6   & 0.15 & major third / minor sixth \\
+5 & P4, P5   & 0.05 & perfect fourth / fifth \\
+6 & tritone  & 0.85 & augmented fourth \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\nota{\textbf{Spiegazione.} I pesi di dissonanza per classe di intervalli. \textbf{Funzionamento.} Tabella invariata rispetto al paper inviato. \textbf{Difesa.} La didascalia dice già che i pesi sono una scelta compositiva; il paragrafo successivo spiega perché questi valori (minor~1).}
+
+The weights encode a harmonic sensibility, and another weighting
+would encode another. Their order follows Hindemith's
+Series~2~\cite{hindemith_craft}, which ranks intervals from the fifth
+and fourth through thirds and sixths to seconds and sevenths; the
+tritone, which Hindemith sets apart at the end of the series, sits
+here just below the semitone. The spacing is our own: the gap between
+the whole tone (0.70) and the minor third (0.20) makes $t$ respond
+mainly to seconds, sevenths and tritones, so that triads stay near
+$t = 0.1$, while a semitone clash lifts a four-voice chord to
+$t = 0.39$ (bar~19 in Sec.~\ref{sec:demo}).
+
+\nota{\textbf{Spiegazione.} Risponde al minor~1: perché questi valori. \textbf{Funzionamento.} L'ordine coincide con la Series~2 di Hindemith, verificata: quinta e quarta, poi terze e seste, poi seconde e settime, con il tritono a parte in fondo. L'unica differenza è il tritono, che qui sta subito sotto il semitono. La spaziatura è una scelta dichiarata, con un effetto verificabile nei dati (triadi intorno a 0.1, b.~19 a 0.39). \textbf{Difesa.} La frase dice che l'ordine segue Hindemith, non che i pesi derivano da Hindemith: resta vera anche se li hai scelti a orecchio. \textbf{Da confermare} che rispecchi la tua intenzione.}
+
+Two examples make the chain concrete. A C major triad
+$\{\mathrm{C}, \mathrm{E}, \mathrm{G}\}$ contains one minor third, one
+major third and one fifth, so $t = (0.20 + 0.15 + 0.05)/3 \approx 0.13$.
+A semitone cluster $\{\mathrm{C}, \mathrm{C}\sharp, \mathrm{D}\}$
+contains two semitones and one whole tone, so
+$t = (1.00 + 1.00 + 0.70)/3 = 0.90$. Transposing or revoicing a chord
+leaves $t$ unchanged; no tonal centre is assumed. Alongside $t$, the
+analyser computes the chord's \textbf{mean velocity} $\bar v$, the
+arithmetic mean of $v_i$ over the active voices, used by R2, and its
+\textbf{mean MIDI pitch} $\bar p$, used by R3.
+
+\nota{\textbf{Spiegazione.} Due esempi di calcolo e i descrittori medi. \textbf{Funzionamento.} Do maggiore: 0.13; cluster cromatico: 0.90. Le somme sono esplicite, così il lettore rifà il conto a mente. \textbf{Difesa.} L'invarianza per trasposizione e rivolto vale per $t$, che dipende solo dalle classi di intervalli, ma non per R1. Per questo più avanti il paper dice esplicitamente che R1 non è invariante.}
+
+The score first passes through music21's \texttt{chordify} method,
+which collapses simultaneous events into a sequence of chord moments,
+one at every point where at least one voice changes; moments at which
+no voice sounds produce no event. At each moment the analyser inspects
+every part separately and records which note, if any, is sounding (a
+double stop counts as its top note). This per-part lookup preserves
+the identity of each voice. Resting voices are inactive at the event and contribute
+nothing to $t$, $\bar v$ or $\bar p$.
+
+\nota{\textbf{Spiegazione.} Come si individuano gli eventi. \textbf{Funzionamento.} \emph{chordify} crea un momento a ogni cambio di voce; i momenti senza note non generano eventi; per ogni parte si guarda quale nota suona (per una doppia corda, la più acuta). \textbf{Difesa.} Prima questi dettagli mancavano. Sono quelli che servono a chi vuole rifare il lavoro su un'altra partitura (main~1).}
+
+\subsection{Compositional Rule Engine}
+
+\subsubsection{Three-Level Compositional Model}
+
+The rule engine rests on a three-level model that separates the
+composer's agency from algorithmic execution:
+\begin{itemize}
+  \item \textbf{L1 -- Patch design}: the layer at which rule design
+    happens. Choosing which musical descriptors drive which spatial
+    axes, and through which formula, is a compositional decision in
+    the same sense as choosing intervals or dynamics.
+  \item \textbf{L2 -- Score writing}: the composer writes notes,
+    dynamics and structure, here as a MusicXML score.
+  \item \textbf{L3 -- Rule execution}: the engine applies L1 to L2
+    deterministically and produces the per-voice spatial timeline.
+\end{itemize}
+
+\nota{\textbf{Spiegazione.} Il modello L1/L2/L3. \textbf{Funzionamento.} L1: progettazione delle regole (\emph{patch design}). L2: scrittura della partitura. L3: esecuzione deterministica. \textbf{Difesa.} Il revisore l'ha lodato e lo ha chiamato \emph{rule design}: \emph{patch design} e \emph{rule design} sono sinonimi. L'obiezione classica è che L3 non sia composizione, e infatti il modello non lo dice: compone chi progetta L1 e chi scrive L2; L3 ne è la conseguenza, come la voce tintinnabuli.}
+
+This paper demonstrates the model with a fixed L1: we designed the
+rules R1--R3 below once and encoded them in the engine, and in the
+case study the composer, who is also the author, acts at L2 only, by
+writing the score. Exposing L1 as a
+composer-facing interface, such as a patch file, a graphical editor or
+a domain-specific language, is future work; the engine is already
+organized around the rule layer that such an interface would expose.
+What this paper shows is that the separation works: a fixed L1 turns
+any L2 score into a deterministic spatial output. P\"art's
+tintinnabuli technique~\cite{hillier_part} fits the model closely: the
+composer writes the melody (L2) and the triadic rule (L1), and the
+tintinnabuli voice (L3) follows mechanically.
+
+\nota{\textbf{Spiegazione.} Che cosa dimostra il paper e che cosa no. \textbf{Funzionamento.} L1 è fisso. Tu sei sia il progettista delle regole sia il compositore del caso di studio, in due ruoli distinti; corretto anche il plurale \emph{authors} del paper inviato. \textbf{Difesa.} L'affermazione è minima e verificabile: la separazione funziona, e una L1 fissa trasforma qualunque partitura in un output deterministico. Non si promette un'interfaccia per altri compositori.}
+
+\subsubsection{Rule Definitions}
+
+The three rules act \emph{in series} on each chord event
+(Table~\ref{tab:rules}). R1 derives a 3D voicing from the chord's
+harmonic content, R2 scales it according to mean dynamics, and R3
+shifts it according to mean pitch. Each rule changes one attribute of
+the chord (shape, size, height) and leaves the others intact. The
+chord, rather than the single voice, is the spatial unit. Coordinates
+follow ADM-OSC: $x$ runs from left ($-1$) to right ($+1$), $y$ from
+rear ($-1$) to front ($+1$), $z$ from low to high, with the listener at
+the origin.
+
+\nota{\textbf{Spiegazione.} Le tre regole in serie e il sistema di coordinate. \textbf{Funzionamento.} Ogni regola cambia un attributo (forma, dimensione, altezza); coordinate ADM-OSC, con l'ascoltatore nell'origine. \textbf{Difesa.} Dichiarare l'orientamento degli assi è indispensabile per la riproducibilità: senza, le equazioni non dicono dove sta la sinistra.}
+
+\textbf{R1 -- Harmonic tension $\to$ voicing geometry.} R1 turns each
+voice's pitch class into a direction and the chord's tension into the
+shape of the voicing. It acts on angle and height only; distance
+belongs to R2.
+
+\nota{\textbf{Spiegazione.} Che cosa fa R1. \textbf{Funzionamento.} Classe di altezze verso direzione, tensione verso forma; nessun termine radiale. \textbf{Difesa.} La distanza appartiene solo a R2 per una scelta di progetto del 28 maggio: se anche R1 contraesse il raggio, la vicinanza dovuta alla dissonanza e quella dovuta al forte si confonderebbero.}
+
+\emph{Angle.} The tension $t$ blends two layouts of the pitch-class
+circle:
+\begin{equation}
+\theta_i = (1-t)\,\frac{\pi\,\mathrm{pc}_i}{11} + t\,\frac{2\pi\,\mathrm{pc}_i}{12},
+\label{eq:r1theta}
+\end{equation}
+and the voice lies at $(x_i, y_i) = (\cos\theta_i, \sin\theta_i)$ on
+the unit circle. At $t = 0$ the twelve pitch classes spread over the frontal
+semicircle, from C at the right ($\theta = 0$) to B at the left
+($\theta = \pi$), so every voice lies in front ($y \geq 0$). Dividing
+by 11 rather than 12 uses the arc from end to end; the price is that C
+and B, a semitone apart, sit at opposite ends of the arc. At $t = 1$
+the layout becomes the full circle: pitch class~6 lies exactly at the
+left ($y = 0$), and pitch classes 7--11 cross behind the listener.
+Between the two extremes, rising tension opens the chord from the
+front toward the rear. R1 is not invariant under transposition: each
+pitch class keeps its own direction, so a passage
+that dwells on some pitch classes leans toward their side, and a
+modulation moves the scene.
+
+\nota{\textbf{Spiegazione.} L'equazione dell'angolo: risposta al main~1. \textbf{Funzionamento.} Interpolazione lineare fra due disposizioni: il semicerchio frontale (divisore 11) e il cerchio intero (divisore 12). Spiegati il perché dell'11 e il suo prezzo (do e si agli estremi opposti a $t = 0$). Corretto l'errore sulla classe~6, che a $t = 1$ sta esattamente a sinistra, non dietro. \textbf{Difesa.} La frase sulla trasposizione anticipa la critica più forte: perché il re dovrebbe stare a destra? Il paper non nasconde che la scena ruota quando si traspone. A voce: ogni classe di altezze ha una direzione stabile, quindi le regioni armoniche diventano regioni spaziali e una modulazione sposta la scena. La calibrazione serve proprio quando questo produce uno sbilanciamento.}
+
+\emph{Height.} The vertical coordinate adds two terms:
+\begin{equation}
+z_i = t\,\sin\!\left(2\theta_i + \phi\,k_i\right)
+      + \lambda\,\frac{p_i - \bar p}{12}.
+\label{eq:r1z}
+\end{equation}
+The first term vanishes at $t = 0$ and grows with tension, so
+dissonant chords leave the horizontal plane. The phase offset
+$\phi\,k_i$, where $k_i \in \{0, \ldots, N-1\}$ is a fixed index
+assigned to each of the $N$ instruments, keeps voices that share a
+pitch class from receiving the same displacement. The second,
+\emph{octave-rank} term separates voices an octave apart, which share
+an angle: each voice moves up or down by $\lambda$ times its distance
+from the chord's mean pitch, measured in octaves. R3 places the whole
+chord in the
+register of the piece, while this term orders the voices inside it.
+
+\nota{\textbf{Spiegazione.} L'equazione dell'altezza. \textbf{Funzionamento.} Due termini. Il primo cresce con $t$ e porta fuori dal piano gli accordi dissonanti; lo sfasamento $\phi k_i$ evita che voci con la stessa classe abbiano lo stesso spostamento. Il secondo (\emph{octave-rank}) ordina le voci dentro l'accordo, $\lambda$ per ottava. \textbf{Difesa.} $k_i$ è un indice fisso per strumento. Nel codice attuale coincide con quello del paper solo se suonano tutte le voci, come nel caso di studio. La patch preparata (\emph{patch\_pipeline.diff}) lo rende fisso anche con le pause: applicala prima di pubblicare il codice.}
+
+\textbf{R2 -- Mean dynamics $\to$ distance.} R2 scales the whole
+configuration about the listener:
+\begin{equation}
+(x, y, z) \leftarrow s\,(x, y, z), \qquad s = 1 + \kappa\left(\tfrac{1}{2} - \bar v\right).
+\label{eq:r2}
+\end{equation}
+With $\kappa = 0.3$, $s$ runs from $1.15$ at $\bar v = 0$ to $0.85$ at
+$\bar v = 1$; at \textit{mp} ($\bar v = 0.5$) the chord stays where R1
+placed it. Louder chords move closer, softer ones recede. Uniform
+scaling keeps every direction and the shape of the chord; only its
+size and its distance from the listener change.
+
+\nota{\textbf{Spiegazione.} Dinamica verso distanza. \textbf{Funzionamento.} Scala uniforme intorno all'ascoltatore: $s$ va da 1.15 (\emph{pppp}) a 0.85 (\emph{fff}); con \emph{mp} l'accordo resta dov'è. \textbf{Difesa.} La scala uniforme conserva direzioni e forma, quindi R2 non disturba R1. La debolezza percettiva (un raggio nei metadati non è una distanza percepita) è dichiarata nei limiti.}
+
+\textbf{R3 -- Mean pitch $\to$ height.} R3 shifts the configuration
+vertically:
+\begin{equation}
+z \leftarrow z + \Delta z, \qquad
+\Delta z = \frac{2\,(\bar p - p_{\mathrm{mid}})}{p_{\mathrm{range}}},
+\label{eq:r3}
+\end{equation}
+where $p_{\mathrm{mid}} = (p_{\min} + p_{\max})/2$ and
+$p_{\mathrm{range}} = p_{\max} - p_{\min}$. A chord whose mean pitch
+equalled the highest note of the piece would rise by~1; in practice
+chord means stay well inside the range ($\Delta z$ between $-0.38$ and
+$+0.14$ in Sec.~\ref{sec:demo}). The shift leaves $x$ and $y$
+unchanged, and with them the azimuths and horizontal distances set by
+R1 and R2.
+
+\nota{\textbf{Spiegazione.} Registro verso altezza. \textbf{Funzionamento.} Traslazione verticale rigida, proporzionale alla distanza della media dell'accordo dal centro del registro del brano. Nel caso di studio va da $-0.38$ a $+0.14$, perché le medie degli accordi stanno lontane dagli estremi. \textbf{Difesa.} La frase \emph{would rise by 1 only if its mean equalled the highest note} evita l'equivoco del paper inviato, che lasciava credere che R3 usasse tutto l'intervallo da $-1$ a $1$.}
+
+The engine emits each voice's final $(x, y, z)$, after
+R1$\to$R2$\to$R3, as one ADM object per voice. The rules do not
+confine coordinates to the ADM cube: R2 can carry the radius to 1.15,
+and R3 can add up to $\pm 1$ to $z$ (see Sec.~\ref{sec:output}).
+
+\nota{\textbf{Spiegazione.} Le regole possono uscire dal cubo ADM. \textbf{Funzionamento.} R2 porta il raggio fino a 1.15 e R3 aggiunge fino a $\pm 1$ in $z$; il taglio avviene nel dispatcher. \textbf{Difesa.} Il paper inviato dichiarava coordinate normalizzate fra $-1$ e $+1$, ma nei dati $y$ arrivava a 1.07. Ora è detto prima che qualcuno lo trovi.}
+
+\begin{table}[!t]
+  \caption{Serial rule architecture. Each rule transforms the output
+    of the previous one. The constants are L1 choices: other values
+    give other geometries of this kind.}
+  \label{tab:rules}
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Rule & Inputs & Action & Eq. & Constants \\
+    \midrule
+    R1 & $\mathrm{pc}_i$, $p_i$, $t$ & angle and height & (\ref{eq:r1theta}), (\ref{eq:r1z}) & $\phi = 0.7$\,rad, $\lambda = 0.3$ \\
+    R2 & $\bar v$ & radial scaling & (\ref{eq:r2}) & $\kappa = 0.3$ \\
+    R3 & $\bar p$ & vertical shift & (\ref{eq:r3}) & none \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\nota{\textbf{Spiegazione.} Le tre regole con ingressi, azione, equazione e costanti. \textbf{Funzionamento.} Le costanti sono scelte L1, e la didascalia lo dice. \textbf{Difesa.} Con la tabella e le equazioni chiunque ricostruisce le posizioni dalla partitura. Ricalcolando indipendentemente tutte e 52 le posizioni, lo scarto dalla pipeline è dell'ordine di $10^{-16}$.}
+
+\subsubsection{Voice Rest Handling}
+
+When a voice rests, the engine keeps its object at the last computed
+$(x, y, z)$ and keeps sending that position. The object is never
+muted or deactivated: the engine writes positional metadata only and
+never touches the audio signal, so a rest is silent because the stem
+is silent. Holding the position avoids a jump when the voice comes
+back. A voice that has not yet sounded sits at the origin. Resting
+voices do not enter $t$, $\bar v$ or $\bar p$.
+
+\nota{\textbf{Spiegazione.} Risponde al minor~2. \textbf{Funzionamento.} In pausa l'oggetto resta attivo, la posizione viene tenuta e reinviata, il silenzio sta nello stem; una voce che non ha ancora suonato sta nell'origine; le voci in pausa non entrano nei descrittori. \textbf{Difesa.} La pipeline non tocca mai il segnale audio, quindi non può mutare nulla: è una conseguenza dell'architettura, non una dimenticanza.}
+
+\subsubsection{Global Calibration}
+
+R1--R3 are \emph{local}: each acts on one chord. Some compositional
+constraints are \emph{global} and can only be checked over the whole
+piece. Horizontal balance is one of them: because R1 binds pitch class
+to direction, a piece that dwells on part of the pitch-class circle
+leans to one side. The calibration stage runs on the finished
+timeline. It computes the time-weighted mean $\mu$ of $x$ over all
+positions, each weighted by how long it is held (the last by the
+median hold), and applies
+\begin{equation}
+x \leftarrow c\,(x - \mu), \qquad
+c = \min\!\left(1,\; \frac{1}{\max \lvert x - \mu \rvert}\right):
+\label{eq:cal}
+\end{equation}
+a shift that brings the mean to zero, followed by a compression about
+the centre only when the shift would leave $[-1, 1]$. The constraint
+is declared once, at L1, and holds for any L2 score.
+
+\nota{\textbf{Spiegazione.} La calibrazione globale. \textbf{Funzionamento.} Media di $x$ pesata sul tempo di permanenza; poi una traslazione e, solo se serve, una compressione intorno al centro (Eq.~5). \textbf{Difesa.} E' l'unico stadio globale. Il paper lo presenta come un vincolo dichiarato una volta, in L1, e garantito per qualunque partitura.}
+
+The two steps preserve different things. The shift keeps every
+distance along $x$ and the left--right order of the objects, but it
+changes azimuths and distances from the listener, since a translated
+scene is not a rotated one. The compression shortens distances along
+$x$ as well. Neither step touches $y$ or $z$, so front/back position
+and height stay as the rules produced them. The calibration therefore
+trades part of R1's angles and R2's distances for a global guarantee;
+Sec.~\ref{sec:results} quantifies the trade.
+
+\nota{\textbf{Spiegazione.} Risponde al minor~3: che cosa conserva e che cosa altera la calibrazione. \textbf{Funzionamento.} La traslazione conserva le distanze lungo $x$ e l'ordine sinistra--destra, ma cambia gli azimut e le distanze dall'ascoltatore; la compressione accorcia anche le distanze lungo $x$; $y$ e $z$ restano intatti. \textbf{Difesa.} Invece di minimizzare, il paper dice che la calibrazione scambia parte degli angoli di R1 e delle distanze di R2 con una garanzia globale. E' la risposta più forte possibile, perché i numeri arrivano nei risultati.}
+
+\subsection{Output Layer}\label{sec:output}
+
+The output layer turns the engine's coordinates into a stream that a
+renderer can play. Each voice is bound to one ADM object with a fixed
+index $n$, and each position is sent as \texttt{/adm/obj/$n$/xyz} in
+the Cartesian namespace of ADM-OSC~\cite{adm_osc,zbyszynski_admosc},
+together with a width of zero (\texttt{/adm/obj/$n$/w}). The stream is
+event-driven: at each chord onset the dispatcher sends one position
+per object, and the renderer holds it until the next onset. The
+dispatcher applies no interpolation, so every trajectory is a step
+function. This
+follows from taking the chord as the spatial unit: the scene changes
+when the harmony changes, not on a clock. Smooth transitions would be
+a further L1 decision, not a correction of this one.
+
+\nota{\textbf{Spiegazione.} Risponde al main~3, parte generale. \textbf{Funzionamento.} Un oggetto ADM per voce; indirizzo \texttt{/adm/obj/n/xyz} più larghezza zero; un messaggio per oggetto a ogni attacco; nessuna interpolazione: traiettorie a gradini. \textbf{Difesa.} Il gradino è motivato (l'unità spaziale è l'accordo): non è un limite tecnico ma una decisione, e interpolare sarebbe un'altra decisione L1.}
+
+ADM-OSC allows coordinates in $[-1, 1]$ on all three
+axes~\cite{zbyszynski_admosc}. Our dispatcher, written for a Dolby
+Atmos target, clips $x$ and $y$ to that range and $z$ to $[0, 1]$,
+because the Atmos renderer places no object below the horizontal
+plane. Up to the dispatcher, the pipeline stays renderer-agnostic: any
+renderer that accepts Cartesian ADM-OSC positions can decode the
+stream to its own layout, and a DAW can record it as object
+automation.
+
+\nota{\textbf{Spiegazione.} Il taglio delle coordinate per Atmos. \textbf{Funzionamento.} ADM-OSC ammette valori fra $-1$ e $1$ su tutti gli assi; il dispatcher, scritto per Atmos, taglia $z$ fra 0 e 1. \textbf{Difesa.} Dichiararlo è indispensabile: nel caso di studio 36 posizioni su 52 hanno $z$ negativo. Così si salva anche il claim agnostico: la pipeline resta indipendente dal renderer fino al dispatcher, ed è il dispatcher a fare la scelta per Atmos.}
+
+% =====================================================================
+\section{Case Study: A Scored Excerpt}\label{sec:demo}
+
+\subsection{Material and Workflow}
+
+The case study uses a 25-bar excerpt from an original string quartet
+(4/4, 60 quarter notes per minute, 100\,s). In every odd bar the four
+instruments play one chord in whole notes; every even bar is a rest.
+The excerpt thus contains thirteen chord events, 8\,s apart, each
+sounding for 4\,s and held in space through the following silent bar.
+Its pitches span G2 to D6. Fig.~\ref{fig:descriptors} plots the three
+descriptors. Ten chords are major or minor triads with one note
+doubled ($0.100 \leq t \leq 0.125$). Three carry sharper intervals: the
+G minor seventh chord of bar~1 ($t = 0.23$), a G--B$\flat$--F chord at
+bar~21 ($t = 0.31$) and the A--B$\flat$ semitone clash of bar~19
+($t = 0.39$). Dynamics step from \textit{pp} (bars~1--5) through
+\textit{mp} (bars~7--11) and \textit{f} (bar~13) to \textit{ff}
+(bars~15--17), then fall to \textit{p} (bars~19--25). The mean pitch
+leaps upward at bar~13. The excerpt therefore covers only the lower
+part of the tension range; the regime near $t = 1$, in which a chord
+wraps fully around the listener, is not reached. The aim is a
+qualitative check that each chord becomes a 3D configuration whose
+shape, distance and height follow from its tension, dynamics and
+register through the rules of Sec.~\ref{sec:system}, not a formal
+evaluation.
+
+\nota{\textbf{Spiegazione.} Il materiale del caso di studio. \textbf{Funzionamento.} 25 battute, 13 accordi in semibrevi sulle battute dispari e pause sulle pari; dieci triadi con un raddoppio ($t$ fra 0.100 e 0.125) e tre accordi più tesi (b.~1: 0.23; b.~21: 0.31; b.~19: 0.39). \textbf{Difesa.} Dire che l'estratto copre solo la parte bassa della tensione previene la critica che il regime pieno a $t = 1$ non sia mostrato. Dire che l'obiettivo è qualitativo inquadra correttamente il contributo.}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_descriptors.png}
+  \caption{The three score descriptors at each chord onset: harmonic
+    tension $t$ (R1), mean dynamics $\bar v$ (R2) and mean pitch
+    $\bar p$ (R3). Values hold until the next onset. Tension peaks at
+    the A--B$\flat$ clash of bar~19, dynamics reach \textit{ff} at
+    bars~15--17, and the mean pitch leaps at bar~13 (dashed line: the
+    piece's pitch midpoint, $p_{\mathrm{mid}} = 64.5$).}
+  \label{fig:descriptors}
+\end{figure}
+
+\nota{\textbf{Spiegazione.} I descrittori accordo per accordo. \textbf{Funzionamento.} Figura rigenerata con le velocità corrette: \emph{pp} sulle battute 1--5, \emph{mp} sulle 7--11. Il paper inviato mostrava una rampa graduale prodotta dal bug della cache di music21. Grafico a gradini, perché i valori sono tenuti fino all'attacco successivo; le dinamiche hanno etichette musicali sull'asse. \textbf{Difesa.} E' la figura su cui si vede l'errore corretto. Se qualcuno la confronta con la versione inviata, la nota a piè di pagina spiega la differenza.}
+
+The workflow runs in three stages. \emph{(a)}~The four parts were
+realized as separate stems through a sample-based mock-up in Nuendo
+\dacompletare{[version]}, each stem assigned to one Dolby Atmos object
+(objects 1--4: violin~I, violin~II, viola, cello). \emph{(b)}~The same
+score, exported as MusicXML, fed the pipeline of
+Sec.~\ref{sec:system}: music21 extracted the descriptors and the
+engine applied R1$\to$R2$\to$R3, producing thirteen positions per
+voice, one at each chord onset.\footnote{The analyser parses the
+MusicXML file afresh at every run. With music21's parse cache, a
+cached score placed the final hairpin at the start of the piece and
+altered the dynamics of five chords.} The index $k_i$ of
+Eq.~\eqref{eq:r1z} follows the alphabetical order of the instruments'
+identifiers (cello~0, viola~1, violin~I~2, violin~II~3). \emph{(c)}~A Python
+dispatcher sent the \dacompletare{uncalibrated} timeline to Nuendo as
+ADM-OSC over UDP: one
+\texttt{/xyz} message per object at each onset, that is, four messages
+every 8\,s and 52 in all. Dispatch started when Nuendo signalled the
+start of playback (\texttt{/transport/play}) and then followed the
+computer's clock; no timecode was chased during playback. Over
+100\,s, typical clock tolerances ($\pm 50$\,ppm) let that clock drift
+from the audio clock by about 5\,ms at most, small against the 8\,s
+spacing of the events. Nuendo recorded the incoming positions as
+object automation, and its Dolby Atmos renderer
+\dacompletare{[version]} decoded the scene for
+\dacompletare{[monitoring setup: e.g.\ 7.1.4 loudspeakers or binaural
+headphones]}. Because the dispatcher clips $z$ to $[0, 1]$, the 36 of
+52 positions that lie below the horizontal plane, 23 of the 24 in
+bars~1--11 among them, were rendered at ear level.
+Figs.~\ref{fig:results} and~\ref{fig:positions} show the engine's
+geometry before this clipping. The code, the MusicXML excerpt and the
+generated timelines are available at \dacompletare{[URL]}.
+
+\nota{\textbf{Spiegazione.} Risponde al main~3, parte di sessione. \textbf{Funzionamento.} Stem campionati in Nuendo, un oggetto Atmos per strumento (1--4); la pipeline produce 13 posizioni per voce; il dispatcher invia 52 messaggi, parte su \texttt{/transport/play} e segue l'orologio del computer; deriva stimata sotto i 5~ms su 100~s; clipping di $z$ con le sue conseguenze. \textbf{Difesa.} Corretto il punto più delicato del paper inviato: diceva MTC, ma l'MTC non è mai stato usato nel percorso R1$\to$R2$\to$R3. I campi rossi (versioni, sistema di ascolto, timeline calibrata o no, URL) vanno riempiti con dati veri. Per pubblicare il codice serve l'autorizzazione del Conservatorio (art.~20 del bando).}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_score_to_space.png}
+  \caption{From score to space at bars~1 and~19. Each top view shows
+    the listener at the centre facing up (front), the unit circle
+    (dashed) and the four voices; the labels give each voice's height
+    $z$. Bar~1 (G--B$\flat$--D--F, $t = 0.23$, \textit{pp}) keeps
+    three voices in front, with only the viola's B$\flat$ just behind
+    the left side, and lies entirely below ear level. Bar~19
+    (A--A--F--B$\flat$, $t = 0.39$, \textit{p}) turns three voices to
+    the rear; its two A's share a direction and differ only in
+    height.}
+  \label{fig:results}
+\end{figure*}
+
+\nota{\textbf{Spiegazione.} Dalla partitura allo spazio, a b.~1 e b.~19. \textbf{Funzionamento.} Figura rifatta a due colonne: frammenti di partitura con chiavi e armatura (prima b.~19 non le aveva), vista dall'alto con ascoltatore e cerchio unitario, altezze $z$ scritte accanto a ogni voce. \textbf{Difesa.} La vista dall'alto rende leggibile ciò che il 3D nascondeva: a b.~1 una voce è già dietro, e a b.~19 i due La stanno nella stessa direzione ad altezze diverse, effetto del termine \emph{octave-rank}.}
+
+\subsection{Results}\label{sec:results}
+
+Fig.~\ref{fig:results} maps two chords from score to space. Bar~1
+(G--B$\flat$--D--F, $t = 0.23$, \textit{pp}) keeps three voices in the
+frontal half: violin~I's F4 almost straight ahead, violin~II's D4 at
+the front right, the cello's G2 at the front left. The viola's
+B$\flat$3 lies just behind the left side ($y = -0.27$). R2 enlarges the
+chord by 7.5\% ($s = 1.075$ at \textit{pp}). R3 lowers it by $0.35$,
+because its mean pitch (57.0) lies well below the piece's midpoint
+(64.5), and R1's two height terms spread the voices from $z = -0.97$
+(cello) to $z = -0.10$ (viola). Bar~19 (A2--A4--F5--B$\flat$4,
+$t = 0.39$, \textit{p}) places three of its four voices behind the
+listener on the left: the two A's, which share a direction and differ
+only in height (cello $z = -0.28$, viola $z = +0.52$), and violin~II's
+B$\flat$4. Violin~I's F5 stays in front. The chord's mean pitch
+(65.25) sits near the midpoint, so R3 barely moves it
+($\Delta z = +0.03$).
+
+\nota{\textbf{Spiegazione.} I due accordi di Fig.~4, descritti con i numeri veri. \textbf{Funzionamento.} b.~1: tre voci davanti e la viola appena dietro; R2 allarga del 7.5 per cento; R3 abbassa di 0.35; le altezze dipendono da entrambi i termini di R1. b.~19: tre voci dietro a sinistra; i due La separati solo in altezza; R3 quasi nullo ($+0.03$). \textbf{Difesa.} Il paper inviato descriveva b.~1 come un semicerchio frontale bilanciato sul cerchio unitario e diceva che R3 alzava b.~19: entrambe le cose erano false. Ora ogni affermazione corrisponde a una coordinata.}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_positions.png}
+  \caption{All 52 voice positions of the excerpt, before calibration.
+    (a)~Top view: only five positions lie behind the listener, all of
+    them A or B$\flat$ in the three chords with $t > 0.2$; most
+    positions lie at $x < 0$. (b)~Height per chord: the low opening
+    (bars~1--11) lies almost entirely below ear level, and voices rise
+    above it from bar~13, where the mean pitch leaps.}
+  \label{fig:positions}
+\end{figure}
+
+\nota{\textbf{Spiegazione.} Tutte le 52 posizioni. \textbf{Funzionamento.} (a) Vista dall'alto, con le cinque posizioni dietro etichettate per battuta. (b) Altezza per accordo, con la fascia sotto il livello dell'orecchio in grigio. \textbf{Difesa.} La (b) mostra apertamente ciò che il render Atmos ha perso: tutto ciò che sta nella fascia grigia è stato reso a $z = 0$. E' trasparenza, non debolezza.}
+
+Fig.~\ref{fig:positions} collects all 52 positions. Only five lie
+behind the listener: the three of bar~19 and one B$\flat$ each in
+bars~1 and~21, the only chords with $t > 0.2$. In the ten triads every
+voice stays in the frontal half-plane, and their B$\flat$s sit almost
+exactly at the left (azimuth 88\textdegree). Dynamics change only the
+radius, from $s = 1.075$ at \textit{pp} to $s = 0.8875$ at \textit{ff}.
+Height follows register: 23 of the 24 positions in bars~1--11 lie below
+ear level, and the voices rise above it from bar~13, where the mean
+pitch leaps.
+
+\nota{\textbf{Spiegazione.} La lettura complessiva della scena. \textbf{Funzionamento.} Solo cinque posizioni dietro, tutte La o Si bemolle, negli unici tre accordi con $t > 0.2$; le triadi restano tutte nel semipiano frontale; R2 cambia solo il raggio; l'altezza segue il registro. \textbf{Difesa.} E' il risultato centrale dell'abstract, formulato in modo geometrico e verificabile. Il legame con la tensione è mostrato dai dati, non affermato.}
+
+The scene leans left: 39 of the 52 positions have $x < 0$, and the
+time-weighted mean of $x$ is $-0.41$ (with chords 8\,s apart, all
+weights are equal). The harmony dwells on G, A and
+B$\flat$, which make up 32 of the 52 notes and which the near-frontal
+layout of low-tension chords places on the left half of the arc. The
+calibration shifts the scene by $+0.41$ and compresses $x$ by $c = 0.78$
+(Eq.~\eqref{eq:cal}), so that $x$ runs from $-0.52$ to $+1.00$ and the
+mean becomes $0.00$ (Fig.~\ref{fig:calibration}). The left--right
+order of the voices within every chord survives, and $y$ and $z$ do
+not change. Angles and distances do: azimuths move by 17\textdegree{}
+in median (29\textdegree{} at most), and the voices on the far left
+come up to 0.53 closer to the listener, so that after calibration
+distance no longer encodes dynamics alone. A rotation of
+42\textdegree{} about the vertical axis would also bring the mean to
+zero while preserving every distance, but it would carry the right end
+of the frontal arc behind the listener (seven rear positions instead
+of five). Which invariant prevails is itself an L1 decision; a manual
+workflow faces the same trade-off, one automation lane at a time.
+
+\nota{\textbf{Spiegazione.} Lo sbilanciamento a sinistra e il costo della calibrazione: risposta completa al minor~3. \textbf{Funzionamento.} 39 posizioni su 52 a sinistra, media $-0.41$: Sol, La e Si bemolle sono 32 note su 52 e a bassa tensione cadono a sinistra. La calibrazione azzera la media e conserva l'ordine sinistra--destra, ma sposta gli azimut (17\textdegree{} di mediana, 29\textdegree{} al massimo) e avvicina le voci di sinistra fino a 0.53. Una rotazione di 42\textdegree{} conserverebbe le distanze ma porterebbe dietro 7 posizioni invece di 5. \textbf{Difesa.} La frase finale trasforma il costo in argomento: il mix manuale ha lo stesso compromesso, ma lo affronta corsia per corsia senza vederlo.}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_calibration.png}
+  \caption{Scene centroid $x$ at each chord onset, before and after
+    calibration (time-weighted means $-0.41$ and $0.00$). A single
+    affine map of $x$ (Eq.~\ref{eq:cal}) applies to every chord; $y$
+    and $z$ do not change.}
+  \label{fig:calibration}
+\end{figure}
+
+\nota{\textbf{Spiegazione.} Il baricentro $x$ per accordo, prima e dopo. \textbf{Funzionamento.} Rigenerata con i dati corretti (media $-0.41$, compressione 0.78 invece di 0.79); etichette delle medie fuori dal grafico; niente più $-0.00$. \textbf{Difesa.} La didascalia dice che una sola mappa affine vale per tutti gli accordi, e non più correzione uniforme, che poteva far pensare a una semplice traslazione.}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+The pipeline is a proof of concept, not a finished method, and
+object-based audio is what makes it practical. Because each position
+is metadata, the scene can be generated, analysed and transformed with
+the tools used for any other dataset. The composer can then reason at
+the level of form, deciding how space should follow the music, and
+test whether a given relation between musical features and spatial
+shapes supports a compositional idea. The kinship with P\"art's
+tintinnabuli~\cite{hillier_part} and Xenakis's stochastic
+formalisms~\cite{xenakis_formalized} is deliberate: in each case the
+composer's work lies in the rule, not in the single event.
+
+\nota{\textbf{Spiegazione.} Che cosa offre il lavoro sui metadati. \textbf{Funzionamento.} La scena come dato, da analizzare e trasformare; il compositore ragiona sulla forma. \textbf{Difesa.} L'analogia con P\"art e Xenakis è dichiarata deliberata, ma limitata a un punto preciso: il lavoro del compositore sta nella regola, non nel singolo evento.}
+
+The calibration shows both what working with data adds and what it
+costs. One declaration enforces a piece-level property that a manual
+workflow would reach only by auditing every automation lane; but the
+declaration has geometric consequences that the composer must accept
+or redesign (Sec.~\ref{sec:results}). Making that trade-off explicit,
+and measurable, is part of what rule-based spatialization offers.
+
+\nota{\textbf{Spiegazione.} La calibrazione come esempio di che cosa aggiunge il lavoro sui dati e di che cosa costa. \textbf{Funzionamento.} Una dichiarazione sostituisce la revisione di ogni corsia di automazione, ma ha conseguenze geometriche. \textbf{Difesa.} E' la versione onesta del claim del paper inviato (\emph{a calibration hand-drawn automation cannot ensure}), che era attaccabile: anche a mano si può ricentrare. Il vantaggio vero è rendere il compromesso esplicito e misurabile.}
+
+We began with harmonic tension because it reduces to a single number
+and suggests a spatial counterpart: displacement from a stable
+frontal arrangement. Other musical features, and their combinations,
+could equally drive the geometry, and the descriptors need not come
+from a score: an analysis of audio files could feed the engine.
+Mapping further musical parameters, from scores and from audio, is the
+most direct line of future work.
+
+\nota{\textbf{Spiegazione.} Perchè la tensione armonica, e che cosa viene dopo. \textbf{Funzionamento.} La tensione si riduce a un numero e suggerisce uno spostamento da una disposizione frontale stabile; altri descrittori, anche estratti dall'audio, possono guidare la geometria. \textbf{Difesa.} Tolti i termini percettivi (\emph{instability}, \emph{image}): la motivazione resta di progetto, non di percezione.}
+
+\subsection{Limitations}
+
+The rules are hand-designed and fixed for this study; an interface
+through which composers edit them at L1 is future work. The excerpt
+exercises only $t \leq 0.39$, so the full wrap near $t = 1$ remains
+untested. The most significant limitation, however, is perceptual. The
+engine writes positions into a continuous, renderer-agnostic geometry,
+but a real loudspeaker layout (e.g., 7.1.4) renders azimuth through
+phantom images formed between loudspeaker pairs, which are stable
+across the frontal pair and grow ambiguous between lateral and rear
+pairs~\cite{ratliff_quadraphonic,blauert_spatialhearing}. Likewise,
+R2 changes the radius written in the metadata: a renderer without a
+distance model turns it into a panning change, not into the level and
+reverberation cues that convey distance. The renderer
+constrains the scene further: on the Atmos target, positions below the
+horizontal plane were folded onto it (Sec.~\ref{sec:demo}). Denser
+systems, such as Ambisonic domes or Wave Field
+Synthesis~\cite{zotter_frank_ambisonics,baalman_wfs}, reproduce source
+direction in three dimensions far more accurately. Finally, the study
+rests on one excerpt and no listening test. Every result reported here
+concerns geometry; only perceptual tests can show whether listeners
+hear these configurations as intended, and they are the next step.
+
+\nota{\textbf{Spiegazione.} I limiti. \textbf{Funzionamento.} Regole fisse; tensione massima 0.39; immagini fantasma instabili ai lati e dietro; raggio di R2 che non equivale a una distanza percepita; clipping di $z$ nel render; nessun test d'ascolto. \textbf{Difesa.} La frase finale riporta tutto alla geometria e indica i test percettivi come passo successivo. E' la risposta diretta al main~4, scritta in modo che il resto del paper la rispetti.}
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+A score already holds the information needed to place its voices in
+space; what it lacks is a rule. We have presented a rule engine that
+reads a plain MusicXML score and writes ADM-OSC automation through
+three explicit, deterministic rules and a global calibration, with
+every equation and constant stated, so that every run on a given
+score yields an identical scene. In the quartet excerpt the geometry follows the
+harmony: the triads stay in front, and the semitone clash of bar~19
+turns three voices to the rear. Whether listeners hear what the
+geometry encodes remains open. The claim made here is narrower: space
+can be composed at the level of the rule, before the mix.
+
+\nota{\textbf{Spiegazione.} La conclusione. \textbf{Funzionamento.} Apertura forte (alla partitura manca solo una regola), riepilogo del metodo, ritorno all'esempio di b.~19 (il tuo supervisore consiglia di riprendere l'esempio concreto), limite percettivo, frase finale. \textbf{Difesa.} Il claim finale è stretto di proposito: lo spazio si può comporre al livello della regola, prima del mix. Non dice che si sente meglio; dice dove si può decidere.}
+
+\section*{Acknowledgment}
+
+\dacompletare{[Testo obbligatorio per le borse PNRR, da verificare con
+il Conservatorio: ``This work was carried out within a PhD scholarship
+funded by the European Union -- NextGenerationEU under the Italian
+National Recovery and Resilience Plan (PNRR), Ministerial Decree
+No.~629/2024 (or 630/2024), CUP \ldots.'' Facoltativo: ringraziamento
+ai supervisori.]}
+
+\nota{\textbf{Spiegazione.} Il ringraziamento al finanziamento. \textbf{Funzionamento.} La borsa è PNRR (DM 629 o 630/2024): la formula del finanziamento NextGenerationEU va inserita nelle pubblicazioni. \textbf{Difesa.} Chiedi in segreteria il testo esatto e il CUP; facoltativo il ringraziamento a Biscarini e Pellegrin.}
+
+% =====================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,365 @@
+// otto_grani.js - campioni, nota dei campioni, scala, gradi, registro dei parametri e registrazione
+// Max 9, oggetto [js otto_grani.js] (sintassi ES5).
+//
+// Ingresso: messaggi dall'interfaccia.
+//   carica <A|B|C|D> <percorso>   carica un file audio nel buffer~ og_X e ne rileva la nota
+//   caricato <A|B|C|D>            dal buffer~: lettura finita (se arriva; altrimenti si aspetta 1,5 s)
+//   radice <A|B|C|D> <Hz>         nota del campione impostata a mano
+//   readscl <percorso> | edo <n> | ambito <ottave> | nuovocaso | param <nome> <val> | registra 1|0
+// Uscite: 0 -> gen~ (deg1..8, seed, nsamp, map0..3, rootA..D, srA..D); 1 -> interfaccia;
+//         2 -> sfrecord~ 8 (voci); 3 -> sfrecord~ 2 (mix); 4 -> buffer~ (via route A B C D).
+//
+// Nota del campione: YIN (de Cheveigne' e Kawahara 2002) su 9 finestre fra il 20 % e l'80 % del
+// file, segnale ridotto a ~24 kHz, 50-2500 Hz; mediana delle stime affidabili. Sulle stesse finestre
+// il valore efficace: il guadagno porta ogni campione a -12 dBFS (fra -40 e +40 dB).
+
+autowatch = 1;
+inlets = 1;
+outlets = 5;
+
+var NV = 8;
+var scale = { name: "24-EDO", ratios: [] };
+var ambitoOtt = 2.0;
+var seedN = 1;
+var params = {};
+var gradi = [];
+var reg = null;          // registrazione in corso: { file, t0, base }
+
+// ------------------------------------------------------------------ scala
+function log2(x) { return Math.log(x) / Math.LN2; }
+
+function edo(n) {
+    n = Math.max(1, Math.round(n));
+    scale = { name: n + "-EDO", ratios: [] };
+    for (var k = 1; k <= n; k++) scale.ratios.push(Math.pow(2, k / n));
+    aggiorna();
+    annota("scala", scale.name);
+}
+
+function parsePitch(tok) {
+    if (tok === undefined || tok === null) return null;
+    tok = String(tok).replace(/^\s+|\s+$/g, "");
+    if (/^-?\d+\.\d*$|^-?\d*\.\d+$/.test(tok)) return Math.pow(2, parseFloat(tok) / 1200);   // cent
+    var m = tok.match(/^(\d+)\/(\d+)$/);
+    if (m) return parseInt(m[1], 10) / parseInt(m[2], 10);
+    if (/^\d+$/.test(tok)) return parseInt(tok, 10);                                          // rapporto intero
+    return null;
+}
+
+function parseScl(text) {
+    var lines = String(text).split(/\r\n|\r|\n/);
+    var real = [];
+    for (var i = 0; i < lines.length; i++) if (!/^\s*!/.test(lines[i])) real.push(lines[i]);
+    if (lines.length > 2 && real.length >= 2) {
+        var desc = real[0].replace(/^\s+|\s+$/g, "");
+        var n = parseInt(real[1], 10);
+        var vals = [];
+        for (var j = 2; j < real.length && vals.length < n; j++) {
+            var tok = real[j].replace(/^\s+/, "").split(/\s+/)[0];
+            if (tok === "") continue;
+            var r = parsePitch(tok);
+            if (r === null || r <= 0) throw new Error("valore non valido alla riga: " + real[j]);
+            vals.push(r);
+        }
+        if (n > 0 && vals.length === n) return { name: desc || "scala senza nome", ratios: vals };
+    }
+    // ripiego: gli a capo si sono persi; cerco un intero N seguito da N valori di altezza
+    var toks = String(text).split(/\s+/);
+    for (var a = 0; a < toks.length; a++) {
+        if (!/^\d+$/.test(toks[a])) continue;
+        var nn = parseInt(toks[a], 10);
+        if (nn < 1 || a + nn >= toks.length) continue;
+        var vv = [];
+        for (var b = 1; b <= nn; b++) {
+            var rr = parsePitch(toks[a + b]);
+            if (rr === null || rr <= 0) break;
+            vv.push(rr);
+        }
+        if (vv.length === nn) return { name: "scala", ratios: vv };
+    }
+    throw new Error("testo .scl non riconosciuto");
+}
+
+function readscl() {
+    var path = arrayfromargs(arguments).join(" ");
+    var f = new File(path, "read");
+    if (!f.isopen) { outlet(1, "scala", "ERRORE: non riesco ad aprire il file"); return; }
+    var lines = [];
+    while (f.position < f.eof) lines.push(f.readline(4096));
+    f.close();
+    try {
+        scale = parseScl(lines.join("\n"));
+    } catch (e) {
+        outlet(1, "scala", "ERRORE: " + e.message);
+        post("otto_grani: " + e.message + "\n");
+        return;
+    }
+    aggiorna();
+    annota("scala", scale.name + " (" + path.split("/").pop() + ")");
+    post("otto_grani: scala " + scale.name + ", " + scale.ratios.length + " gradi\n");
+}
+
+// tutti i gradi della scala, in cent dalla fondamentale, su +-6 periodi
+function tuttiIGradi() {
+    var N = scale.ratios.length;
+    var periodo = 1200 * log2(scale.ratios[N - 1]);
+    if (!(periodo > 0)) periodo = 1200;
+    var base = [0];
+    for (var j = 0; j < N - 1; j++) base.push(1200 * log2(scale.ratios[j]));
+    var tutti = [];
+    for (var k = -6; k <= 6; k++)
+        for (var i = 0; i < base.length; i++) tutti.push(base[i] + k * periodo);
+    tutti.sort(function (x, y) { return x - y; });
+    var uniq = [];
+    for (var u = 0; u < tutti.length; u++)
+        if (uniq.length === 0 || tutti[u] - uniq[uniq.length - 1] > 0.01) uniq.push(tutti[u]);
+    return uniq;
+}
+
+function calcolaGradi() {
+    var g = tuttiIGradi();
+    var usato = {};
+    var res = [];
+    for (var i = 0; i < NV; i++) {
+        var t = (i / (NV - 1) - 0.5) * ambitoOtt * 1200;
+        var best = -1, bd = 1e12;
+        for (var j = 0; j < g.length; j++) {
+            if (usato[j]) continue;
+            var d = Math.abs(g[j] - t);
+            if (d < bd) { bd = d; best = j; }
+        }
+        usato[best] = 1;
+        res.push(g[best]);
+    }
+    res.sort(function (x, y) { return x - y; });
+    return res;
+}
+
+function aggiorna() {
+    gradi = calcolaGradi();
+    for (var i = 0; i < NV; i++) outlet(0, "deg" + (i + 1), gradi[i]);
+    var testo = [];
+    for (var k = 0; k < NV; k++) testo.push(Math.round(gradi[k]));
+    outlet(1, "scala", scale.name);
+    outlet(1, "gradi", "gradi (cent): " + testo.join("  "));
+}
+
+function ambito(o) {
+    ambitoOtt = Math.max(0, o);
+    aggiorna();
+    annota("ambito", ambitoOtt);
+}
+
+function nuovocaso() {
+    seedN += 1;
+    outlet(0, "seed", seedN);
+    annota("seed", seedN);
+}
+
+// ------------------------------------------------------------------ registro dei parametri
+function param(nome, v) {
+    params[nome] = v;
+    annota(nome, v);
+}
+
+function annota(nome, v) {
+    params[nome] = v;
+    if (!reg) return;
+    var t = (new Date().getTime() - reg.t0) / 1000;
+    reg.file.writeline(t.toFixed(3) + "," + nome + "," + String(v).replace(/,/g, ";"));
+}
+
+function due(n) { return (n < 10 ? "0" : "") + n; }
+
+function cartella() {
+    var fp = this.patcher.filepath;
+    if (!fp) return null;
+    return fp.substring(0, fp.lastIndexOf("/") + 1) + "registrazioni/";
+}
+
+function registra(on) {
+    if (on && !reg) {
+        var dir = cartella();
+        if (!dir) { post("otto_grani: salva la patch prima di registrare\n"); return; }
+        var d = new Date();
+        var base = "otto_grani_" + d.getFullYear() + "-" + due(d.getMonth() + 1) + "-" + due(d.getDate()) +
+            "_" + due(d.getHours()) + due(d.getMinutes()) + due(d.getSeconds());
+        var f = new File(dir + base + "_parametri.csv", "write", "TEXT");
+        if (!f.isopen) { post("otto_grani: non riesco a scrivere in " + dir + "\n"); return; }
+        reg = { file: f, t0: new Date().getTime(), base: dir + base };
+        f.writeline("tempo_s,parametro,valore");
+        annota("scala", scale.name);
+        annota("gradi_cent", gradi.join(" "));
+        for (var k in params) if (params.hasOwnProperty(k) && k !== "scala" && k !== "gradi_cent") annota(k, params[k]);
+        outlet(2, "samptype", "float32");
+        outlet(2, "open", reg.base + "_voci.wav");
+        outlet(3, "samptype", "float32");
+        outlet(3, "open", reg.base + "_mix.wav");
+        outlet(2, 1);
+        outlet(3, 1);
+        post("otto_grani: registro in " + reg.base + "_voci.wav (8 canali) e _mix.wav\n");
+    } else if (!on && reg) {
+        outlet(2, 0);
+        outlet(3, 0);
+        annota("fine", 1);
+        reg.file.close();
+        post("otto_grani: registrazione chiusa, parametri in " + reg.base + "_parametri.csv\n");
+        reg = null;
+    }
+}
+
+
+
+// ------------------------------------------------------------------ campioni
+var SLOTS = ["A", "B", "C", "D"];
+var camp = {};
+for (var s0 = 0; s0 < 4; s0++) camp[SLOTS[s0]] = { path: "", root: 261.626, sr: 48000, ok: false, carico: 0 };
+
+function chiama(b, nome) { return (typeof b[nome] === "function") ? b[nome]() : b[nome]; }
+
+function carica(slot) {
+    if (!camp[slot]) return;
+    var path = arrayfromargs(arguments).slice(1).join(" ");
+    camp[slot].path = path;
+    camp[slot].carico += 1;
+    var turno = camp[slot].carico;
+    // prima di "replace": se buffer~ legge subito e avvisa, analizza() mette fatto = true e il ripiego non riparte
+    camp[slot].fatto = false;
+    outlet(1, "nome", slot, "carico " + path.split("/").pop() + "...");
+    outlet(4, slot, "replace", path);
+    var t = new Task(function () { if (camp[slot].carico === turno && !camp[slot].fatto) analizza(slot); }, this);
+    t.schedule(1500);
+}
+
+function caricato(slot) {
+    if (camp[slot] && camp[slot].path) analizza(slot);
+}
+
+function nomeNota(f) {
+    var nomi = ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"];
+    var m = 69 + 12 * log2(f / 440);
+    var n = Math.round(m);
+    var c = Math.round((m - n) * 100);
+    return nomi[((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1) + (c >= 0 ? " +" : " ") + c + "c";
+}
+
+// YIN su un array di campioni (gia' ridotto), restituisce [f, aperiodicita'] o null
+function yin(xs, W, srd, tmin, tmax) {
+    var c = new Array(tmax + 2);
+    var dsum = 0;
+    c[0] = 1;
+    for (var tau = 1; tau <= tmax + 1; tau++) {
+        var d = 0;
+        for (var j = 0; j < W; j++) { var e = xs[j] - xs[j + tau]; d += e * e; }
+        dsum += d;
+        c[tau] = dsum > 0 ? d * tau / dsum : 1;
+    }
+    var best = -1;
+    for (var t2 = tmin; t2 <= tmax; t2++) {
+        if (c[t2] < 0.15) {
+            while (t2 + 1 <= tmax && c[t2 + 1] < c[t2]) t2++;
+            best = t2;
+            break;
+        }
+    }
+    if (best < 0) {
+        var mv = 1e9;
+        for (var t3 = tmin; t3 <= tmax; t3++) if (c[t3] < mv) { mv = c[t3]; best = t3; }
+        if (mv > 0.35) return null;
+    }
+    var a = c[best - 1], b = c[best], cc = c[best + 1];
+    var den = a - 2 * b + cc;
+    var sh = (den !== 0) ? 0.5 * (a - cc) / den : 0;
+    if (Math.abs(sh) > 1) sh = 0;
+    return [srd / (best + sh), b];
+}
+
+function stimaNota(nomeBuffer) {
+    var b = new Buffer(nomeBuffer);
+    var n = chiama(b, "framecount");
+    var ms = chiama(b, "length");
+    if (!(n > 4096) || !(ms > 0)) return null;
+    var sr = n / (ms / 1000);
+    var dec = Math.max(1, Math.round(sr / 24000));
+    var srd = sr / dec;
+    var W = 1024;
+    var tmax = Math.min(Math.floor(srd / 50), 1000);
+    var tmin = Math.max(2, Math.floor(srd / 2500));
+    var need = (W + tmax + 2) * dec;
+    var stime = [];
+    var en = 0, nf = 0;
+    for (var fi = 0; fi < 9; fi++) {
+        var start = Math.floor(n * 0.2 + Math.max(0, n * 0.6 - need) * fi / 8);
+        if (start + need > n) start = n - need;
+        if (start < 0) break;
+        var raw = b.peek(1, start, need);
+        var xs = new Array(W + tmax + 2);
+        var e2 = 0;
+        for (var j = 0; j < W + tmax + 2; j++) {
+            var s = 0;
+            for (var d = 0; d < dec; d++) s += raw[j * dec + d];
+            xs[j] = s / dec;
+            if (j < W) e2 += xs[j] * xs[j];
+        }
+        if (Math.sqrt(e2 / W) < 0.001) { nf += 1; continue; }
+        en += e2 / W;
+        nf += 1;
+        var r = yin(xs, W, srd, tmin, tmax);
+        if (r) stime.push(r[0]);
+    }
+    var rms = nf ? Math.sqrt(en / nf) : 0;
+    var gain = rms > 1e-5 ? Math.min(100, Math.max(0.01, 0.25 / rms)) : 1;
+    if (stime.length < 3) return { root: null, sr: sr, n: n, stime: stime.length, gain: gain, rms: rms };
+    stime.sort(function (x, y) { return x - y; });
+    return { root: stime[Math.floor(stime.length / 2)], sr: sr, n: n, stime: stime.length, gain: gain, rms: rms };
+}
+
+function analizza(slot) {
+    var r = stimaNota("og_" + slot);
+    var c = camp[slot];
+    c.fatto = true;
+    var file = c.path.split("/").pop();
+    if (!r) {
+        c.ok = false;
+        outlet(1, "nome", slot, file + ": non riesco a leggerlo");
+        mappa();
+        return;
+    }
+    c.ok = true;
+    c.sr = r.sr;
+    outlet(0, "sr" + slot, r.sr);
+    outlet(0, "gain" + slot, r.gain);
+    c.gain = r.gain;
+    if (r.root) {
+        c.root = r.root;
+        outlet(1, "nome", slot, file + " · " + (r.n / r.sr).toFixed(1) + " s · " + r.root.toFixed(1) + " Hz " + nomeNota(r.root) + " · " + (20 * Math.log(r.gain) / Math.LN10 >= 0 ? "+" : "") + (20 * Math.log(r.gain) / Math.LN10).toFixed(0) + " dB");
+        if (slot === "A") outlet(1, "fond", r.root);
+    } else {
+        outlet(1, "nome", slot, file + " · nota non trovata: scrivila a mano (Hz)");
+    }
+    outlet(0, "root" + slot, c.root);
+    outlet(1, "rad", slot, c.root);
+    mappa();
+    annota("campione_" + slot, file + " root " + c.root.toFixed(2) + " Hz sr " + Math.round(c.sr) + " guadagno " + (20 * Math.log(c.gain) / Math.LN10).toFixed(1) + " dB");
+    post("otto_grani: " + slot + " = " + file + ", nota " + c.root.toFixed(2) + " Hz (" + r.stime + " stime), " + Math.round(r.sr) + " Hz\n");
+}
+
+function radice(slot, hz) {
+    if (!camp[slot] || !(hz > 0)) return;
+    camp[slot].root = hz;
+    outlet(0, "root" + slot, hz);
+    annota("radice_" + slot, hz);
+}
+
+function mappa() {
+    var usati = [];
+    for (var i = 0; i < 4; i++) if (camp[SLOTS[i]].ok) usati.push(i);
+    outlet(0, "nsamp", usati.length);
+    for (var k = 0; k < 4; k++) outlet(0, "map" + k, usati.length ? usati[Math.min(k, usati.length - 1)] : 0);
+    annota("campioni", usati.length);
+}
+
+function loadbang() {
+    edo(24);
+    mappa();
+}

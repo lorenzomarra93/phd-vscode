@@ -1,0 +1,11 @@
+   voce 1: trasporto fatto
+   voce 2: trasporto fatto
+   voce 3: trasporto fatto
+   voce 4: trasporto fatto
+   voce 5: trasporto fatto
+   voce 6: trasporto fatto
+   voce 7: trasporto fatto
+   voce 8: trasporto fatto
+campioni ['cello.wav', 'flute.wav'], note [110.  523.1] Hz; scala Archytas' Enharmonic
+scritto /Users/lorenzomarra/Desktop/PHD - VScode/Max/otto_nastri/prove/demo_otto_nastri_voci.wav e _mix.wav (40 s): Morph A -> B fra 6 e 26 s, Slop 0 -> 1 fra 4 e 30 s, Strike a 20 s
+picchi: [0.7  0.74 0.65 0.77 0.66 0.77 0.7  0.73 0.65 0.69]

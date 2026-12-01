@@ -1,0 +1,10 @@
+{
+  "id": "x_vln2",
+  "description": "Vln2 INCROCIA: parte da sx (-0.35), a tensione massima va a destra (+0.30). Movimento drammatico che attraversa il centro.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_x",
+  "mapping_function": "linear(0.24->0.43 : -0.35 -> 0.30)",
+  "objects": ["violin_2"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

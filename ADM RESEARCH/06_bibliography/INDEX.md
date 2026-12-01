@@ -1,0 +1,112 @@
+# INDEX — Biblioteca di ricerca (PhD Lorenzo Marra)
+
+> Punto d'ingresso della bibliografia ragionata. Stesso schema della memoria di progetto: questo file è l'indice, i MOC sono i "macro testi" per filone, le note di lettura stanno una per paper in `literature_notes/`.
+>
+> **Come funziona il sistema** (vedi anche [come_usare_il_sistema.md](come_usare_il_sistema.md)):
+> 1. **Zotero** archivia PDF + metadati, esporta `library.bib` (Better BibTeX, "keep updated") in questa cartella.
+> 2. In VS Code cito con `@citekey` (estensione Pandoc Citer legge il `.bib`).
+> 3. Ogni paper rilevante ha una **nota di lettura** in `literature_notes/<citekey>.md`.
+> 4. I **MOC** in `MOC/` collegano i paper tra loro rispetto agli obiettivi della tesi.
+> 5. Claude Code legge questi `.md` + il `.bib`: chiedere "cosa ho su X", "quali paper supportano il gap Y", "trova la citekey per Z".
+
+---
+
+## Tema della tesi
+**Lo spazio come parametro compositivo nella musica per film**: dall'analisi dei metadati ADM di produzioni reali alla creazione musicale immersiva basata su regole.
+
+## Il gap che la ricerca colma
+La pratica immersiva corrente è **descrittiva ed element-driven**: gli ingegneri distribuiscono elementi nello spazio partendo dal mix stereo, non *raccontano* con lo spazio. Manca un approccio **narrativo/compositivo basato su regole** che colleghi partitura → spazio. → tag `gap-narrative-vs-element`.
+
+---
+
+## I cinque filoni (MOC)
+- [[MOC_filone_compositivo]] — spazio come parametro compositivo, regole-come-composizione (CRE), tradizione della diffusione.
+- [[MOC_filone_analitico]] — analisi quantitativa dell'uso dello spazio in mix immersivi e metadati ADM.
+- [[MOC_film_music]] — spazio e narrazione nella musica/sound design per film.
+- [[MOC_percettivo]] — psicoacustica e valutazione percettiva; renderer-agnostic vs salienza layout-dependent.
+- [[MOC_standard_tecnici]] — ADM, Atmos, object-based, formati, tool e rendering.
+
+> La notazione spaziale (SSMN/SNA) è trattata dentro [[MOC_filone_compositivo]].
+
+---
+
+## Note di lettura (per citekey)
+
+> Stato aggiornato 2026-06-17: compilato l'intero **filone compositivo** (24 note dai PDF di `06.1`). Le altre note restano stub `da-leggere`. ⚠️ Durante la compilazione corretti vari metadati errati negli stub: vedi [§ correzioni](#correzioni-citekeymetadati-2026-06-17).
+
+### Già letti — filone compositivo
+| citekey | titolo breve | filone | status |
+|---|---|---|---|
+| [[smalley1997]] | Spectromorphology | compositivo, percettivo | letto |
+| [[smalley2007]] | Space-form and the acousmatic image | compositivo, percettivo | letto |
+| [[normandeau2009]] (timbre_spatialisation) | Timbre Spatialisation: medium is the space | compositivo, film | letto |
+| [[otondo2008]] | Contemporary trends in use of space | compositivo, analitico | letto |
+| [[vandegorne2024]] | Space, Sound, and Acousmatic Music | compositivo, percettivo, film | letto |
+| [[bruemmer_compperc]] (bruemmer2017) | Composition and Perception in Spatial Audio | compositivo, percettivo, standard | letto |
+| [[dobos_spatialcomp]] (dobos2024) | Spatial Composition (🔑 quasi-gemello) | compositivo, standard, film | letto |
+| [[catena2024]] | A Speaker Agnostic Approach | compositivo, percettivo, standard | letto |
+| [[organised_space]] (catena2025) | Understanding & Analysing Organised Space | compositivo, percettivo, analitico | letto |
+| [[abbott2015]] (space_as_parameter) | Space as a Parameter (analisi di Smalley) | compositivo, percettivo | letto |
+| [[diba_spaceastimbre]] (diba2024) | Space as Timbre | compositivo, percettivo | letto |
+| [[reid_project]] (reid2013) | Composing Timbre Spaces / in Space | compositivo | letto |
+| [[roads2001]] | Microsound | compositivo | letto |
+| [[wishart1996]] | On Sonic Art (landscape, spatial motion) | compositivo, film, percettivo | letto |
+| [[truax_soundscape]] (truax2008) | Soundscape Composition as Global Music | compositivo, percettivo | letto |
+| [[xenakis_terretektorh]] (Santana) | Terretektorh: l'espace et le timbre | compositivo | letto |
+| [[hofmann_boris]] (hofmann2005) | Spatial Aspects in Xenakis' Works | compositivo, percettivo | letto |
+| [[bauer_ligeti]] (bauer2011) | Ligeti's Lontano (forma come spazio) | compositivo | letto |
+| [[sciarrino_figure]] (sciarrino1998) | Le figure della musica | compositivo | letto |
+| [[chion_schaeffer]] (chion1983) | Guide to Sound Objects (Schaeffer) | compositivo, percettivo | letto |
+| [[thiebaut2010]] | Sketching Music: Representation & Composition | compositivo, notazione | letto |
+| [[thibault2025]] | Navigating Abstract Timbre Spaces (Mosaïque), AIMC 2025 | compositivo | letto |
+| [[basanta2015]] (extending_form_space) | Extending Musical Form Outwards in Space | compositivo | letto |
+| [[tanzi2022]] (laboratori_spaz) | Laboratorio di spazializzazione (intro) | compositivo | letto |
+| [[jupolli_autoreferat]] (jupolli2020) | Microtonal/spatial hybrid instrument "Octo" | compositivo, notazione | letto |
+| [[simurra_borges]] (simurra) | Analysis of Ligeti's Atmosphères (comp.+symb.) | analitico, compositivo | letto |
+| [[ellberger2016]] | Taxonomy and Notation of Spatialization (SSMN) | notazione, compositivo, standard | letto |
+
+### Già letti — altri filoni (AES 2026)
+| citekey | titolo breve | filone | status |
+|---|---|---|---|
+| [[skov2026]] | Who Controls the Space? | compositivo, percettivo | letto |
+| [[garcia2026]] | EMORSION (audio params & emotion in film) | film, percettivo | letto |
+| [[fraisse2022]] | Soundscape simulation per Niches Acoustiques (Inter-Noise) | percettivo, compositivo | letto |
+| [[peters2012]] | SpatDIF: principi, specifica (SMC 2012 + spec V0.3) | standard, compositivo | letto |
+| [[chowning2011]] | Turenas: the realization of a dream (JIM 2011) | compositivo, percettivo | letto |
+| [[guo2025]] | Sabelithe letto con le UST (affidabilità bassa, usare solo il metodo) | compositivo, analitico | letto |
+| [[bourbon2023]] | Investigation into Immersive Pop Mixing | analitico | letto |
+| [[murtezaoglu2026]] | Quantitative Analysis of Immersive Mixing Practices | analitico | letto |
+| [[barry2026]] | Binaspect (binaural analysis Python) | analitico, percettivo, standard | letto |
+| [[williams2022]] | (nota piena, da ricollocare in INDEX) | da verificare | letto |
+
+> Restano **stub `da-leggere`** i filoni: tecnologico (`06.2`), data-analysis (`06.3`), film (`06.4`), e i paper AES non ancora schedati. Da compilare nelle prossime sessioni.
+
+### Correzioni citekey/metadati (2026-06-17)
+Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura sono stati corretti:
+- `harrison2008.md` → **rinominato `otondo2008.md`**: il PDF "Harrison, J. (2008)…" è in realtà di **Felipe Otondo** (autore unico). Verificare se esiste un *vero* paper di Jonty Harrison da reperire a parte.
+- `gorne_artofsound.md` → **rinominato `vandegorne2024.md`**: titolo reale "Space, Sound, and Acousmatic Music" (2024), non un generico testo sulla diffusione.
+- `timbre_spatialisation.md` → citekey **normandeau2009** (autore mancante; titolo corretto "…the medium is the **space**", non "message").
+- `xenakis_terretektorh.md` → NON è di Xenakis ma un saggio analitico di **Helena Santana** (anno/rivista **da verificare**).
+- `space_as_parameter.md` → **abbott2015** (Nathan Abbott, tesi BMus Adelaide).
+- `simurra` (psalles) → **anno da verificare**.
+- Possibili **duplicati PDF** in `06.1`: "Composition-and-Perception-in-Spatial-Audio-1.pdf" + copia "(1)"; "Extending_…(1).pdf"; "THIEBAUT…(1).pdf"; "FULL_TEXT(1).pdf" — da deduplicare.
+
+---
+
+## Risorse collegate in questa cartella
+- [bibliography.md](bibliography.md) — lista bibliografica tematica generale (11 sezioni, da migrare gradualmente in note + Zotero).
+- [TODO_papers_da_recuperare.md](TODO_papers_da_recuperare.md) — paper non ancora reperiti (es. Murtezaoglu, Frigo).
+- Sottocartelle PDF: `06.1_musicological_sources/`, `06.2_technological_sources/`, `06.3_data_analysis_sources/`, `06.4_film_music_sources/`, `AES 2026 papers/`.
+- Bibliografia specifica del paper I3DA: `../08_paper_i3da_2026/references.bib` (sottoinsieme del master).
+
+## Da fare quando Zotero è installato
+- [ ] Better BibTeX → esporta `library.bib` in questa cartella (opzione "keep updated").
+- [ ] Ricreare le collezioni in Zotero = i cinque filoni; tag = vocabolario in [tag_glossary.md](tag_glossary.md).
+- [ ] Importare i PDF già presenti nelle sottocartelle 06.x.
+- [ ] Allineare le citekey delle 4 note esistenti a quelle generate da Better BibTeX.
+
+## Metodologia e scrittura della tesi (26 ott 2026)
+- [[dunleavy2003]] — *Authoring a PhD*: domanda/risposta, nucleo ≥ 5/8, modelli di sequenza, abstract, fase finale.
+- [[nelson2022]] — *Practice as Research* (2ª ed.): know-how/what/that, practice review, bilancio pratica/scrittura, documentazione.
+- [[borgdorff2012]] — *The Conflict of the Faculties*: ricerca sulle/per/nelle arti, definizione, sette criteri di valutazione.
+- [[phillips_pugh]] — *How to Get a PhD* (6ª ed.): la tesi come posizione, quattro elementi della forma, 15 modi di essere originali, domande della discussione.

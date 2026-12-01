@@ -1,0 +1,515 @@
+body and so to me these technologies were kind of always using the engagement and swiping the
+kid on top of it they're problematic in terms of the environment because they're very large models
+hosted on large servers they use up a lot of electricity water it's the same kind of concerns
+that we have with the managing islands on a daily basis right i mean they are not to the extent of
+very large language models, but they're big and you want to take it out.
+So there's that.
+And the biggest problem, I think, in those platforms is that most of them are
+the different things, I'd say.
+So they are very problematic because mostly those companies, they did it without sending it,
+but they ripped all internet in terms of music.
+They collected large collections of data sets, like I mean, millions of songs, and they basically trained models on those music that they stole,
+and without any respect for copyrights or for retribution of the artists.
+And here we are, we're all artists, we all want to make a living of making music, I assume,
+and we were wondering how can we engage with such platforms that stole basically the music of everyone.
+So is it difficult to start taking music off those platforms if they've stolen everyone?
+So basically I'm just laying the ground. I did a little exercise this morning.
+So you heard our music last night and I like to call it a sci-fi western, that track means
+sci-fi western and it's kind of a journey through different like, tableau, what I would
+say.
+And so I tried to generate a one minute track out of those tools with how I would describe
+yesterday's music and it sounded like this.
+I mean it sounds good, but not exactly what I consider acusematic noise rock.
+It looks like it's generating the guitar track.
+So those models are basically really good at doing average things, but that's really not why we're here.
+We want to expand what it means to make music, hence it's a bit frustrating.
+There are ways that you can force them into territories in Canada.
+There are ways that you can force them into directions that are weird.
+There's a colleague of mine called Guilhemo Iguerlo and he works with Ulliu in particular
+and he's found that actually tags like music that was trained in those models are tagged
+and if you can find tags you can actually go to artists although you never find the exact music
+you can say find Bon Iver really precisely and it sounds like Bon Iver's music
+or you can kind of stretch it as soon as you use words like plunder phonics,
+as soon as you use, like there's a certain semantic field that's not covered by the model
+and if you bring it there, it starts making weird noises.
+If you want, you could investigate that.
+But I think the whole concept is thinking of those models
+and how can we think of them outside of the box?
+soon. But anyway, so this exists and we're all aware of it. And at the same time, in
+terms of the generated volume, the other thing we've seen is musical VAs. Okay, so if you
+do maths, you've seen the NN object. It was developed at the camp by Philip Isling in
+his lab and it was very promising. So 2021, it first came out and we started investigating
+And then last year, Philip left the camp and went to the private sector.
+So that's already kind of a difficulty for us.
+He then worked with a Japanese company called Myrto, and they developed like plugins where they sell the finished product.
+I mean, I'm an academic, I think in terms of open knowledge, but I mean, those musical
+VEEs were already much more interesting than what we see online, okay?
+So, it, like, they allows, are, is everyone aware of rave?
+Have you ever heard of rave?
+Yeah, there's a couple of people saying yes, but not everyone.
+Like, I have my patch loaded.
+That's why I mean I flip-flopped between demos and stuff.
+So basically, the basic idea of rain loaded inside of the...
+So the model is a rain model, but it's loaded inside of an object in MaxFult and then we build it.
+And the basic function is it allows us to transfer time, okay?
+Okay, so if I told everyone about the drum loop and max, I'll make sure you hear it.
+Okay, so why is it happening?
+and set
+others are actually creating noise right now
+good
+This place is making noise right now.
+So, you've heard that track before, right?
+This is an example of audio in Max.
+Okay?
+Well, and then you can timbre kind of transfer.
+And so we have basically the same sound.
+but pass through a voice panel.
+So then we can hear the same sound
+re-create it through voice.
+So that was already something interesting.
+So we have this thing,
+but eventually they developed the decode method
+which allows us to kind of move freely into the model, which was actually quite interesting,
+because then we could do this thing, so we could be somewhere in the timbre space of the model,
+and we could...
+And so through faders we can, or through our body, we can start moving around and do the
+work.
+So that felt really promising and then I started teaching that and all my students were like
+amazing, how can I put my own sound in there, my own sounds in there.
+And then oh, we started investigating, okay you need a big GPU, you need to let it train
+for a week for it to work kind of good and then you start using your own model
+you pay for GPUs online that's another problem and you start training your model
+and all of a sudden it comes back one week later and it sounds like crap
+you're like one week away from having developed the sounds that you put in there
+the data set and it's not very interesting and you don't really know
+from it like say i've played the guitar and it requires three hours of audio minimum and so you
+start playing the guitar in front of your microphone and you play for one hour two hours
+you start being out of ideas and you've managed to get to three hours of audio and you train it for
+a week and it comes back and it sounds like crap so what can you change can you how how are you
+supposed to know what the different what other things you should do in terms of
+volume right like should I have played single notes on the guitar should I have
+played chords only should I do free improvs and I don't know actually a large
+number of free improvs it will be hard to know because you create a three hour of
+audio, you send it away for a week, it comes back a week later.
+We're kind of back to the days where Max Matthews was using music, his music software
+in the lab, in the Bell Laboratories, creating sine waves overnight.
+So it's kind of that feeling.
+And so they were interesting, but at the same time super problematic.
+super problematic so we kind of started wondering okay so considering that ecosystem now that there's
+neuraly instruments so like how can we develop something that is more intuitive and more
+interactive for musicians basically okay so the explanation is that either you interact with text
+and it creates boring music, or it's promising, but it requires incredible amounts of resources and time.
+And that to me was how we've stated our problem, so how can we change that?
+So we developed research questions, and so talking about the context a little bit more,
+so I come from an extra acoustic music as well as you, like I started doing acousmatic music in 2005.
+or something like that. And I studied Schnaffard, Chillon, I studied also, we talked about spectromorphology
+probably with Dennis Smalley. So to me those are important things. But over time, electrochristic
+music has always been my core practice, but I've always wanted to embody the music, play
+with my body, and that's what I researched a lot through my years of practice. And so
+looking at the landscape of generative volume,
+and we figured out something.
+OK, I won't go into the hypothesis too thinly.
+And we used the research creation to do it.
+So let's look at generative models.
+And so we started unpacking some generative volume models.
+They are available open source.
+And you can kind of open the hood of the car
+see the transmissions, see the different components that allow you to drive your car.
+And if you're a bit co-literate, but less and less considering the Lansan,
+but if you're a bit co-literate, you can find your way through that.
+So, Suno, Ubiou, Sable, Bumi, they all have this kind of generative models
+that are in two different components.
+So there is a component that is called Autoencoder, the variation of Autoencoder, and this first
+model, all it does, I'll go back to that slide, all it does is data compression.
+So it receives audio and its job is to encode that audio into something that is smaller
+in representation.
+So we don't need to know the math, we don't need to know how the neural network is built.
+So this model, the V, what its job is, is to take audio, encode it into something very much smaller,
+and eventually be able to reconstruct the audio from that representation that is much smaller.
+Okay, so how does it work? Basically, you send, you give it tons of audio. So RAIN works like this as well.
+So you give it audio, it generates a series of numbers and it tries to regenerate the audio.
+If it doesn't work, it will replace the number in that list.
+eventually is going to understand
+what you've from audio
+represented with a list
+of, right now, about
+64 numbers, okay?
+So, how does it really work?
+It takes a slice of 50
+millisecond to 100 millisecond
+of audio, okay? So, think of
+a short glib of audio,
+but
+100 millisecond of audio is
+4,410
+samples, right?
+a tenth of the sampling rate so that time if we say 16 bits that's i don't know something like
+40 kilobytes 40 kilobytes is quite a long list of numbers so those models are very good at
+compressing the representation so 100 milliseconds about you ends up being 64 numbers okay so huge
+compression rate, but they're really good at doing it eventually over time. And so this
+part of the model is linked to another model that we call the diffusion model. And a diffusion
+model, what it does is it receives texts and is able to generate sequences of those. And
+And it's through a learning process that it develops that.
+So it again takes a large collection of audio with tags,
+with actual text tags.
+So for the model that I know best is stable audio.
+And they use Freesound.
+Does everyone know Freesound.org?
+So Freesound.org is a large collection
+user sounds and users are required to identify and tag their sounds.
+And so eventually a model is capable of generating audio, well it's capable of
+understanding that audio, a certain sound file, is represented by
+I don't know, a creek, like, or waves of the ocean.
+So if you think of a wave of oceans, you kind of know what the sand will be like, right?
+But it could be small waves, it could be big waves, the beach could be pebbles or it could be sand.
+There's a large variety of that, okay?
+So you have to give it, again, millions of hours of audio for it to really understand the length,
+between words and audio, but eventually he gets there, and that's what uses a lot of
+power in machines, and lots of power in GPUs.
+Okay?
+So, and that's to me where the problems stand, because I don't want to interact with audio
+through text, right?
+But this part to me seems quite interesting, and it relates also to what Ray was doing
+already.
+So we went on with this concept that this was really interesting.
+And we did it up this little algorithm here.
+I'll try to make it clear.
+So we still have a VE that is here.
+So in green we have the encoder and we have the decoder.
+And we have the latent representation of the audio here.
+numerical values there. For a slice of audio, it's a list of 60000 numbers. So with the
+experience we had with mosaic and concatenative synthesis, we did something that is double.
+So we give the model an object and we have a parallel stream. We do two things in parallel.
+So we encode the audio into latent and at the same time we extract its audio features.
+So just like in Flucoma, we go and get the loudness, the pitch, we go and get the NFCCs,
+we go and get the centroid, the kurtosis, a bunch of numerical values that describe
+the timbre of the audio that we input.
+And so by adding those two strings, we connect a corpus of audio that exists in two worlds.
+it exists as
+timbre data
+and it exists inside
+of our VE as something abstract
+that we have a hard time
+understanding but it's a compressed
+representation of the audio
+so those two things sit
+side by side and if
+they sit side by side we can
+then create
+work
+so that's the idea that I just told you
+so we provide audio
+So into the encoder, keep it latent, extract the features and send it into, like we project it in a smaller dimensionality and then we have a timbre space.
+So when that happens, it creates this kind of timbre space.
+So we have now our corpora, each little slice of volume is now a dot in a graph that is 3D actually.
+I think I can start it so you can see that it moves.
+We can see that sounds, probably the sounds that are there are like, they sound similar, right?
+And sounds that are there also sound similar, and those in that area they do too.
+Okay? But, so this space is, there's a correlation with timbre. Okay? So, like, sounds that are similar will end up aggregate in an area that is, kind of like, that makes sense. But then, what we actually do is we do not, we do not play back the sound file itself. We send the, I'll do this.
+Yeah, so instead, once we navigate that 3D space that I just showed you, we recall the latent sequence and it reconstructs the audio.
+Okay, so it's a bit of a detour, it seems, but the advantage is now we can put 30 seconds of audio or we can put 17 hours of audio and it will load into a RAM and we'll be able to move around that.
+space of audio because it's being compressed so much that it's really easy to recover.
+Think of your laptop and try to load at a buffer in Max and try to load 17 hours of audio into a buffer.
+How long do you think it's going to take?
+First, do you have something like 40 gigabytes of RAM on your computer?
+That's the first question.
+and how long will it take for your computer to go on the hard drive, collect all those
+files and put it inside of a buffer and then how do you navigate it anyway.
+So that was kind of the idea behind it.
+And so we started developing Wonder on that basis that we could actually create large
+large camera space and be able to recall them relatively easy.
+Okay, so that's all fine and good. Does it work? Is that probably the question. Can I use it? That's probably the other question.
+And so that's where we spent a huge amount of time to actually develop it.
+And so let's go into something like a demo.
+For now, I have to say my hope is that we have a VST plugin by next year.
+Right now it works really well as a Python script.
+So I know my student musicians, they don't do Python except if I force them.
+In today's world, if you have a chance to learn Python, please do so.
+right you'll be a better citizen actually you'll be a more encompassing
+person in our post-digital post-human world right so learn Python it's gonna
+it's one of the simplest programming language there is and it's used
+everywhere and it's super it's useful for everyone okay so right now it lives as a
+So we will load it and to be honest my hope is that eventually we will be able to share it with you as a BSC.
+So I start my Python script, that's why I call it the Y, that's the terminal.
+If you've never been in the terminal of your computer, learn how to use the terminal.
+That's the other thing that you need to learn today.
+What's the day?
+Well, from today on this.
+How long will it take you to put that in time?
+Five minutes.
+So the reality is, it's kind of antitentical of how fast the world goes.
+We have to go back to antique displays of machines like this.
+But it's networks.
+So when we start our Python script, it starts with a web server.
+And so basically Wanderer lives in a web page.
+So this is the wonderer and right now it doesn't show anything because there's nothing loaded.
+Quickly I'll just show you a little bit small model so that you understand what it looks like.
+So you load the corpus. Right now it's loaded in GPU so it's importing all of the sounds into the related representation in my GPU.
+I've taken a small collection of sounds. I'll play the sounds first.
+So that's Corporal from Mosaic and we have done.
+Alright, so I've taken clarinet sound.
+Okay, so I got a clarinetist to come into a studio and she did like single notes with different articulations with monothonics and with building sounds and stuff like that.
+So I have a bunch of that and I've loaded it into my Wanderer.
+And it looks like this. We can move around.
+We can see that it's created a certain representation.
+It can move.
+And is this still Tom?
+Yes. So this organization is Tom.
+So what we can get now is that it understood the series of sounds as being quite distinct here.
+And this type of sound we'll go and listen to them and see what it sounds like.
+And then maybe in this area too.
+So it is the access point is the number but we're not generating back value.
+So you see, my collection is not that big, it's 11 minutes of audio.
+We could have loaded that in a buffer still.
+But it allows me to see the 11 minutes of audio relatively easily.
+And I go on to starting my environment.
+Oh, and I think that's all silence.
+So it's...
+Yeah, there you go.
+Okay, so in this area I've got my note of phonics.
+Very high-pitched note in this area.
+Very soft timbre in this area.
+Let's say my note of phonics around here, right?
+And so right now I'm not seeing it, okay, just...
+just stay where you want and do what you want.
+But the reality is I can actually,
+I have many ways of making it interact.
+And so right now it's kind of trying to recreate
+a time where I'm seeing like that
+a kind of chromatic scale right here as a line.
+Okay?
+And so right now it's kind of,
+I'm asking it to stay where it is in terms of timbre.
+Now I'm going to ask it to instead generate contiguous notes.
+And all of a sudden I have this little algorithm that can start moving on its own,
+but that is representing my collection of sound.
+Okay?
+And so that's the realization that we have,
+is we need to have, we need to let it kind of do its thing,
+recreate the sound that it wants.
+So we created this little robot that knows about the camera
+and that moves around the camera.
+Okay?
+And that's how we control it.
+You can always stay on the same timbre and don't move around.
+Just stay on the same...
+I'm sorry.
+And never jump and never drift.
+And it will stay in the loop.
+Okay? So it's kind of stuck in that area for now.
+Until I let it open up, I would like you to go over there.
+and now it's kind of stuck in that area and you can also tell it to generate longer so right now
+it generates like mini short windows at a time right so it's it's a bit more responsive but you
+We can also generate longer windows of audio.
+And now we'll have this kind of loop that gets created in the environment.
+And we can tell it, ok, that loop I like, but I would like it to evolve.
+So I'll reduce the timbre wall, and I will augment the drift.
+and slowly it will become something else
+maybe too slowly
+come on, you can do it
+you can go somewhere else
+Okay, so maybe it's a, it doesn't like, I'll kind of go there instead.
+Just by the, okay, so I still have this kind of harmonic texture, but I can kind of go there instead.
+And we'll find a way to go into those down.
+So it allows you to move around the camera kind of freely.
+And if I let it go, so to me this is not a really good data set.
+It's just a simple data set that allows me to display the behavior of the system.
+But if we want better data, the question is what kind of data set is interesting in that.
+So to show you quickly, I was telling you where it takes a week to encode.
+Okay, so we will unload this model and I will record the super short data sets for you to see.
+So let's go and find the data set.
+I'm sure I have user audio already and I have one called test and it's the Apache break.
+everyone who's the passion you've heard that a million times i'm sure
+okay so you've heard that used in a bunch of hip hop tunes
+it's not long it's eight seconds
+I use a very short sound just because it allows me to go quickly.
+I did it last night with an hour and a half of percussion and it took me 10 minutes to get my model.
+Okay? So I open browse for my sounds.
+Okay? So I give it a folder and it sees only one file.
+And so basically I just do, I start encoding and what it does is right now it passes the sound through the VAE encoder and it connects both the latents and the descriptors.
+It's already done, but just to show you what I was telling you earlier, we've just done this bit.
+So we've given it all your files, and it's done both those path-collected latent sequences and timeless phase.
+And so once we have that, there's a second stage to the algorithm, which is train.
+Now we have to train a little algorithm that knows how to move around time.
+By default, it works really well with 2,000 and POP.
+I tested it again.
+But just so that it goes quickly, I'm going to ask it 500 and POPs.
+And now we're training a little robot to move around our town or space.
+And by the way, all of this is done on our machine.
+It's not sent to a server.
+It will do as fast as it can with the machine that you have, which is to me what it's all about.
+We don't necessarily want to buy $12,000 computers so that we can do audio.
+We don't necessarily want to do and learn relatively quickly too when we see the learning rate right now going.
+And so my little robot is basically learning to align timbre.
+Okay, so it knows that after this type of clarinet harmonic or this type of kick in the Apache break, there should be a snare.
+and after the snare there should be a high act and so that's his job it learns how to like
+reorganize the little window to body and so I'm almost done so is this happening on
+a plug-in or on the ground well it's so that's a really good question it's located in my browser
+okay so the main interface for now is in my browser but it's not connected to the internet
+It's just that the user interface is a web page because it was easier to code that than to do a proper UI with everything figured out.
+So, because the tools are really efficient to do web pages, so we coded all the sliders and buttons as a web page.
+and it really just talks to my interface back there.
+And now it's unhappy for a reason.
+You know why? Because I've poorly encoded my model.
+So I'll just do it again and I'll edit the maximum.
+And that's my fault, I will remove that thing.
+So I say the maximum length of those is one second and that's 0.1.
+You won't have it, it will be fixed at night.
+It will be about 3.4 this morning.
+Yes, that's kind of what I do.
+And maximum is 3.
+So I'll re-encode my dataset.
+I'll have to start to encode again.
+I'm here I am, encode.
+it sees the proper holder and I change those parameters that I'm not happy with anyway.
+It's creating my thunder space and I will retrain it.
+I will say 300 pokes instead so it goes faster.
+But as I said, the 200 is certainly good.
+And to answer for your question properly, Stephen,
+this web page communicates with this terminal.
+It does not go on the internet or anything like that.
+It's just there.
+And now it should be.
+And hopefully it works.
+So it asks what is the training loss and stuff like that.
+I don't have time to go into it, but if you ever train models in Fukuoma, say Fukuoma and Max,
+or if you've ever seen how models are trained, they usually have training on their limbs.
+So now I managed to get it working, and so I can load in my Apache brick.
+and obviously there's a lot less points in my class because it's nine seconds of audio
+but i can do i can tell it okay well start generating sound okay so right now it's kind
+of stuck in in peace right and it starts to it tries to stay in that same pound or area
+But already it creates sonic material that could be used in our world.
+So that's quite interesting.
+But then we can generate new type new morphologies.
+And they kind of understood that there are different beats you can get out of it.
+And so already you can think of creating a little beat and loading it in there.
+express it in 90 seconds obviously. But it kind of weighs into that flat of the camera
+and it moves around and it recreates sounds, which is quite fun. And if you want, you can
+also give it, you can tell it, no, I want you to stay on my own kicks. And so if you try
+that we have a high jump rate but no drift and we just start that again and so you see now it's kind of stuck into high acts and eventually my jumps on rounds
+or i can tell it moves on rounds
+it's got the low end kicks there
+Alright, so it's kind of fun that that dataset is way too small.
+What gets really, really fun is if you load a lot more audio into it.
+I have time, I have 15 minutes, that sounds good.
+So I think we can go into other datasets.
+I've analyzed a whole bunch of them.
+So I will unload that Apache break, and instead I will go and have a look at what I have here.
+it can be fun to have music you can use it as a remixing tool so right now I have rehab by Amy Winehouse loaded
+which is which can be fun
+I hope it works it's coming along
+yeah so that's Amy Winehouse it's quite uniform because if you know the mix you know how a mix is a sausage as a waveform
+and all of the sounds are mixed together, right?
+And so for sure it's a hard time to differentiate
+elements in that tune and sees it more uniform.
+But it allows you to sit in that.
+And you can tell it now, you don't have to
+you don't have to stay in the same type of
+tanger, so that's getting ears.
+You can generate new phone issues.
+and so it creates a new path for the song right
+and so that's
+given those parts
+and given the larger hand notes
+and so you could adjust
+and so you could adjust
+the behavior of the robot so that it moves a lot less.
+So instead, we don't want it to jump,
+we just want it to trick.
+It kind of helps, so there's that shape,
+the roof, and then it slowly brings it somewhere else.
+Okay, it makes you hear sound through material that you understand, but what's really powerful
+is when you put your own shit in there, right?
+When you put your own sound in there, and that's really what you wanted, is how can
+you load your own sound quickly and get it to make new music out of it?
+So we've done that a bunch of times.
+For sure, it's difficult to...
+I work with Danny Piazza quite a lot, who's co-author on that paper.
+And David is a boucle afinado.
+He plays boucle synthesizer.
+He has the easel and he has a large tunerity system.
+And so he plays boucle every fucking day.
+And he's so enthusiastic about it.
+And we made four different representations of the boucle.
+So he plays the easel live.
+But we also, when he was in his bachelor degree, he did an emulation of the easel in Max with the Lopaz gate as an analog emulation.
+It was a spring verb in other than any. He's quite paladin.
+And then we did that in Mosaic as well, as you've seen.
+And now in there, I'll show you what the dataset sounds like so you have a bit of an idea.
+and so we made a piece called Burnt Memory because it's all about the buchla that will be loud maybe
+so he's given me about an hour and a half minute of improv on his buchla
+so I cannot play it all for you
+I'm going to move a little further down.
+Thanks, you're smart.
+Right?
+A bit more bass.
+Faster bass.
+So it's the same boucle patch, but he's now with a lot of reverb.
+And so he's played the boucle for an hour and ten minutes.
+And he's given me that as a challenge to use it as a composition material.
+and he's also got noisy things like that as well.
+And so he's had a good fun and he's giving me a second one
+with a second improv with the same patch.
+Right? Things that are quite different.
+So it gives you kind of the camera.
+And so I loaded that into a wanderer.
+And my job was to play with the wanderer in a performance
+where there were those four representations
+of the same .
+And so this is the result of his recordings.
+like it makes for a quite tight unit dataset.
+It looks like there's not a lot of points, but it's just because they're quite condensed.
+And so if we start the algorithm...
+Oh, so you see, I like it.
+I like it because it kind of always starts in that little area
+where there's just very super soft sound.
+And all of a sudden you can actually augment how much you want it to drift.
+And I'm going to tell you, do natural sounding sounds instead.
+And so I have this quite static tamper, but I can say, oh, go there instead.
+And you see I have this area instead, and it creates other tamper all of a sudden.
+and okay so from there maybe you go there.
+And what's nice is this one,
+so that's where I was before but I can jump there.
+How is it?
+Because it's got a lot more connection in that area.
+And it's now become kind of a day journey
+that does its own thing.
+It's moving around my collection.
+and because of the behavior I've given it, it's moving if it can, sometimes it gets stuck.
+That's what's so funny about it.
+So I'm going to let it don't drift so much.
+And I'm going to set it somewhere else.
+Obviously, some odd and noisy stuff ends up in here.
+And I'm going to tell them, okay, do not hear your sequences.
+and now I can define the noisy area of the synth
+and so I could, and what we're currently developing is how we can push it to go somewhere
+but we like to give it a soft touch, a soft push
+or we like to be able to kind of push it far away from the thumb
+but if I just go here for instance
+that's it, please go here
+I'll see.
+That's where I wanted to go.
+So it's able to go back to see where it sits at the keyboard.
+Okay?
+And so I have this synthesizer that just moves around.
+It doesn't stay.
+And it will, like if I let it run, it will run forever.
+Although it's only got an hour of music, it will always be combined with the audio in different ways
+and generate new music out there, in a way, or new material.
+It's not really music yet.
+It's kind of having a synthesizer as a part of your setup.
+So you might have that, and you might have other things at the same time, right?
+Anyway, so that kind of shows you a little bit how the tool is working.
+This morning, I'll show you one last or a forah and go to my conclusion.
+So this morning I encoded the percussion that I was studying.
+Where did I put that?
+Oh, it's called binaural.
+Binaural recording of percussions.
+And I'll load it.
+And you'll see it's all like little hand percussions for another piece of mine.
+And if you start it, it will generate textures.
+So it's a lot softer.
+As you can see the corporeal is organized quite differently.
+It's got families of sound.
+Is it kind of normal?
+Because if I go into the...

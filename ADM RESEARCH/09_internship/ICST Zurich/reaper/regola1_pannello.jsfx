@@ -1,0 +1,66 @@
+desc: Regola 1 - somiglianza e distanza (pannello, ICST 2026)
+// Versione 2, 16 novembre 2026: due curve dall'analisi (colore in comune e sincronia) invece di una.
+// Non elabora l'audio: espone come cursori automatizzabili le curve della regola 1.
+// regola1_somiglianza.lua scrive le curve Colore in comune e Sincronia (da Python).
+// regola1_applica.lua legge tutte le curve e l'automazione della sorgente portante
+// nell'ICST AmbiEncoder_64, e scrive l'automazione X/Y/Z della sorgente seguace.
+//
+// Affinita'  a = colore^sensibilita' * (1 - peso * (1 - sincronia))
+//   due suoni sono affini se hanno lo stesso colore E si muovono insieme nel tempo.
+// Regola (apertura w, affinita' a, distanza massima D):
+//   accordo        (w >= 0): distanza = w * (1 - a) * D   i suoni diversi si staccano
+//   contraddizione (w <  0): distanza = |w| * a * D       i suoni affini si aprono
+// Distanza finale = regola + correzione. La curva di correzione e' il registro delle correzioni.
+//
+// ATTENZIONE: i cursori nuovi stanno in fondo (10, 11, 12) per non spostare quelli gia' automatizzati.
+
+slider1:apertura=0<-1,1,0.01>Apertura (-1 contraddizione ... +1 accordo)
+slider2:colore=0.9<0,1,0.01>Colore in comune (da Python)
+slider3:correzione=0<-90,90,0.5>Correzione a orecchio (gradi)
+slider4:dmax=90<0,180,1>Distanza massima (gradi)
+slider5:lato=0<0,2,1{Destra,Sinistra,Alto}>Lato dell'apertura
+slider6:inerzia=0.5<0,5,0.05>Inerzia (s)
+slider7:proposta=0<0,180,0.1>Distanza proposta dalla regola (scritta da Applica, non toccare)
+slider8:portante=1<1,64,1>Sorgente portante
+slider9:seguace=2<1,64,1>Sorgente seguace
+slider10:sincronia=1<0,1,0.01>Sincronia (da Python)
+slider11:peso_sinc=1<0,1,0.01>Peso della sincronia (0 = non conta)
+slider12:sensib=1<0.25,4,0.05>Sensibilita' del colore (1 = neutra, piu' alta = piu' severa)
+
+in_pin:none
+out_pin:none
+
+@init
+ext_noinit = 1;
+
+@gfx 520 150
+// Mostra in tempo reale che cosa propone la regola con i valori attuali dei cursori.
+affinita = pow(max(0, min(1, colore)), sensib) * (1 - peso_sinc * (1 - sincronia));
+affinita = max(0, min(1, affinita));
+regola = apertura >= 0 ? apertura * (1 - affinita) * dmax : -apertura * affinita * dmax;
+finale = min(180, max(0, regola + correzione));
+
+gfx_r = 0.12; gfx_g = 0.12; gfx_b = 0.12; gfx_a = 1;
+gfx_rect(0, 0, gfx_w, gfx_h);
+
+gfx_setfont(1, "Arial", 16);
+gfx_r = 0.75; gfx_g = 0.75; gfx_b = 0.75;
+gfx_x = 12; gfx_y = 10;
+apertura > 0 ? gfx_drawstr("ACCORDO: i suoni diversi si staccano") :
+apertura < 0 ? gfx_drawstr("CONTRADDIZIONE: i suoni affini si aprono") :
+               gfx_drawstr("Regola spenta (apertura = 0)");
+
+gfx_x = 12; gfx_y = 36;
+sprintf(#riga0, "Colore %.2f   Sincronia %.2f   ->   Affinita' %.2f", colore, sincronia, affinita);
+gfx_drawstr(#riga0);
+
+gfx_setfont(2, "Arial", 22);
+gfx_r = 1; gfx_g = 1; gfx_b = 1;
+gfx_x = 12; gfx_y = 66;
+sprintf(#riga, "Regola %.1f  +  correzione %.1f  =  %.1f gradi", regola, correzione, finale);
+gfx_drawstr(#riga);
+
+gfx_setfont(1);
+gfx_r = 0.6; gfx_g = 0.6; gfx_b = 0.6;
+gfx_x = 12; gfx_y = 104;
+gfx_drawstr("Dopo ogni modifica: selezione temporale, poi lancia regola1_applica.lua");

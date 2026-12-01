@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Esempio di file di scena per l'Animator del Multi-AmbiEncoder_64 (ICST AmbiPlugins 4.0.0).
+
+  Scritto a mano l'11 nov 2026 seguendo TimelineModel::toXml / fromXml
+  (sorgente_4.0.0/Encoder/Source/TimelineModel.h) e l'esportazione in
+  AnimatorMainView::exportAllScenes.
+
+  IMPORTAZIONE VERIFICATA l'11 nov 2026 (Lorenzo, Animator, File / Import): i due gruppi
+  compaiono con nomi, tempi e colori giusti, su entrambe le tracce, e la validazione passa.
+  Resta da confermare all'ascolto che movimento, stretch, rotazione e jitter facciano
+  quello che i commenti qui sotto dicono.
+
+  Importazione: Animator -> File -> Import. Serve almeno un gruppo con sorgenti.
+  Coordinate dentro +/-1, distanceScaler = 1 (X destra, Y davanti, Z alto).
+  Tempi in millisecondi, assoluti rispetto all'inizio del progetto.
+
+  Gruppo 1: tre spostamenti di 250 ms che finiscono sull'attacco (a 1000, 3000, 5000 ms),
+            con partenza definita, quindi ripetibili a ogni passaggio.
+            Sulla traccia Action: il gruppo parte chiuso (stretch 0.05), si apre fino a 1.5
+            e si richiude.
+  Gruppo 2: un cerchio attorno all'ascoltatore, con le sorgenti che ruotano su se stesse
+            e un leggero jitter.
+-->
+<AnimatorTimelines distanceScaler="1">
+
+  <Timeline>
+    <MovementLayer>
+      <MovementClip id="verso sinistra" start="750" length="250" colour="ffffa500"
+                    muted="0" palindrome="0" repetitions="1"
+                    easingEnabled="0" easeX1="0.3333333333333333" easeY1="0.3333333333333333"
+                    easeX2="0.6666666666666666" easeY2="0.6666666666666666"
+                    easePerRepetition="1" easePerDirection="1"
+                    movementType="0"
+                    startPointGroupX="0" startPointGroupY="0.6" startPointGroupZ="0"
+                    targetPointGroupX="-0.5" targetPointGroupY="0.4" targetPointGroupZ="0"
+                    useStartPoint="1" count="1" radiusChange="0" tension="0" closedPath="0"
+                    heightRise="0" freqRatioA="3" freqRatioB="2" phaseDeg="0" randomSeed="1"/>
+      <MovementClip id="verso destra" start="2750" length="250" colour="ffff4500"
+                    muted="0" palindrome="0" repetitions="1"
+                    easingEnabled="0" easeX1="0.3333333333333333" easeY1="0.3333333333333333"
+                    easeX2="0.6666666666666666" easeY2="0.6666666666666666"
+                    easePerRepetition="1" easePerDirection="1"
+                    movementType="0"
+                    startPointGroupX="-0.5" startPointGroupY="0.4" startPointGroupZ="0"
+                    targetPointGroupX="0.5" targetPointGroupY="0.4" targetPointGroupZ="0.2"
+                    useStartPoint="1" count="1" radiusChange="0" tension="0" closedPath="0"
+                    heightRise="0" freqRatioA="3" freqRatioB="2" phaseDeg="0" randomSeed="1"/>
+      <MovementClip id="ritorno al fronte" start="4750" length="250" colour="ffdaa520"
+                    muted="0" palindrome="0" repetitions="1"
+                    easingEnabled="0" easeX1="0.3333333333333333" easeY1="0.3333333333333333"
+                    easeX2="0.6666666666666666" easeY2="0.6666666666666666"
+                    easePerRepetition="1" easePerDirection="1"
+                    movementType="0"
+                    startPointGroupX="0.5" startPointGroupY="0.4" startPointGroupZ="0.2"
+                    targetPointGroupX="0" targetPointGroupY="0.6" targetPointGroupZ="0"
+                    useStartPoint="1" count="1" radiusChange="0" tension="0" closedPath="0"
+                    heightRise="0" freqRatioA="3" freqRatioB="2" phaseDeg="0" randomSeed="1"/>
+    </MovementLayer>
+    <ActionLayer name="">
+      <!-- apertura: stretch da 0.05 a 1.5 in 3 s, con uscita rallentata (Ease Out) -->
+      <ActionClip id="apre" start="1000" length="3000" colour="ff3cb371"
+                  muted="0" palindrome="0" repetitions="1"
+                  easingEnabled="1" easeX1="0" easeY1="0" easeX2="0.58" easeY2="1"
+                  easePerRepetition="1" easePerDirection="1">
+        <Actions>
+          <!-- actionType 4 = Stretch, timingType 1 = AbsoluteTarget -->
+          <Action actionType="4" timingType="1" value="1.5" startValue="0.05" useStartValue="1" jitterSpeed="1"/>
+        </Actions>
+      </ActionClip>
+      <ActionClip id="richiude" start="4000" length="1000" colour="ff2e8b57"
+                  muted="0" palindrome="0" repetitions="1"
+                  easingEnabled="0" easeX1="0.3333333333333333" easeY1="0.3333333333333333"
+                  easeX2="0.6666666666666666" easeY2="0.6666666666666666"
+                  easePerRepetition="1" easePerDirection="1">
+        <Actions>
+          <Action actionType="4" timingType="1" value="0.05" startValue="1.5" useStartValue="1" jitterSpeed="1"/>
+        </Actions>
+      </ActionClip>
+    </ActionLayer>
+  </Timeline>
+
+  <Timeline>
+    <MovementLayer>
+      <!-- movementType 2 = Circle: target = centro, start = punto sul cerchio (raggio 0.7) -->
+      <MovementClip id="giro attorno all'ascoltatore" start="0" length="10000" colour="ff6495ed"
+                    muted="0" palindrome="0" repetitions="1"
+                    easingEnabled="0" easeX1="0.3333333333333333" easeY1="0.3333333333333333"
+                    easeX2="0.6666666666666666" easeY2="0.6666666666666666"
+                    easePerRepetition="1" easePerDirection="1"
+                    movementType="2"
+                    startPointGroupX="0" startPointGroupY="0.7" startPointGroupZ="0"
+                    targetPointGroupX="0" targetPointGroupY="0" targetPointGroupZ="0"
+                    useStartPoint="1" count="1" radiusChange="0" tension="0" closedPath="0"
+                    heightRise="0" freqRatioA="3" freqRatioB="2" phaseDeg="0" randomSeed="1"/>
+    </MovementLayer>
+    <ActionLayer name="">
+      <ActionClip id="ruota e trema" start="0" length="10000" colour="ff6a5acd"
+                  muted="0" palindrome="0" repetitions="1"
+                  easingEnabled="0" easeX1="0.3333333333333333" easeY1="0.3333333333333333"
+                  easeX2="0.6666666666666666" easeY2="0.6666666666666666"
+                  easePerRepetition="1" easePerDirection="1">
+        <Actions>
+          <!-- actionType 3 = RotationZ, timingType 3 = ConstantPerSecond: 45 gradi/s da 0 gradi -->
+          <Action actionType="3" timingType="3" value="45" startValue="0" useStartValue="1" jitterSpeed="1"/>
+          <!-- actionType 5 = Jitter: value = intensita', jitterSpeed = cicli/s; timing ignorato -->
+          <Action actionType="5" timingType="0" value="0.1" startValue="0" useStartValue="0" jitterSpeed="0.5"/>
+        </Actions>
+      </ActionClip>
+    </ActionLayer>
+  </Timeline>
+
+</AnimatorTimelines>

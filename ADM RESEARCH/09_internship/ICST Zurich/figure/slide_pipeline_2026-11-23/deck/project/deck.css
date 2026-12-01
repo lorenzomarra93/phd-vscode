@@ -1,0 +1,36 @@
+:root {
+  --ink: #1C2430;
+  --body: #3E4653;
+  --muted: #646A75;
+  --bg: #F2EFE8;
+  --card: #FCFBF8;
+  --line: #CFC9BD;
+  --snd-i: #2F6DB5;
+  --snd-j: #A85A14;
+  --comp: #6B4C9A;
+  --comp-bg: #F3EEF8;
+  --comp-ink: #3B2A57;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--body); }
+section.pipe { background: var(--bg); padding: 56px 96px; }
+.pipe .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.pipe .top h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 56px; font-weight: 600; color: var(--ink); line-height: 1.05; white-space: nowrap; }
+.pipe .top .ex { width: 800px; font-size: 24px; line-height: 1.3; text-align: right; color: var(--body); }
+.pipe .card { position: absolute; top: 190px; width: 312px; height: 580px; box-sizing: border-box; padding: 18px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 8px; }
+.pipe .card h3 { font-family: 'EB Garamond', Georgia, serif; font-size: 36px; font-weight: 600; color: var(--ink); line-height: 1.05; }
+.pipe .card .num { color: var(--muted); }
+.pipe .card .tag { font-size: 24px; font-style: italic; color: var(--muted); line-height: 1.25; }
+.pipe .card .op { font-size: 24px; line-height: 1.25; color: var(--ink); }
+.pipe .card .pic { width: 276px; height: 160px; object-fit: contain; }
+.pipe .card .cap { font-size: 24px; line-height: 1.25; color: var(--muted); }
+.pipe .card .sp { flex: 1; }
+.pipe .card .out { font-size: 24px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.pipe .ci { color: var(--snd-i); font-weight: 600; }
+.pipe .cj { color: var(--snd-j); font-weight: 600; }
+.pipe .comp { position: absolute; top: 800px; width: 312px; height: 130px; box-sizing: border-box; padding: 12px 18px; background: var(--comp-bg); border: 2px dashed var(--comp); border-radius: 14px; display: flex; align-items: center; }
+.pipe .comp p { font-size: 24px; line-height: 1.25; color: var(--comp-ink); }
+.pipe .fb { position: absolute; left: 1336px; top: 146px; width: 480px; font-size: 24px; font-style: italic; color: var(--comp); }
+.pipe .fbsvg { position: absolute; left: 96px; top: 150px; width: 1728px; height: 44px; }
+.pipe .flow { color: var(--ink); border-width: 3px; }
+.pipe .up { color: var(--comp); border-width: 2px; border-style: dashed; }
+.pipe .foot { position: absolute; left: 96px; top: 958px; width: 1728px; font-size: 24px; line-height: 1.3; color: var(--muted); }

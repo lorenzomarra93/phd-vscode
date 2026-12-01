@@ -1,0 +1,872 @@
+
+
+Program for Thursday, November 19th
+
+      I3DA2026: IMMERSIVE AND 3D AUDIO 2026
+
+      PROGRAMAUTHORSKEYWORDS
+
+        PROGRAM FOR THURSDAY, NOVEMBER 19TH
+
+      Days:
+
+next day
+
+all days
+View: session overviewtalk overview
+09:00-09:55Registration and welcoming
+
+10:00-10:50 Session *: Opening Ceremony
+Opening Ceremony
+The Director of the Levi Foundation - Valeria Zane
+The Academic Director of the Warwick Venice Centre - Prof. Bryan Brazeau
+The Representatives of ECOSOC - United Nations - Chair of the Human Rights Training Commission at the United Nations in Geneva - Federica Gelli and Max Restivo
+The Director of the Department of Project Culture, University IUAV - Prof. Fabio Peron
+The President of AIA - Prof. Patrizio Fausti
+The Past President of the International Institute of Acoustics and Vibration - Dott. Sergio Luzzi
+The President of AES Italian Chapter - Dott. Daniele Ponteggia
+The I3DA Conference Numbers - Prof. Lamberto Tronchin
+
+Chair: 
+Lamberto Tronchin (University of Bologna, Italy)
+
+Location: Warwick hall
+
+10:50-11:30 Session *: Scientific Committee of the Ugo and Olga Levi Foundation: Roberto Calabretto, president, and Laurent Feneyrou
+Scientific Committee of the Ugo and Olga Levi Foundation: Roberto Calabretto, president, and Laurent Feneyrou.
+
+Chair: 
+Valeria Zane (University of Bologna, Austria)
+
+Location: Warwick hall
+
+11:30-12:15 Session K1: KEYNOTE 1 Angela Bellia
+Voicing the Past: Aural Architecture as a New Approach for Exploring Historical Performance Spaces
+
+Chair: 
+Lamberto Tronchin (University of Bologna, Italy)
+
+Location: Warwick hall
+
+12:15-13:00 Session S8: Perception & Cognition
+Psychoacoustics and spatial hearing
+Listening tests, presence, and emotional immersion
+EEG and biometric evaluation
+Consciousness, attention, presence, and self-awareness in immersive environments
+
+Chair: 
+Julia Schütze (Faculty of Psychology, UniDistance Suisse, Brig, Switzerland)
+
+Location: Warwick hall
+12:15Nanase Fujiwara (The University of Electro-Communications, Japan)
+Yoichi Haneda (The University of Electro-Communications, Japan)
+Spatial Rendering of Virtual Wing Sounds Synchronized with Human Flapping Motion and Its Influence on the Sense of Wing Ownership
+ABSTRACT. Previous research in virtual reality has shown that changing the visual appearance of a user’s virtual avatar can alter the user’s own body representation. In contrast, comparatively little is known about whether such transformations can be induced solely through auditory feedback that is spatiotemporally synchronized with voluntary body movements. This study investigates whether a sense of having wings on one’s back—or of one’s arms being wings—can be elicited by rendering spatially dynamic wing sounds that follow the user’s flapping motions. We developed an interactive audio system that employs a 42-channel spherical loudspeaker array to render real-time moving virtual sound sources synchronized with the user’s arm movements tracked via motion capture. Spatial rendering was implemented using Near-Field Compensated Higher-Order Ambisonics (NFC-HOA) with IIR filters. When the user performs horizontal arm opening and closing motions, virtual sound sources are positioned either behind the user or at the arm locations. The wing sounds are synthesized by modulating the gains and spectral characteristics according to arm velocity and acceleration. A subjective evaluation was conducted to assess whether the proposed system could induce a sense of wing ownership. To examine the influence of sound source distance and direction, we compared NFC-HOA rendering with two conditions: Higher-Order Ambisonics (HOA) rendering without distance control, and stereo reproduction using loudspeakers placed either behind or in front of the listener. The results showed that a sense of having wings on the back was rarely induced under any condition when sound sources were rendered behind the listener. In contrast, when sound sources were rendered at the listener’s arm positions, the results suggest that a sense of the arms being wings was induced under both the NFC-HOA and HOA conditions. These findings suggest that presenting spatially localized auditory feedback at the actual position of a moving body part can contribute to inducing altered body-part representation, even in the absence of visual feedback.
+
+12:30Matteo Tundo (Conservatorio L. Marenzio di Brescia, Italy)
+Hybrid Spatial Audio with Bone Conduction: A Framework for Multilayer Perception
+ABSTRACT. This paper presents a hybrid spatial audio approach based on a case study integrating airborne multichannel diffusion and bone-conducted audio within a unified perceptual system. While spatial audio research has traditionally focused on loudspeaker-based rendering techniques, the coexistence of multiple propagation modalities remains underexplored. The proposed work investigates the interaction between an external spatial sound field and an internal, body-mediated auditory layer delivered through bone conduction.
+The system is implemented as an adaptive installation in which listener movement dynamically influences the relationship between the two layers. Particular attention is given to calibration strategies aimed at reducing perceptual masking through spectral and temporal differentiation.
+Observations from a public presentation suggest that the combination of short, high-frequency bone-conducted events and diffuse multichannel backgrounds supports perceptual separation while enabling a continuous transition between individual and collective listening. From this implementation, a set of design strategies for managing coexisting propagation modes is derived.
+
+12:45Nicola Prodi (Dipartimento di Ingegneria, Università di Ferrara, Italy)
+Chiara Visentin (Department of Engineering, University of Ferrara, Italy, Italy)
+Matteo Pellegatti (Department of Engineering, University of Ferrara, Italy, Italy)
+Giovanni Turri (Department of Engineering, University of Ferrara, Italy, Italy)
+Marcello Bonfè (Department of Engineering, University of Ferrara, Italy, Italy)
+Andrea Bertelli (e-Learning and Multimedia Services Office, University of Ferrara, Italy, Italy)
+Andrea Trevisani (e-Learning and Multimedia Services Office, University of Ferrara, Italy, Italy)
+Luca Tebaldi (e-Learning and Multimedia Services Office, University of Ferrara, Italy, Italy)
+Marianna Manuelli (Department of Neuroscience and Rehabilitation, University of Ferrara, Italy, Italy)
+Andrea Ciorba (Department of Neuroscience and Rehabilitation, University of Ferrara, Italy, Italy)
+Immersive evaluation of speech intelligibility and listening effort in noise
+ABSTRACT. CConventional speech-in-noise clinical tests often fail to reflect the multisensory and dynamic nature of real-world speech reception in noise. This study presents an immersive platform aimed at getting speech reception evaluation closer to real-world conditions. To this scope an audio-video test bench was developed that enables an accurate spatial rendering of complex acoustic scenes with realistic visual ambience. A custom application synchronizes auditory stimulus delivery through multichannel audio, immersive visual scenes presented through a virtual reality headset, and the real-time collection of behavioral and physiological data. Speech reception accuracy is obtained by machine learning processing of the listener’s vocal output and the system acquires response time, pupillometric data, skin conductance and heart rate. The platform has been conceived for applications in a clinical-audiological context; five realistic audio-visual scenarios have been developed which are characterized by different listening demands and background noise conditions, both indoors and outdoors. The scenarios are created by merging synchronized 360° video and multichannel audio recordings. Speech reception accuracy is assessed using the Italian Matrix Sentence test, presented in the open-set format. This immersive platform is expected to provide a more comprehensive and ecologically relevant characterization of speech intelligibility in noise, supporting the adoption of multimodal assessment protocols for both research and clinical applications.
+
+13:00-14:00Lunch Break
+
+14:00-14:45 Session K2: KEYNOTE 2 Tin Oberman
+Decoding Soundscape Context: Human Perception Across Cities and Natural Protected Areas 
+
+Chair: 
+Antonella Bevilacqua (University of Parma, Italy)
+
+Location: Warwick hall
+
+14:45-16:00 Session S2: Spatial Audio, Auralization & Digital Twins
+Auralization, virtual acoustics, and acoustic digital twins
+Reconstruction of historical acoustic environments
+Musicological auralization: immersive realization of historical scores, premieres, and lost performance practices
+Digital twins of architectural, environmental, and virtual acoustic spaces
+
+Chair: 
+Angela Bellia (National Research Council of Italy, Italy)
+
+Location: Warwick hall
+14:45Francesco Canavese (Tempo Reale, Firenze, Italy)
+Francesco Giomi (Tempo Reale, Firenze, Italy)
+Giovanni Magaglio (Tempo Reale, Firenze, Italy)
+Francesco Vogli (Tempo Reale, Firenze, Italy)
+Reinterpreting Berio’s Electroacoustic Music in an Immersive-Audio Environment
+ABSTRACT. The interpretation of fixed-media electroacoustic music involves processes of historical revision, technical updating, and perceptual reformulation. Based on the spatial reinterpretation of Luciano Berio’s Thema (Omaggio a Joyce) and Visage, this paper examines the potential of immersive audio for reworking stereophonic works. The aim is not simply to enlarge the listening field, but to render explicit spatial tensions and directionalities arguably embedded in the sonic material, yet constrained by the original stereo format. The methodology combined comparative listening of restored versions and previously realized multichannel interpretations with detailed analysis of the source material and the design of spatialization strategies based on differentiated-order Ambisonics encoding, combining low- and high-order representations. A key stage involved the use of source-separation and spectral-unmixing tools to isolate signal components and assign them to distinct spatial positions or trajectories. The case study suggests that enveloping audio can operate not only as a means of spectacularizing space, but as a critical tool for reactivating the complexity of a work. Spatialization thus emerges as a form of critical reading of the electroacoustic repertoire, where restoration, spectral separation, and spatial distribution converge to produce a new perceptual ecology of listening.
+
+15:00Luna Valentin (CCRMA, Stanford, United States)
+Alba Menéndez Pereda (UCLA, United States)
+From Fragmentary Evidence to Interactive Auralization: Acoustic Inference and Preliminary Interfaces for the Coricancha
+ABSTRACT. Heritage sites frequently exist as a collection of fragmentary material and documentary evidence, limiting the possibility of reconstructing accurately and comprehensively their original acoustic conditions. This challenge is evident at the sacred center of Coricancha (Cuzco, Peru), where extensive colonial-period and modern transformations obscure the spatial configuration and architectural makeup of the complex as it stood when it was built during the Inca Empire (\textit{ca}. 1440–1532 C.E.). While these alterations pose an obstacle to acoustic research, they do not prevent it altogether. This paper addresses how, under conditions of restricted access and partial data, acoustic measurements can support bounded interpretations of past sonic environments and how these interpretations can be meaningfully communicated. The approach adopted is grounded in \textit{in situ} impulse response measurements collected across accessible areas of the site. Acoustic parameters, including sound pressure level, clarity coefficient, and frequency response, are analyzed to characterize patterns of audibility, intelligibility, and spatial differentiation. Rather than attempting a speculative sonic reconstruction of Coricancha, these measurements are treated as empirical constraints that reveal zones of acoustic continuity and separation, offering insight into how the imperial Inca built environment as it was developed at this sacred center may have structured the contemporary sonic experience. To extend these findings beyond static analysis, we develop a minimal web-based interface that enables interactive exploration of the measured acoustic field that can be used by specialists and the public at large.
+
+15:15Calvin McCormack (Center for Computer Research in Music and Acoustics (CCRMA), Stanford University, United States)
+Hassan Estakhrian (Center for Computer Research in Music and Acoustics (CCRMA), Stanford University, United States)
+A Tangible Hemispherical Controller for Integrated Spatial Audio Mixing in Ambisonic Workflows
+ABSTRACT. This paper presents a tangible hemispherical controller that captures spatial orientation as a single, intuitive gesture and integrates it into established ambisonic mixing workflows. It describes the hardware design and implementation, software mapping, and its integration into conventional mixing tasks. Comparing against currently available interfaces for spatial audio production, this work demonstrates an interface that simplifies the spatial arrangement of sound sources. We discuss a customizable integration into existing digital audio workstations using open source plugins and the open sound control protocol, a strategy for spatializing reverb in relation to its dry source, and a set of automation writing features using integrated gestures.
+
+15:30Gianluca Aresu (Conservatorio Arrigo Boito di Parma e Conservatorio Agostino Steffani di Castelfranco Veneto, Italy)
+Alessandra Montali (Conservatorio Giacomo Puccini di La Spezia, Italy)
+Resonances of Stones: Immersive Architectural and Acoustic Reconstruction for Acoustic Heritage
+ABSTRACT. This abstract presents Resonances of Stones, an immersive architectural and acoustic reconstruction of the Bazeos Tower in Naxos developed as a case study in acoustic heritage. The project combines in situ First-Order Ambisonics impulse-response capture, acoustic analysis, binaural auralization, and interactive audio-visual XR deployment in Unity and Wwise. RTPC-driven interpolation between zone-based impulse responses, (convolution reverb) and dynamic early reflections support a 6DoF listening experience. The heritage dimension is grounded in a musicological framework that interprets the tower as a stratified cultural space and links its historical, spiritual, and social identities to the selection and reinterpretation of Greco-Byzantine poetic-musical sources. The paper proposes a method connecting immersive audio technologies, musicological interpretation, and participatory heritage reactivation for contemporary and future audiences.
+
+15:45David Monacchi (Sapienza University of Rome and Conservatory “G. Rossini”, Italy)
+Fragments of Extinction: Immersive Paleo-Choirs of Primary Forests Towards a Psychology of Nature Connectedness
+ABSTRACT. Since 1998, the multidisciplinary project Fragments of Extinction has worked at the intersection of ecoacoustics, spatial audio, intangible heritage conservation, environmental awareness and immersive space design. In 2019 this work led to the construction of Sonosfera, a mobile 6th-order Ambisonics theatre for deep listening to ecosystems and music. Its public programs are based on 24-hour 3D recordings from remote primary equatorial forests, among the most biodiverse and intact habitats on Earth, whose soundscapes, the outcome of millions of years of acoustic co-evolution, constitute an intangible natural heritage that is rapidly disappearing. Audience feedback collected over several years suggests that these immersive experiences may help foster biospheric values, nature connectedness and pro-environmental behaviours, key constructs in environmental psychology, and a dedicated study is currently under way. This paper outlines the project's aims and interdisciplinary methodology, focusing on field recordings made in February 2023 with a 64-capsule spherical microphone array in some of the most ancient perhumid forests of north-eastern Borneo, and on their unedited, time-compressed presentation in immersive installations, including the one presented at i3DA in Venice
+
+15:00-17:00 Session D1: Studio Pase / ONDA demo
+Presentation, listening and practical demonstrations.
+
+Location: Installation Room
+
+16:00-16:30Coffee Break
+
+16:00-17:00 Session D2: Demo
+CAVERN, ARIADNE, LiLab : Interactive Web-Based Interfaces for Exploring Acoustic Heritage
+Luna Valentin, Celeste Betancur Gutiérrez, Alba Menéndez Pereda, Jonathan Berger
+
+Location: VR Room
+
+16:00-17:00 Session D3: Demo
+An Interactive Simulated Beamformer in Virtual Reality
+
+Authors: Giso Grimm and Volker Hohmann
+(about 5 minutes per person)
+
+Location: Demo Room 3
+
+16:00-17:00 Session P1: Spatial Audio Algorithms & Systems
+Location: Poster Area
+Giso Grimm (Auditory Signal Processing, Department of Medical Physics and Acoustics, University of Oldenburg, Germany)
+Volker Hohmann (Auditory Signal Processing, Department of Medical Physics and Acoustics, University of Oldenburg, Germany)
+Validating a Head-Tracking Spatial Beamformer in Virtual Reality: A Comparative Study of Simulated, Software-Based, and Real-World Hearing Aid Beamforming
+ABSTRACT. Using simulated, artifact-free spatial filtering in an interactive, immersive virtual acoustic reality enables the spatial and spectral effects of signal enhancement to be disentangled when analyzing human behavior. This study validates a fully simulated beamformer within the interactive virtual acoustic rendering system TASCAR. We compared its performance with that of a minimum variance distortionless response (MVDR) beamformer with sampled microphone signals, and an MVDR beamformer with simulated microphone signals, both implemented in the openMHA framework. The fully simulated beamformer dynamically steers its direction in real time based on the participant’s head orientation. It applies broadband attenuation depending on the angular distance between the head direction and the direction from which sound sources arrive. Image sources are treated the same as direct sources with the correct image source position to ensure consistent spatial filtering across the acoustic scene. In the rendering system, diffuse sound fields are simulated using first-order Ambisonics. This requires a dedicated spatial filtering approach based on modal beamforming in the proposed filter. Performance was assessed via beam pattern analysis and diffuse sound field attenuation across identical acoustic scenarios. The results revealed systematic differences in directional selectivity and diffuse sound field attenuation between the fully simulated and the MVDR beamformers, which can be attributed to the frequency dependency of the MVDR beamformer.
+
+Omar Ahmed (University of Oxford, UK)
+David De Roure (University of Oxford, UK)
+Reducing The Geometric Complexity of Rooms For Simpler Acoustic Simulation
+ABSTRACT. Acoustic simulation provides a promising avenue to facilitate a software approach that closely resembles the real-life task of arranging instruments and microphones in a room. However, simulations typically take a long time, especially on consumer-grade hardware. The objective of this work is to use deep learning to reduce the geometric complexity of rooms, represented as point clouds, to alleviate the computational load of acoustic simulation without sacrificing the perceptual accuracy of the output. We examine an existing approach of reconstructing point clouds with an autoencoder and adjust the model architecture to improve results for indoor spaces. We devise an autoencoder capable of smoothing room geometries and provide the novel loss function required to do this; crucially, our autoencoder incorporates a novel acoustic loss term which ensures that perceptually important features are undisturbed, whilst perceptually irrelevant features are smoothed. We investigate the relationship between smoothing and acoustic integrity by adjusting importance hyperparameters. We find that our model smoothes perceptually irrelevant features and retains acoustic integrity, producing an average sound ray direction discrepancy that reaches $6.470^\circ$; this value indicates perceptual success.  Further, we investigate the wider applicability of our model by applying our model to the task of acoustic panel placement and assessing our method in the context of digitised historical spaces.
+
+Felix Hamza-Lup (Georgia Southern University, United States)
+Ioana R. Goldbach (Valahia University of Targoviste, Romania)
+Affective Audio Rendering: Linking Microexpressions to 3D Soundscapes
+ABSTRACT. This paper introduces an affective audio rendering framework that dynamically links human microexpressions to real-time 3D soundscape generation in immersive environments. While prior work in affective computing has primarily focused on visual adaptation or explicit user input, the integration of subtle, involuntary facial signals—microexpressions—into auditory rendering remains underexplored. We propose a closed-loop multimodal system that captures high-frequency facial data, extracts microexpression features using computer vision models (e.g., OpenFace), and maps these signals to spatial audio parameters such as source localization, reverberation, spectral balance, and temporal dynamics via the Web Audio API and spatialization engines.
+
+The core contribution lies in defining a bidirectional coupling between affective state and auditory perception, where microexpressions continuously modulate the acoustic environment, and, in turn, the evolving soundscape influences user emotional responses. We formalize this interaction through an affect-to-audio mapping model grounded in valence–arousal space and implement it within a WebXR-compatible prototype supporting head-tracked spatial audio. A controlled user study evaluates the system across varying levels of audio immersion and responsiveness, measuring microexpression frequency, latency, perceived presence, and cognitive load.
+
+Lamberto Tronchin (DA - CIARM, Italy)
+The acoustic design of Teatro Verdi in Terni (Italy) and immersive acoustics
+ABSTRACT. In 1849, the first of three theaters designed by the papal architect Luigi Poletti, a native of Modena, opened in the city of Terni, Italy. A few years later, the Teatro Nuovo in Rimini (1857), subsequently named after Amintore Galli, and the Teatro della Fortuna in Fano (1863) were inaugurated. The theater in Terni was severely damaged during the Second World War and subsequently demolished. Following a lengthy debate and an international competition, construction of the new Teatro Verdi began in 2022. The new building is entirely different from Poletti’s original theater. This paper describes the main objectives guiding the acoustic quality design of the new theater.
+
+Lamberto Tronchin (DA - CIARM, Italy)
+Adriano Farina (CIRI EC, Bologna, Italy)
+Maria Cristina Tommasino (DA. university of Bologna, Italy)
+Antonella Bevilacqua (University of Parma, Italy)
+A Fully Demountable AGORA Listening Room in Tresigallo: Project and Acoustic Specifications
+ABSTRACT. The demand for immersive listening experiences has significantly increased in recent decades, largely due to the rapid development of the gaming industry, which has driven research toward the creation of stable and realistic Higher-Order Ambisonics (HOA) systems combined with highly immersive visual environments. This growing interest has encouraged research institutions and audio laboratories to equip themselves with dedicated listening rooms for experiments in spatial audio reproduction and sound localization. This paper presents the design of a demountable listening room, conceived as one of the main objectives of the AGORA project. The proposed system consists of 25 Ambisonics loudspeakers mounted on a temporary steel structure designed to reproduce immersive audio through Higher-Order Ambisonics (HOA) techniques, in addition to a ring of Wave Field Synthesis (WFS). The listening room is installed in Tresigallo, Italy, and already open to the public, offering visitors the opportunity to experience urban soundscapes recorded in different environments.
+
+Lamberto Tronchin (DA - CIARM, Italy)
+The acoustics of the new Auditorium of Collecchio (Italy): sound diffusion and 3D acoustics design
+ABSTRACT. The study develops an acoustic concept for converting the former Sacro Cuore church into an auditorium, principally for small orchestral ensembles, soloists and choirs, while retaining the possibility of conferences and spoken events. Its preferred solution, C02, combines reflecting and diffusing panels, a suspended diffuser above the nave and selective acoustic plaster. The objective is a more reverberant, musically supportive room with a balanced sound field and fewer local focusing effects.
+
+Victoria Keddie (Researcher and artist; PhD candidate, United States)
+Frank Zimmer (Sounding Future, Austria)
+Gerriet Sharma (Spaes, Germany)
+Cobi van Tonder (Sorbonne Université, France)
+A Web-Based Framework for Virtual Acoustic Space Rendering and Collaborative Studio Evaluation
+ABSTRACT. Collaborative work across geographically distributed studio environments presents a persistent challenge: how can artists, researchers, and technicians develop a meaningful sense of a remote space's acoustic character before physically visiting it? Existing approaches range from high-fidelity digital twins — requiring extensive geometric reconstruction, material modeling, and acoustic simulation — to simple documentation that fails to convey spatial experience. Neither serves the practical needs of a consortium of diverse labs seeking to share, compare, and creatively engage with one another's spaces.
+
+This Demo presents a browser-based platform for constructing navigable virtual acoustic environments, developed by Fränk Zimmer and Sounding Future in collaboration with the Spatial Sound Consortium, founded and directed by Victoria Keddie. Built on Three.js for three-dimensional spatial rendering and ATMOKY's engine for binaural and object-based audio processing, the framework proposes a middle path: the virtual build. This spatial preview environment conveys meaningful acoustic impression and visual orientation without the overhead of full simulation. Browser-based delivery is a foundational design decision that removes installation barriers with historically limited access to spatial audio tools. This allows for a practitioner at an independent studio in Chicago and a researcher at a university lab in Belfast to inhabit the same virtual acoustic space without bespoke hardware or software licensing.
+
+The acoustic dimension is grounded in a standardized impulse response protocol. Participating labs provide measured IRs at predefined listening positions, enabling convolution reverb to apply each space's acoustic fingerprint within the virtual environment. The visual dimension supports multiple levels of fidelity — from simplified .glb geometry or 360° photography to Gaussian splatting — prioritizing spatial intuition and recognizability over photorealism. Users navigate in both first- and third-person views, balancing immersive listening with system-level overview.
+
+The system supports multiple simultaneous users within a shared three-dimensional environment. Each participant can navigate spatial configurations and perform within a common acoustic architecture, which is experienced differently from each listening position. This asymmetry within a shared space is a compositional condition the tool is designed to make productive, reflecting the Consortium's understanding of spatial audio as inherently relational.
+
+Development is co-driven by core members of the Consortium's studios, spanning large-scale multichannel speaker arrays to compact binaural listening environments. Member studios serve as both pilot sites and active co-creators: they do not adapt their practice to an existing tool but directly shape its architecture through iterative feedback. A standardized test piece anchors structured listening sessions across sites, providing consistent benchmarks across diverse configurations. Feedback informs interface design, audio engine parameters, and spatial rendering logic. Key technical challenges addressed include latency management across distributed connections, consistent binaural rendering across varied headphone hardware, and building an interface that supports compositional thinking without requiring specialized technical training.
+
+Early development outcomes include multi-user sessions and position-based IR interpolation, early indicators of what distributed spatial performance can look like when built on emerging browser-based technologies. The platform sits within a broader connected ecosystem: a global studio mapping component, nine physical member sites, and a travelling live performance program. No existing platform was designed to hold all of this. These pilot findings are the first evidence of what is possible.
+
+16:00-17:00 Session P8: Perception, Cognition & Consciousness
+Location: Poster Area
+Julia Schütze (Department of Psychology, UniDistance Suisse, Switzerland)
+Christoph Kirsch (4800 Zofingen, Switzerland)
+Thomas P. Reber (Department of Psychology, UniDistance Suisse, Switzerland)
+Reproducibility and Reliability of Binaural Beat Perception
+ABSTRACT. Binaural beats (BBs) arise from central auditory processing when two sinusoidal tones with slightly different frequencies are presented dichotically, resulting in the perception of a modulation corresponding to the interaural frequency difference (delta f). Although BBs have been investigated extensively in psychoacoustic and applied research, reported effects remain inconsistent, possibly because the perceptual limits and reliability of BB perception are still insufficiently characterized. The present pilot study aimed to replicate and extend the classical work of Licklider et al. (1950) using contemporary psychoacoustic methods. Seven normal-hearing participants completed two BB detection tasks—a method-of-adjustment task and an adaptive staircase procedure—in a within-subject test–retest design. Carrier frequencies ranging from 125 to 1412 Hz were investigated, and the maximum detectable delta f was determined for each carrier frequency. In addition, participants provided subjective comfort ratings for the individually adjusted BB stimuli at the just perceivable delta f. Results revealed substantial interindividual variability and moderate test–retest consistency across both tasks. While carrier frequency influenced BB perception, the classical detection pattern reported by Licklider et al. was not consistently reproduced across participants. Subjective comfort ratings decreased with increasing carrier frequency, with higher-frequency stimuli generally rated as less comfortable. These findings suggest that BB perception is less robust than often assumed and may depend strongly on listener-specific factors and prior experience. Improved psychoacoustic standardization and assessment of perceptual reliability may therefore be essential for future studies investigating cognitive or affective effects of binaural-beat stimulation.
+
+Joshua Lowe (Abertay University, UK)
+Evaluating Ray-Traced Environmental Audio Effects in Proximity Voice Chat: Perception and Interaction
+ABSTRACT. Proximity voice chat is widely used in online games but remains under-explored academically. Existing research has focused on social interaction and moderation, with limited literature observing how modern advancements in audio simulation have impacted the feature. This research aims to explore the impacts of ray-traced environmental acoustic simulation applied to multiplayer voice communication. Within-subject testing utilized a prototype game with participants (n=14) in a controlled LAN environment. 12 of the 14 participants reported a preference for the environmental effects and observed behavioral responses suggest that enriched spatial information altered player interaction, including emergent ‘Marco, Polo’-style vocal search behavior. Participants reported enhanced perceived vocal realism, increased immersion and engagement, and improved spatial awareness. A measurable performance cost was observed, particularly in frame-time consistency, with substantially worse low-percentile frame rates when simulating effects. However, within the context of this simplified prototype, the performance stayed within acceptable bounds. These findings suggest that environmental audio effects in proximity chat improve perceptual presence and environmental interpretation in multiplayer play. These results support the conceptualization of vocal audio as gameplay audio, rather than solely a communicative tool.
+
+Lamberto Tronchin (university of Bologna, Italy)
+Giacomo Tentoni (CSA group SpA, Italy)
+Alessandro Martinetti (CSA group SpA, Italy)
+Angelica Denaro (CSA group SpA, Italy)
+A New Questionnaire for Subjective Assessment of Acoustic Quality through Reproduction in Ambisonics and WFS Virtual Environments
+ABSTRACT. Subjective assessment of room acoustic quality requires reliable listening conditions and clearly understood perceptual descriptors. this paper presents a revised questionnaire for evaluating acoustic quality in virtual environments, developed from earlier surveys of italian opera houses and selected items from the ircam questionnaire. the methodology addresses differences in listeners’ musical experience and the semantic variability of acoustic terminology across languages. a preliminary questionnaire assesses respondents’ understanding of relevant descriptors, while the main questionnaire incorporates ratings of item importance and records test completion time as an indicator of response reliability. a graphical user interface enables real-time switching between reproduction configurations and room impulse responses, allowing comparative assessments using anechoically recorded music. the experimental framework draws on the arlecchino and agorà listening rooms at the university of bologna, incorporating ambisonics, stereo dipole and wave field synthesis technologies. a database of binaural and b-format impulse responses from historic italian opera houses and international concert halls supports the virtual reconstruction of acoustic environments. the proposed approach provides a methodological basis for investigating relationships between subjective judgements, measured acoustic parameters and sound reproduction methods, while accounting for listener characteristics and linguistic differences.
+
+Giacomo Salvadori (University of Pisa, Department of Energy, Systems, Territory and Constructions Engineering, Italy)
+Francesco Leccese (University of Pisa, Department of Energy, Systems, Territory and Constructions Engineering, Italy)
+Fabio Bisegna (Università degli studi di Roma "Sapienza", Italy)
+Maurizio Pieve (ENEA – Italian National Agency for New Technologies, Energy, Italy)
+Raniero Trinchieri (ENEA – Italian National Agency for New Technologies, Energy, Italy)
+Numerical Assessment of the Impact of Extensive Heat Pump Deployment on Urban Soundscapes through Representative Case Studies
+ABSTRACT. The progressive electrification of residential heating and cooling systems is expected to significantly increase the diffusion of air-source heat pumps within urban environments. Although heat pumps contribute to energy decarbonization objectives, the widespread installation of outdoor units may produce non-negligible impacts on the urban acoustic environment. This study presents a numerical investigation aimed at quantifying the effects of extensive heat pump deployment on urban soundscapes under different urban morphologies and installation configurations.
+Advanced outdoor sound propagation simulations were performed using the Wölfel IMMI 2023 software platform. Four representative Italian urban districts were selected as case studies, characterized by different building densities, spatial distributions, and building heights. The analysed urban grids covered areas of approximately 75,000 m² and included residential contexts ranging from low-density suburban districts to compact high-density urban fabrics. For each building, geometric and volumetric properties, number of housing units, and estimated thermal demand were determined through GIS-based reconstruction methods using GEOscopio and Google Earth data. Heat pump thermal capacities were assigned proportionally to residential volumes, while sound power spectra were derived from experimentally characterized units grouped
+by thermal capacity ranges.
+A total of 24 simulation scenarios were developed by combining four urban layouts with six installation configurations. The analysed configurations included both decentralized systems, with outdoor units associated with individual apartments, and centralized systems with rooftop or ground-level installations. Simulations assumed continuous full-load operation, omnidirectional point-source radiation, reflective building façades, and receiver heights representative of pedestrian exposure conditions.
+The results demonstrate that both urban morphology and installation strategy strongly influence the resulting acoustic impact. Dense urban districts characterized by narrow street canyons and high building concentrations exhibited the highest spatial extent of elevated sound pressure levels. Decentralized configurations with multiple façade-mounted units generated widespread medium-to-high noise levels, whereas centralized rooftop solutions generally reduced pedestrian-level exposure despite localized increases near buildings. In several scenarios, areas exposed to sound pressure levels above 50 dB(A) occupied a significant fraction of the modelled urban grid, particularly in compact urban fabrics and centralized ground-level configurations.
+The study highlights the importance of integrating acoustic criteria into future urban energy transition strategies. The proposed methodology provides a useful framework for evaluating the acoustic sustainability of large-scale heat pump deployment and supports the development of urban planning, architectural, and plant-design guidelines aimed at mitigating adverse effects on urban soundscapes.
+
+Fabio Peron (Iuav University Venezia, Italy)
+Acoustical Analysis of the Renaissance Teatro Olimpico in Vicenza: Preliminary Results
+ABSTRACT. This study investigates the acoustical behavior of the Teatro Olimpico in Vicenza, the oldest permanent indoor theatre of the modern era. Designed by Andrea Palladio in 1580, the venue is uniquely characterized by its fixed wooden perspective scenery, installed by Vincenzo Scamozzi in 1585.
+The experimental campaign involved the acquisition of Impulse Responses (IR) across multiple locations within the cavea. An omnidirectional sound source was strategically positioned both on the proscenium and within the wooden stage scenery, with signals captured via measurement microphones to simulate the auditory experience of spectators in different seating areas. Furthermore, binaural analyses were conducted using a Head and Torso Simulator to provide a high-fidelity characterization of human spatial perception.
+Recognizing that the appreciation of a drama or concert is a multisensory experience influenced by acoustic stimuli, visual cues, cultural background, and emotional factors, the future developments of this research aim to quantify the impact of "non-acoustical" parameters on perceived sound quality. This holistic approach seeks to better understand the complex interplay between the physical environment and the subjective listener experience in heritage theatres.
+
+17:30-19:00 Conservatorio Benedetto Marcello
+Con una breve scelta di musiche per soprano e clavicembalo.
+Alle 17: 30 nello splendido salone nobile di palazzo Pisani.
+Duo Settesei ( Silvia Vavassori soprano  Davide Pelissa clavicembalo).
+
+Location: Conservatorio Benedetto Marcello
+
+      Disclaimer | Powered by EasyChair Smart Program
+
+
+==================================================
+
+
+Program for Friday, November 20th
+
+      I3DA2026: IMMERSIVE AND 3D AUDIO 2026
+
+      PROGRAMAUTHORSKEYWORDS
+
+        PROGRAM FOR FRIDAY, NOVEMBER 20TH
+
+      Days:
+previous day
+
+next day
+
+all days
+View: session overviewtalk overview
+09:00-10:15 Session S11: Creative Practice & Immersive Media
+Chair: 
+Jonathan Berger (CCRMA - Stanford University, United States)
+
+Location: Warwick hall
+09:00Davide Rizza (Dottorato di Interesse Nazionale in Artistic Research on Musical Heritage, Conservatory of Castelfranco Veneto, Italy)
+Mattia Pizzato (Sound and Music Processing Lab, Conservatory of Padua, Italy)
+Francesco Cigana (Department of New Technologies and Musical Languages, Conservatory of Padua, Italy)
+Alberto Novello (Department of New Technologies and Musical Languages, Conservatory of Padua, Italy)
+Composing Hybrid Sonic Spaces Through Convolution
+ABSTRACT. This article presents reflections on the artistic use of convolution in electroacoustic music composition, highlighting its potential to create hybrid, complex, and imaginary sonic spaces. The study examines works in which convolution with non-spatial or unconventional sources plays a central role in sound processing, with particular attention on how spatial perception emerges from timbral interaction and transformation.
+Three case studies are presented, referring to different compositional and performative practices: fixed media, score-based live electronics, and improvised electroacoustic performance. These applications are all conceived for a quadraphonic diffusion system.
+The paper is accompanied by a demonstration session including selected audio excerpts from the presented works.
+
+09:15Tanner Upthegrove (Virginia Tech - Institute for Creativity, Arts, and Technology, United States)
+David Franusich (Virginia Tech - Institute for Creativity, Arts, and Technology, United States)
+Lisa McNair (Virginia Tech - Education Engineering, United States)
+Julia Basso (Virginia Tech - Department of Human Nutrition, Foods, and Exercise, United States)
+Hiromi Okumura (Virginia Tech - School of Visual Arts, United States)
+Atlas Vernier (Virginia Tech - Industrial Systems Engineering, United States)
+Dushan Boroyevich (Virginia Tech - Electrical and Computer Engineering, United States)
+Linda Correll (Virginia Tech, United States)
+Carving Out Creativity: A Multi-site, Spatial Audio, Immersive Video, and Haptics Installation of Stone Carver Electroencephalogram Data
+ABSTRACT. Through its fusion of scientific inquiry and artistic experimentation, Carving Out Creativity invites people to experience creativity as a tangible link between minds, materials, and communities.
+The culmination of this process was spatial audio and immersive video installation of sonified and visualized electroencephalogram (EEG) data, which linked multiple locations across hundreds of kilometers through real-time, multi-sensory interaction via computer network.
+At each installation, visitors encountered a stone sculpture paired with its virtual counterpart in a distant location. Using a haptic interface, participants feel in real time contact made at another site - while being surrounded by visuals and sound created from stone carver EEG data during the carving process, offering a glimpse into how minds connect through artmaking. Dynamic visualizations of the brain data, along with 360 degree video documentation of the stone carvers and 3-D scans of carved stones, are layered to communicate the rich experience of making art in a shared creative setting. Immersive audio fills the space, consisting of EEG sonification mapped to an ambisonics-encoded 3-D accurate model of the EEG data collection cap and spatialized soundfield recordings. 32 channels of time series EEG data drove 32 individual synthesizers to represent the sensor activity. The piece comprises movements that correspond to the stone carving workshop process including six naturalistic experiences during which EEG measurements were taken: a pre-carving resting brain state, visioning, synchronized riffling, individual carving, critique, and a post-carving resting brain state. Some sections demonstrate the group average of EEG data, while other sections spatially represent each stone carver, up to four at a time, in their concurrent workspace.
+
+09:30Lorenzo Marra (Conservatorio di Vicenza, Italy)
+Score-Driven Spatial Automation: A Rule-Based Pipeline for Object-Based Audio Composition
+ABSTRACT. This paper presents a rule-based pipeline that
+transforms a musical score into spatial automation for object-
+based rendering. A Compositional Rule Engine (CRE) reads
+a MusicXML file, extracts musical descriptors (dynamics and
+harmonic features), and maps them deterministically onto ADM-
+OSC spatial parameters (azimuth, elevation, distance). The rules
+operate across several levels, connecting and transforming the
+music’s formal structure into spatial behaviour. As a proof of
+concept, a case study on an original composition demonstrates
+the full workflow, from notation to object automation.
+
+09:45Craig Cieciura (University of Surrey, UK)
+Philip Jackson (University of Surrey, UK)
+WAVES-4K: A 6th-Order Ambisonic and Synchronised 4K Video Dataset of Natural Inland and Coastal Waterside Soundscapes
+ABSTRACT. Natural soundscapes present unique challenges for spatial audio capture, rendering, and machine-learning applications due to the interplay of spatially extended stochastic textures and highly directional transients. Humans are sensitive to the spatial fidelity of these environments; yet, existing datasets typically offer lower-order Ambisonic or monophonic audio paired with video. This paper introduces the Waterside Audio-Visual Environments (WAVES-4K) dataset, a multimodal dataset comprising two hours and forty-two minutes of synchronised 6th-order Ambisonic audio and 4K video. Utilising a 64-channel spherical microphone array (Eigenmike EM64) and a Lumix GH5 or iPhone 15 Pro, we captured 17 audio-visual perspectives at 14 sites across three distinct UK topographies, each with natural water sources: the Lake District (characterised by rivers, lakes, and avian woodland calls), the Cornwall coastline (broadband sea, beach and river mouth textures), and the University of Surrey lakeside during the dawn transition. While the captures prioritised natural environments, the inclusion of intermittent human-origin sounds provides further data for research into robust sound event detection (SED) and source separation. The dataset is highly suited for benchmarking immersive rendering techniques, conducting psychoacoustic studies of nature-based presence, and developing multimodal machine learning models. We detail the field-recording method and provide an inventory of the captured scenes.
+
+10:00Gianluca Grazioli (McGill University, Canada)
+Umberto Berardi (Politecnico di Bari, Italy)
+Richard King (McGill University, Canada)
+Wieslaw Woszczyk (McGill University, Canada)
+Spatial parameters with ambisonic microphones: an objective comparison
+ABSTRACT. This paper presents a comparative analysis of ambisonic microphones of different orders for the measurement of spatial acoustic parameters in architectural spaces. Three ambisonic microphones - a first-order 4-channel Sennheiser Ambeo, a third-order 19-channel Zylia ZM-1, and a sixth-order 64-channel mh acoustics EigenMike em64 - were used to capture Spatial Room Impulse Responses in two concert halls and one church. The B-Format signals were decoded according to microphone-specific channel ordering and normalization conventions (FuMa/maxN for the Ambeo, FuMa/SN3D for the Zylia, and ACN/SN3D for the EigenMike), and the spatial parameters Early Lateral Energy Fraction (LF) and Late Lateral Sound Level (LJ) were extracted following ISO 3382-1. Results indicate systematic differences in values across microphones, attributable to differences in microphone order, decoder settings, and normalization methods. The influence of these factors on the reliability and consistency of spatial parameter measurements is discussed, with implications for standardization in architectural acoustics measurement practice.
+
+10:15-11:00 Session K3: KEYNOTE 3 David Monacchi
+Chair: 
+Cobi van Tonder (Sorbonne University, France)
+
+Location: Warwick hall
+
+11:00-11:30Coffee Break
+
+11:30-13:00 Session S7: Audio Engineering, Signal Processing & AI
+Advanced acoustic measurement, modeling, simulation, and nonlinear acoustics
+Signal processing algorithms for spatial, binaural, and immersive audio
+Machine learning and artificial intelligence for spatial rendering, personalization, source separation, acoustic modeling, and cross-environment reproduction
+Automotive and intelligent immersive audio systems
+
+Chair: 
+Nicola Prodi (University of Ferrara, Italy)
+
+Location: Warwick hall
+11:30Masaki Yoshida (Hokkaido University, Japan)
+Ren Togo (Hokkaido University, Japan)
+Takahiro Ogawa (Hokkaido University, Japan)
+Miki Haseyama (Hokkaido University, Japan)
+Toward AI-Assisted Soundscape Generation for 3D Scenes: Design and Perceptual Gap Analysis
+ABSTRACT. Generated 3D scenes are increasingly available through photogrammetry, LiDAR, and neural scene representations, yet authoring the corresponding soundscapes remains an open problem. Although recent AI models can synthesize environmental sounds, spatial audio, and room responses, these capabilities are fragmented across different tasks and do not directly yield an immersive, navigation-aware soundscape for a 3D scene. We propose a layered soundscape-authoring framework for generated 3D scenes. The framework decomposes a soundscape into object/event audio, an ambient layer, and room impression, corresponding respectively to semantic congruency, environmental atmosphere, and acoustic plausibility. We organize existing AI and audio-processing methods according to these layers and integrate them into a soundscape design pipeline for generated 3D scenes. Through objective and exploratory subjective evaluations under controlled visual trajectories, we compare the layered design with scene-level AI generation baselines and layer-ablation variants. The results show that object/event audio is the main carrier of semantic and spatial congruency, suggest that directional ambience becomes important when foreground events are sparse, and indicate that our image-conditioned RIR instantiation exposes a gap between predicted room responses and the room impressions listeners expect from the visual scene. Based on these findings, we derive a gap taxonomy that identifies where current AI methods are usable, where human authoring remains necessary, and what capabilities are needed for future immersive soundscape generation.
+
+11:45Sanjay Majumder (Style tree, United States)
+Neal Anderson (Style tree, United States)
+Listener-Aware Objective Evaluation of Spatial Audio Rendering Using Deterministic Stimuli and Composite Spatial Metrics
+PRESENTER: Sanjay Majumder
+ABSTRACT. The evaluation of multi-channel spatial audio systems and virtual auralization environments traditionally relies on subjective listening panels, a process that can introduce logistical bottlenecks and perceptual biases. This paper presents a preliminary, purely DSP-based evaluation framework designed to objectively score the psychoacoustic fidelity of high-density spatial rendering. To establish a mathematically stable baseline, the framework utilizes deterministic, algorithmically synthesized musical stimuli. By explicitly avoiding the use of external datasets, machine learning generation, or stimuli containing inherent noise or harsh spectral artifacts, the system isolates signal degradation introduced solely by the spatialization engine.
+
+The evaluation methodology extracts key psychoacoustic features from the rendered spatial output. Specifically, the system calculates the resultant Roughness and Spectral Distance. To account for their distinct scales, these metrics are independently z-scored before being linearly combined into a unified objective perceptual score. While this metric integration is not intended to fully replace human perceptual evaluation, it provides a reproducible, scalable diagnostic tool. It allows researchers and audio engineers to computationally evaluate frequency coherence and phase stability across complex spatial trajectories, offering a rapid iteration cycle for optimizing spatial audio algorithms and acoustic digital twins.
+
+12:00Angela Bellia (University of Palermo, Italy)
+Towards an Aural Architecture of the Sacred: Immersive Technologies and Interdisciplinary Approaches in the VOICING Project
+ABSTRACT. In archaeological discourse, sound is frequently marginalized due to its ephemeral nature. However, for the ancient Greek world, the interconnection of sacred space, ritual, and sound was fundamental to the perception of the divine. This paper explores the transition from a purely visual investigation of Greek sanctuaries to a multisensory approach, focusing on the concept of "aural architecture" - the properties of a space that determine how it is experienced through listening.
+
+Central to this research is the VOICING Project, which serves as a pilot initiative designed to bridge the gap between humanistic expertise (archaeology, history of religion, musicology) and technical acoustic research fields. By recognizing sacred buildings as "embodied spaces," the project investigates how architectural shapes, materials, and natural environments were intentionally or accidentally designed to enshrine sound, creating "earcons" - sonic events with profound symbolic meaning.
+
+The methodology integrates cutting-edge digital tools to reconstruct these lost soundscapes. Through the analysis of two case studies the paper demonstrates the application of:
+
+- 3D Modeling and Photogrammetry: To reconstruct the physical and environmental parameters of the sites.
+
+- Auralization Techniques: Utilizing anechoic recordings of ancient instruments (such as the aulos) and choral performances.
+
+- Virtual Reality (VR) Platforms: Developed in Unity for Oculus Rift, allowing researchers to experience the sites as "ancient listeners" and evaluate acoustic parameters (speech intelligibility vs. musical resonance) from various positions within the cultic "theatral steps."
+
+By shifting the focus from quantitative acoustic data to qualitative "auditory space," this study contributes to the field of Digital Heritage and Soundscape Archaeology. It provides a framework for understanding how sonic events - from the rustling of leaves in a sacred grove to the rhythmic pulse of processional music - sacralized space and time, fostering social cohesion and immersive religious experiences in antiquity.
+
+12:15Matteo Caiaffa (Conservatorio Niccolò Paganini - Genova, Italy)
+Davide Audino (Conservatorio Niccolò Paganini - Genova, Italy)
+Francesco Altilio (Conservatorio Niccolò Paganini - Genova, Italy)
+Dario Casillo (Conservatorio Niccolò Paganini - Genova, Italy)
+Towards a unified framework for urban soundscape archaeology: the Genoa example
+ABSTRACT. Abstract (short version) - This project proposes a unified framework for categorising, archiving,
+and labelling urban field recordings by associating each audio file with a
+structured metadata record. This metadata architecture integrates spatial,
+temporal, environmental, and technical descriptors compliant with
+internationally recognised standards.
+By using this system, we promote a collaborative model for building an
+extensive archive of acoustic documentation under a common protocol, with
+the aim to create a network of archaeological websites. As a case study, we
+conducted a series of multichannel and binaural recordings across historically
+significant sites of the city of Genoa, creating a digital repository that allows
+users to navigate the city through its acoustic atlas.
+
+Abstract (extended version) - Urban field recordings have long served as an analytical tool for
+investigating a wide range of urban qualities, from environmental conditions
+to social dynamics. Decoupling sound from visual documentation provides
+insights which are relevant to several domains – including acoustic ecology, urban
+sociology, heritage studies and artistic practice – demonstrating how urban
+soundscapes are able to capture both the objective and the affective dimensions of public spaces. They also reveal the technological, social and cultural development of a city, along with its general identity.
+Given the significance of this shared interest, numerous attempts have been made over recent decades to collect audio recordings from a variety of contexts, many of which are urban, and to organise them into online archives that are often community-driven. However, while the quality of many of these initiatives is undeniable, there is currently no common method for the classification of urban audio documents, nor for sharing them across parties in such a way as to allow systematic comparison and analysis across different datasets. Most of the research fields for which urban acoustic documents are relevant would in fact benefit from the possibility of comparing them, both synchronically and diachronically. This can only be achieved if the recordings have been made, classified, and archived according to a common and methodical practice.
+This project proposes a unified framework for categorising, archiving, and labelling urban field recordings by associating each audio file with a structured metadata record. This metadata architecture integrates spatial, temporal, environmental, and technical descriptors compliant with internationally recognised standards, including Dublin Core (ISO 15836) for resource identification, ISO 19115 and GeoJSON for spatial data, ISO 8601 for temporal information, AES57-2011 for audio equipment metadata, and ISO 12913-1 for soundscape characterisation. It offers a model for systematic
+collection of urban audio recordings, while allowing for informed and
+specific searches in their archives. By using this system, we promote a collaborative model for building an extensive archive of acoustic documentation under a common protocol, enabling researchers, cultural institutions, and independent scholars to contribute and access data seamlessly.
+As a case study, we conducted a series of multichannel and binaural
+recordings across historically significant sites of the city of Genoa, both in
+the form of mobile soundwalks and fixed soundscapes. These audio
+recordings, together with the metadata files which encapsulate all the
+information concerning the recording location, time, context and techniques,
+have been consequently archived into a website, creating a digital repository
+that allows users to navigate the city through its acoustic atlas.
+This project was born and developed within the Electronic Music School of the Conservatoire Niccolò Paganini in Genoa. Drawing inspiration from the World Soundscape Project pioneered by R. Murray Schafer, it promotes a conscious listening practice and addresses the pressing need for dialogue and collaboration among institutions facing the rapid transformation of urban environments. Future generations of students will continue to add documented audio recordings to the website, ensuring the project's growth over time. This example, focusing on
+Genoa’s historical city centre, represents an attempt to satisfy both the
+systematic requirements of the academic researcher and the normal internet
+user’s desire for a light exploration of the acoustic characteristics and
+contexts of urban spaces. Ultimately, it serves as an invitation for other
+institutions to join this project, contributing to the collection of audio traces
+over time with the aim to create a network of archaeological websites where
+one may find the collective memory of urban lives.
+
+12:30Taro Akai (The University of Electro-Communications, Japan)
+Yoichi Haneda (The University of Electro-Communications, Japan)
+Sound Field Synthesis for Distance Perception Using Virtual Source Rendering Based on Measured SHRIRs in a Spherical Loudspeaker Array
+ABSTRACT. Spherical harmonic room impulse responses (SHRIRs) measured with a spherical microphone array can preserve the spatial characteristics of real acoustic environments. However, finite-order acquisition and measurement noise often blur direct-sound localization and reduce the direct-to-reverberant ratio (DRR), resulting in an overly reverberant auditory impression.
+This paper presents a measured-SHRIR-driven hybrid sound field synthesis framework that decomposes a measured SHRIR into direct sound, early reflections, and late reverberation. Direct sound and early reflections are extracted from dominant directional events in the early part of the SHRIR. Late reverberation is separated from the late part as a diffuse component using higher-order spatial impulse response rendering (HO-SIRR). Direct sound is reproduced using near-field compensated higher-order Ambisonics (NFC-HOA), with an explicit source distance. Early reflections are reconstructed as HOA-based virtual sources. Late reverberation is decorrelated and rendered as a diffuse tail. Component-wise control based on a target DRR and reverberation time is also introduced.
+Subjective evaluation used a 42-channel spherical loudspeaker array. Perceived reverberance was evaluated by presenting, over headphones, binaural recordings captured in the real environment and corresponding loudspeaker-reproduced stimuli. The proposed method was rated lower than the method employing vector-based amplitude panning (VBAP) for direct-sound reproduction, but higher than a method based on conventional HOA decoding. Localization in direction and distance was evaluated in a virtual-reality environment, where listeners indicated source position using a head-mounted display while stimuli were reproduced through the loudspeaker array. Compared with the VBAP-based method, the proposed method provided more stable localization and clearer auditory images.
+
+12:45Luna Valentin (CCRMA, Stanford, United States)
+Celeste Betancur Gutiérrez (CCRMA, Stanford, United States)
+Jonathan Berger (CCRMA, Stanford University, United States)
+Designing Accessible Archaeoacoustics: Interactive Web-Based Interfaces for Exploring Acoustic Heritage
+ABSTRACT. Archaeoacoutic research is producing a rapidly growing collection of spatially organized impulse responses. However, making these data sets accessible beyond a small group of specialists remains a design-challenge. This paper examines how interface choices shape the ways acoustic heritage can be explored, compared, and interpreted. Drawing on four archaeological and heritage case studies---Chauvet-Pont-d'Arc Cave in France, sites in the Bears Ears region of Utah, and Coricancha and Carpa Uasi in Peru---we describe three web-based interface models developed for different dataset structures and research questions. CAVERN supports discrete comparison between documented acoustic positions; ARIADNE enables movement along researcher-defined paths through spatially distributed measurements; and LiLab uses guided listening activities to foreground specific acoustic contrasts.
+Across these systems, we identify recurring design priorities for interactive archaeoacoustic access: formalizing impulse responses as spatial data, selecting navigation modes according to the structure and evidential limits of the dataset, reducing technical and geographic barriers to access, directing attention toward acoustically relevant distinctions, and maintaining transparency about what has been measured, interpolated, or reconstructed. We argue that greater data density, interaction freedom, or visual immersion do not necessarily produce more informative listening experiences. Instead, interface design forms part of the methodological translation between acoustic fieldwork, archaeological questions, and public engagement.
+
+13:00-14:00Lunch Break
+
+14:00-14:45 Session K4: KEYNOTE 4 Emma-Kate Matthews
+Inhabiting Resonant Bodies in Spatiosonic Fields
+
+Chair: 
+Cobi van Tonder (Sorbonne University, France)
+
+Location: Warwick hall
+
+14:45-15:45 Session S4: Spatial Capture & Measurement Technologies
+Spatial microphone arrays and Higher Order Ambisonics capture
+Soundscape and environmental recording systems
+Bioacoustics and hydrophone-based immersive capture
+MEMS, wearable, and miniaturized spatial sensing devices
+
+Chair: 
+Jonathan Berger (CCRMA - Stanford University, United States)
+
+Location: Warwick hall
+14:45Joseph Elsom (Celestion, UK)
+Gavin Kearney (University Of York, UK)
+A Framework for 6-DoF Extended Source Rendering via Spherical Acoustic Holography with Translation Operators
+ABSTRACT. Virtual acoustic systems are employed to simulate complex acoustic environments for auralisation. Generally such systems are disseminated over arrays of loudspeakers or binaural rendering. Acoustic sources and events are broadly modelled as infinitesimal points, positioned in the far field such that their impinging wavefronts are planar. The auditory cues conveying the shape and size of the source are omitted. Extending point-based rendering to include sources with non-negligible geometric size is a topic of great interest in the literature. Methods such as decorrelation and parametric distribution of multiple source copies are employed to spread the incident sound across a region in an attempt to convey its size, shape and distribution in space. Such systems are generally non-physical and use post-processing to achieve perceptually sufficient results. In this paper, a framework is presented drawing on the field of near-field spherical acoustic holography. The framework employs a physics-first approach, whereby we aim to render the binaural sound field produced by an arbitrarily shaped source with physical accuracy.
+
+15:00Francesco Maria Sacerdoti (Univ.Federico II of Naple, Italy)
+Luca de Gregorio (Noon Studios, Italy)
+Ludovica Mennella (Univ.of Naples Federico II, Italy)
+Alessandro Campanella (Univ.of Naples Federico II, Italy)
+ATLAS: A Real-Time Embedded Audio Spatialization System for Live Theater Performers
+ABSTRACT. ATLAS (Actor Theater Localization Audio Space)
+is a real-time embedded spatialization system that continuously
+adapts the stereo panning and gain of a live performer’s
+amplified voice to their estimated stage position. Three
+Bluetooth Low Energy (BLE) beacons and a wearable ESP32
+microcontroller implement real-time positioning; position data
+are forwarded over I2C to an ADAU1701 fixed-point DSP,
+which renders a position-coherent stereo output incorporating
+equalization, de-essing, and dynamic compression. The stereo
+signal is transmitted wirelessly to the theater’s existing audio
+mixer. Unlike professional object-based platforms, ATLAS
+is a wearable hardware, self-contained, battery-powered and
+operates without any sound-engineer intervention.
+The invention is protected under Italian Patent
+No. 102024000004768 (granted 09/03/2026), held by e-voluzione
+srl, Naples, Italy. More info on atlasaudio.eu.
+
+15:15Deep Sen (Apple, Inc., United States)
+Moo-Young Kim (Apple, Inc., United States)
+Sang Ryu (Apple, Inc., United States)
+Frank Baumgarte (Apple, Inc., United States)
+Keun Sup Lee (Apple, Inc., United States)
+Francois Becker (Apple, Inc., United States)
+Abdullah Fahim (Apple, Inc., United States)
+Joshua Atkins (Apple, Inc., United States)
+Venkataraman Atti (Apple, Inc., United States)
+Tejaswi Nanjundaswamy (Apple, Inc., United States)
+Sina Zamani (Apple, Inc., United States)
+Jack Newman (Apple, Inc., United States)
+Robert Coover (Apple, Inc., United States)
+Ismael Nawfal (Apple, Inc., United States)
+Richard Walters (Apple, Inc., United States)
+Ravi Chivikula (Apple, Inc., United States)
+Bela Bazas (Apple, Inc., United States)
+Juha Merimaa (Apple, Inc., United States)
+Marvin Pribadi (Apple, Inc., United States)
+James Livingston (Apple, Inc., United States)
+Aram Lindahl (Apple, Inc., United States)
+Abhaya Parthy (Apple, Inc., United States)
+Apple Spatial Audio Format & Apple Positional Audio Codec – a new format for immersive content creation and distribution
+ABSTRACT. The paper will describe the new Apple Spatial Audio Format (ASAF) and the new Apple Positional Audio Codec (APAC) that has recently been developed and deployed on Apple devices. ASAF comprises rich metadata, support for basic format atoms of channels, objects and Ambisonics as well as a corresponding adaptive renderer. The format was primarily developed to provide the realistic, compelling and immersive experience necessary to accompany visual experiences in Virtual Reality devices. Having met that bar, the format is also well positioned to provide more immersive experiences for traditional content such as music and TV episodic content. We will describe the philosophy, architecture and algorithms behind the new format as well the new codec that was specifically designed to stream these experiences.
+
+15:30Hannes Helmholz (Chalmers University of Technology, Sweden)
+Jeffery Crukley (Data Science and Statistics, Canada)
+Jens Ahrens (Chalmers University of Technology, Sweden)
+Perceived Quality of Binaural Rendering From Baffled Microphone Arrays Evaluated Without an Explicit Reference, Part 2
+ABSTRACT. This study evaluates the perceived binaural rendering quality of signals from various baffled microphone arrays, specifically spherical and equatorial microphone arrays with both spherical and non-spherical baffles, employing signal-independent rendering and magnitude equalization in the spherical harmonic domain. Using the multi-stimulus category rating paradigm, the arrays were compared to each other and several anchor conditions while omitting an explicit reference stimulus. Results reaffirm earlier findings, demonstrating substantial variance in subjects’ ratings of overall quality, with a retest variability of about 10% of the rating scale for repeated hidden anchors, which varied strongly between subjects with a supposed inverse relation to their listening experience. Among population-level effects that exclude individual response variance, the largest perceptual difference detected is about three times the variability, occurring between the low- and high-anchor conditions, with a high-accuracy spherical array achieving quality equivalent to a mannequin head. Direct evaluation of increasing the spherical harmonic order from 2 to 8 in equalized spherical and equatorial arrays confirmed only minimal improvements. However, comparison to an unequalized 4th-order array revealed substantial quality gains, highlighting the value of implementing a rigorously designed mid-anchor condition. For sources located in the equatorial plane, the different array types generally provide similar quality, although non-spherical arrays currently face drawbacks at lower array orders and during transient source excitation due to limitations in the rendering filters. Furthermore, the results indicate that drums exert minimal effects to prompt more critical evaluations of rendering conditions compared to source signals containing speech.
+
+15:00-18:00 Session Art: FRAGMENTS OF EXTINCTION INSTALLATION
+David Monacchi - Fragments of Extinction Installation
+https://www.fragmentsofextinction.org/
+Kindly note, only 15 persons can experience the installation at a given time.
+It will therefore repeat 6 times. We will place a sign-up sheet at the door where you can place your name.
+The times will be 15:00-15:30 * 15:30-16:00 * 16:00-16:30 * 16:30-17:00 * 17:00-17:30 * 17:30-18:00
+Lastly, it is a space for listening quietly, please respect everyone's chance to be immersed and talk after you leave the room.
+
+Location: Installation Room
+
+15:45-16:00Coffee Break
+
+16:00-16:30 Session S11b: Creative Practice & Immersive Media (part 2)
+Location: Warwick hall
+16:00Giuseppe Pisano-Riise (Norwegian Academy of Music, Norway)
+Davide Ercolano (Università di Napoli "Federico II", Italy)
+Road to VOLTA: a journey in the prototyping of a portable loudspeaker setup for spatial audio.
+ABSTRACT. This article details the collaborative process of developing and designing VOLTA, a portable loudspeaker array. The aim was to create a tool for smaller concerts, installations, and educational activities, primarily to disseminate works in ambisonics format and to provide the necessary facilities for the pedagogy of spatial audio in the Naples area, Southern Italy. The article focuses on the prototyping process, detailing the evaluations that led to the final loudspeaker design, the amplifier strategies, and an overview of costs. It also provides an overview of other relevant projects that inspired or informed the design of VOLTA, as well as information on subsequent plans and future design challenges.
+
+16:15Anthony Di Furia (Cons. "B. Maderna", Cesena-Rimini, Italy; Cons. "N. Piccinni", Bari, Italy, Italy)
+Nicoletta Andreuccetti (Conservatorio di Musica "Bruno Maderna – Giovanni Lettimi", Cesena-Rimini, Italy, Italy)
+Hutchinson Synthesis: Parametric Additive Synthesis via Probabilistic Distributions over the N-Dimensional Hypervolume of Time, Frequency, Amplitude and Spatial Direction in HOA
+PRESENTER: Anthony Di Furia
+ABSTRACT. Hutchinson Synthesis is a parametric additive synthesis technique that organises the space of sound parameters as a structural analogue of Hutchinson’s N-dimensional hypervolume (1957). 
+Time, frequency, amplitude, and spatial direction define the dimensions of the synthesiser’s Hutchinsonian niche. 
+The system distributes sound events within niches defined by controllable parameter ranges for each dimension. Parameter distribution is governed by the GIGP (Generalized Immanantal Gibbs Process) framework, which unifies eight point process classes — pairwise interaction processes, stochastic intensity
+fields, temporal causal processes, and explicit geometric constraints — into three independent multiplicative blocks. The degree of separation and overlap between niches is continuously controllable per dimension through the parameter β.
+The spatial direction of sound sources is encoded via Higher Order Ambisonics up to seventh order, constituting in the proposed framework a dimension of the niche formally equivalent to the others. The system is designed as a generative tool for algorithmic composition, not as an autonomous compositional
+agent.
+Validation is conducted via Maximum Mean Discrepancy (MMD) across all eight implemented probabilistic distributions, including emergent intermediate regimes produced by combination of the GIGP blocks. Audio examples and reference configurations are available in the project repository.
+
+16:30-16:45 Session D4: Anguane di Ferro – Ode per Spiriti Meccanici Centenari (Quad sound plus video)
+Francesco Cigana, Alberto Novello, Mattia Pizzato, Davide Rizza
+10min video plus quad sound
+
+Location: Warwick hall
+
+17:00-18:00 Session P6: Heritage, Soundscapes & Digital Humanities
+Sonic archaeology and heritage acoustics
+Soundscape studies and environmental acoustics
+Digital humanities approaches to acoustic heritage documentation
+Environmental and urban soundscapes as cultural heritage
+
+Chair: 
+Gino Iannace (Università della Campania "Luigi Vanvitelli", Italy)
+
+Location: Poster Area
+Maria Cristina Tommasino (University of Bologna, Italy)
+Angelica Denaro (CSA group SpA, Italy)
+Alessandro Martinetti (CSA Group, Italy)
+Giacomo Tentoni (CSA group SpA, Italy)
+Evaluation of acoustic and scenery within the Communal Theatre in Modena
+PRESENTER: Maria Cristina Tommasino
+ABSTRACT. This paper presents the acoustic analysis of the Communal Theatre in Modena, Italy, and summarizes the realization of the traditional scenery by using tools like brushes and timber for the prompts. The measurements were analyzed to understand the acoustic response of the room in terms of T30, which was extracted across the octave bands between 125 Hz and 4 kHz. The paper discusses the birth of the elliptical shaped opera theatre as an alternative to the other plan layout that was developing between the 17th and 18th centuries, representing the effect of the Illuminist philosophy of finding rationalism behind arts. The results show that the reverberation time was found around 1.9 s, which is a good compromise between opera and symphonic music. Additionally, an overview of the traditional techniques regarding scenery has been included
+
+Yimeng Feng (Harbin University of Technology, China)
+Angelica Denaro (CSA group SpA, Italy)
+Giacomo Tentoni (CSA group SpA, Italy)
+Alessandro Martinetti (CSA Group, Italy)
+Yajing Li (University of Bologna, Italy)
+Ruoran Yan (University of Bologna, Department of Architecture, Italy)
+Acoustic characterisation of the Teatro di Corte at the Royal Palace of Caserta
+ABSTRACT. This paper presents an acoustic characterization of the Teatro di Corte, the 18th-century court theatre of the Royal Palace of Caserta. Standard room acoustic parameters, including EDT, T30, C80, D50, and IACC, were measured at seven receiver positions covering the box tiers and the stalls, in accordance with ISO 3382-1. The results indicate a moderately reverberant and spatially uniform sound field, with a mid-frequency T30 of 2.44 s and inter-position differences in T30 below 0.05 s across the auditorium. The clarity indices reveal a modest gradient between the two seating areas, while IACC values in the boxes are substantially lower than in the stalls at mid and high frequencies, consistent with strong lateral reflections from the box partitions. A 64-channel spherical microphone array combined with panoramic imaging was used to obtain directional sound field maps, providing visual evidence of the early and late reflection patterns within the auditorium. The findings establish a first measured acoustic reference for the Teatro di Corte, supporting future conservation and use of the space.
+
+Lamberto Tronchin (DA - CIARM, Italy)
+Haruna Saito (University of Bologna, Italy)
+Acoustic Field Analysis of Santi Gregorio e Siro utilizing 3D Spatiotemporal Mapping, Bologna.
+ABSTRACT. This study presents a comprehensive acoustic evaluation of the Church of Santi Gregorio e Siro in Bologna, a historical sacred space characterized by a complex evolution from the Renaissance to the Neoclassical period. Utilizing both traditional monaural/binaural parameters and advanced 3D spatiotemporal sound field mapping via a 64-channel spherical microphone array (Eigenmike), the research identifies a unique acoustic profile. Results reveal a long reverberation time (T20 of 5.3 s) and high early lateral energy levels (JLFc≈ 0.6). The church interior is characterized by long reverberation and relatively limited variation in reverberation characteristics across measurement positions. Speech intelligibility is critically low. These findings suggest favorable acoustic conditions for traditional sacred music and provide essential baseline data for future conservation and restoration.
+
+Lamberto Tronchin (DA - CIARM, Italy)
+Haruna Saito (University of Bologna, Italy)
+Acoustic Characteristics of the Reconstructed Oratory of San Filippo Neri in Bologna: Spatial Analysis of Performer and Listener Positions.
+ABSTRACT. This study presents a comprehensive acoustic investigation of the Oratory of San Filippo Neri in Bologna, focusing on the relationship between architectural configuration and sound-field characteristics in a reconstructed sacred space combining historical masonry and a contemporary wooden rib-vault structure. Particular attention is given to the contrast between the audience’s immersive experience and the performer’s perception at the elevated organ balconies. Measurements were conducted under unoccupied conditions in accordance with ISO 3382-1 and were complemented by 3D spatiotemporal sound-field mapping using a 64-channel spherical microphone array. The results reveal a mid-frequency reverberation time (T20) of 2.4 s, limited spatial variation in reverberation parameters, and high early lateral energy fractions (JLFc ≈ 0.5–0.8). The 3D maps further visualized the evolution of sound energy from early reflections to late lateral reverberation and revealed a concentration of reflected energy arriving from the direction of the stage area. By combining conventional room-acoustic parameters with advanced visualization techniques, this study provides a multifaceted understanding of the Oratory’s acoustic character and offers a possible physical basis for the performer’s perception of acoustic isolation at the organ balcony positions.
+
+Haruna Saito (University of Bologna, Italy)
+Acoustic Diversity in a Large-Scale Historic Church: SS. Salvatore in Bologna
+ABSTRACT. Expanding upon a 2024 preliminary survey, this study uses a multi-source measurement approach to characterize the acoustic field of the Church of SS. Salvatore in Bologna. Measurements followed ISO 3382-1 using monaural, binaural and B-format techniques, complemented by 3D spatiotemporal mapping with a 64-channel spherical microphone array. Mid-frequency EDT and T20 averaged 6.3 s and 6.6 s, respectively, with appreciable variation in EDT across measurement positions. Low clarity, definition and STI values indicate limited speech intelligibility, while high early lateral energy fractions indicate a substantial contribution of lateral reflections. The 3D maps provide complementary information on the arrival directions of reflected sound, including a concentration of late reflected energy arriving from the direction of the organ balcony under a specific source–receiver configuration. These findings document the church’s long reverberation, position-dependent acoustic characteristics and directional reflection patterns, providing a baseline for future conservation and further investigation of acoustic conditions for performers.
+
+Lamberto Tronchin (DA - CIARM, Italy)
+Haruna Saito (University of Bologna, Italy)
+Acoustic Signature of Santa Maria di Galliera: A Pre-Restoration Study of an Oratorian Musical Baroque Space.
+ABSTRACT. This study presents a comprehensive acoustic investigation of the Church of Santa Maria di Galliera in Bologna, conducted prior to a planned restoration to recover the historical color scheme on internal surfaces. Unlike the adjacent Oratory, this church preserves its Baroque architectural integrity and decorative elements. Acoustic measurements were performed in accordance with ISO 3382-1 alongside 3D spatiotemporal mapping via a 64-channel spherical microphone array. The results reveal a middle-frequency reverberation time of 3.9 s, which is relatively short compared to other historical churches of similar volume. The EDT/T20 ratio remained below 0.9, a decay profile consistent with those observed in some opera houses. The measured C80 values (−4 to −2 dB) suggest limitations in musical clarity, while D50 (20–30%) and the overall STI (0.4) indicate limitations in speech intelligibility. The 3D maps show changes in the arrival directions of reflected energy over time, complementing the spatial variations identified through conventional acoustic parameters. This study provides essential empirical documentation for future cultural heritage management and contributes to grounding subsequent restoration work in an informed understanding of the church's unique acoustic characteristics.
+
+Marcela Pavia (Conservatorio Umberto Giordano Foggia, Italy)
+Toward a Spatial Grammar for Immersive Music: Space as a Structural Parameter Across Audio Systems
+ABSTRACT. Immersive music has increasingly relied on advanced spatial audio technologies; however, its development remains largely centered on rendering techniques rather than on models that address the structural and perceptual role of space in musical processes. This paper proposes a framework for immersive music based on the notion of space as a structural parameter, understood not as a secondary attribute of sound but as an active component of musical organization.
+
+The proposed model, termed Spatial Grammar, articulates spatial organization across four interrelated levels: parametric (continuous spatial fields such as position, distance, and distribution), functional (relational roles such as proximity, separation, and grouping), syntactic (temporal articulation of spatial configurations), and gestural (perceptually salient spatial events). Drawing on perceptual theories, including Gestalt principles and spatial hearing models, the framework emphasizes the listener’s experience as central to the structuring of immersive sound.
+
+The paper also addresses a key practical challenge in immersive music: the translation of spatial structures across different audio systems, including Wave Field Synthesis (WFS), Ambisonics, and multichannel setups. Through the case study of Risonanze, a work originally composed in a WFS environment and later adapted to an 8-channel system, the paper examines how spatial relationships can be preserved or transformed when moving between fundamentally different rendering paradigms.
+
+By integrating theoretical reflection and compositional practice, this contribution aims to shift the focus from spatial rendering to spatial thinking, proposing a model that supports both the analysis and creation of immersive music across heterogeneous technological contexts.
+
+Gino Iannace (Università della Campania "Luigi Vanvitelli", Italy)
+Hydroponic materials acoustics
+ABSTRACT. Hydroponic materials have recently been studied for use as food for future space missions and in arid regions of the planet where water is scarce or where soil is contaminated and adequate agricultural production is impossible. However, hydroponic materials were developed to produce acoustically effective materials. These materials are obtained by sowing wheat seeds on layers of various porous materials. The system is supplied with a small amount of water, allowing the seeds to germinate and grow. As they grow, the roots penetrate the underlying porous layer, creating an acoustically effective material. This paper reports measurements of hydroponic materials performed inside a reverberation chamber. The absorption coefficient values ​​obtained by diffuse incidence were inserted into a simulation model for architectural acoustics to evaluate their effective contribution to sound field control.
+
+Francesco Bono (Politecnico di Torino, Italy)
+Giulia Sileo (Politecnico di Torino, Italy)
+Lorenzo Lavagna (Politecnico di Torino, Italy)
+Louena Shtrepi (Politecnico di Torino, Italy)
+Davide Calandra (Politecnico di Torino, Italy)
+Filippo Gabriele Pratticò (Politecnico di Torino, Italy)
+Fabrizio Lamberti (Politecnico di Torino, Italy)
+Arianna Astolfi (Politecnico di Torino, Italy)
+A Multisensory Digital Twin Pipeline for Monumental Spaces: HOA Auralization and Volumetric Capture toward 6DoF Navigation
+ABSTRACT. This work-in-progress study proposes an accessible pipeline for immersive audiovisual capture and reproduction in monumental architectural environments, framed as a multisensory Digital Twin. The approach integrates geometrical acoustics simulation and volumetric visual reconstruction to ensure perceptual coherence between sound and vision. Acoustically, a composite source model in Odeon 19 discretizes violin emission and encodes the resulting field in Higher Order Ambisonics (HOA). Visually, ongoing research explores emerging methods such as Instant4D and Diffuman4D for dynamic volumetric reconstruction and future 6DoF navigation. The system is currently implemented in Unreal Engine 5, with possible fallback to Unity for 4DGS integration. The study investigates how audio-visual synchronization influences perceptual realism and presence in immersive cultural heritage scenarios.
+
+Karin Ochi (The University of Electro-Communications, Japan)
+Yoichi Haneda (The University of Electro-Communications, Japan)
+Toward Acoustic Buttons: Factors Affecting the Perceived Suitability of Sound Images for Button Press Interaction
+ABSTRACT. Auditory displays based on spatial audio technologies can complement or replace conventional graphical user interfaces when visual attention is limited.
+While such systems often treat sound images as interactive elements, the specific acoustic characteristics that make a sound image feel "suitable" for interaction remain unclear.
+
+This study investigates the perceived suitability of virtual sound sources for button-press interaction, to explore effective acoustic parameter combinations for rendering “acoustic buttons.” 
+Our system renders a focused sound source in front of the user using wave field synthesis with a 64‑channel linear loudspeaker array. The focused sound source and its surrounding interaction region together constitute an "acoustic button." Fingertip positions captured via motion tracking are used to determine interaction states such as contact and press.
+
+We conducted a subjective experiment to examine the factors that influence the perceived suitability of such interactive sound images for button pressing. We investigated multiple factors related to acoustic button design, including (1) action-contingent auditory changes (e.g., amplitude and spatial attributes), (2) autonomous movement along the depth axis, and (3) a variety of sound stimuli. A series of experimental conditions were designed to evaluate how these spatial and behavioral factors influence the perceived suitability of the "acoustic button."
+
+The results indicate that significant differences were observed in how naturally a sound image is perceived as suitable for button-press interaction across sound-source types and autonomous movement conditions. Responsiveness to user actions and perceived ease of pressing appeared to be related to temporal structures within the stimuli, particularly the duration of silent intervals. Additionally, the perceived suitability for pressing may be reinforced by prior associations with familiar operational sounds, such as the common experience of interacting with alarms. 
+These findings offer practical acoustic design principles for rendering intuitive and effective interactive sound images in 3D auditory environments.
+
+Gino Iannace (Università della Campania "Luigi Vanvitelli", Italy)
+The acoustics of vaulted rooms
+ABSTRACT. For many centuries, circular and vaulted structures were realized and used for aesthetic and constructive needs as buildings of worship, monumental buildings or courtyards. In vaulted environments, the effects of sound reflection focus on the central area due to the focus of multiple reflections. This paper presents the results of acoustic measurements carried out in a circular plant environment with a vaulted ceiling. In the central area of the rooms, due to the geometry of the environment, there are focusing sound effects that generate a “flutter echo”.
+
+19:30-23:00 Dinner @ La Colomba
+We can walk together (15min) to have dinner together at La Colomba -  Piscina de Frezzaria, 1665, 30124 Venezia VE
+
+Location: La Colomba restaurant
+
+      Disclaimer | Powered by EasyChair Smart Program
+
+
+==================================================
+
+
+Program for Saturday, November 21st
+
+      I3DA2026: IMMERSIVE AND 3D AUDIO 2026
+
+      PROGRAMAUTHORSKEYWORDS
+
+        PROGRAM FOR SATURDAY, NOVEMBER 21ST
+
+      Days:
+previous day
+
+next day
+
+all days
+View: session overviewtalk overview
+09:00-10:15 Session S12: Advanced 3D Audio
+Location: Warwick hall
+09:00Federico Pipia (Conservatorio G. B. Martini di Bologna, Italy)
+Simone Faraci (Conservatorio G. B. Martini di Bologna, Italy)
+Daniele Carcassi (Conservatorio G. B. Martini di Bologna, Italy)
+Giovanni Magaglio (Conservatorio Cherubini di Firenze, Italy)
+Environmental Improvisation and Artificial Soundscapes: The Relationship between Performance, Spatialization, and Audiovisual Installation in Rustle by Minus Collettivo
+ABSTRACT. Rustle is a performative installation by Minus Collettivo that integrates research on spatialized electroacoustic improvisation with the distributed and decentralized use of video materials generated in real time. The project is situated within a broader line of research developed by the collective, aimed at redefining musical dialogue beyond traditional electroacoustic categories through models derived from soundscape analysis. The four authors will present focused contributions addressing the work’s artistic and scientific dimensions: the hybridization of performative and installation forms, spatialization as an expressive paradigm, the distributed configuration of video devices and live processing techniques, as well as the relationships between electroacoustic improvisation and soundscapes, including an expanded temporal perception of listening and a reconceptualization of musical elements.
+
+09:15Victor Nebbiolo Di Castri (Studio Pase, Italy)
+Valeria Zane (Mozarteum University, Italy)
+Pierpaolo Ovarini (Accademia di Belle Arti di Napoli, Italy)
+Riccardo Sellan (Studio Pase, Italy)
+Space as Compositional Material: toward a Prototype for Diffused Spatial Authoring
+ABSTRACT. This paper presents an ongoing research initiative by Studio Pase between acoustic and electro-acoustic space roles and relationships in the creation of immersive and spatial audio works. Building on previous site-specific research that integrated acoustic survey, multichannel diffusion, and the interaction between technical measurement and artistic gesture, the present contribution extends that line of inquiry toward a broader compositional framework. In this perspective, acoustic conditions become operative material for writing, simulating, and developing new works from the earliest stages of the creative process.
+
+The paper introduces a prototype software workflow developed to support this approach through simulation-based spatial authoring. The system combines a real-space matrix renderer, IR-based acoustic zones, and virtual reference layouts (“speaker-objects”), allowing authors to design spatial relations to test and experiment before the physical rig is available. This framework establishes a distinction between the design process and the available space of reproduction, helping anticipate constraints, verify compositional choices, and preserve spatial coherence across different listening environments.
+
+The paper addresses the conceptual core of the prototype and the methodology it enables: composing with simulated acoustic space while articulating site-specificity and transferability within the same creative process. It grounds this framework in a series of case studies centered on the capture, simulation, and compositional use of acoustic response within specific architectural contexts.
+
+09:30Victoria Keddie (Researcher and artist; PhD candidate, United States)
+Zeynep Bulut (SARC, Queen's University Belfast, UK)
+Annie Mahtani (BEAST, University of Birmingham, UK)
+Performing Space: Distributed Live Practice and Micro-Residency Exchange across the Spatial Sound Consortium
+ABSTRACT. In practice, spatial sound is shaped by the conditions of its infrastructure. The studio determines what is possible — its speaker configurations, acoustic properties, and institutional context all inform the work made within it. The Spatial Sound Consortium intends to facilitate access to the studio infrastructure and sustain a dialogue across various technical and creative affordances. 
+Established by Victoria Keddie in collaboration with Harvestworks (NYC), the Consortium connects sound labs, studios, and organizations working internationally with multichannel and spatial sound. Participants of the Consortium are based in both academic research centers and independent arts organizations: the Columbia University Computer Music Center, SARC at Queen's University Belfast, BEAST at the University of Birmingham, NOTAM (Oslo), MONOM (Berlin), Sounding Future (Graz), the University of Pennsylvania, CLEAT (Chicago), and New Ear, Inc. (NYC). This range is explicitly a non-hierarchical network, one that places institutional and independent entities in ongoing exchange.
+This panel brings together Victoria Keddie (University of Pennsylvania/Harvestworks, NYC), Annie Mahtani (BEAST, University of Birmingham), and Zeynep Bulut (SARC, Queen's University Belfast), three interdisciplinary researchers and practitioners working at the intersection of spatial sound, multimedia distributed performance, and composition. Drawing from distinct technical infrastructures, architectural contexts, and artistic approaches, the panel considers how spatial sound practice evolves across differing institutional and creative environments, and what becomes possible when those environments are placed in direct dialogue.
+Annie Mahtani works at BEAST, Birmingham ElectroAcoustic Sound Theatre, known for its loudspeaker orchestra and diffusion-based performance practice, bringing expertise in context-responsive spatial audio across divergent technical infrastructures since 1982. Zeynep Bulut works at SARC, Centre for Interdisciplinary Research in Sound and Music, a renowned hub for academic and creative research in sound and music since 2004. Victoria Keddie founded the Spatial Sound Consortium through Harvestworks, a New York City organization supporting artists working with new and evolving technologies since 1977, which provides an infrastructure through which the Consortium operates.
+The Consortium's live program comprises two intersecting components:  a travelling performance series in which each studio hosts new works developed through a shared spatial framework, and a circulating micro-residency exchange. The series positions each space as an active environment through which a sample work can be heard differently in tandem with the performance space and explored via comparative listening. 
+The circulating micro-residency exchange emphasises process, translation, and pedagogy rather than technical comparison or finished outcomes. Each embedded micro-residency centers on a single spatial sound situation that moves through distributed responses and shared listening. The specific features of each space shape the sound.  What circulates is hence not a fixed work but an open proposition.
+Together, these two components propose a model for spatial sound practice grounded in access, adaptability, and creative risk-taking. The program develops in parallel with the Consortium's browser-based virtual acoustic stage, addressed in a companion submission — a relationship in which performance practice directly shapes the tool, opening new critical perspectives on what distributed spatial performance can be and do.
+The suggestion is to reflect on the documentation of cross-lab performances and micro-residency exchanges, artist accounts of how participation has shifted practice, and the Consortium's distributed live programme. In doing so, we intend to explore what becomes possible for spatial sound as a field when its labs begin working as a shared, open, and continually evolving network. 
+Building on the model proposed above, this panel will discuss a set of questions central to current spatial sound practice: What are the possibilities, challenges, and implications of working across the differing technical and creative affordances of multiple studios? How might working within these spaces in-between open new creative and research possibilities? How might this practice inform and expand the fields of spatial sound, architectural acoustics, and immersive media?
+
+09:45Craig Cieciura (University of Surrey, UK)
+Nuno Barreiro (Royal Holloway, University of London, UK)
+Philip Jackson (University of Surrey, UK)
+Design and Acoustical Measurements of “Futures Studio”: A Hybrid Virtual/Immersive Production Environment
+ABSTRACT. In-Camera Visual Effects (ICVFX) in virtual production provide major advantages over traditional green-screen workflows, including natural lighting, spatial realism, and faster creative decision-making. Integrating immersive audio production into the same environment can add cross-modal sensory congruence, spatial accuracy, shared metadata, and high-quality reference audio for post-production. To investigate this convergence, Futures Studio was established in November 2024 at Royal Holloway, University of London, in collaboration with the University of Surrey. The facility features a 25-channel (5+16+4) AoIP immersive audio system surrounding a 10m x 8m x 4m performance area, integrated with a 10.5m x 3.5m curved LED Virtual Production wall at one end. To accommodate the competing needs of spatial audio and film capture, the studio utilizes a custom, vertically adjustable truss system that allows for the reconfiguration of the median loudspeaker layer. The facility serves a dual purpose: supporting novel production workflows, and acting as a technical testbed for a future, next-generation production space at Pinewood Studios, UK. This paper documents the studio design and presents an acoustic characterization based on ISO 3382-1 metrics, including analysis of the challenges introduced by a large-scale curved LED surface. To support the research community and enable digital twin development, the paper also releases an open-access dataset of sixth-order Ambisonic room impulse responses (RIRs) captured from five source positions within the volume, per-speaker mono RIRs, and high-resolution LiDAR scans for remote auralization and 3D reconstruction. The dataset will be released publicly upon acceptance.
+
+10:00Laura Schepis (Università degli Studi di Palermo, Italy)
+From surveying to auralisation: an integrated methodological protocol for the digital reconstruction and audio-spatial simulation of ancient theatres
+ABSTRACT. This paper presents an interdisciplinary methodological protocol for the digital reconstruction of ancient theatres, developed as part of the Voicing Spaces project, with a particular focus on integrating geometric accuracy, architectural interpretation and future acoustic simulation. The research focuses on a case study of the Morgantina Theatre (central Sicily), combining aerial and ground-based photogrammetry, and georeferenced surveying techniques to produce consistent and metrologically reliable datasets. These data are interpreted through a critical architectural analysis aimed at identifying the main structural components and supporting scientifically grounded reconstruction hypotheses. The resulting 3D models are semantically organised and implemented within VR tour platforms and real-time XR environments developed in Unreal Engine, designed as flexible and updatable systems. The proposed methodology ensures continuity throughout all stages of the process and establishes a scalable infrastructure for the future integration of spatial audio simulation, enabling immersive and acoustically informed explorations of ancient theatrical spaces.
+
+10:15-11:00 Session K5: KEYNOTE 5 Deep Sen
+Designing a new immersive audio format and its transport - the science, the challenges and deployment.
+
+Chair: 
+Lamberto Tronchin (University of Bologna, Italy)
+
+Location: Warwick hall
+
+11:00-11:30Coffee Break
+
+11:30-13:00 Session S3: Architectural Acoustics & Immersive Space Design
+Immersive design and renovation of studios, theaters, churches, and heritage performance spaces
+Loudspeaker arrays, WFS, beamforming, and spatial reinforcement
+
+Chair: 
+Angela Bellia (National Research Council of Italy, Italy)
+
+Location: Warwick hall
+11:30Gerriet Krishna Sharma (spæs Lab Berlin, Germany)
+Verena Lercher (spæs Lab Berlin, Germany)
+Beamforming as Acoustic Embodiment: Constituting Space from Electronic Music to AI Voice
+ABSTRACT. Immersive audio systems are conventionally designed to surround the listener — but surrounding is not the only way to immerse. This paper argues that beamforming compact loudspeaker arrays — the Icosahedral Loudspeaker (IKO) and the 393 beamformer — produce a fundamentally different form of immersion: not the enclosure of the listener in a simulated acoustic world, but an intensification of spatial consciousness through directional room-coupling. Where audience-enveloping systems suppress the built environment in pursuit of virtual presence, beamforming systems require it: without room-coupling there is no composition, only playback.
+
+Drawing on a relational concept of space (Lefebvre, Löw), the empirically validated sculptural quality framework (Directionality, Contour, Plasticity; Sharma, Frank, and Zotter, 2019), and the concept of listener-determined liveness, we show that acoustic embodiment — the restoration of directional room-coupling to electronic sound — is the condition for all three. We further extend this framework to AI-generated voice through the SIPOS concept (Lercher, 2025; Simondon, 1992): multiple simultaneous IKO beams give AI voice not one body but many, each mirror source a distinct spatial individuation of the vocal reservoir.
+
+In doing so, the paper proposes beamforming composition as a form of acoustic heritage practice in the present tense: not the reconstruction of lost spaces, but the intensification of what is here and unheard in the built environment.
+
+Case studies from Sharma's electroacoustic music (mirage 1–6, polycluster I.–X.) and Lercher's AI voice performance (delta-sirens, Murmur and Voxations) ground the framework in compositional practice and open a research agenda for the empirical study of sculptural sound qualities in beamformed AI voice.
+
+11:45Sergio Luzzi (Vie en.ro.se. Ingegneria, Viale Belfiore 36, Florence, Italy, Italy)
+Francesco Asdrubali (Università per Stranieri, Dipartimento di Scienze umane e sociali internazionali, Perugia, Italy, Italy)
+Veronica Amodeo (Università degli Studi di Firenze, Dipartimento di Architettura, Firenze, Italy, Italy)
+Simone Secchi (Università degli Studi di Firenze, Dipartimento di Architettura, Firenze, Italy, Italy)
+Sofia Boarino (Sofia Boarino Architecture & Sound Art, Herbartstrasse 7, 8004 Zurich, CH, Italy)
+Ab Rogers (Ab Rogers Design Studio, UK)
+Acoustic models for implementing Third Carer principles in hospital design
+ABSTRACT. The global comfort scheme applied to hospital design considers sound, light, biophilia, and art, as key elements on the perception and experience of patients, visitors, and staff within specific spaces. 
+The study is based on a collection of research and case studies inspired by both the Third Carer philosophy and methodology (an approach to healthcare architecture that activates the role of the built environment within the healing process) and the BRIC INAIL 2024 ID07 project (non-auditory effects of noise in healthcare buildings) involving five Italian universities.
+The research proposes a synergy between human perception and predictive acoustic modelling to reveal aspects of disturbance often overlooked by traditional metrics, such as loss of privacy or anxiety triggered by unnecessary sounds. These subjective insights are translated into technical requirements within 3D acoustic models, used to test specific scenarios and architectural strategies. Building and room acoustics data, collected through measurement campaigns, are combined with variables representing conditions of perceived well-being or discomfort at the multisensory and psychological levels, as experienced by patients and healthcare professionals, according to the indices and procedures of the global comfort design scheme.
+This paper offers a reflection on the role of immersive acoustics in environments dedicated to well-being, contemplation, artistic enjoyment, and mental health, highlighting the potential of sound as an architectural material capable of transforming the quality of experience in healthcare environments.
+
+12:00Glenn Dickins (DickinsAudio, Australia)
+Stuart Rogers (Adelaide Festival Centre, Australia)
+Filling the House: Spatial Audio in Live Venue Practice, Programming, and Audience Experience
+ABSTRACT. Spatial audio research has long worked toward compelling listening experiences across extended listening areas, including through wave field synthesis, higher-order approaches, and increasingly capable multichannel systems. In practice, however, the introduction of immersive audio into a live performance venue is shaped not only by rendering method, but by room complexity, budget, artistic workflow, operational priorities, and the need to serve mainstream programming reliably. For many public venues, the practical goal is less exact soundfield reproduction than the creation of a compelling and sufficiently consistent spatial display across a large house, in ways that are robust, intelligible, and meaningful to artists and audiences.
+
+This paper presents a longitudinal case study of bringing spatial audio into a major live music venue (City Recital Hall, Sydney), from early advocacy and technical concept through deployment and several years of use in programming and performance. It combines two complementary perspectives: one from longstanding work in object audio, auralization, and large-scale spatial sound design; the other from venue programming and the day-to-day introduction of new listening experiences to artists, audiences, and institutional stakeholders. The result is a view of immersive audio not only as a system, but as a live venue practice.
+
+The study examines the practical challenges of cost, justification, evangelism, skills, trust, and workflow, and reviews the effect of spatial capability on programming, artistic uptake, audience response, and venue identity over a three-to-four-year period. Particular attention is given to which artists and genres made strongest use of the system, how familiarity with the venue as an instrument developed, how spatial listening featured in promotion and audience perception, and where the promise of immersive audio aligned with or diverged from operational reality. It also reflects on the relative impact of different spatial approaches and operational modes, including object-based presentation, panning and movement, diffuse ambience, live acoustic enhancement, audience-responsive envelopment, and other augmentations, considered in terms of their practical role in shaping the event and audience experience.
+
+The paper argues that successful outcomes are better understood across several coupled layers: spatial system design, spatial advocacy, spatial programming, and spatial artistic engagement. In doing so, it offers a grounded framework for thinking about effort, value, and impact in real venue projects, and about how immersive audio helps not only fill a room with sound, but fill a house with audiences, artists, and meaning.
+
+12:15Nicola Delmonte (Department of Engineering and Architecture - University of Parma, Italy)
+Giorgia Mercati (Department of Engineering and Architecture - University of Parma, Italy)
+Antonella Bevilacqua (Interdepartmental Center for Energy and Environmen (CIDEA) - University of Parma, Italy)
+Andrea Toscani (Department of Engineering and Architecture - University of Parma, Italy)
+Adriano Farina (Department of Architecture - University of Bologna, Italy)
+Gabriella Magri (School of Architecture, Engineering and Design -  Universidad Europea de Madrid, Spain)
+Enrique Corrales-Crespo (Faculty of Social Sciences and Communication - Universidad Europea de Madrid, Spain)
+Eva Monica de Miguel-Sanz (School of Architecture, Engineering and Design - Universidad Europea de Madrid, Spain)
+Carlos Castellote-Varona (School of Architecture, Engineering and Design - Universidad Europea de Madrid, Spain)
+Analysis of Bio-Based Acoustic Panels as Dividers in Open-Plan Offices: A Numerical Study
+PRESENTER: Giorgia Mercati
+ABSTRACT. This study investigates the acoustic performance of bio-based sound-absorbing panels made from sunflower agricultural residues and evaluates their application as divider elements in open-plan office environments through numerical simulations. The research is motivated by the increasing demand for sustainable construction materials capable of combining environmental compatibility, low production impact, and effective acoustic treatment. The proposed panels are manufactured using different fractions of sunflower stalks, including pith and bark, combined with natural binders to obtain fully biodegradable composite materials. Their acoustic behavior is characterized in terms of acoustic properties and integrated into a virtual office environment to assess their influence on room acoustics and speech-related parameters. Numerical simulations were carried out to analyze the effectiveness of the panels when used as spatial dividers in open-plan office layouts, with particular attention to reverberation control, speech privacy, and overall acoustic comfort. The results demonstrate that sunflower-based acoustic panels can provide significant acoustic performance while offering a sustainable alternative to conventional synthetic materials, supporting the development of environmentally responsible acoustic solutions for modern indoor environments. Additionally, A dedicated multi-channel acquisition system based on Analog Devices’ A2B technology is proposed for synchronized acoustic measurements, enabling reliable characterization of the tested materials and configurations to validate the finite element modeling.
+
+12:30Nefeli Aikaterini Dourou (Università Politecnica delle Marche, Italy)
+Valeria Bruschi (Università Politecnica delle Marche, Italy)
+Alessandro Terenzi (Università Politecnica delle Marche, Italy)
+Stefania Cecchi (Università Politecnica delle Marche, Italy)
+Using HRTF Interpolation for Improving Crosstalk Cancellation Algorithm in Binaural Audio Headrest
+ABSTRACT. Binaural audio rendering enables immersive spatial sound reproduction by replicating human auditory perception and is increasingly explored in loudspeaker-based systems such as automotive headrests. This paper presents an enhanced crosstalk cancellation approach for binaural audio headrest systems, combining space-averaged filtering with head-related transfer function (HRTF) interpolation. The proposed method addresses practical limitations of measurement procedures by enabling accurate filter design from a reduced and potentially asymmetric set of HRTFs. Interpolation techniques reconstruct a denser spatial sampling, improving robustness across listening positions. 
+Evaluation in terms of channel separation shows that the crosstalk filter derived by interpolated HRTFs enhances performance compared with the filter designed by asymmetric measurements. In contrast, HRTF upsampling did not affect channel separation when the filter was designed from symmetric positions.
+
+12:45Federico Pipia (Conservatorio di Bologna, Italy)
+Environmental Improvisation and Artificial Soundscapes: The Relationship between Performance, Spatialization and Audiovisual Installation in Rustle by Minus Collettivo
+ABSTRACT. Rustle is a performative installation by Minus Collettivo that integrates research on spatialized electroacoustic improvisation with the distributed and decentralized use of video materials generated in real time. The project is situated within a broader line of research developed by the collective, aimed at redefining musical dialogue beyond traditional electroacoustic categories through models derived from soundscape analysis. The four authors will present focused contributions addressing the work’s artistic and scientific dimensions: the hybridization of performative and installation forms, spatialization as an expressive paradigm, the distributed configuration of video devices and live processing techniques, as well as the relationships between electroacoustic improvisation and soundscapes, including an expanded temporal perception of listening and a reconceptualization of musical elements.
+
+13:00-14:00Lunch Break
+
+14:00-15:00 Session D5: A tangible hemispherical controller for spatial audio mixing in Reaper
+Calvin McCormack, Hassan Estakhrian
+Shown with video and sound.
+
+Location: Installation Room
+
+14:00-16:00 Session D6: 1) A participatory room-scale XR piece 2)Resonances of Stones
+1) Willy Le Maitre
+Experienced in turns, about 5 minutes per person.
+2) Mantinea Institute,  Gianluca Aresu and Professor Montali,
+Resonances of Stones: Virtual Reconstruction of the Tower of Bazeos with Auralization.
+
+Location: VR Room
+
+14:00-15:00 Session D8: Environmental Improvisation and Artificial Soundscapes: Rustle by Minus Collettivo
+Federico Pipia, Simone Faraci, Daniele Carcassi, Giovanni Magaglio
+Remote presenter - Video with stereo sound
+
+Location: Warwick hall
+
+14:00-15:30 Session P4: SIPARIO and AGORA' research
+Location: Poster Area
+Lamberto Tronchin (DA - CIARM, Italy)
+Maria Cristina Tommasino (DA. university of Bologna, Italy)
+MIMO Measurements in the Municipal Theatre of Piacenza
+ABSTRACT. This paper presents the results of a experimental campaign conducted in the munucipal theatre in PIacenza
+
+Lamberto Tronchin (DA - CIARM, Italy)
+Maria Cristina Tommasino (University of Bologna, Italy)
+Acoustic analysis of the Opera Theatre in Montecastello di Vibio
+ABSTRACT. This paper presents the acoustic analysis of the Opera Theatre in Montecastello di Vibio, Italy. The measurements were carried out in accordance with ISO 3382-1 and analyzed to understand the acoustic response of the room under the description of the main acoustic parameters. The measured values have been assessed on the octave bands between 125 Hz and 4 kHz. The paper discusses a comparison with theatre 1763 in Bologna, realized in the same period, and characterized by typical colonnades at stalls level before that space was boxed during the 19th century. The results show that the reverberation time was found around 0.5 s, which is suitable for prose performances and camera music
+
+Antonella Bevilacqua (University of Palermo, Italy)
+Adriano Farina (CIRI EC, Bologna, Italy)
+Lamberto Tronchin (DA - CIARM, Italy)
+MIMO Measurements in Piazza Cavour: Innovative Approach for Measuring an Outdoor Environment
+ABSTRACT. Acoustic measurements are essential for characterizing the acoustic response of a room or environment. Traditional measurement methodologies typically employ omnidirectional or binaural microphones in order to comply with standard acoustic requirements, while the adoption of more advanced technologies is generally limited to academic and research contexts. This paper presents MIMO measurements conducted across Piazza Cavour in Rimini using a 64-channel spherical microphone array and a customised dodecahedral loudspeaker, designed so that each transducer can be independently controlled. The characterization of MIMO measurements addresses the growing demand for immersive listening experiences, particularly within the gaming industry, where realistic spatial sound reproduction is fundamental for enhancing virtual environments.
+
+Lamberto Tronchin (DA - CIARM, Italy)
+Adriano Farina (CIRI EC, Bologna, Italy)
+Maria Cristina Tommasino (University of Bologna, Italy)
+Antonella Bevilacqua (University of Parma, Italy)
+MIMO Acoustic measurements in the Teatro Grande of Brescia
+ABSTRACT. This paper presents the spatial acoustical characterization of the Teatro Grande in Brescia, Italy, a historic 19th-century Italian opera house. Measurements were performed using a Multiple-Input Multiple-Output (MIMO) technique. A 32-channel spherical loudspeaker array was used as the sound source, and a 32-channel spherical microphone array (Eigenmike) was used as the receiver. The acoustic response was captured using exponential sine sweep signals convolved with Ambisonics beamforming filters, yielding 3rd-order spatial room impulse responses (SRIRs). Acoustic parameters such as Reverberation Time (T30), Early Decay Time (EDT), Clarity (C80), and Lateral Fraction (Jlf) were calculated in octave bands using the AcouPar software. The results reveal the spatial distribution of early reflections and late reverberation across the stalls, boxes, and stage, highlighting the acoustic impact of the historical horseshoe-shaped architecture and the limitations of the signal-to-noise ratio at larger source-receiver distances.
+
+Lamberto Tronchin (DA - CIARM, Italy)
+Maria Cristina Tommasino (DA - University of Bologna, Italy)
+Comparison among the 3D acoustic propagation in the Victor Ion Popa Theatre in Bârlad and Bacovia Municipal Theatre in Bacau
+ABSTRACT. This paper describes the similarities and differneces among sound propagation in two teatres in the Iasi Region, in Romania
+
+Lamberto Tronchin (DA - CIARM, Italy)
+The 3D acoustic analysis in Iași and Piatra Neamț municipality theatres
+ABSTRACT. This paper describes the similarities and differneces among sound propagation in two teatres in the Iași and Piatra Neamț, in Romania
+
+Maria Cristina Tommasino (DA - University of Bologna, Italy)
+Classroom acoustics: a 3D acoustic measurements at University of Bologna
+ABSTRACT. Classroom acoustics is often considered only for intelligibility. This papers shows the results of the 3D acoustic measurements conducted in the room 6.2 in which the previous edition of I3DA2023 took place
+
+Lamberto Tronchin (DA - CIARM, Italy)
+Yajing Li (University of Bologna, Italy)
+Pompeii Odeon and Grand theatre: variation of 3D sound propagation
+ABSTRACT. This paper deals with further calculations of 3D acoutic maps of sound propagation in the two Roman theatres of Pompeii: the Odeon and the Theatre. The analysis copares 3D maps in the same positions and describes similarities and differences among the two theatres
+
+Lamberto Tronchin (University of Bologna, Italy)
+Maria Cristina Tommasino (DA - University of Bologna, Italy)
+3D Sound registrations in the Trepponti Square in Comacchio, Italy
+ABSTRACT. Research in outdoor acoustics is not widely studied as room acoustics under an immersive-experience point of view. However, the combination of 3D audio with a panoramic view makes the urban environment more engaging when played back. For this campaign of measurements, a 64-channels spherical array microphone has been used corresponding to a resolution equal to high order ambisonics (HOA), but for simplicity it has been analyzed up to the 3rd order (O3A). This paper deals with the analysis of a soundscape taken in Piazza Trepponti in Comacchio, a historical square located in Emilia Romagna, Italy. The square is a not very busy in terms of road traffic noise, and it is characterized to be event gathering for many citizens that like to find the opportunity to socially engage and interact with other people. In addition, its historical value related to the architecture gives more importance to this study as it has never been carried out under this perspective. The audio recording has been analysed by using environmental parameters such as loudness, sharpness, prominence and roughness.
+
+Maria Cristina Tommasino (University of Bologna, Italy)
+Giacomo Tentoni (CSA group SpA, Italy)
+Alessandro Martinetti (CSA group SpA, Italy)
+Angelica Denaro (CSA group SpA, Italy)
+Yajing Li (University of Bologna, Italy)
+Acoustics of the Manifattura dei Marinati in Comacchio used as a Multipurpose Hall
+ABSTRACT. This paper talks about the acoustic response measured within the Manifattura dei Marinati, in Comacchio, Italy. The acoustic survey was taken with different types of microphones, including a binaural dummy head, placed across the space according to the standard requirements of ISO 3382-1. The results show a good compromise in terms of definition between music and speech purposes. However, the reverberation time around 2.0 s may make speech understanding for listeners positioned in the last rows. Hence an amplified audio system would be beneficial to lower the arrival of late reflections and make the speech more intelligible.
+
+Giacomo Tentoni (CSA group SpA, Italy)
+Lamberto Tronchin (DA - CIARM, Italy)
+Antonella Bevilacqua (University of Parma, Italy)
+Luigi Russolo and his Futuristic Sounds for Early Auralization
+ABSTRACT. The intonarumori, experimental sound-producing devices developed by Luigi Russolo between 1913 and the early 1920s within the context of Italian Futurism, were conceived as instruments capable of reproducing and controlling the noises of the industrial and urban environment. The present study combines historical research, archival documentation to examine the sound production mechanisms and spectral characteristics of reconstructed intonarumori. Particular attention is devoted to the relationship between mechanical gesture and resulting sound morphology, highlighting the hybrid nature of these devices between musical instrument, machine, and sound effect generator
+
+15:00-16:00 Session D7: ONDA demo
+Studio Pase / ONDA demo. Presentation, listening and practical demonstrations.
+
+Location: Installation Room
+
+15:45-16:15Coffee Break
+
+      Disclaimer | Powered by EasyChair Smart Program
+
+
+==================================================

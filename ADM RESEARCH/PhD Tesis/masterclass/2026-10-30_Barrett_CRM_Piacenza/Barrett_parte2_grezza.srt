@@ -1,0 +1,5084 @@
+1
+00:00:00,000 --> 00:00:09,220
+as material and how to discover interesting features in the rural towns and use them as models for self-sifices and compositional processes.
+
+2
+00:00:11,260 --> 00:00:23,840
+And I'm going to start off with this example. Again, this is quite old, but it shows you very simple ways of combining this object-based and scene-based approach to composing.
+
+3
+00:00:27,720 --> 00:00:34,660
+So this is 14 years old, this picture.
+
+4
+00:00:37,280 --> 00:00:41,000
+But what I was doing is that in my right-hand right-hand right-hand right-hand right-hand
+
+5
+00:00:41,000 --> 00:00:44,660
+is my SPS200 first-order microphone to record the complete scene.
+
+6
+00:00:44,660 --> 00:00:56,820
+And then I have four mono microphones which are distributed around making close mic recordings
+
+7
+00:00:57,480 --> 00:00:59,700
+of some sounds that I'm interested in.
+
+8
+00:00:59,940 --> 00:01:05,420
+So I've got a DK4060 at a grate at the bottom here where the water is coming down with the
+
+9
+00:01:05,420 --> 00:01:08,600
+stones underneath, which is quite nice sound.
+
+10
+00:01:09,520 --> 00:01:20,500
+I had a pair of Neumann KM48s in a tree back to back and I had another DPA around the corner
+
+11
+00:01:21,740 --> 00:01:28,180
+where the entrance of the building was. So I'm doing an eight channel recording. Four channels
+
+12
+00:01:28,180 --> 00:01:35,180
+are the ambisonics recording and I got four spot mics. And so what this means is that I can
+
+13
+00:01:36,340 --> 00:01:39,980
+I know where my spot mics are in space.
+
+14
+00:01:40,720 --> 00:01:45,760
+So I can then synthesise an object-based sound field
+
+15
+00:01:45,760 --> 00:01:48,120
+with those four spot microphones in their correct positions.
+
+16
+00:01:48,180 --> 00:01:49,800
+And on their own, they don't sound very interesting.
+
+17
+00:01:50,040 --> 00:01:56,520
+But then if I play simultaneously back the encapsulated sound field recording together,
+
+18
+00:01:57,260 --> 00:02:00,340
+then I can start working with a sort of hyper-reality
+
+19
+00:02:00,340 --> 00:02:04,100
+because now I've got these spot mics, I can increase the volume slightly
+
+20
+00:02:05,180 --> 00:02:10,820
+which was not possible to do from the sound field recording. The other thing
+
+21
+00:02:10,820 --> 00:02:15,320
+which is then interesting is that I've got mono microphones signals or four
+
+22
+00:02:15,320 --> 00:02:20,740
+channels I can apply all my favorite sound transformation techniques and start
+
+23
+00:02:20,740 --> 00:02:26,900
+to abstract those sounds out into a more surreal composed sound picture.
+
+24
+00:02:31,820 --> 00:02:37,360
+One of the problems with ampersandial recordings is that they're very difficult to transform.
+
+25
+00:02:39,980 --> 00:02:41,300
+You can do simple things.
+
+26
+00:02:41,600 --> 00:02:47,500
+You can rotate the sound field and the VST plug-ins lie you to this, no problem at all.
+
+27
+00:02:49,060 --> 00:02:56,180
+You can transpose it with the tape transposition type pitch shift, which means that your sound
+
+28
+00:02:56,900 --> 00:03:02,140
+in frequency and the reflections are going to be spaced further apart so it sounds like the space
+
+29
+00:03:02,140 --> 00:03:06,260
+is bigger so you can make a safe space sound bigger by transposing it down or smaller by
+
+30
+00:03:06,260 --> 00:03:11,120
+transposing it up but as soon as you apply any spectral transformations or other kinds of
+
+31
+00:03:11,120 --> 00:03:16,180
+transformations you're in danger of losing the correlation between these vocal harmonic channels
+
+32
+00:03:16,740 --> 00:03:21,380
+and as soon as you do that you lose your sound picture it becomes something else which could be
+
+33
+00:03:21,380 --> 00:03:26,680
+interesting but you'll lose the information for the real world from your picture so they're very
+
+34
+00:03:26,900 --> 00:03:33,740
+difficult to work with if you want to do a lot of transformations. It's great if you're
+
+35
+00:03:33,740 --> 00:03:39,100
+just cutting and pasting and rotating the sound. But then it was interesting to be able
+
+36
+00:03:39,100 --> 00:03:44,100
+to combine it with mono channels with sound transformation. And of course that can be
+
+37
+00:03:44,100 --> 00:03:55,380
+indoors as well, so I was doing the same thing in the studio. So you can do what you want
+
+38
+00:04:12,260 --> 00:04:14,940
+But let's play a sound example because I've been talking for ages.
+
+39
+00:04:16,200 --> 00:04:22,600
+This is a very simple example from a piece which was then composed using these recordings.
+
+40
+00:04:24,180 --> 00:04:27,500
+So this piece was finished in 2016, so it's quite old.
+
+41
+00:04:28,280 --> 00:04:36,320
+And what I'm going to do, because I'm playing in stereo here,
+
+42
+00:04:36,320 --> 00:04:37,600
+and I'm actually going to cheat
+
+43
+00:04:37,600 --> 00:04:38,900
+and I'll tell you why I'm cheating in a minute
+
+44
+00:04:38,900 --> 00:04:41,260
+so it makes something a bit more
+
+45
+00:04:41,260 --> 00:04:41,840
+suspicious
+
+46
+00:04:43,180 --> 00:04:44,300
+I'll pop that up there
+
+47
+00:04:44,800 --> 00:04:47,060
+and don't ask me about the settings I'll explain
+
+48
+00:04:47,060 --> 00:04:47,820
+later
+
+49
+00:04:49,300 --> 00:04:51,180
+my source, just to prove
+
+50
+00:04:51,180 --> 00:04:52,880
+that I'm not cheating in that respect
+
+51
+00:04:52,880 --> 00:04:55,300
+is a 7th order
+
+52
+00:04:55,300 --> 00:04:56,320
+ambisonic source here
+
+53
+00:04:58,080 --> 00:04:59,440
+I mean I don't care
+
+54
+00:05:00,100 --> 00:05:01,280
+it's like a mono channel
+
+55
+00:05:01,280 --> 00:05:03,300
+to me when I'm, you know, if I do this
+
+56
+00:05:03,300 --> 00:05:04,800
+then you can just watch
+
+57
+00:05:06,320 --> 00:05:12,620
+but yeah there it is 64 and it also has a second layer which is a third order no sorry it's a sixth
+
+58
+00:05:12,620 --> 00:05:19,220
+order 2d layer um i'll explain why that was later it was because of history really and decoders and
+
+59
+00:05:19,220 --> 00:05:25,100
+concert systems um i don't work like that so much now it makes it a bit complicated but anyway as
+
+60
+00:05:25,100 --> 00:05:28,280
+you see i'm dropping in towards the end of the piece because it's very long and it's a very simple
+
+61
+00:05:28,280 --> 00:05:33,060
+section but it's where i've taken these recordings and you will be able to hear the sound scene and
+
+62
+00:05:33,060 --> 00:05:38,300
+you'll hear the spot microphones which are being transformed. I'll play it for a couple of minutes.
+
+63
+00:05:39,040 --> 00:05:44,200
+Okay, so back to how you're listening. I'm using this because it's a quick decoder.
+
+64
+00:05:45,840 --> 00:05:51,500
+It does have a, I could decode a stereo with a virtual microphone pair.
+
+65
+00:05:52,460 --> 00:05:59,740
+You can maybe do that first. I actually had the binaural setting set up, but binaural doesn't
+
+66
+00:05:59,740 --> 00:06:05,260
+really work over loud speakers because you get cross-correlation problems. However, these
+
+67
+00:06:05,260 --> 00:06:11,240
+speakers are quite far apart and you probably won't notice the difference and it gives a
+
+68
+00:06:11,240 --> 00:06:16,300
+bit more spatial sensation. So actually let's do the final one. We can do some cross-tests
+
+69
+00:06:16,300 --> 00:06:23,360
+later. I've got two other decoders set up here which I can show you. Anyway, let's listen.
+
+70
+00:06:24,540 --> 00:06:25,820
+I don't know what the volume is going to be like.
+
+71
+00:06:37,680 --> 00:06:41,200
+So it's a very simple sound scene but you can already hear that I'm putting a simple
+
+72
+00:06:41,200 --> 00:06:43,180
+as we're building on some of the droplets.
+
+73
+00:07:18,000 --> 00:07:20,800
+I'm sorry.
+
+74
+00:07:50,060 --> 00:07:52,860
+I'm sorry.
+
+75
+00:08:31,860 --> 00:08:34,160
+Okay, so stop that there.
+
+76
+00:08:34,980 --> 00:08:35,700
+Stop it there.
+
+77
+00:08:35,960 --> 00:08:36,220
+Stop it.
+
+78
+00:08:36,520 --> 00:08:36,740
+There we are.
+
+79
+00:08:38,140 --> 00:08:42,040
+Okay, so eight channel recording.
+
+80
+00:08:42,560 --> 00:08:44,000
+Right, these further transformations.
+
+81
+00:08:44,440 --> 00:08:47,120
+Would it be very difficult to do if I didn't have the spot microphone?
+
+82
+00:08:47,940 --> 00:08:51,720
+But it would be very difficult to do if I didn't have the encapsulator to sound good as well.
+
+83
+00:08:54,240 --> 00:08:56,240
+Okay, I should explain what you're seeing here.
+
+84
+00:08:58,240 --> 00:08:59,880
+This is the one piece of software.
+
+85
+00:09:00,060 --> 00:09:01,480
+I'm going to give you a list of software later.
+
+86
+00:09:01,720 --> 00:09:06,380
+You probably have most of it already, but it's nice to have a list of the tricky, nice tools.
+
+87
+00:09:07,680 --> 00:09:09,060
+This video number which isn't free.
+
+88
+00:09:11,100 --> 00:09:16,420
+So what Harpex is doing is it takes...
+
+89
+00:09:17,940 --> 00:09:19,340
+I actually had the wrong loop, but that was basically,
+
+90
+00:09:19,520 --> 00:09:20,240
+I should have had that.
+
+91
+00:09:20,640 --> 00:09:20,800
+Oops.
+
+92
+00:09:21,260 --> 00:09:22,280
+That maybe sounded a bit strange.
+
+93
+00:09:22,360 --> 00:09:23,320
+I don't know why it sounded a bit strange.
+
+94
+00:09:23,500 --> 00:09:23,660
+OK.
+
+95
+00:09:24,480 --> 00:09:25,380
+We won't go back there.
+
+96
+00:09:27,860 --> 00:09:30,740
+So what you're looking here is a picture of the sound field
+
+97
+00:09:30,740 --> 00:09:31,240
+from above.
+
+98
+00:09:32,860 --> 00:09:34,600
+Red colors are lower frequencies.
+
+99
+00:09:35,680 --> 00:09:38,040
+Colder colors, blues and so forth are higher frequencies.
+
+100
+00:09:38,260 --> 00:09:39,960
+So it's showing a decomposition of the sound field.
+
+101
+00:09:42,280 --> 00:09:44,380
+And you can take different outputs.
+
+102
+00:09:44,780 --> 00:09:46,760
+So I did show you the stereo before.
+
+103
+00:09:51,000 --> 00:09:54,540
+I don't think you'll hear a great difference here as I said because the speakers are quite
+
+104
+00:09:54,540 --> 00:09:55,120
+okay apart.
+
+105
+00:09:55,700 --> 00:09:58,680
+So that's a virtual back-to-back cardio impaired.
+
+106
+00:10:01,260 --> 00:10:02,220
+That's the binaural.
+
+107
+00:10:04,760 --> 00:10:07,660
+You definitely will hear a difference there, but you might hear a difference there.
+
+108
+00:10:09,020 --> 00:10:12,500
+Yes, in the centre, I like the people.
+
+109
+00:10:13,060 --> 00:10:14,440
+But at least you hear a difference.
+
+110
+00:10:14,680 --> 00:10:14,960
+Yes, yes.
+
+111
+00:10:15,840 --> 00:10:25,680
+And the other option I have here is, this is a UHJ stereo decoder.
+
+112
+00:10:25,860 --> 00:10:30,440
+So maybe you've heard of UHJ because you're being self-assonished, but you've probably never heard of UHJ.
+
+113
+00:10:30,640 --> 00:10:31,560
+Who's heard of UHJ?
+
+114
+00:10:32,300 --> 00:10:39,300
+It was an argument of a thesis of another guy about the decoding, Kevin.
+
+115
+00:10:39,980 --> 00:10:42,760
+Right. Okay, so for those of you...
+
+116
+00:10:42,760 --> 00:10:45,760
+The sound technicians did study this.
+
+117
+00:10:45,920 --> 00:10:50,080
+Right, okay, so those of you who don't know what UHD is, it's a really, really old format,
+
+118
+00:10:50,340 --> 00:10:57,220
+and it was when Soundfield first made the Soundfield microphone, how are you going to play in stereo?
+
+119
+00:10:58,180 --> 00:11:05,940
+And so the UHD decoder, it's a stereo decoder, but what it does is that it takes the horizontal components of the Soundfield,
+
+120
+00:11:05,940 --> 00:11:10,820
+and then I won't say folds them back because it does a bit more than that but
+
+121
+00:11:10,820 --> 00:11:14,660
+it creates a stereo picture from the horizontal component so it counts for
+
+122
+00:11:14,660 --> 00:11:20,220
+what's behind you and brings it back into the front and this is just an
+
+123
+00:11:20,220 --> 00:11:24,780
+implementation of that now the reason I don't want to go into too much detail
+
+124
+00:11:25,340 --> 00:11:31,120
+really and tell you to use this is because this is a VST but it was actually a
+
+125
+00:11:31,920 --> 00:11:32,440
+JS
+
+126
+00:11:34,220 --> 00:11:35,200
+I'm using it
+
+127
+00:11:35,200 --> 00:11:36,360
+It's only for first order
+
+128
+00:11:36,360 --> 00:11:38,900
+But you have to give it FUMA
+
+129
+00:11:40,160 --> 00:11:42,200
+If you haven't given it FUMA input
+
+130
+00:11:42,200 --> 00:11:43,400
+You're not going to get a good output
+
+131
+00:11:43,400 --> 00:11:44,300
+It's going to be wrong
+
+132
+00:11:45,720 --> 00:11:48,120
+This has to have FUMA input
+
+133
+00:11:48,120 --> 00:11:50,140
+So I have Ambix
+
+134
+00:11:50,140 --> 00:11:51,940
+We haven't talked about formats yet
+
+135
+00:11:51,940 --> 00:11:53,600
+But Ambix has different formats
+
+136
+00:11:53,600 --> 00:11:54,700
+And it's history again
+
+137
+00:11:56,420 --> 00:11:57,780
+Everybody fighting to get
+
+138
+00:11:57,780 --> 00:11:59,500
+Their format as the standard
+
+139
+00:12:01,120 --> 00:12:07,620
+on what's called ambix which is a acn sn3d and to do the channel order and the channel
+
+140
+00:12:07,620 --> 00:12:13,300
+weighting or the volume of the channels um but this is made using fuma which is the output
+
+141
+00:12:13,300 --> 00:12:21,320
+native output of the soundfield microphone and so i have to convert my piece which is in ambix
+
+142
+00:12:22,160 --> 00:12:28,460
+or acn sn3d into fuma using this converter and this is another one of these nice little pieces
+
+143
+00:12:28,460 --> 00:12:38,580
+of free VST software. So if you've been using the JS Transcoder into UHJ and you have been
+
+144
+00:12:38,580 --> 00:12:44,740
+converting your Ambix into FUMA, you want to download the Ambix VST package and there will
+
+145
+00:12:44,740 --> 00:12:50,340
+be a converter there. Okay so now having said that we can listen again.
+
+146
+00:12:58,980 --> 00:13:00,900
+So I'll put the stereo there.
+
+147
+00:13:09,640 --> 00:13:12,800
+Okay, and then let's cross test that with the stereo from Harpex.
+
+148
+00:13:28,760 --> 00:13:37,440
+Now, it will be sharper in half-ex, but what you are doing is missing some information
+
+149
+00:13:37,440 --> 00:13:42,340
+which is here and here. So if I were to rotate the sound build,
+
+150
+00:13:45,960 --> 00:13:52,540
+I do, okay, let's put it, let's put the blue drips in the back.
+
+151
+00:13:55,000 --> 00:14:00,000
+Okay, now we've got drips at the back and we've got the resonance on it.
+
+152
+00:14:00,780 --> 00:14:02,000
+I think that's it.
+
+153
+00:14:06,080 --> 00:14:09,000
+So when I do that I have to add a rotator here.
+
+154
+00:14:32,000 --> 00:14:36,240
+Actually it doesn't give me the degrees it's rotated because I need to rotate.
+
+155
+00:14:36,400 --> 00:14:39,440
+If I'm going to do this I'll put a rotate here but I have a better idea.
+
+156
+00:14:39,560 --> 00:14:42,460
+What I can do then is to output...
+
+157
+00:14:45,220 --> 00:14:49,100
+and now I'm outputting there.
+
+158
+00:15:03,700 --> 00:15:10,880
+It's difficult for me to tell where I'm sitting, but you should get more of what was back into the blend and into the sound field.
+
+159
+00:15:16,600 --> 00:15:27,620
+So, I mean, generally when I'm making masters for a stereo CD, I use the UHJ, because I find that I lose too much with a normal stereo decoder,
+
+160
+00:15:27,620 --> 00:15:30,020
+and you don't dare do binaural on a CD
+
+161
+00:15:31,020 --> 00:15:32,880
+unless you say it's a binaural release
+
+162
+00:15:34,680 --> 00:15:36,160
+yeah okay it was a bit of a diversion
+
+163
+00:15:36,160 --> 00:15:36,960
+didn't have to go there
+
+164
+00:15:36,960 --> 00:15:37,760
+let's take that off
+
+165
+00:15:37,760 --> 00:15:40,140
+and I thought I'd back to where it was
+
+166
+00:15:45,620 --> 00:15:46,340
+okay good
+
+167
+00:15:47,960 --> 00:15:48,320
+so
+
+168
+00:15:49,720 --> 00:15:50,720
+I'll back over here
+
+169
+00:15:59,720 --> 00:16:02,600
+Yes. So, you know, all sorts of fun with Amphisonics microphones.
+
+170
+00:16:02,780 --> 00:16:06,040
+The nice thing about it is that you don't really have to worry about the direction it's facing.
+
+171
+00:16:07,700 --> 00:16:10,740
+Stick it up and then you can rotate it in the studio afterwards.
+
+172
+00:16:11,800 --> 00:16:16,520
+I mean, you might think that's sort of trivial, but actually it's really useful when you're outdoors recording
+
+173
+00:16:16,520 --> 00:16:19,400
+because you don't know where the sound is suddenly going to come from.
+
+174
+00:16:19,580 --> 00:16:26,120
+So, for example, if I had been, if I was a bit clever, I would have had my recording device when the student protests were outside.
+
+175
+00:16:27,760 --> 00:16:32,200
+reflections bouncing off the building so I knew they were coming around the corner but you know
+
+176
+00:16:32,200 --> 00:16:35,760
+if I had the microphone up I wouldn't wouldn't matter if I was pointing in the wrong direction
+
+177
+00:16:35,760 --> 00:16:40,920
+because I get back in the studio and then I can rotate it afterwards you know so it's uh it's a
+
+178
+00:16:40,920 --> 00:16:46,760
+it's a nice way of not having to think so much actually about the technology and just using your
+
+179
+00:16:46,760 --> 00:16:52,080
+ears and listening and then in the studio later dealing with um the direction of the sound of
+
+180
+00:16:54,460 --> 00:17:00,400
+So right now we're going to dig into something which gets a little bit more complicated.
+
+181
+00:17:02,140 --> 00:17:10,240
+And I'm going to talk about how to consider making images.
+
+182
+00:17:10,880 --> 00:17:14,360
+So we talked about the problem on our sounds.
+
+183
+00:17:17,940 --> 00:17:23,340
+and I'm going to come back to that after an example. So I have to bear with me slightly.
+
+184
+00:17:25,600 --> 00:17:32,040
+I've got the material on an external USB hard disk and I know it's going to stop up a little
+
+185
+00:17:32,040 --> 00:17:36,060
+bit when I get to dense materials but let's see how far we get.
+
+186
+00:17:42,440 --> 00:17:51,560
+So, what I'm going to do is to play you some extracts from a piece called Touch, which
+
+187
+00:17:51,560 --> 00:17:55,540
+I'll be playing in the little concert lecture on.
+
+188
+00:17:57,680 --> 00:18:06,940
+and so this is one of this isn't the final mix but it's got some of the materials that's sending
+
+189
+00:18:06,940 --> 00:18:14,820
+to different places inside it so what I'm actually I'll leave that yeah I can see that I can leave
+
+190
+00:18:14,820 --> 00:18:24,900
+So I'm doing two things here because I want different kinds of encoding.
+
+191
+00:18:25,320 --> 00:18:41,900
+Now there are two ways of encoding ambisonics. You can encode the sound with a VST plugin on the surface of a sphere, which is what the IEM encoder,
+
+192
+00:18:41,900 --> 00:18:48,360
+So this is one BST plugin that can do that.
+
+193
+00:18:48,600 --> 00:18:49,580
+I've got another one.
+
+194
+00:18:49,720 --> 00:18:51,080
+I've got a couple of layers of those.
+
+195
+00:18:56,160 --> 00:18:58,720
+So you can set up these encoders with your points,
+
+196
+00:18:58,740 --> 00:19:01,560
+and you can automate the movement of those points,
+
+197
+00:19:01,780 --> 00:19:03,560
+or you can leave them static.
+
+198
+00:19:03,580 --> 00:19:06,820
+So it's all normal track automation in Reaper.
+
+199
+00:19:07,340 --> 00:19:09,120
+And then I put that on a bus,
+
+200
+00:19:09,120 --> 00:19:14,980
+and then I can send my tracks to each of those channels as an object-based encoding.
+
+201
+00:19:15,640 --> 00:19:19,000
+Okay, but what we've got to remember, this is sound on the surface of a sphere.
+
+202
+00:19:22,020 --> 00:19:25,820
+And I don't want the sound on the surface of a sphere all the time.
+
+203
+00:19:26,080 --> 00:19:27,360
+The thing about this, it's a panner.
+
+204
+00:19:27,700 --> 00:19:29,240
+It's just a panner, I'm a solid panner.
+
+205
+00:19:29,360 --> 00:19:30,280
+So it's really simple.
+
+206
+00:19:31,120 --> 00:19:32,640
+Dry sound, point in space.
+
+207
+00:19:32,820 --> 00:19:34,020
+You can see I've got lots of points,
+
+208
+00:19:34,220 --> 00:19:37,840
+but that's because I'm trying to stop you hearing specific points sometimes.
+
+209
+00:19:39,120 --> 00:19:44,780
+points and you'll hear those and sometimes i want it to be more of a cloud um but the problem is that
+
+210
+00:19:44,780 --> 00:19:55,080
+it is on the surface of the sphere and it feels very uh panning like because of that now um but
+
+211
+00:19:55,080 --> 00:20:06,100
+that's what abisonics encoding is however you can make it more interesting um if you look at
+
+212
+00:20:06,680 --> 00:20:09,080
+this software, this is FAT5.
+
+213
+00:20:09,760 --> 00:20:12,800
+It's a package of Max Objects.
+
+214
+00:20:13,720 --> 00:20:15,600
+They're also for PD.
+
+215
+00:20:17,200 --> 00:20:19,160
+And are there super...
+
+216
+00:20:19,160 --> 00:20:21,020
+Maybe they're super collider versions,
+
+217
+00:20:21,180 --> 00:20:23,340
+if any of you are using super collider, I forget.
+
+218
+00:20:23,580 --> 00:20:25,760
+But it's mainly Max PD.
+
+219
+00:20:27,160 --> 00:20:28,160
+And it's free.
+
+220
+00:20:28,380 --> 00:20:30,560
+You can download it from the Icon Forum,
+
+221
+00:20:30,760 --> 00:20:32,040
+just with a free membership.
+
+222
+00:20:32,400 --> 00:20:33,140
+You don't have to pay.
+
+223
+00:20:34,340 --> 00:20:41,480
+And what this does is that it adds perceptual features.
+
+224
+00:20:42,960 --> 00:20:43,180
+So...
+
+225
+00:20:43,180 --> 00:20:46,460
+Sorry, can you just zoom the function a little bit?
+
+226
+00:20:46,640 --> 00:20:51,000
+I tried zoom before and I had a problem actually just trying to zoom this window.
+
+227
+00:20:51,240 --> 00:20:53,420
+It doesn't want to zoom...
+
+228
+00:20:53,420 --> 00:20:56,140
+Yeah, I can try...
+
+229
+00:20:58,960 --> 00:21:01,400
+Yeah, it will only zoom the max.
+
+230
+00:21:03,260 --> 00:21:04,820
+Oh just the patch, I beg your pardon.
+
+231
+00:21:06,960 --> 00:21:08,560
+Is that better, you want a bit more?
+
+232
+00:21:10,060 --> 00:21:13,860
+This is the interesting thing here, the red bit and the bits attached to it.
+
+233
+00:21:14,560 --> 00:21:17,260
+We'll come back to that, that's less interesting at the moment.
+
+234
+00:21:19,260 --> 00:21:25,720
+But the point is now, although in theory it's the surface of the sphere, it's adding perceptual features.
+
+235
+00:21:29,740 --> 00:21:34,860
+So when a sound is, actually if I, I don't know if I just move it manually.
+
+236
+00:21:35,660 --> 00:21:35,760
+Okay.
+
+237
+00:21:36,420 --> 00:21:46,040
+So you can see, so here, down the bottom here, is the basic panning, azimuth distance, right?
+
+238
+00:21:46,420 --> 00:21:49,000
+If I do, then I can do elevation as well.
+
+239
+00:21:54,280 --> 00:22:01,680
+but in addition we have I have air absorption turned off but I can turn that on so as your
+
+240
+00:22:01,680 --> 00:22:06,120
+sound moves further away you get the correct air absorption as you would do in the real world
+
+241
+00:22:06,120 --> 00:22:13,440
+absorption is a high filter high pass or high shelf attenuation as you move the sound further away
+
+242
+00:22:13,940 --> 00:22:21,200
+as you move it further away it will also decrease in amplitude with the normal distance based
+
+243
+00:22:21,200 --> 00:22:30,980
+amplitude roll off and you can scale those so you don't have to have real world cues you can scale
+
+244
+00:22:30,980 --> 00:22:34,520
+them to as you want to or you can turn them off sometimes I turn off air because it can make my
+
+245
+00:22:34,520 --> 00:22:46,280
+sound you know I want to keep it bright you can have a Doppler effect as well and what for me is
+
+246
+00:22:46,280 --> 00:22:51,920
+maybe one of the most interesting things is that as you move closer here's my virtual listener as
+
+247
+00:22:51,920 --> 00:23:00,620
+I move close to the listener it scales do you remember the W channel as I move close to the
+
+248
+00:23:00,620 --> 00:23:06,540
+listener it scales the W channel so that when the sound gets close it feels like
+
+249
+00:23:06,540 --> 00:23:09,420
+it's all around you and then it becomes more directional as it moves away.
+
+250
+00:23:10,220 --> 00:23:14,480
+And these are all tricks tricking our perception into thinking the sound is
+
+251
+00:23:14,480 --> 00:23:20,260
+coming towards us and passing it in the way or at least isn't on the surface of the sphere
+
+252
+00:23:20,260 --> 00:23:25,240
+it's coming into the space it's not really it's all these perceptual cues. In addition
+
+253
+00:23:25,240 --> 00:23:26,900
+it has a
+
+254
+00:23:30,020 --> 00:23:30,940
+reverb engine
+
+255
+00:23:30,940 --> 00:23:33,140
+which again is calculated correctly
+
+256
+00:23:33,140 --> 00:23:35,220
+with respect to the distance of the sound which you can turn on
+
+257
+00:23:35,220 --> 00:23:37,180
+and off and you can set the volume of
+
+258
+00:23:37,180 --> 00:23:37,740
+the reverb
+
+259
+00:23:41,160 --> 00:23:42,720
+and you send those
+
+260
+00:23:42,720 --> 00:23:44,020
+OSC messages
+
+261
+00:23:45,740 --> 00:23:47,300
+the other nice thing about
+
+262
+00:23:47,300 --> 00:23:49,040
+it is
+
+263
+00:23:49,040 --> 00:23:49,820
+that
+
+264
+00:23:50,940 --> 00:23:53,040
+let me just play because once I
+
+265
+00:23:53,040 --> 00:23:54,620
+press play it will set up the
+
+266
+00:24:07,000 --> 00:24:11,260
+I'm sending, okay so this is a routine, this is very important.
+
+267
+00:24:11,760 --> 00:24:15,760
+I have to send out of Reaper into Max two things.
+
+268
+00:24:16,720 --> 00:24:23,040
+I have to send sound, so I'm using black hole to connect them.
+
+269
+00:24:23,040 --> 00:24:26,880
+I don't risk this in a concert because it can crash.
+
+270
+00:24:28,360 --> 00:24:29,660
+But in the studio it's fine.
+
+271
+00:24:29,960 --> 00:24:30,900
+I know it's not fine.
+
+272
+00:24:31,380 --> 00:24:32,480
+So, good.
+
+273
+00:24:33,460 --> 00:24:37,180
+The other thing I'm sending out, which I don't need to set up because it's already set up,
+
+274
+00:24:37,240 --> 00:24:42,080
+is I'm sending OSC messages for the spatial data.
+
+275
+00:24:42,340 --> 00:24:50,200
+And for that I'm using another free little tool from Urcam called POSCA, VST plugin.
+
+276
+00:24:50,200 --> 00:24:58,920
+They also have something called OSCA which is embedded with more information if you want more metadata.
+
+277
+00:25:01,480 --> 00:25:09,960
+And normal OSC sends, so you've got an internal IP, you could have an external IP if you send it between computers and you set the port number and so forth.
+
+278
+00:25:11,020 --> 00:25:22,040
+and so I have all my spatial messaging set up in this track for different sources.
+
+279
+00:25:23,500 --> 00:25:31,080
+So it's just automation, and I can record automation from SPAT back into Reaper.
+
+280
+00:25:31,440 --> 00:25:36,040
+So I can, for example, move sound in SPAT and then record that back into the tracks in Reaper
+
+281
+00:25:36,040 --> 00:25:38,320
+and then edit it and fine-tune it.
+
+282
+00:25:40,320 --> 00:25:41,880
+now we're going into max
+
+283
+00:25:46,240 --> 00:25:54,320
+and now if I go back to max I need to set up the audio output mixer
+
+284
+00:25:54,320 --> 00:25:55,780
+which is there
+
+285
+00:25:58,200 --> 00:26:04,360
+okay I'm gonna hope that I don't get a CPU problem because my hard disk isn't so fast
+
+286
+00:26:04,360 --> 00:26:08,900
+there's too much data to copy off here onto my SSD for the class because I got
+
+287
+00:26:13,560 --> 00:26:17,160
+So let me just press play so I can get my sources up and running.
+
+288
+00:26:17,680 --> 00:26:21,420
+And then I will show you the other nice feature of using spat for your sources.
+
+289
+00:26:21,660 --> 00:26:22,340
+Spat is the best.
+
+290
+00:26:22,740 --> 00:26:23,500
+Spat is the best.
+
+291
+00:26:25,600 --> 00:26:27,480
+Okay, I'm not getting any sound out.
+
+292
+00:26:27,720 --> 00:26:28,580
+Why would that be?
+
+293
+00:26:29,800 --> 00:26:31,200
+Oh, it doesn't.
+
+294
+00:26:32,120 --> 00:26:35,680
+Yeah, I'm wondering if I'm having problems actually with the mixer.
+
+295
+00:26:35,680 --> 00:26:43,320
+because this did play fine before and it might be...
+
+296
+00:26:43,320 --> 00:26:47,260
+Okay, I'm going to try a smaller other size.
+
+297
+00:26:51,260 --> 00:26:52,560
+See if that's better.
+
+298
+00:26:57,800 --> 00:26:59,120
+Okay, that's a bit better.
+
+299
+00:27:05,340 --> 00:27:08,540
+right so i've set up the messages have not been sent in here
+
+300
+00:27:13,240 --> 00:27:19,560
+you do not go to their own website you go to github and you have two options
+
+301
+00:27:20,240 --> 00:27:23,140
+you can download the source code and compile it to your computer
+
+302
+00:27:24,080 --> 00:27:28,520
+if you're finding problems with the other option which is search online and you'll get an installer
+
+303
+00:27:29,120 --> 00:27:29,920
+I from GitHub.
+
+304
+00:27:30,700 --> 00:27:31,820
+Oh, yeah.
+
+305
+00:27:32,060 --> 00:27:33,240
+So just search for black hole.
+
+306
+00:27:33,400 --> 00:27:35,640
+Go to the fountain and get the stuff.
+
+307
+00:27:36,060 --> 00:27:38,720
+Go to the source, go to the original source.
+
+308
+00:27:38,860 --> 00:27:39,320
+It's GitHub.
+
+309
+00:27:39,700 --> 00:27:39,940
+Yeah.
+
+310
+00:27:40,140 --> 00:27:42,340
+The installer gives you 64 channels.
+
+311
+00:27:42,680 --> 00:27:44,300
+Yeah, there's another installer online.
+
+312
+00:27:44,560 --> 00:27:49,500
+I compiled my own actually, but I checked before I came here and I got a link where
+
+313
+00:27:49,500 --> 00:27:55,460
+you can, actually I think it's at the, my last slide I have a link for everything and
+
+314
+00:27:55,460 --> 00:27:58,020
+I think I've got the black hole link for the downloading installer.
+
+315
+00:27:59,880 --> 00:28:16,020
+If you have problems installing it because you've got an older operating system or I haven't upgraded to 27 yet because I've got some stuff that I don't want to stop working. But if you've upgraded to 27 you might have to compile it because this install is the 26 and the other.
+
+316
+00:28:24,120 --> 00:28:26,060
+I think I have a link to each other.
+
+317
+00:28:26,580 --> 00:28:27,600
+Right, okay, so.
+
+318
+00:28:31,040 --> 00:28:31,800
+Let's have a look.
+
+319
+00:28:32,400 --> 00:28:37,680
+Now, the nice thing, there's, oh, I'm going to stick that up there.
+
+320
+00:28:38,320 --> 00:28:39,660
+Actually, there's no idea for this one.
+
+321
+00:28:40,480 --> 00:28:44,200
+Right, okay, so I've got two here which look identical.
+
+322
+00:28:45,360 --> 00:28:47,520
+And I can show more of this later in another example.
+
+323
+00:28:49,780 --> 00:28:51,740
+You can see that at the back, okay?
+
+324
+00:28:52,100 --> 00:28:55,300
+Yes? Yeah, okay. So this is from the top and this is from the side.
+
+325
+00:28:56,400 --> 00:28:59,520
+Okay, the first thing you'll notice is that it doesn't
+
+326
+00:28:59,520 --> 00:29:03,260
+force you to put your sound on the surface of the sphere. It allows you to
+
+327
+00:29:03,700 --> 00:29:06,960
+work in 2D, essentially, and bring the sound through the space.
+
+328
+00:29:07,300 --> 00:29:11,460
+And then, of course, it's tricking the ear, because actually the speakers are on
+
+329
+00:29:11,460 --> 00:29:13,680
+you're decoding to the surface of the sphere.
+
+330
+00:29:14,960 --> 00:29:17,680
+but it means that you're not locked to that
+
+331
+00:29:18,520 --> 00:29:20,160
+spherical interface that I am
+
+332
+00:29:20,160 --> 00:29:25,820
+the other really cool thing about this
+
+333
+00:29:25,820 --> 00:29:29,760
+is that you no longer just have to think about
+
+334
+00:29:30,440 --> 00:29:33,320
+the listener being in the middle and the sources
+
+335
+00:29:33,320 --> 00:29:34,820
+keeping spaced around you
+
+336
+00:29:34,820 --> 00:29:39,680
+I can make the listener position editable
+
+337
+00:29:40,460 --> 00:29:42,260
+so here's my listener
+
+338
+00:29:43,680 --> 00:29:45,940
+And look what happens to my sources.
+
+339
+00:29:47,240 --> 00:29:54,540
+Right, so I am now, instead of moving the sources, I'm moving the listener and this is the result.
+
+340
+00:29:56,640 --> 00:30:06,940
+Okay, and now that is super interesting in an example I'm going to play a couple of slides on.
+
+341
+00:30:10,180 --> 00:30:15,780
+and you can imagine how useful this is you can set up a world of sounds which are over there
+
+342
+00:30:15,780 --> 00:30:21,460
+and then you can bring your head in and explore them okay so it's popping back in the center
+
+343
+00:30:27,820 --> 00:30:33,240
+right okay so that's the beauty of scratch there are many other nice things about it but that's
+
+344
+00:30:33,240 --> 00:30:40,260
+the main thing everything is controlled and say by different data commands and
+
+345
+00:30:40,260 --> 00:30:46,560
+if you don't know spat it's the help files are really good you just click on
+
+346
+00:30:46,560 --> 00:30:52,480
+the help on it shows you how to use it so you don't need the most of knowledge
+
+347
+00:30:52,480 --> 00:30:58,380
+beforehand the biggest complicated thing is the messages for me
+
+348
+00:30:58,380 --> 00:31:03,740
+You can remember it's OSC messaging, so you have to have the slash beforehand.
+
+349
+00:31:04,340 --> 00:31:06,740
+Every time I write something, error, error.
+
+350
+00:31:07,420 --> 00:31:08,480
+Yeah, no, it's right here.
+
+351
+00:31:08,660 --> 00:31:10,340
+So everything is OSC messaging.
+
+352
+00:31:10,700 --> 00:31:13,240
+The format always has a slash beforehand.
+
+353
+00:31:16,960 --> 00:31:18,440
+Yeah, but at least it tells you the error.
+
+354
+00:31:18,520 --> 00:31:19,820
+And sometimes it tells you what the error is.
+
+355
+00:31:19,920 --> 00:31:21,920
+And that's something because I haven't got some stuff loaded.
+
+356
+00:31:24,340 --> 00:31:25,500
+Yeah, where was I?
+
+357
+00:31:25,940 --> 00:31:26,240
+Yes.
+
+358
+00:31:26,680 --> 00:31:27,080
+Okay.
+
+359
+00:31:28,380 --> 00:31:35,780
+the workflow now i have in my reader session um one chunk of sounds
+
+360
+00:31:37,680 --> 00:31:44,720
+which are encoded in IEM okay i'll call that the simple encoder um this is because
+
+361
+00:31:45,400 --> 00:31:50,680
+i just want them to be really clear on the surface of the sphere or clearly in its direction and i
+
+362
+00:31:50,680 --> 00:32:01,680
+don't want to add any stuff. This object called SPAT SPAT has a CPU overhead and
+
+363
+00:32:01,680 --> 00:32:07,000
+it's really based on the reverb because the reverb is a two-part reverb.
+
+364
+00:32:07,800 --> 00:32:11,460
+It's based, the early reflection is based on Erkan's perceptual model which is a
+
+365
+00:32:12,160 --> 00:32:16,940
+delay model and then the late tail is based on the convolutional model.
+
+366
+00:32:18,020 --> 00:32:19,060
+and the more
+
+367
+00:32:20,100 --> 00:32:21,680
+this number is called internals
+
+368
+00:32:21,680 --> 00:32:22,880
+that's the number of
+
+369
+00:32:25,400 --> 00:32:25,920
+ambisonics
+
+370
+00:32:25,920 --> 00:32:27,140
+or images it makes
+
+371
+00:32:27,140 --> 00:32:28,680
+or reflections I should say it makes
+
+372
+00:32:28,680 --> 00:32:29,900
+in the reverb model
+
+373
+00:32:29,900 --> 00:32:31,820
+so though it says 8, it's doing more than 8 reflections
+
+374
+00:32:31,820 --> 00:32:35,360
+it's 8 models in
+
+375
+00:32:35,360 --> 00:32:36,780
+the reverberation world
+
+376
+00:32:37,340 --> 00:32:38,700
+which is many more than
+
+377
+00:32:38,700 --> 00:32:41,100
+8 reflections because it goes up exponentially
+
+378
+00:32:42,740 --> 00:32:44,600
+so this has a CPU overhead
+
+379
+00:32:44,600 --> 00:32:46,620
+so I've got 24 inputs there
+
+380
+00:32:46,940 --> 00:32:48,540
+I'm not using them all in the example I show.
+
+381
+00:32:48,680 --> 00:32:50,080
+I'm using maybe four or five.
+
+382
+00:32:51,740 --> 00:32:54,320
+But I would knock out my CPU if I made that 60.
+
+383
+00:32:55,020 --> 00:32:59,200
+Okay, so I outsource the stuff where I'm happy for a clear directional sound
+
+384
+00:33:00,500 --> 00:33:02,020
+into the IEM padder.
+
+385
+00:33:02,420 --> 00:33:04,320
+And then I do the fancy stuff like I want here.
+
+386
+00:33:05,900 --> 00:33:09,200
+Of course, in SPAT, of course, that has a normal padder as well called SPAT pan,
+
+387
+00:33:09,620 --> 00:33:11,800
+which is the same as the IEM, very steep looking.
+
+388
+00:33:14,460 --> 00:33:16,680
+okay but this means that I've got
+
+389
+00:33:17,340 --> 00:33:20,980
+I need to send a stream from the IM encoder
+
+390
+00:33:20,980 --> 00:33:24,260
+into one decoder because I need one decoder for the whole thing
+
+391
+00:33:24,260 --> 00:33:27,780
+to listen so that's why I have
+
+392
+00:33:29,440 --> 00:33:32,300
+one ADC which is channel 65 up
+
+393
+00:33:32,300 --> 00:33:35,380
+which are my monostreams and spatial data
+
+394
+00:33:35,380 --> 00:33:39,060
+going out of Reaper into the stat encoder
+
+395
+00:33:39,060 --> 00:33:45,720
+and then I'm just taking the first four channels of my encoded IM plugin.
+
+396
+00:33:48,000 --> 00:33:51,540
+I'm encoding in seventh order, but here I'm only decoding first order.
+
+397
+00:33:52,200 --> 00:33:58,220
+If I've got this set up correctly, I've got it first order into the final decoder.
+
+398
+00:33:59,660 --> 00:34:02,780
+So I don't actually need more than first order for the decoder.
+
+399
+00:34:03,520 --> 00:34:06,760
+And also here you see that I'm encoding in seventh order.
+
+400
+00:34:07,280 --> 00:34:13,260
+I'm actually decoding now just the first four channels, the first four circle hominics.
+
+401
+00:34:14,300 --> 00:34:16,820
+That's all I need because it's a stereo decoder.
+
+402
+00:34:17,140 --> 00:34:21,980
+Okay, so it might hack a little bit because of the speed of speed, but let's just see what we've got.
+
+403
+00:34:25,740 --> 00:34:26,900
+Um, okay.
+
+404
+00:34:29,200 --> 00:34:31,920
+Maybe have a look here as well, if the striker's working.
+
+405
+00:35:09,140 --> 00:35:12,060
+So you see I've got lots of sources set up but at the moment I'm only using
+
+406
+00:35:13,200 --> 00:35:14,260
+four other things.
+
+407
+00:35:33,680 --> 00:35:36,840
+Now it's starting to struggle with everything going on.
+
+408
+00:35:40,700 --> 00:35:51,040
+I won't go through playing all this, but I have down the bottom here some already encoded files.
+
+409
+00:35:53,060 --> 00:35:56,260
+I don't know about you, but I like the old-fashioned way of mixing.
+
+410
+00:36:00,960 --> 00:36:05,900
+Sometimes when I have something which really works, a little study of its own, I just want to render it out.
+
+411
+00:36:06,840 --> 00:36:10,420
+so many automation channels, so many sounds moving around.
+
+412
+00:36:10,980 --> 00:36:13,000
+Actually, you know, you can have maybe 20 sounds,
+
+413
+00:36:13,100 --> 00:36:14,240
+and the result is really simple.
+
+414
+00:36:14,600 --> 00:36:18,740
+But it's a lot of information, a lot of data passing around.
+
+415
+00:36:19,000 --> 00:36:24,580
+And sometimes I just want to record that out as an encoded sound file.
+
+416
+00:36:25,020 --> 00:36:27,880
+And I think that's probably what I have here.
+
+417
+00:36:27,980 --> 00:36:29,380
+I wonder if I can solo those.
+
+418
+00:36:29,660 --> 00:36:32,120
+Maybe that will play them on their own.
+
+419
+00:36:35,400 --> 00:36:36,240
+Let's just see.
+
+420
+00:36:49,780 --> 00:36:57,360
+So, I never know what this is. This is actually a 6-order, which is why it's now back in the
+
+421
+00:36:57,360 --> 00:37:04,440
+reprocession. So there's no reason why you can't just mix in your encoded recordings
+
+422
+00:37:04,440 --> 00:37:10,000
+with your current materials that you are encoding in real time as long as you send it through the same decoder.
+
+423
+00:37:12,280 --> 00:37:14,640
+I think that's what those are.
+
+424
+00:37:30,200 --> 00:37:33,600
+So you can see they're very immersed in this close mic recording.
+
+425
+00:37:45,380 --> 00:37:53,060
+I wouldn't normally do the 64 channels of my layers of the normal rotating disc.
+
+426
+00:37:53,220 --> 00:37:54,120
+I don't normally use the SD.
+
+427
+00:37:56,540 --> 00:37:57,080
+Okay.
+
+428
+00:37:58,900 --> 00:38:01,500
+Yeah, maybe we close up on that and move on.
+
+429
+00:38:02,880 --> 00:38:05,040
+Any questions actually before I move on?
+
+430
+00:38:05,480 --> 00:38:07,760
+Actually you were very clear
+
+431
+00:38:07,760 --> 00:38:08,300
+Okay good
+
+432
+00:38:10,280 --> 00:38:12,340
+I mean there's lots of things to say about that
+
+433
+00:38:12,340 --> 00:38:14,600
+but I won't bother saying so much
+
+434
+00:38:16,720 --> 00:38:18,940
+So when you get the automation in from Reaper
+
+435
+00:38:19,780 --> 00:38:21,940
+Reaper's automation goes from minus 1 to plus 1
+
+436
+00:38:22,940 --> 00:38:24,780
+So then you just have to scale it
+
+437
+00:38:24,780 --> 00:38:27,820
+But of course there are objects to do that
+
+438
+00:38:27,820 --> 00:38:29,820
+In Max you just use a scale object
+
+439
+00:38:31,500 --> 00:38:35,460
+minus one to plus one is going to be minus five meters to plus five meters for example.
+
+440
+00:38:37,940 --> 00:38:39,740
+This is messy, it wasn't meant to be shown.
+
+441
+00:38:40,660 --> 00:38:43,020
+I do have a question about the automation.
+
+442
+00:38:43,980 --> 00:38:47,380
+I had the same problem, like it's a lot of automation.
+
+443
+00:38:47,660 --> 00:38:50,760
+Each source has three automation at a time.
+
+444
+00:38:51,200 --> 00:38:53,020
+How do you manage it visually?
+
+445
+00:38:57,700 --> 00:39:01,300
+There are a few little tricks with automation in Reaper.
+
+446
+00:39:04,800 --> 00:39:12,460
+So when it comes to sending into SPAT using Tosca, so for example, let's go and have a
+
+447
+00:39:12,460 --> 00:39:17,160
+look at my Tosca track, which is labeled somewhere.
+
+448
+00:39:18,820 --> 00:39:23,340
+I always label my tracks so I know that this is going into SPAT channels 1 and 2.
+
+449
+00:39:30,060 --> 00:39:32,220
+So here are my automations.
+
+450
+00:39:32,400 --> 00:39:33,720
+I'll just show all of them active.
+
+451
+00:39:33,720 --> 00:39:46,980
+so with Tosca you set it has the OSC syntax will be param1, param2, param3
+
+452
+00:39:46,980 --> 00:39:54,240
+and each Tosca instance has 32 parameters so enough for say 10 sources if you're going to do
+
+453
+00:39:54,940 --> 00:39:56,300
+three-dimensional coordinates.
+
+454
+00:39:57,700 --> 00:39:59,820
+I always work in
+
+455
+00:40:00,680 --> 00:40:01,320
+Cartesian
+
+456
+00:40:02,140 --> 00:40:03,220
+and not polar.
+
+457
+00:40:03,940 --> 00:40:06,080
+Because Cartesian is
+
+458
+00:40:06,080 --> 00:40:08,440
+okay, that takes you back to this picture.
+
+459
+00:40:10,320 --> 00:40:12,120
+Cartesian, that's a good picture to go,
+
+460
+00:40:12,280 --> 00:40:13,440
+allows me to do this.
+
+461
+00:40:13,980 --> 00:40:15,800
+So then I've got my
+
+462
+00:40:15,800 --> 00:40:17,540
+cloud of sources
+
+463
+00:40:17,540 --> 00:40:20,240
+and I have to move the listener
+
+464
+00:40:20,240 --> 00:40:21,640
+with Cartesian coordinates,
+
+465
+00:40:22,100 --> 00:40:24,020
+with XYZ, to be able
+
+466
+00:40:24,240 --> 00:40:28,480
+change the proximity to the source. Polar coordinates aren't going to help me with that.
+
+467
+00:40:29,960 --> 00:40:35,880
+So I'm always working with XYZ when I'm working with SPAT. With the IM, you might suggest
+
+468
+00:40:35,880 --> 00:40:42,120
+use polar because that's all it really understands. Yeah, so all of these are XYZ.
+
+469
+00:40:43,160 --> 00:40:48,500
+Sometimes, however, I forget Z and I'm just working with XY. I'm just working in a 2D
+
+470
+00:40:48,500 --> 00:40:53,240
+plane and I have the Z fixed, you know, so maybe I have some sounds which are always
+
+471
+00:40:54,240 --> 00:40:58,300
+which always going to be done there but let's say I've got three the one thing
+
+472
+00:40:58,300 --> 00:41:02,060
+which is a bit bulky is that yes you've got to have all these automation tracks
+
+473
+00:41:02,060 --> 00:41:04,860
+you can't color code them which I'm really irritated about it would be nice
+
+474
+00:41:04,860 --> 00:41:11,020
+to be able to color code and say you can know that that's three is source one the next three is source two
+
+475
+00:41:12,780 --> 00:41:17,620
+the thing to remember is that what's a real pain with read fun the only thing
+
+476
+00:41:17,620 --> 00:41:20,560
+was a bit of a pain which I wish they would solve but I can't think how they
+
+477
+00:41:20,560 --> 00:41:30,580
+could change it really is that okay so this is my automation tracks for my sources which are here
+
+478
+00:41:30,580 --> 00:41:37,380
+so if I am in my composition I want to move this I've lost the automation because the automation
+
+479
+00:41:37,380 --> 00:41:45,060
+was up the top in the Tosca track okay they're not linked however so this is what I do
+
+480
+00:41:47,240 --> 00:41:55,900
+I always have a dummy audio file here so that when I move at least the automation goes with it.
+
+481
+00:41:56,340 --> 00:42:01,900
+Just any sound phones put their volume to zero and that means that at least if I move this whole
+
+482
+00:42:01,900 --> 00:42:08,900
+chunk over to here the automation will follow. Maybe it can help to use the razor grouping
+
+483
+00:42:12,600 --> 00:42:15,480
+Yes, I think that was two versions of VeePer.
+
+484
+00:42:16,220 --> 00:42:18,860
+That worked, yes, I haven't actually started looking at it yet, but yes, that will probably
+
+485
+00:42:18,860 --> 00:42:20,560
+also help a lot.
+
+486
+00:42:21,500 --> 00:42:28,220
+Because ideally you want to say that these automation tracks are actually grouped to,
+
+487
+00:42:28,260 --> 00:42:31,360
+for example, these SAMs.
+
+488
+00:42:34,220 --> 00:42:35,820
+and then when it comes into
+
+489
+00:42:36,720 --> 00:42:39,280
+comes into stat then I always just put all the
+
+490
+00:42:39,280 --> 00:42:42,240
+the massaging in the sub-tatcher
+
+491
+00:42:42,240 --> 00:42:44,380
+and so this is a bit messy
+
+492
+00:42:44,380 --> 00:42:48,680
+so I'm just taking these
+
+493
+00:42:48,680 --> 00:42:52,080
+this is coming in from 1, from 2, from 3
+
+494
+00:42:52,080 --> 00:42:54,980
+from 4 in from Reaper and then
+
+495
+00:42:57,240 --> 00:42:59,700
+you can see actually here I'm only working with
+
+496
+00:43:05,960 --> 00:43:09,240
+and then controlling the source back into SPAT.
+
+497
+00:43:10,060 --> 00:43:11,300
+But once you've got one instance,
+
+498
+00:43:11,480 --> 00:43:13,100
+then you just keep repeating it,
+
+499
+00:43:13,200 --> 00:43:15,600
+just changing the parameter itself.
+
+500
+00:43:19,140 --> 00:43:20,800
+I mean, in a way, it's not the genius way,
+
+501
+00:43:20,880 --> 00:43:21,840
+but also with the IAM plug,
+
+502
+00:43:21,880 --> 00:43:22,720
+because you have the same problem.
+
+503
+00:43:24,000 --> 00:43:26,920
+Each source will have three automation tracks.
+
+504
+00:43:27,120 --> 00:43:30,140
+Now, if you download OSCQR,
+
+505
+00:43:31,360 --> 00:43:37,340
+the metadata and the configuration file which makes things a little bit more transparent
+
+506
+00:43:40,180 --> 00:43:47,520
+but um oscar was a bit buggy when i made this and if i swap out tosca for oscar then i'll
+
+507
+00:43:47,520 --> 00:43:51,480
+lose my automation so that's why i haven't done it but if you're going to start newly with this
+
+508
+00:43:51,480 --> 00:43:55,240
+i would suggest having a look at oscar but you have to understand the configuration file that
+
+509
+00:43:55,240 --> 00:44:00,680
+goes with it because that says okay these channels are actually going to be xyz for source one without
+
+510
+00:44:01,360 --> 00:44:06,780
+all the parameter stuff. So it does some things for you but you have to set up a configuration
+
+511
+00:44:06,780 --> 00:44:11,800
+file so you need to be able to feel confident about doing that. If not you use Tosca which
+
+512
+00:44:11,800 --> 00:44:12,680
+is the simpler version.
+
+513
+00:44:14,280 --> 00:44:15,140
+Okay good.
+
+514
+00:44:17,240 --> 00:44:19,380
+I'll go over with my mouse and I'll click that.
+
+515
+00:44:19,740 --> 00:44:20,860
+Let's close that one up then.
+
+516
+00:44:22,020 --> 00:44:23,040
+No, I don't want to save that.
+
+517
+00:44:24,500 --> 00:44:26,900
+Okay, and let's close that.
+
+518
+00:44:26,900 --> 00:44:29,960
+of that.
+
+519
+00:44:34,500 --> 00:44:35,340
+Alright, okay.
+
+520
+00:44:37,700 --> 00:44:39,400
+Yeah, okay, so,
+
+521
+00:44:41,920 --> 00:44:43,480
+SPAT makes this sort of thing easier.
+
+522
+00:44:43,700 --> 00:44:45,820
+So I'm often making complex images
+
+523
+00:44:45,820 --> 00:44:49,560
+out of many individual mono sounds, mono sources.
+
+524
+00:44:51,460 --> 00:44:53,840
+One thing I didn't show in SPAT is that you can control
+
+525
+00:44:53,840 --> 00:44:55,880
+the yaw of the source, the direction is pointing.
+
+526
+00:44:56,940 --> 00:45:00,080
+So if it's pointing backwards, then you lose the high frequency.
+
+527
+00:45:00,300 --> 00:45:02,040
+If it's pointing forward, you get all the high frequencies.
+
+528
+00:45:03,620 --> 00:45:08,660
+make these clusters you saw how I could move the listener around that means if I
+
+529
+00:45:08,660 --> 00:45:12,260
+got a cluster and they're pointing in different directions as I move around I
+
+530
+00:45:12,260 --> 00:45:19,040
+will reveal different characters of this cloud interactively and so when I make
+
+531
+00:45:19,040 --> 00:45:23,840
+these clouds these are all slightly different they have some similarity but
+
+532
+00:45:23,840 --> 00:45:28,260
+they also have differences in them because if you have more the same it just collapses right into a mono
+
+533
+00:45:28,260 --> 00:45:39,340
+just as if you had mono left and right here you collapsed mono. Okay good let's move on.
+
+534
+00:45:42,460 --> 00:45:47,840
+We started talking about data already, it's going to be more data talk or numbers talk,
+
+535
+00:45:48,620 --> 00:45:49,980
+motion into south.
+
+536
+00:45:52,060 --> 00:45:54,240
+I don't want to go back in time
+
+537
+00:45:54,240 --> 00:45:55,660
+again too much, but
+
+538
+00:45:57,180 --> 00:46:00,180
+do you know, or have you read
+
+539
+00:46:00,180 --> 00:46:01,780
+Dennis Morley's Spectrum Morphology?
+
+540
+00:46:02,480 --> 00:46:02,900
+No.
+
+541
+00:46:02,900 --> 00:46:03,000
+Okay.
+
+542
+00:46:05,100 --> 00:46:08,420
+You remember his remote surrogacy
+
+543
+00:46:08,420 --> 00:46:09,820
+idea.
+
+544
+00:46:11,480 --> 00:46:14,440
+We can use familiarity to an object
+
+545
+00:46:14,440 --> 00:46:16,360
+and transfigure it into something.
+
+546
+00:46:17,840 --> 00:46:25,080
+Yeah, so when you hear something and it's abstract, but it has qualities which connect to something you understand.
+
+547
+00:46:25,080 --> 00:46:36,960
+So it's not actually sounding, that information, but it has a connection which draws on some kind of morphology that you understand.
+
+548
+00:46:37,580 --> 00:46:42,900
+So the remote surrogacy is that layer where the source itself doesn't tell you what's going on.
+
+549
+00:46:42,960 --> 00:46:46,100
+It's actually the way it is moving and the spectral changes in it.
+
+550
+00:46:48,340 --> 00:46:56,940
+Let's take that one stage further. If I do this, it doesn't make a sound. But you can
+
+551
+00:46:56,940 --> 00:47:06,080
+maybe imagine what kind of sound that might make. I work a lot with performers, I do a
+
+552
+00:47:06,080 --> 00:47:14,500
+lot of work with live electronics and instruments. This was some years ago now. I was thinking
+
+553
+00:47:14,500 --> 00:47:22,940
+what happens if we want to take motion which is not audible and make that audible because
+
+554
+00:47:22,940 --> 00:47:28,580
+performers i mean the way their body moves it's so interconnected with their instruments and the
+
+555
+00:47:28,580 --> 00:47:36,120
+the sounds that they get from their instruments um what happens if we sonify or turn into sound
+
+556
+00:47:36,120 --> 00:47:44,980
+the body movements which aren't inherently sounding. So to do that I was lucky enough
+
+557
+00:47:44,980 --> 00:47:53,540
+to get access to some high speed motion tracking camera systems at the University of Oslo and
+
+558
+00:47:54,740 --> 00:47:59,960
+this was just one of the tests and the reason I'm showing this is because it will explain
+
+559
+00:47:59,960 --> 00:48:03,440
+how I compose in voluntary expression which I play in the concert tonight which is again
+
+560
+00:48:03,440 --> 00:48:11,980
+another old piece in 2017 so each of these dots is being recorded by a high
+
+561
+00:48:11,980 --> 00:48:17,820
+speed 3d camera system to create a data set which defines how that dot moves in
+
+562
+00:48:17,820 --> 00:48:22,380
+space and it has a millimeter spatial accuracy and less than a millisecond
+
+563
+00:48:22,380 --> 00:48:28,760
+temporal accuracy they're very they're for scientific work very accurate was a
+
+564
+00:48:29,260 --> 00:48:31,340
+Qolsys motion capture camera system.
+
+565
+00:48:32,600 --> 00:48:32,820
+And
+
+566
+00:48:34,940 --> 00:48:35,820
+okay, so
+
+567
+00:48:37,560 --> 00:48:39,320
+that's four points off the symbol
+
+568
+00:48:39,320 --> 00:48:41,320
+and the two green dots I think
+
+569
+00:48:41,320 --> 00:48:43,460
+is my thumbs. So it's a reduced set
+
+570
+00:48:43,460 --> 00:48:43,840
+of points.
+
+571
+00:48:45,440 --> 00:48:47,100
+So basically how you make something
+
+572
+00:48:47,760 --> 00:48:49,360
+audible is use sonification.
+
+573
+00:48:51,060 --> 00:48:51,540
+So
+
+574
+00:48:51,540 --> 00:48:53,560
+sonification is just a way of taking data
+
+575
+00:48:53,560 --> 00:48:55,560
+and turning it into sound and there are different ways of
+
+576
+00:48:55,560 --> 00:48:56,420
+sonifying data.
+
+577
+00:48:57,740 --> 00:48:59,520
+but this is a parameter mapping
+
+578
+00:48:59,520 --> 00:49:00,160
+signification
+
+579
+00:49:01,420 --> 00:49:03,520
+so let me play some examples
+
+580
+00:49:05,480 --> 00:49:06,860
+which yeah these ones
+
+581
+00:49:06,860 --> 00:49:07,420
+okay so
+
+582
+00:49:08,260 --> 00:49:10,800
+and I've got a couple of videos here as well
+
+583
+00:49:10,800 --> 00:49:11,800
+so I don't have to keep talking
+
+584
+00:49:11,800 --> 00:49:13,240
+I'm very concerned
+
+585
+00:49:14,900 --> 00:49:17,000
+I go here
+
+586
+00:49:20,080 --> 00:49:21,500
+and let's have a look
+
+587
+00:49:21,500 --> 00:49:23,540
+so example 3a
+
+588
+00:49:23,540 --> 00:49:24,400
+is
+
+589
+00:49:46,040 --> 00:49:51,700
+This is just the real sound of the symbol and the motion tracking.
+
+590
+00:49:52,980 --> 00:50:01,660
+Ah, have I got sound out from my computer? Hold on, I've got to set the sound out from here, going to the sound craft.
+
+591
+00:50:02,140 --> 00:50:02,260
+There.
+
+592
+00:50:02,820 --> 00:50:03,600
+No, it should be sound.
+
+593
+00:50:36,280 --> 00:50:48,980
+So, each of those points creates a dataset which looks something like this.
+
+594
+00:50:50,820 --> 00:50:52,720
+just a big load of numbers
+
+595
+00:50:52,720 --> 00:50:53,080
+okay
+
+596
+00:50:55,240 --> 00:50:55,800
+time
+
+597
+00:50:57,860 --> 00:50:59,260
+actual absolute time
+
+598
+00:50:59,260 --> 00:51:01,960
+xyz and the last one is time step
+
+599
+00:51:01,960 --> 00:51:03,720
+okay but once you've got that
+
+600
+00:51:03,720 --> 00:51:06,460
+and if you're a bit savvy with max or super collider
+
+601
+00:51:06,460 --> 00:51:08,920
+then you can sonify that and turn that into sound
+
+602
+00:51:09,680 --> 00:51:12,080
+so I'm no longer interested in the symbol sound
+
+603
+00:51:12,080 --> 00:51:13,120
+I'm interested in
+
+604
+00:51:14,360 --> 00:51:16,440
+sonifying the motion of the points
+
+605
+00:51:16,440 --> 00:51:25,940
+So the next example is lung sonification, which is, I forget what it is, let's see.
+
+606
+00:52:06,180 --> 00:52:09,560
+Okay, so that's for choosing one of these points, one data point.
+
+607
+00:52:10,940 --> 00:52:15,280
+I'll play another example, which is a slightly different signification, exactly the same data set.
+
+608
+00:52:20,180 --> 00:52:22,980
+I'm sorry.
+
+609
+00:52:51,640 --> 00:52:57,860
+Okay, so once you've got data, what the really nice thing is then about sonification is that
+
+610
+00:52:59,120 --> 00:53:05,660
+you can of course change the scaling of the mapping to emphasize features in the sound.
+
+611
+00:53:05,820 --> 00:53:11,560
+So the movement of this is maybe very small, by simply increasing the range of how that
+
+612
+00:53:11,560 --> 00:53:15,820
+movement is mapped to the sound transformation, then you can start to bring out things you're
+
+613
+00:53:18,300 --> 00:53:32,120
+A long time ago now I made an interactive sonification front end in Max because what's cool is that if you can interact with that in real time.
+
+614
+00:53:32,860 --> 00:53:39,980
+Things have got so much easier now. I can't show you the Max patch anymore because it's broken and I can't possibly rebuild it because I don't use this anymore.
+
+615
+00:53:39,980 --> 00:53:42,340
+but I won't play the whole thing.
+
+616
+00:53:42,480 --> 00:53:43,820
+I would just maybe...
+
+617
+00:53:43,820 --> 00:53:47,080
+Yeah, so it's a simple...
+
+618
+00:53:47,600 --> 00:53:49,160
+So I've got my data coming in
+
+619
+00:53:49,160 --> 00:53:51,860
+and I map it to different parameters.
+
+620
+00:53:51,860 --> 00:53:54,420
+I decide how fast the data plays back.
+
+621
+00:53:56,720 --> 00:53:59,680
+I decide if there's filtering going on
+
+622
+00:53:59,680 --> 00:54:01,780
+as well as the actual sonification.
+
+623
+00:54:03,020 --> 00:54:04,940
+You can select what input sound I'm sonifying.
+
+624
+00:54:05,060 --> 00:54:07,280
+So this is a granular-based sonification, just to be clear.
+
+625
+00:54:07,280 --> 00:54:14,720
+so each data point is mapped to a grain which is selected from a sound file and then that grain
+
+626
+00:54:14,720 --> 00:54:20,160
+has to have an extent or a duration with an envelope on it right so and there'll be a set
+
+627
+00:54:20,160 --> 00:54:25,640
+amount of overlap to make a smooth sound or if i extend it short grain size except in the time
+
+628
+00:54:25,640 --> 00:54:28,060
+of the solidification making it slow then it's going to be
+
+629
+00:54:28,980 --> 00:54:29,500
+and so
+
+630
+00:54:31,520 --> 00:54:31,900
+and
+
+631
+00:54:34,840 --> 00:54:37,600
+but what's kind of nice is that once you've made your max patch you can then
+
+632
+00:54:37,600 --> 00:54:41,700
+integrate midi controllers and then you simply use a midi phaser to say
+
+633
+00:54:41,700 --> 00:54:45,220
+I'm going to increase the volume scaling I'm going to increase the pitch scaling
+
+634
+00:54:45,220 --> 00:54:46,380
+or the filtering scaling
+
+635
+00:54:47,880 --> 00:54:50,660
+you know it sounds like a sort of obvious thing to do but
+
+636
+00:54:52,600 --> 00:54:53,500
+it's one of
+
+637
+00:54:54,720 --> 00:54:57,480
+one of the most interesting things I think is to be able to interact in real time
+
+638
+00:54:59,160 --> 00:55:01,280
+and it can be really part of the composition.
+
+639
+00:55:03,860 --> 00:55:06,040
+Faster computers makes it so much easier now.
+
+640
+00:55:06,640 --> 00:55:09,120
+So before, when there was offline rendering,
+
+641
+00:55:09,420 --> 00:55:10,500
+because the computer wasn't faster,
+
+642
+00:55:10,640 --> 00:55:12,380
+then you just couldn't do the real-time interaction,
+
+643
+00:55:12,480 --> 00:55:14,900
+and it was a much more laborious process,
+
+644
+00:55:14,980 --> 00:55:16,360
+which is also why signification, I think,
+
+645
+00:55:16,400 --> 00:55:17,680
+was really boring in the early years.
+
+646
+00:55:17,800 --> 00:55:21,720
+It was just a MIDI controller,
+
+647
+00:55:22,080 --> 00:55:23,660
+or MIDI data going to a synthesizer.
+
+648
+00:55:24,900 --> 00:55:26,260
+Signification is much more interesting now.
+
+649
+00:55:26,760 --> 00:55:28,360
+And, of course, I'm using SPAT,
+
+650
+00:55:29,060 --> 00:55:30,920
+active listening zone in the middle.
+
+651
+00:55:33,200 --> 00:55:34,760
+Yeah, I want to play that.
+
+652
+00:55:40,340 --> 00:55:41,720
+Anyway, I'll play it loud.
+
+653
+00:55:43,340 --> 00:55:44,500
+I've done the examples.
+
+654
+00:55:46,080 --> 00:55:48,960
+Okay, but I will play something which is
+
+655
+00:55:48,960 --> 00:55:53,040
+from the beginning of involuntary expression because I think this is kind of cool just to
+
+656
+00:55:53,500 --> 00:55:57,060
+show, really, once you've got data, I mean I was always
+
+657
+00:55:59,060 --> 00:56:04,100
+for composers but once you've got numerical data which is extracted from
+
+658
+00:56:04,100 --> 00:56:08,700
+the sound then you can really do anything now because Max has also got so
+
+659
+00:56:08,700 --> 00:56:14,140
+much easier to use and it used to be Max MSP and then you can map that to so
+
+660
+00:56:14,140 --> 00:56:20,400
+many things you could map data simply to filter cutoff you can map it to the
+
+661
+00:56:20,400 --> 00:56:25,760
+spatialization you can map it to pitch shifting you can map it to even a VST
+
+662
+00:56:25,760 --> 00:56:28,720
+plugin loaded in that so you could then map the data to the VST plugin.
+
+663
+00:56:29,500 --> 00:56:33,380
+And the data can come from all kinds of sources. You don't have these fancy camera systems like that.
+
+664
+00:56:33,520 --> 00:56:37,580
+You could take a video, for example, and map the
+
+665
+00:56:37,580 --> 00:56:40,980
+colour changes. Or you can take a real sound input and
+
+666
+00:56:41,700 --> 00:56:45,440
+map the volume changes of that sound
+
+667
+00:56:45,440 --> 00:56:49,460
+or the centroid change. Centroid is the pitch focus or the spectral focus
+
+668
+00:56:49,460 --> 00:56:53,460
+spectral weight of the sound. You can map the
+
+669
+00:56:53,460 --> 00:56:57,840
+changes of all kinds of sound parameters over time, send that out as data and use that data
+
+670
+00:56:57,840 --> 00:57:07,360
+to control something else. So I'm so happy how things have changed over the years because
+
+671
+00:57:07,360 --> 00:57:12,000
+it's been really difficult. It's much easier and much more fun as you think about composing
+
+672
+00:57:12,000 --> 00:57:20,580
+and not about programming. Okay, back to this piece then. So the title of voluntary expression
+
+673
+00:57:22,200 --> 00:57:26,580
+This originated in an experiment at the University of Oslo.
+
+674
+00:57:26,860 --> 00:57:31,100
+They have a competition each year called the competition for standing still.
+
+675
+00:57:31,900 --> 00:57:37,420
+And they have 100 people in the motion capture lab and they put little dots on their head
+
+676
+00:57:37,420 --> 00:57:41,240
+for the camera to pick up and they play the music.
+
+677
+00:57:42,200 --> 00:57:45,580
+And the competition is who can stand the most still.
+
+678
+00:57:46,320 --> 00:57:47,760
+Because actually standing still is very difficult.
+
+679
+00:57:47,760 --> 00:57:50,920
+you are constantly moving, you're breathing and you've got these little movements in your body.
+
+680
+00:57:51,180 --> 00:57:56,540
+And they wanted to find out whether playing different kinds of music would make people involuntarily move.
+
+681
+00:57:57,220 --> 00:58:00,020
+Okay, they got a prize if they, the person that stood most still.
+
+682
+00:58:00,180 --> 00:58:01,680
+So they really had to try to stand still.
+
+683
+00:58:03,400 --> 00:58:06,480
+And anyway, so I got hold of these 100 data sets.
+
+684
+00:58:06,560 --> 00:58:09,080
+I thought this would be interesting to sonify and see what happens.
+
+685
+00:58:09,200 --> 00:58:13,620
+See if we could hear different zones of the room with different patterns of activity.
+
+686
+00:58:13,620 --> 00:58:24,260
+Maybe we can hear one person's moving a lot and they infect other people around them because you do also get this social interaction which is something which can also be quite subconscious.
+
+687
+00:58:26,200 --> 00:58:38,100
+Okay, so what I will do is I'm going to open a repossession again, which is here.
+
+688
+00:58:40,980 --> 00:58:48,840
+okay so this is uh just um how many this is 17 of the 100 points okay so 100 is a lot um
+
+689
+00:58:51,240 --> 00:58:58,440
+and uh oh yes the format this is just in third order fuma okay so that means my uh
+
+690
+00:58:58,440 --> 00:59:05,660
+playback i need to select fuma as the input um i've got that there for a reason i don't know
+
+691
+00:59:05,660 --> 00:59:12,820
+I'll find out in a minute. And let's play, let's check I've got that going out to, not
+
+692
+00:59:13,260 --> 00:59:23,100
+the black hole anymore, back out to the mixer. Okay, let's solo just one of these.
+
+693
+00:59:29,280 --> 00:59:31,480
+Okay, so that's one person trying to stand still.
+
+694
+00:59:32,680 --> 00:59:35,720
+Simple mapping, you can hear it's a pit shift going on.
+
+695
+00:59:37,280 --> 00:59:39,640
+And the spatial movement, of course.
+
+696
+00:59:42,680 --> 00:59:46,800
+The spatial placement is depending on the guy?
+
+697
+00:59:46,800 --> 00:59:48,020
+This is where they are in the room.
+
+698
+00:59:48,220 --> 00:59:48,280
+Okay.
+
+699
+00:59:48,680 --> 00:59:51,580
+Yeah, so actually this cluster of 17, you'll see they're actually all at the back.
+
+700
+00:59:53,100 --> 00:59:57,700
+disc I didn't think that they were from I should maybe have them distributed but you'll see this is a cluster of bag
+
+701
+00:59:58,260 --> 01:00:00,280
+so another one
+
+702
+01:00:01,200 --> 01:00:02,880
+let's take one slightly further away
+
+703
+01:00:15,560 --> 01:00:22,180
+okay so I've added an extra scaling to the movement to bring it out because I'm moving really not much at all
+
+704
+01:00:23,100 --> 01:00:28,040
+you're expanding that then so that we can do i don't know why you're doing it stationary but
+
+705
+01:00:29,360 --> 01:00:29,880
+um
+
+706
+01:00:47,560 --> 01:00:51,440
+They were all in the back of the room.
+
+707
+01:00:54,680 --> 01:00:56,680
+The people were in the back of the room.
+
+708
+01:00:56,680 --> 01:00:58,440
+This festival was at the back, but they were throughout the whole room.
+
+709
+01:00:58,580 --> 01:01:03,940
+It's just these 17, I just grabbed 17 sound files and they happened to all be, yeah.
+
+710
+01:01:06,360 --> 01:01:11,660
+Yeah, because I grabbed everything which had C written on it, which was in one zone.
+
+711
+01:01:11,940 --> 01:01:14,360
+If I had grabbed A, I probably would have got some which were over here.
+
+712
+01:01:15,100 --> 01:01:16,700
+Ah, okay. Just...
+
+713
+01:01:52,200 --> 01:01:56,300
+Okay, so not particularly interesting in itself at the moment, but as soon as you start, you
+
+714
+01:01:56,920 --> 01:02:02,820
+working on it musically and mixing different layers in different ways so in some ways you could
+
+715
+01:02:02,820 --> 01:02:10,860
+say it's just a way of making a solidificating a synthetic result out of data from a real world
+
+716
+01:02:10,860 --> 01:02:14,800
+situation so you go all the way from real world through data and out to something which is
+
+717
+01:02:14,800 --> 01:02:21,320
+completely abstract if I hadn't told you what it was you would never know what it was and I think
+
+718
+01:02:21,320 --> 01:02:26,860
+that's also quite interesting because you if I didn't scale things so much
+
+719
+01:02:26,860 --> 01:02:33,140
+then maybe you would have got more of a connection to the source and so just
+
+720
+01:02:33,140 --> 01:02:37,060
+because you're going by date into something abstract because the sound
+
+721
+01:02:37,060 --> 01:02:40,760
+isn't the real source the data represents the gesture of the source and
+
+722
+01:02:40,760 --> 01:02:44,540
+then you can start to backtrack into what the real world is but have one layer
+
+723
+01:02:44,540 --> 01:02:55,480
+which is movement for example or tumble change and then sort of connect to it in a more remote way so it's not the precise original sound that you're working with.
+
+724
+01:02:57,420 --> 01:03:06,220
+Okay, good. So the whole of, well I wouldn't say all of it, that 80% of the materials in involuntary expression are made like that.
+
+725
+01:03:06,220 --> 01:03:14,600
+So I got sounds from a motion from a cellist that I worked with, a motion from a percussionist that I worked with, these standstill data sets.
+
+726
+01:03:18,980 --> 01:03:27,900
+Yes. Okay. Let's not look at that for a moment. Let me show you the max patches first.
+
+727
+01:03:27,900 --> 01:03:42,500
+and say this is also a few years old now but it starts to look at one of the solutions to your encoded
+
+728
+01:03:42,500 --> 01:03:47,680
+or your soundproof recording where i said it's difficult to do anything with the soundproof recording
+
+729
+01:03:50,000 --> 01:03:54,460
+but when you start to move into the high order microphones for example you can do this with
+
+730
+01:03:54,460 --> 01:03:59,560
+the half-hex microphone because it's fifth order, you can start to decompose the sound
+
+731
+01:03:59,560 --> 01:04:02,940
+field into its components with a process called beamforming.
+
+732
+01:04:05,460 --> 01:04:11,460
+So I will show you another Max patch because it's more fun doing it in real time, right?
+
+733
+01:04:13,700 --> 01:04:17,900
+So if I go back one moment to open that one up, I go here.
+
+734
+01:04:41,120 --> 01:04:45,460
+Okay, so here's my
+
+735
+01:04:48,780 --> 01:04:49,800
+Yes, please.
+
+736
+01:04:50,180 --> 01:04:50,380
+OK.
+
+737
+01:04:53,820 --> 01:04:54,860
+That one didn't work.
+
+738
+01:04:55,060 --> 01:04:55,540
+It's kind of OK.
+
+739
+01:04:55,700 --> 01:04:59,520
+It's just a little better.
+
+740
+01:05:00,100 --> 01:05:01,400
+We don't have to do the files.
+
+741
+01:05:01,580 --> 01:05:02,440
+I'll be scrolling them off.
+
+742
+01:05:02,800 --> 01:05:03,080
+OK.
+
+743
+01:05:03,480 --> 01:05:06,920
+So let me open the sound file.
+
+744
+01:05:09,160 --> 01:05:10,120
+What have I got here?
+
+745
+01:05:10,260 --> 01:05:13,900
+I think I already put something on.
+
+746
+01:05:20,520 --> 01:05:23,360
+Let's take an easy one first.
+
+747
+01:05:25,160 --> 01:05:26,820
+No, let's take a difficult one first.
+
+748
+01:05:28,720 --> 01:05:38,520
+So this is a six-order recording of the street in Paris with some children playing around.
+
+749
+01:05:40,340 --> 01:05:43,520
+Let's make sure we've got the output correct.
+
+750
+01:05:43,900 --> 01:05:54,000
+Yes, good. And let's turn on. Right. So let's just listen to the straight recording.
+
+751
+01:05:54,880 --> 01:06:00,480
+Of course I think it's going to work. No, why don't I get anything out of here?
+
+752
+01:06:01,660 --> 01:06:02,960
+Somebody's coming out of here.
+
+753
+01:06:21,340 --> 01:06:23,520
+This should play fine because it's one of my hard disk.
+
+754
+01:06:24,560 --> 01:06:29,320
+I think my computer doesn't like your audio space actually.
+
+755
+01:06:31,520 --> 01:06:31,960
+Okay.
+
+756
+01:06:31,960 --> 01:06:32,420
+Let's see.
+
+757
+01:06:32,620 --> 01:06:33,360
+Is that not that right?
+
+758
+01:06:41,960 --> 01:06:42,400
+Okay.
+
+759
+01:06:42,840 --> 01:06:43,100
+Okay.
+
+760
+01:06:48,460 --> 01:06:49,680
+So that's the other one.
+
+761
+01:06:49,940 --> 01:06:50,280
+Okay.
+
+762
+01:06:50,280 --> 01:06:50,840
+So that's the other one.
+
+763
+01:06:51,200 --> 01:06:51,640
+Okay.
+
+764
+01:06:53,640 --> 01:06:54,080
+Okay.
+
+765
+01:06:54,860 --> 01:06:55,300
+Okay.
+
+766
+01:06:57,220 --> 01:06:57,660
+Okay.
+
+767
+01:06:59,320 --> 01:07:04,300
+interest is finding a way to take out the children's voices and they're moving around
+
+768
+01:07:04,300 --> 01:07:10,180
+so not always in one position so I can't use a fixed beamer so beamforming do you know what
+
+769
+01:07:10,180 --> 01:07:17,940
+beamforming is no okay right so beamforming is where you let me see shall I explain actually
+
+770
+01:07:17,940 --> 01:07:26,560
+how it works let's do it the right way it's like an audio spotlight in your ambisonic sound field
+
+771
+01:07:26,560 --> 01:07:32,600
+and so it looks at information in a certain angle and gets with everything else.
+
+772
+01:07:37,600 --> 01:07:46,640
+Incidentally, Harpex also has a beamformer called the shotgun and you can move that around and search a sound field with it.
+
+773
+01:07:46,820 --> 01:07:52,100
+But it's not that accurate but it can be quite useful for similar things.
+
+774
+01:07:54,140 --> 01:07:56,540
+but I'm using a beamformer in SPAT
+
+775
+01:07:56,540 --> 01:07:58,340
+so what I'm doing is
+
+776
+01:07:59,600 --> 01:08:00,900
+taking my
+
+777
+01:08:00,900 --> 01:08:02,640
+ampersolic sample in
+
+778
+01:08:02,640 --> 01:08:04,680
+and I'm going into the
+
+779
+01:08:04,680 --> 01:08:06,080
+beamformer
+
+780
+01:08:06,080 --> 01:08:08,640
+it's just max SPAT objects
+
+781
+01:08:08,640 --> 01:08:08,860
+it's
+
+782
+01:08:08,860 --> 01:08:11,800
+a bit complicated but it's
+
+783
+01:08:11,800 --> 01:08:13,600
+not really
+
+784
+01:08:13,600 --> 01:08:15,640
+and here's my
+
+785
+01:08:15,640 --> 01:08:18,800
+here are my beams
+
+786
+01:08:18,800 --> 01:08:20,900
+I have 156 beams
+
+787
+01:08:22,100 --> 01:08:29,140
+many there are reasons why I went up to 156 which I can explain later if you want to and that's what
+
+788
+01:08:29,140 --> 01:08:33,840
+the beams look like if you want to visualize them right so you can see that each of these loads is
+
+789
+01:08:33,840 --> 01:08:40,220
+going to create a mono sound fun and tell me what's in that sound file from that direction so
+
+790
+01:08:41,120 --> 01:08:47,460
+I'm essentially making lots of mono sound files but I know the direction that they are from which
+
+791
+01:08:47,460 --> 01:08:57,720
+is the most important thing. Right, okay, and this means that, if I close that up,
+
+792
+01:08:58,040 --> 01:09:04,960
+there, there, just to prove, there we are, I'm still playing my sound file, and these
+
+793
+01:09:04,960 --> 01:09:12,700
+are the 156 amperages, 150 smaller files coming out. So let's close that up because that takes
+
+794
+01:09:15,020 --> 01:09:18,200
+So the next thing I want to do, I'm not moving those beams.
+
+795
+01:09:18,600 --> 01:09:19,680
+You saw in...
+
+796
+01:09:20,960 --> 01:09:23,440
+156, I'm sorry, for the wave field synthesis.
+
+797
+01:09:23,920 --> 01:09:26,220
+No, this is 156 beams.
+
+798
+01:09:26,400 --> 01:09:27,500
+Analysis beams.
+
+799
+01:09:27,500 --> 01:09:28,100
+Analysis beams.
+
+800
+01:09:28,660 --> 01:09:29,860
+Beams into a ambisonic space.
+
+801
+01:09:30,280 --> 01:09:32,640
+Okay, I can just say the reason for doing 156.
+
+802
+01:09:33,140 --> 01:09:38,060
+The ambisonic recording has 49 vocal harmonics.
+
+803
+01:09:38,220 --> 01:09:40,180
+So I want to do at least double that.
+
+804
+01:09:40,840 --> 01:09:42,420
+because if a sound moves in between
+
+805
+01:09:42,420 --> 01:09:44,300
+then I've got something in between the spurgle homoids
+
+806
+01:09:44,780 --> 01:09:45,180
+and
+
+807
+01:09:47,480 --> 01:09:49,080
+I talked to quite a few people
+
+808
+01:09:49,080 --> 01:09:50,700
+who know more than me about this
+
+809
+01:09:51,340 --> 01:09:51,740
+mathematically
+
+810
+01:09:51,740 --> 01:09:54,660
+and they couldn't give me a good number for the beams
+
+811
+01:09:55,120 --> 01:09:56,520
+and the thing is about when you
+
+812
+01:09:57,080 --> 01:09:58,260
+when you make a
+
+813
+01:09:59,000 --> 01:09:59,400
+regular
+
+814
+01:10:00,700 --> 01:10:02,160
+decomposition of a sound field like that
+
+815
+01:10:03,720 --> 01:10:04,520
+you can't just
+
+816
+01:10:04,520 --> 01:10:06,620
+add them incrementally because you have a certain
+
+817
+01:10:06,620 --> 01:10:07,580
+mathematical spacing
+
+818
+01:10:07,580 --> 01:10:09,460
+so I'm using a T design
+
+819
+01:10:09,460 --> 01:10:11,780
+spacing which is just a mathematical
+
+820
+01:10:11,780 --> 01:10:13,500
+way of spacing things over
+
+821
+01:10:13,500 --> 01:10:15,700
+a regular sphere
+
+822
+01:10:16,880 --> 01:10:17,400
+and
+
+823
+01:10:20,740 --> 01:10:21,420
+there's an
+
+824
+01:10:21,420 --> 01:10:23,180
+object called SPAT 5 grids
+
+825
+01:10:23,180 --> 01:10:24,460
+which will give you
+
+826
+01:10:25,420 --> 01:10:27,400
+outputs based on different kinds
+
+827
+01:10:27,400 --> 01:10:29,240
+of spacings, they're mathematical
+
+828
+01:10:29,240 --> 01:10:31,380
+spacings, they have different names, they space
+
+829
+01:10:31,380 --> 01:10:32,360
+things in different ways
+
+830
+01:10:34,480 --> 01:10:35,520
+and 156
+
+831
+01:10:35,520 --> 01:10:36,700
+was one of the closest
+
+832
+01:10:38,440 --> 01:10:41,880
+regular spacing based on the T design to the values that I actually want.
+
+833
+01:10:41,960 --> 01:10:46,080
+So it's maybe 40 too many, but it doesn't matter if it's too many, it would be a matter if it's too few.
+
+834
+01:10:47,940 --> 01:10:52,160
+So I could probably save it in CPU by reducing that, but this doesn't use much CPU really.
+
+835
+01:10:53,480 --> 01:10:59,120
+It's the graphical stuff that uses the CPU these days, not the actual computation behind it.
+
+836
+01:11:00,020 --> 01:11:03,580
+Okay, so then what I do is something very straightforward.
+
+837
+01:11:03,580 --> 01:11:15,700
+forward. Every 5 milliseconds, I'm looking at the RMS or the volume of each of those
+
+838
+01:11:15,700 --> 01:11:23,680
+156 beams. And again, very easy to do with SPAT because SPAT is the multi-channel friend.
+
+839
+01:11:24,460 --> 01:11:32,560
+So it's now analysing 156 beams for me and giving me outputs, the levels of each of those.
+
+840
+01:11:34,160 --> 01:11:35,620
+this patch starts to get
+
+841
+01:11:35,620 --> 01:11:37,340
+but I'm not going to tell you what's going on there
+
+842
+01:11:37,340 --> 01:11:38,060
+it's too messy
+
+843
+01:11:39,120 --> 01:11:40,740
+but what it's doing is
+
+844
+01:11:41,940 --> 01:11:43,380
+looking at each of those beams
+
+845
+01:11:43,380 --> 01:11:45,640
+cross correlating them and saying
+
+846
+01:11:45,640 --> 01:11:47,160
+which was the highest volume
+
+847
+01:11:47,160 --> 01:11:49,540
+at any one point in the 5ms
+
+848
+01:11:49,540 --> 01:11:51,300
+so every 5ms
+
+849
+01:11:51,880 --> 01:11:53,660
+I know the directional
+
+850
+01:11:53,660 --> 01:11:55,120
+maximum in volume
+
+851
+01:11:56,220 --> 01:11:57,240
+from my sand field
+
+852
+01:11:58,500 --> 01:11:59,660
+I could use
+
+853
+01:12:00,200 --> 01:12:01,500
+centroid instead of
+
+854
+01:12:02,020 --> 01:12:03,300
+RMS, I could use any
+
+855
+01:12:03,580 --> 01:12:09,300
+anything which I can analyse from those beams and that will give me directional information then based on the centroid.
+
+856
+01:12:13,240 --> 01:12:23,300
+The results of that then when you want to rebuild what's going on is this and
+
+857
+01:12:23,300 --> 01:12:32,040
+And what I chose to do here, okay, so I've got 49 sources, I think, 50 sources, a lot of sources.
+
+858
+01:12:33,860 --> 01:12:39,580
+But what you're here seeing is a trace from the past being updated in real time.
+
+859
+01:12:39,760 --> 01:12:49,160
+So each time I get a new value come in, every five milliseconds, it then updates a point, a source, the next source.
+
+860
+01:12:49,160 --> 01:12:53,520
+So it takes source 1, points 2, point 3, point 4, point 5
+
+861
+01:12:53,520 --> 01:12:55,280
+And that's why you get the trace of what's happened
+
+862
+01:12:57,660 --> 01:13:01,660
+The trace is interesting because now I'm actually sonifying again
+
+863
+01:13:01,660 --> 01:13:05,160
+But I'm taking the real sound input as the source for the sonification
+
+864
+01:13:06,900 --> 01:13:11,140
+And each of those sources or those points which have no time to them
+
+865
+01:13:11,140 --> 01:13:13,860
+I'm going to give a grain size
+
+866
+01:13:15,040 --> 01:13:18,440
+So that's why it's nice to see the trace back in time
+
+867
+01:13:21,000 --> 01:13:21,440
+Okay.
+
+868
+01:13:22,500 --> 01:13:23,380
+And question.
+
+869
+01:13:23,860 --> 01:13:26,580
+This can be done in real time?
+
+870
+01:13:26,700 --> 01:13:27,240
+This is real time.
+
+871
+01:13:27,420 --> 01:13:28,860
+In concert, for example.
+
+872
+01:13:29,000 --> 01:13:31,840
+I wouldn't risk it in concert with this computer.
+
+873
+01:13:32,380 --> 01:13:34,640
+It's only a computer that can do it.
+
+874
+01:13:34,780 --> 01:13:36,840
+Yeah, this is an M2 Max.
+
+875
+01:13:38,480 --> 01:13:43,720
+And yes, I could do this in real time, but this on its own isn't interesting enough.
+
+876
+01:13:43,860 --> 01:13:45,880
+I would always have lots of other things going on.
+
+877
+01:13:46,080 --> 01:13:48,080
+I'm showing you the basic thing that I can do in real time.
+
+878
+01:13:49,520 --> 01:13:52,660
+So you pre-rendered this and used it live?
+
+879
+01:13:52,660 --> 01:13:56,960
+I could use this live, but I use this in my studio for generating the app.
+
+880
+01:13:57,040 --> 01:14:00,480
+It has to be real-time, because you'll see what I'm doing now, interacting with it.
+
+881
+01:14:01,600 --> 01:14:04,860
+Some of these things you can do in offline rendering,
+
+882
+01:14:05,580 --> 01:14:08,840
+but if you've got real data coming in, offline rendering can be problematic,
+
+883
+01:14:09,080 --> 01:14:11,540
+because you've got to try to synchronize the data with the sound processing,
+
+884
+01:14:11,700 --> 01:14:15,380
+and then you get all these other obstacles to get through.
+
+885
+01:14:15,380 --> 01:14:17,200
+I also have a question.
+
+886
+01:14:17,700 --> 01:14:21,440
+You're using RMS to only visualize...
+
+887
+01:14:21,440 --> 01:14:26,300
+No, RMS is analyzing those incoming mono beams
+
+888
+01:14:26,300 --> 01:14:31,480
+and telling me which one is the loudest at any point in time.
+
+889
+01:14:31,680 --> 01:14:34,880
+And you're changing the size of the sources, the visual sources.
+
+890
+01:14:35,580 --> 01:14:37,880
+Okay, I'm not changing the size of the source,
+
+891
+01:14:38,040 --> 01:14:39,660
+I'm changing the spatial location.
+
+892
+01:14:40,120 --> 01:14:42,700
+So at this, you know, at one moment in time,
+
+893
+01:14:42,780 --> 01:14:44,600
+the loudest bit was there and here.
+
+894
+01:14:45,380 --> 01:14:51,200
+One thing I will add here, which is not from the source strictly.
+
+895
+01:14:52,040 --> 01:14:54,160
+This is from above and this is from the side.
+
+896
+01:14:54,300 --> 01:14:55,960
+And you can see that they're changing in proximity.
+
+897
+01:14:57,000 --> 01:14:57,460
+Right?
+
+898
+01:14:57,900 --> 01:15:02,880
+The beamforming only analyzes direction, not proximity.
+
+899
+01:15:03,740 --> 01:15:10,640
+So what I have done here is say that when the sound is loud, it's close.
+
+900
+01:15:11,760 --> 01:15:14,420
+And when it's quieter, it's further away.
+
+901
+01:15:15,380 --> 01:15:20,760
+inverse that you could do anything to control the proximity it was a just a
+
+902
+01:15:20,760 --> 01:15:23,980
+basic assumption I wanted to have some basic assumptions so that wasn't always
+
+903
+01:15:23,980 --> 01:15:27,100
+of the surface of the sphere and you'll see why in a minute as well
+
+904
+01:15:29,020 --> 01:15:35,520
+okay let's close that up and we'll listen to something which isn't particularly interesting to start off with but it gets more interesting
+
+905
+01:15:40,500 --> 01:15:50,840
+So now you can hear what's going on. So each time we hear a point it is mu directional
+
+906
+01:15:50,840 --> 01:15:59,100
+maximum. Why isn't there sound all the time? Well there's a lot of noise in the recording,
+
+907
+01:15:59,100 --> 01:16:08,800
+background sound which I want to remove so I only send out recognizing you point when I'm above a
+
+908
+01:16:09,740 --> 01:16:14,560
+background noise floor okay so there's a lot of thresholding to get rid of noise flaws
+
+909
+01:16:14,560 --> 01:16:21,400
+um okay let me tell you what's going on here it's actually quite straightforward again
+
+910
+01:16:21,400 --> 01:16:34,080
+This is where I control the grain envelope. So if I make it really short, let's say 20, 20, staccato.
+
+911
+01:16:35,680 --> 01:16:36,220
+Okay.
+
+912
+01:16:38,360 --> 01:16:41,160
+But let's make that more interesting. Let's make it.
+
+913
+01:16:52,300 --> 01:16:59,920
+And you see I've got, inside here, I have some distance air emulation.
+
+914
+01:17:00,620 --> 01:17:04,080
+So that's doing the same thing as this FAT patch I showed you earlier.
+
+915
+01:17:04,280 --> 01:17:08,740
+It's just doing a filter for high frequency filter based on the distance.
+
+916
+01:17:09,320 --> 01:17:11,280
+And also...
+
+917
+01:17:14,980 --> 01:17:16,540
+Yeah, well, this is...
+
+918
+01:17:16,540 --> 01:17:19,120
+I won't go through that list of stuff, which is doing...
+
+919
+01:17:19,120 --> 01:17:22,980
+Tell me the targets are correct and so I get the right location of the sound.
+
+920
+01:17:23,420 --> 01:17:23,500
+OK.
+
+921
+01:17:32,920 --> 01:17:37,080
+I think I never had this problem with this patch, I think it's actually the...
+
+922
+01:17:37,540 --> 01:17:43,080
+Maybe it will be the buffer size of that mixer.
+
+923
+01:17:43,520 --> 01:17:45,260
+What is the buffer size of the mixer?
+
+924
+01:17:45,400 --> 01:17:46,360
+I don't know.
+
+925
+01:17:46,640 --> 01:17:47,320
+Good question.
+
+926
+01:17:58,060 --> 01:18:00,100
+I don't know where it's going.
+
+927
+01:18:00,200 --> 01:18:01,920
+Okay, I'll try and change it a bit precisely.
+
+928
+01:18:08,880 --> 01:18:15,060
+Okay, but let's make it a bit more interesting, because I mean now I've just got my basic decomposition, it's very simple for you.
+
+929
+01:18:15,060 --> 01:18:22,480
+And just a question, did you try to apply to the beams other kind of descriptors?
+
+930
+01:18:23,100 --> 01:18:31,620
+Yeah, well I've used Centroid, textbook on CPU, I used Flucoma for doing the analysis,
+
+931
+01:18:31,820 --> 01:18:43,680
+so I've used different descriptors from Flucoma on the beams, but I have to reduce the number of beams quite often to get on this computer.
+
+932
+01:18:49,040 --> 01:18:51,080
+I think it would be interesting.
+
+933
+01:18:51,320 --> 01:18:53,480
+The data synchronization, I've had some problems with.
+
+934
+01:18:54,040 --> 01:18:55,160
+Thank you very much.
+
+935
+01:18:55,720 --> 01:18:56,280
+Right.
+
+936
+01:18:57,420 --> 01:18:57,780
+Yes.
+
+937
+01:19:00,920 --> 01:19:02,040
+Let's disconnect that one.
+
+938
+01:19:03,340 --> 01:19:05,180
+Maybe this is better in the O.
+
+939
+01:19:05,780 --> 01:19:06,700
+The current OSB.
+
+940
+01:19:07,740 --> 01:19:10,080
+I'll go to the other phones.
+
+941
+01:19:18,800 --> 01:19:21,600
+Thank you.
+
+942
+01:19:46,020 --> 01:19:51,760
+This is a nice, when you have to work in stereo in a class, this is nice because I can know
+
+943
+01:19:51,760 --> 01:19:53,440
+that I'm actually outputting the right thing.
+
+944
+01:19:56,400 --> 01:19:57,120
+No sound.
+
+945
+01:19:57,460 --> 01:19:59,020
+You're not receiving your phone.
+
+946
+01:19:59,180 --> 01:20:00,000
+No, I'm sending.
+
+947
+01:20:00,400 --> 01:20:01,000
+Headphone output.
+
+948
+01:20:01,160 --> 01:20:01,920
+Let me just double check.
+
+949
+01:20:02,100 --> 01:20:02,980
+I am on the headphone output.
+
+950
+01:20:03,220 --> 01:20:03,880
+Yes, external headphones.
+
+951
+01:20:03,960 --> 01:20:05,460
+Let me just turn the DAC on and off again.
+
+952
+01:20:06,740 --> 01:20:08,360
+Yeah, it says external headphones.
+
+953
+01:20:32,980 --> 01:20:35,660
+Sorry, Madam. Can we just have the ...
+
+954
+01:20:35,660 --> 01:20:35,820
+Oh, okay.
+
+955
+01:20:35,820 --> 01:20:37,600
+Exactly, just receive.
+
+956
+01:20:37,820 --> 01:20:38,480
+Just receive.
+
+957
+01:20:38,660 --> 01:20:39,400
+So why is this?
+
+958
+01:20:40,480 --> 01:20:41,820
+Why is this hanging on?
+
+959
+01:20:41,960 --> 01:20:43,740
+Can I go?
+
+960
+01:20:54,380 --> 01:20:57,840
+I'll just swap it out again and in again, sometimes that can help.
+
+961
+01:20:58,500 --> 01:21:00,420
+I'll do a macro speakers.
+
+962
+01:21:28,740 --> 01:21:29,820
+Let's make it a bit more interesting.
+
+963
+01:21:33,300 --> 01:21:41,200
+Let's add now, I'm just going to add a simple delay to try to cloud out the sound field.
+
+964
+01:21:41,420 --> 01:21:44,000
+So, thinking rationally, well why did you do that?
+
+965
+01:21:44,080 --> 01:21:47,580
+Well I've got rid of the background noise because I didn't want the noise, but I've
+
+966
+01:21:47,580 --> 01:21:50,740
+also lost the sense of the feeling of the sound field.
+
+967
+01:21:50,900 --> 01:21:52,840
+So let's see what we can do to bring it back.
+
+968
+01:21:53,080 --> 01:21:54,580
+But now we've got the voices isolated.
+
+969
+01:21:54,580 --> 01:21:59,560
+So, let's just turn this up.
+
+970
+01:22:23,200 --> 01:22:28,220
+Okay, as I said, multi-channel is your friend in SPAC, so this is a 60-channel delay.
+
+971
+01:22:30,000 --> 01:22:37,200
+delay beam made it such that every time I get a new source update it's changing
+
+972
+01:22:38,260 --> 01:22:44,420
+the random distribution of the delay so you get some sense of going on in the delay field
+
+973
+01:23:03,320 --> 01:23:05,320
+Delay calculations.
+
+974
+01:23:36,160 --> 01:23:39,120
+So at that stage you can stick in anything you want to.
+
+975
+01:23:39,440 --> 01:23:45,160
+You can analyse the sound at the beginning with, say, centroid instead of amplitude and
+
+976
+01:23:45,620 --> 01:23:51,980
+after the output, normal effects added in a multi-channel way and then it goes into
+
+977
+01:23:51,980 --> 01:23:52,580
+the encoder.
+
+978
+01:23:53,680 --> 01:24:00,960
+encoder spat pan which is simple encoding like I am but now it's inside spat because why well I
+
+979
+01:24:00,960 --> 01:24:22,560
+don't I don't need the extras that the spat often spat spat give me and also I wouldn't go
+
+980
+01:24:22,580 --> 01:24:23,900
+find the patches here we go
+
+981
+01:24:27,460 --> 01:24:29,280
+now this will be perception
+
+982
+01:24:30,940 --> 01:24:37,200
+above and the side and as before i can move my listener
+
+983
+01:24:37,200 --> 01:24:41,140
+and now what's more interesting is that i can move the listeners head to explore
+
+984
+01:24:42,000 --> 01:24:44,480
+what's happening in the sound field so let's do this
+
+985
+01:24:55,680 --> 01:24:57,780
+I'll see my...
+
+986
+01:25:00,900 --> 01:25:02,300
+...
+
+987
+01:25:02,300 --> 01:25:02,760
+...
+
+988
+01:25:05,360 --> 01:25:06,760
+...
+
+989
+01:25:06,760 --> 01:25:07,520
+...
+
+990
+01:25:07,520 --> 01:25:09,100
+...
+
+991
+01:25:09,100 --> 01:25:09,140
+...
+
+992
+01:25:09,140 --> 01:25:10,380
+...
+
+993
+01:25:10,380 --> 01:25:10,420
+...
+
+994
+01:25:12,220 --> 01:25:13,620
+...
+
+995
+01:25:13,620 --> 01:25:13,720
+...
+
+996
+01:25:13,720 --> 01:25:13,900
+...
+
+997
+01:25:14,900 --> 01:25:15,880
+The food is open!
+
+998
+01:25:38,040 --> 01:25:41,160
+I love this.
+
+999
+01:26:07,520 --> 01:26:10,320
+Thank you.
+
+1000
+01:26:26,300 --> 01:26:31,860
+So, you get the idea. All things fun in SPAD.
+
+1001
+01:26:32,760 --> 01:26:33,940
+Indeed. Okay.
+
+1002
+01:26:35,260 --> 01:26:37,720
+So, we need to start to use SPAD.
+
+1003
+01:26:38,080 --> 01:26:39,820
+Yeah, UDA Day.
+
+1004
+01:26:42,300 --> 01:26:46,920
+Yes, but it's one o'clock. Let's just speed on a little bit so we can actually stop doing break.
+
+1005
+01:26:47,140 --> 01:26:48,180
+I'm going to skip some things.
+
+1006
+01:26:50,300 --> 01:26:52,860
+Any questions about this before I leave it? Because I'll close it up.
+
+1007
+01:26:54,320 --> 01:26:55,540
+Do you have any questions?
+
+1008
+01:26:59,620 --> 01:27:08,380
+You have two spot viewers, the other one you visualize how the sources change. How do you do that?
+
+1009
+01:27:09,480 --> 01:27:12,720
+If you look at the manual it will tell you.
+
+1010
+01:27:13,520 --> 01:27:16,060
+It started recently, some things I understand.
+
+1011
+01:27:16,060 --> 01:27:22,540
+that's the one yeah okay so uh let me find out where i got it so here we are so
+
+1012
+01:27:24,320 --> 01:27:34,560
+my red one is my original and then i've got this other one here right and it's just a mathematical
+
+1013
+01:27:36,360 --> 01:27:42,800
+change and so what you do is um first of all i have to in my first one i have to say that you
+
+1014
+01:27:42,800 --> 01:27:47,900
+can move the head because it's normally locked so you don't move by accident and so you do that by
+
+1015
+01:27:47,900 --> 01:28:01,560
+sending it either a message saying listener movable one you can also click on the little wheel up there
+
+1016
+01:28:02,780 --> 01:28:03,280
+Can I?
+
+1017
+01:28:03,420 --> 01:28:04,840
+Or maybe I can't because I got...
+
+1018
+01:28:05,200 --> 01:28:07,740
+Oh, I can't because I got the back turned off.
+
+1019
+01:28:09,600 --> 01:28:10,440
+Okay, I can do it now.
+
+1020
+01:28:12,360 --> 01:28:13,780
+And then you can...
+
+1021
+01:28:13,780 --> 01:28:15,720
+Can you say listener? No, he doesn't even
+
+1022
+01:28:15,720 --> 01:28:17,140
+let you do listener editable there.
+
+1023
+01:28:17,340 --> 01:28:18,360
+These are the things you could do.
+
+1024
+01:28:20,020 --> 01:28:20,740
+So it's...
+
+1025
+01:28:21,160 --> 01:28:22,260
+You can send it a message.
+
+1026
+01:28:22,560 --> 01:28:25,360
+And then you put it into
+
+1027
+01:28:26,540 --> 01:28:27,760
+a little object
+
+1028
+01:28:27,760 --> 01:28:29,180
+which I can zoom in on
+
+1029
+01:28:29,180 --> 01:28:36,700
+like um oh i can't see it anymore called stat 5 abs 2 rel
+
+1030
+01:28:39,280 --> 01:28:44,220
+and that will give you the relative change of the scene based on the head it's just a math
+
+1031
+01:28:44,220 --> 01:28:45,620
+I'm sorry, it's too relative.
+
+1032
+01:28:47,020 --> 01:28:48,300
+Can I turn it even more?
+
+1033
+01:28:48,440 --> 01:28:49,500
+I wouldn't let you turn it even more.
+
+1034
+01:28:49,660 --> 01:28:50,980
+I'll just try here, zoom again.
+
+1035
+01:28:51,620 --> 01:28:52,180
+Yeah, so good.
+
+1036
+01:28:52,600 --> 01:28:53,440
+This one here.
+
+1037
+01:28:54,740 --> 01:28:55,340
+That one.
+
+1038
+01:28:56,160 --> 01:28:56,520
+Okay.
+
+1039
+01:29:01,320 --> 01:29:02,100
+Okay, thanks.
+
+1040
+01:29:02,300 --> 01:29:04,580
+Can you explain in the viewer help?
+
+1041
+01:29:05,280 --> 01:29:06,440
+This will be in the viewer help.
+
+1042
+01:29:06,440 --> 01:29:08,400
+The viewer help has many pages to it.
+
+1043
+01:29:08,640 --> 01:29:08,880
+Okay.
+
+1044
+01:29:08,980 --> 01:29:09,960
+Yeah, no, no, no, no.
+
+1045
+01:29:12,540 --> 01:29:12,940
+Yeah.
+
+1046
+01:29:15,580 --> 01:29:17,440
+And then you do...
+
+1047
+01:29:17,840 --> 01:29:19,460
+There's also some things that I'm doing here
+
+1048
+01:29:19,460 --> 01:29:20,800
+because I don't want...
+
+1049
+01:29:20,800 --> 01:29:22,660
+There's some stuff I don't want to come out
+
+1050
+01:29:22,660 --> 01:29:25,280
+because the more junk you send out, the more CPU it uses.
+
+1051
+01:29:25,520 --> 01:29:26,860
+And then sometimes you get some error messages
+
+1052
+01:29:26,860 --> 01:29:29,320
+because it's not relevant to the next object you send it to.
+
+1053
+01:29:29,520 --> 01:29:32,820
+So I don't want orientation message
+
+1054
+01:29:34,100 --> 01:29:36,280
+because all the sources have an orientation
+
+1055
+01:29:36,280 --> 01:29:37,700
+as well as a position.
+
+1056
+01:29:37,900 --> 01:29:39,140
+And I don't want that
+
+1057
+01:29:39,960 --> 01:29:48,260
+going to gum up my cpu pipeline so i'm doing uh spot 5 oc root source star for all sources
+
+1058
+01:29:48,260 --> 01:29:54,120
+and then orientation and then taking everything up in the orientation back out um
+
+1059
+01:29:55,840 --> 01:30:04,000
+and for some reason why have i got that yes oh yes um i um don't have a little trick
+
+1060
+01:30:04,000 --> 01:30:05,720
+because I actually want to clip
+
+1061
+01:30:07,800 --> 01:30:08,400
+what's that?
+
+1062
+01:30:08,540 --> 01:30:09,060
+That's on
+
+1063
+01:30:09,900 --> 01:30:12,060
+for some reason I wanted to clip a parameter
+
+1064
+01:30:12,060 --> 01:30:14,200
+from 0 to 90 maybe so that I can't
+
+1065
+01:30:14,200 --> 01:30:15,960
+move everything up into the atmosphere
+
+1066
+01:30:19,080 --> 01:30:20,340
+and maybe we don't
+
+1067
+01:30:20,340 --> 01:30:22,600
+have to do this now, I haven't checked because this is an old patch
+
+1068
+01:30:22,600 --> 01:30:24,200
+but you have to un-slashify
+
+1069
+01:30:24,200 --> 01:30:26,160
+to get out of the OSC
+
+1070
+01:30:27,260 --> 01:30:28,140
+parsing syntax
+
+1071
+01:30:28,720 --> 01:30:30,420
+That's probably the elevation
+
+1072
+01:30:30,420 --> 01:30:32,640
+since the position is that one
+
+1073
+01:30:34,000 --> 01:30:40,540
+It is because it's the xy, no it's y, xyz.
+
+1074
+01:30:40,960 --> 01:30:46,080
+It was something dragged out of a piece which I was making so it was something to do that.
+
+1075
+01:30:46,600 --> 01:30:54,040
+But sometimes you have to go out of osc syntax into normal old-fashioned max syntax
+
+1076
+01:30:54,040 --> 01:30:59,340
+by getting the slashes, which is why you have the object called spat5osc unslashify.
+
+1077
+01:30:59,340 --> 01:31:06,520
+then you can massage your data and then over see slashify to put it back into
+
+1078
+01:31:25,100 --> 01:31:28,540
+Okay, so that is basically what that explains, so I'm going to talk about that now.
+
+1079
+01:31:28,540 --> 01:31:31,300
+I'm going to skip this and show that later.
+
+1080
+01:31:41,780 --> 01:31:51,080
+This one, spaces instrument. I like working with reverb, but I particularly like working with outdoor reverb.
+
+1081
+01:31:52,700 --> 01:32:01,280
+I'm wondering what the hell is outdoor reverb? Well, every space has a reverb. Just because it's outdoors, it doesn't mean there's no reverb.
+
+1082
+01:32:02,280 --> 01:32:07,540
+you want you could maybe call it something else you could call it the reflection field but um
+
+1083
+01:32:09,220 --> 01:32:16,100
+outdoor spaces um they they do have an acoustic fingerprint which are quite distinctive i mean
+
+1084
+01:32:16,100 --> 01:32:23,340
+you've all experienced walking from a road into a forest and of course the soundboard changes
+
+1085
+01:32:23,340 --> 01:32:30,540
+because the trees and the birds but the acoustic changes a lot too um and um why can't we use that
+
+1086
+01:32:32,280 --> 01:32:42,600
+of a composition, the piece. Well, one of the problems is that you've got to try to capture
+
+1087
+01:32:42,600 --> 01:32:46,340
+it in a certain way which allows you to enhance it, to bring it out more, because it is quite
+
+1088
+01:32:46,340 --> 01:32:50,820
+subtle, these changes. I mean, children run around clapping their hands, snapping their
+
+1089
+01:32:50,820 --> 01:32:56,780
+feet and playing with flutter echoes, right, but they're putting a lot of energy in. But
+
+1090
+01:32:58,980 --> 01:33:00,060
+But we can do the same.
+
+1091
+01:33:02,280 --> 01:33:03,160
+We can...
+
+1092
+01:33:03,160 --> 01:33:05,300
+I'm going to skip over that stuff
+
+1093
+01:33:05,880 --> 01:33:06,920
+to show you some pictures.
+
+1094
+01:33:07,200 --> 01:33:07,220
+So,
+
+1095
+01:33:09,040 --> 01:33:11,140
+do you know how you do an impulse response recording?
+
+1096
+01:33:11,520 --> 01:33:11,960
+Right?
+
+1097
+01:33:12,380 --> 01:33:14,360
+Well, everything you do indoors, you can do outdoors.
+
+1098
+01:33:14,780 --> 01:33:16,320
+And if you've got an ambisonics microphone,
+
+1099
+01:33:16,500 --> 01:33:17,200
+you can do it in 3D.
+
+1100
+01:33:18,480 --> 01:33:20,900
+So, I've been doing quite a lot of outdoor
+
+1101
+01:33:20,900 --> 01:33:22,880
+impulse response recordings using the Eigenmic.
+
+1102
+01:33:23,100 --> 01:33:25,060
+This was just the M32,
+
+1103
+01:33:25,300 --> 01:33:26,600
+so it's just fourth order, so it's really old.
+
+1104
+01:33:26,780 --> 01:33:31,700
+I probably use the Harpex microphone because it has the low noise floor now.
+
+1105
+01:33:34,040 --> 01:33:37,680
+And the doors at the fortress in Oslo.
+
+1106
+01:33:38,520 --> 01:33:45,720
+There's another one with some colleagues in Venice, beautiful indoor courtyard, another work.
+
+1107
+01:33:46,100 --> 01:33:49,100
+That's also back in Oslo down at an area called the Barcode,
+
+1108
+01:33:49,100 --> 01:33:56,600
+It's a new area for offices and housing, these interesting architectural features.
+
+1109
+01:33:56,780 --> 01:34:05,280
+This was also a project where I was using LiDAR scanning to do visual 3D scans for a multimedia project I was working on.
+
+1110
+01:34:05,500 --> 01:34:07,700
+But we're also doing the impulse response recordings as well.
+
+1111
+01:34:08,400 --> 01:34:09,940
+I can like this high on the side here.
+
+1112
+01:34:12,160 --> 01:34:13,380
+Yeah, we'll skip over that.
+
+1113
+01:34:13,700 --> 01:34:16,360
+And I'm going to skip over that because we don't have much time.
+
+1114
+01:34:16,360 --> 01:34:22,580
+this was an outdoor installation using the real impulse response recordings so I was taking a
+
+1115
+01:34:22,580 --> 01:34:32,840
+impulse response recording from here there and I made a sound installation where I played the
+
+1116
+01:34:32,840 --> 01:34:38,780
+material back through that impulse response recording and then put the sound back in this
+
+1117
+01:34:38,780 --> 01:34:44,080
+space I then had an eight channel ambisonics ray outdoors so you could say that I've taken
+
+1118
+01:34:44,080 --> 01:34:49,440
+in the real acoustic and just made it louder so you can hear it and then put the composition
+
+1119
+01:34:49,440 --> 01:34:59,060
+through that acoustic. But I mean these aren't easy to work with, QD impulse response recordings.
+
+1120
+01:35:00,840 --> 01:35:05,720
+And I'm going to give an example of something which is more straightforward, which actually
+
+1121
+01:35:05,720 --> 01:35:12,180
+isn't a fancy impulse response recording. And it's an example from this piece that I'm
+
+1122
+01:35:15,360 --> 01:35:17,920
+I'm going to try to pronounce Pesaro correctly.
+
+1123
+01:35:18,200 --> 01:35:18,620
+Thank you.
+
+1124
+01:35:19,340 --> 01:35:19,600
+It's fine.
+
+1125
+01:35:21,200 --> 01:35:22,440
+Let me open the session.
+
+1126
+01:35:22,980 --> 01:35:27,560
+It's a reper session so I can show parts of the piece.
+
+1127
+01:35:29,200 --> 01:35:30,320
+Which is here.
+
+1128
+01:35:39,220 --> 01:35:43,340
+So, I was visiting David Monaki.
+
+1129
+01:35:44,080 --> 01:35:54,280
+his sonosphera space and I didn't come prepared with my impulse response recording equipment
+
+1130
+01:36:04,500 --> 01:36:10,780
+But it was a really wonderful sound escape.
+
+1131
+01:36:14,280 --> 01:36:19,080
+And the soil is in this museum building.
+
+1132
+01:36:19,380 --> 01:36:21,020
+Have you guys been there?
+
+1133
+01:36:21,020 --> 01:36:21,460
+Yeah.
+
+1134
+01:36:22,140 --> 01:36:24,340
+I'm so low on the pulse.
+
+1135
+01:36:24,660 --> 01:36:26,260
+OK, you haven't been on this, then.
+
+1136
+01:36:26,260 --> 01:36:28,140
+I know it's created by David Monarch.
+
+1137
+01:36:28,480 --> 01:36:28,860
+Yeah.
+
+1138
+01:36:30,260 --> 01:36:32,580
+He's back and forth between Rome and Besson.
+
+1139
+01:36:33,340 --> 01:36:37,460
+What if you've got the opportunity to listen to a piece of art music?
+
+1140
+01:36:37,460 --> 01:36:42,800
+I think they use it for tourism most of the time now, unfortunately.
+
+1141
+01:36:43,120 --> 01:36:48,760
+But if there's a concert of electroacoustic music, then it's well worth getting here.
+
+1142
+01:36:50,380 --> 01:36:54,820
+Anyway, the building is a museum and it has this fabulous courtyard as you walk in.
+
+1143
+01:36:55,240 --> 01:37:00,480
+And this is one of the things I love about Italy, your indoor courtyards which are open to the sky.
+
+1144
+01:37:01,220 --> 01:37:04,660
+We can't have those in Norway, it's too cold, we'll just fill up with metres of snow in the winter.
+
+1145
+01:37:06,460 --> 01:37:13,140
+And also the sound world outside and I really wanted to try to capture this in some way,
+
+1146
+01:37:13,280 --> 01:37:16,040
+capture the feeling of it, but I didn't have any equipment with me.
+
+1147
+01:37:17,180 --> 01:37:24,500
+So I ended up just doing some recordings, normal sound recordings, and with my, what
+
+1148
+01:37:24,500 --> 01:37:29,080
+did I have with me, I had my SPS 200, so I had my first order microphone, that was all.
+
+1149
+01:37:30,980 --> 01:37:34,900
+And I clapped a bit, trying to make my own impulse response, I didn't have a balloon
+
+1150
+01:37:34,900 --> 01:37:41,440
+to pop or anything. And I came out with these materials and I really wanted to make a piece,
+
+1151
+01:37:41,440 --> 01:37:43,660
+and I really wanted to work with the acoustic in some way.
+
+1152
+01:37:44,960 --> 01:37:45,940
+So, what can we do?
+
+1153
+01:37:46,220 --> 01:37:52,000
+Well, one of the interesting things that,
+
+1154
+01:37:53,200 --> 01:37:56,740
+I guess you've probably heard this more than I had because you live here,
+
+1155
+01:37:58,180 --> 01:38:02,860
+these indoor atriums, they have a resonance to them,
+
+1156
+01:38:03,040 --> 01:38:05,520
+probably because of the brick walls.
+
+1157
+01:38:08,700 --> 01:38:11,280
+And, of course, what do you do to bring out a resonance?
+
+1158
+01:38:12,880 --> 01:38:16,720
+use analysis of the centroid and use feedback of that frequency.
+
+1159
+01:38:17,540 --> 01:38:20,280
+And then the sounds come in and they hit the feedback frequency,
+
+1160
+01:38:20,480 --> 01:38:21,980
+then it blows up in the resonance.
+
+1161
+01:38:23,960 --> 01:38:24,680
+Okay, straightforward.
+
+1162
+01:38:25,080 --> 01:38:27,880
+Right, let me play some examples.
+
+1163
+01:38:28,620 --> 01:38:31,240
+And then I can show you a few little tricks on how to do that.
+
+1164
+01:38:31,400 --> 01:38:32,900
+Because again, it's some 3DSP plug-ins,
+
+1165
+01:38:32,960 --> 01:38:34,600
+so you can do it in real time and repo as well.
+
+1166
+01:38:35,120 --> 01:38:38,160
+So I'm going to play marker 12, it says.
+
+1167
+01:38:38,160 --> 01:38:42,400
+Okay, this is a raw straight recorder.
+
+1168
+01:38:45,660 --> 01:38:47,700
+Let me check my decoder.
+
+1169
+01:38:48,300 --> 01:38:51,140
+Oh, I got that in stereo. Let's put that back to this one.
+
+1170
+01:38:52,780 --> 01:38:55,860
+I think the rest will guess.
+
+1171
+01:39:16,940 --> 01:39:20,800
+It's not particularly interesting recording, it's got some very loud birds in it.
+
+1172
+01:39:23,760 --> 01:39:29,200
+There is a problem with Silvia Lanzalone because of your contract for Latina.
+
+1173
+01:39:30,660 --> 01:39:37,920
+So what I suggest is that we stop a bit earlier because there is something urgent I have.
+
+1174
+01:39:38,180 --> 01:39:42,320
+I told them I'm not going to do anything today because I have you guys.
+
+1175
+01:39:44,620 --> 01:39:46,700
+Let's carry on shall we and we'll deal with this later.
+
+1176
+01:39:46,820 --> 01:39:48,260
+I'm sorry they keep calling me.
+
+1177
+01:39:54,900 --> 01:40:03,320
+Okay, recording. Another recording. Chance recording. I love it when things are starting.
+
+1178
+01:40:04,580 --> 01:40:05,820
+March 16th.
+
+1179
+01:40:08,940 --> 01:40:10,480
+Here, come on. Here we go.
+
+1180
+01:40:15,480 --> 01:40:18,540
+So this is inside of here too, and we can get that, we can get that resin.
+
+1181
+01:40:18,860 --> 01:40:21,240
+It's very clear fish resin too, straight forward.
+
+1182
+01:40:22,440 --> 01:40:23,760
+It's Swiss flag around.
+
+1183
+01:40:46,240 --> 01:40:47,200
+Hello?
+
+1184
+01:41:05,200 --> 01:41:09,720
+So, lots of normal, nice recordings.
+
+1185
+01:41:11,580 --> 01:41:18,900
+taking little bits of those and using those in the convolution source. So I need to convolve
+
+1186
+01:41:18,900 --> 01:41:24,880
+ambisonics to ambisonics which is not trivial as I said, I mentioned impulse response recording is
+
+1187
+01:41:24,880 --> 01:41:30,200
+convolution. Normally when you have an impulse response recording you've got a source, so the
+
+1188
+01:41:30,200 --> 01:41:35,880
+impulse which is your loudspeaker which has one point in space and you have your microphone which
+
+1189
+01:41:35,880 --> 01:41:38,100
+so a 3D microphone, in another point in space.
+
+1190
+01:41:38,420 --> 01:41:41,420
+So a strict convolution puts a mono sound in,
+
+1191
+01:41:41,580 --> 01:41:44,420
+and what you get out is that mono sound sounding
+
+1192
+01:41:44,420 --> 01:41:46,740
+in the position where your loudspeaker was,
+
+1193
+01:41:46,940 --> 01:41:49,100
+and the microphone sounding in the position it was.
+
+1194
+01:41:50,000 --> 01:41:52,100
+Okay, that's fine if you put mono inputs,
+
+1195
+01:41:52,400 --> 01:41:54,820
+but if you've got an ambisonic source,
+
+1196
+01:41:54,920 --> 01:41:56,260
+for example I've got ambisonic recordings
+
+1197
+01:41:56,260 --> 01:41:58,940
+which I want to reconvolve with an ambisonic impulse response,
+
+1198
+01:41:59,040 --> 01:41:59,900
+things get more tricky,
+
+1199
+01:41:59,960 --> 01:42:01,940
+because there isn't really a good way to do that.
+
+1200
+01:42:03,020 --> 01:42:04,540
+you can't just convolve
+
+1201
+01:42:06,960 --> 01:42:07,480
+wxyz
+
+1202
+01:42:07,480 --> 01:42:08,800
+or 1234
+
+1203
+01:42:09,440 --> 01:42:10,720
+your ambisonic channels
+
+1204
+01:42:10,720 --> 01:42:13,580
+because that's not an ambisonic
+
+1205
+01:42:13,580 --> 01:42:14,020
+convolution
+
+1206
+01:42:14,600 --> 01:42:16,500
+there isn't a great way of doing it
+
+1207
+01:42:16,500 --> 01:42:18,840
+I know Andrew Farina he tried to do a matrix for that
+
+1208
+01:42:18,840 --> 01:42:21,160
+and the result is very muddy and messy
+
+1209
+01:42:21,160 --> 01:42:23,000
+it doesn't work for me
+
+1210
+01:42:23,000 --> 01:42:24,480
+I don't quite understand his
+
+1211
+01:42:26,960 --> 01:42:29,500
+the notes that he added to that convolver
+
+1212
+01:42:29,500 --> 01:42:30,540
+so
+
+1213
+01:42:32,280 --> 01:42:55,660
+What I found the easiest way that gets a result at least which kind of works is I have my ambisonic source and I decode it to a loudspeaker array, virtual loudspeaker array. I have my ambisonic impulse and I decode it to the same virtual loudspeaker array and then I convolve speaker 1, speaker 1, speaker 2, speaker 2, speaker 3 and then I re-encode that back into ambisonics.
+
+1214
+01:42:56,860 --> 01:43:03,540
+what you do get is a amplitude pull in the direction where the loudspeaker was
+
+1215
+01:43:03,540 --> 01:43:06,760
+but we have some tools which can suppress that which are free
+
+1216
+01:43:10,120 --> 01:43:15,860
+and let me play let me just play now some sections I'm actually just going to play from here
+
+1217
+01:43:16,540 --> 01:43:24,280
+and what you'll see in my repossession is that I have some alternation tracks here
+
+1218
+01:43:24,280 --> 01:43:29,020
+and I have one, two, three, four, five different convolutions
+
+1219
+01:43:29,020 --> 01:43:33,420
+which have five different resonant frequencies extracted from the real space
+
+1220
+01:43:33,420 --> 01:43:36,060
+and all I'm doing is turning them on and off
+
+1221
+01:43:36,700 --> 01:43:38,280
+I'm just going to play
+
+1222
+01:43:40,300 --> 01:43:42,200
+I hope it's going to work
+
+1223
+01:43:47,740 --> 01:43:49,280
+I'm sorry.
+
+1224
+01:44:19,340 --> 01:44:26,080
+So these are the source materials, Ampsanx Republic source materials, and they're being
+
+1225
+01:44:26,080 --> 01:44:30,220
+convolved in real time on these tracks.
+
+1226
+01:44:32,260 --> 01:44:35,960
+I might open up the call there, for example.
+
+1227
+01:44:37,680 --> 01:44:43,360
+So I'm using the MCFX convolver, it's a plug-in switch.
+
+1228
+01:44:43,380 --> 01:44:44,420
+I sent you the dial opening.
+
+1229
+01:45:04,580 --> 01:45:09,800
+okay so you very simple way you don't need fancy equipment to take the impulse responses and
+
+1230
+01:45:09,800 --> 01:45:14,840
+So you're kind of then playing musically with the resonant features of the source space.
+
+1231
+01:45:16,220 --> 01:45:21,760
+And of course the nice thing about doing everything in repud like this is because I'm sending,
+
+1232
+01:45:22,040 --> 01:45:26,860
+although I'm turning the input to the convolver off, I'm not actually turning the convolver off,
+
+1233
+01:45:26,920 --> 01:45:31,460
+so you don't get a sudden cut in the sound, you still get the tail, which is why you don't get things going up, on and off.
+
+1234
+01:45:32,720 --> 01:45:40,100
+It's sending the, I can say, cutting off the input and not cutting off the convolver.
+
+1235
+01:45:40,280 --> 01:45:41,960
+So it's just a simple bus route.
+
+1236
+01:45:45,080 --> 01:45:45,540
+Okay.
+
+1237
+01:45:47,800 --> 01:45:50,840
+Okay, I think it's time to stop there, isn't it?
+
+1238
+01:45:51,580 --> 01:45:55,520
+If you are interested in trying to download and install some things as much,
+
+1239
+01:45:57,400 --> 01:45:59,280
+is there something I can send this to?
+
+1240
+01:46:00,520 --> 01:46:04,300
+So this is the most useful pre-ambisonic software list.
+
+1241
+01:46:05,160 --> 01:46:07,740
+I can send it to somebody who can then distribute it.
+
+1242
+01:46:07,740 --> 01:46:10,460
+Send me to via WhatsApp maybe or via mail,
+
+1243
+01:46:10,500 --> 01:46:14,160
+and I will put on the Discord channel this group.
+
+1244
+01:46:14,400 --> 01:46:14,640
+Right.
+
+1245
+01:46:17,220 --> 01:46:18,860
+I'll drop it to you in just a moment.
+
+1246
+01:46:18,980 --> 01:46:19,780
+I'll just talk through it.
+
+1247
+01:46:20,140 --> 01:46:23,280
+So Ambix is...
+
+1248
+01:46:23,880 --> 01:46:25,500
+We can look at this actually.
+
+1249
+01:46:25,700 --> 01:46:26,600
+Let's look at it this afternoon.
+
+1250
+01:46:26,960 --> 01:46:27,140
+Okay?
+
+1251
+01:46:27,140 --> 01:46:33,360
+but if you can try to install them yes yes yes yes yes yes yes so they're all free the only one
+
+1252
+01:46:33,360 --> 01:46:41,540
+that isn't free is is hot pics oh yeah there's the uh black hole link okay the one with more channels
+
+1253
+01:46:41,540 --> 01:46:42,460
+I think so, yeah.
+
+1254
+01:46:46,620 --> 01:46:48,580
+Let's put it on Discord server.
+
+1255
+01:46:49,160 --> 01:46:49,960
+Let's do it.
+
+1256
+01:46:51,140 --> 01:46:53,980
+Look at this, there's 64...
+
+1257
+01:46:53,980 --> 01:46:54,640
+Workload.
+
+1258
+01:46:56,320 --> 01:46:58,040
+Okay, that one is 64.
+
+1259
+01:46:58,240 --> 01:47:00,000
+I need to have to find 128.
+
+1260
+01:47:00,600 --> 01:47:01,140
+Okay.
+
+1261
+01:47:04,380 --> 01:47:05,640
+That's why I was...
+
+1262
+01:47:06,480 --> 01:47:07,960
+I'll have to search 128.
+
+1263
+01:47:08,180 --> 01:47:11,300
+It might be that I actually compiled that...
+
+1264
+01:47:14,020 --> 01:47:16,320
+Okay, but you can at least get the 64 channels.
+
+1265
+01:47:16,640 --> 01:47:18,560
+That one, yeah.
+
+1266
+01:47:20,240 --> 01:47:21,600
+You've got that one, okay.
+
+1267
+01:47:22,540 --> 01:47:25,160
+But do another search and you'll probably find a hundred percent.
+
+1268
+01:47:25,180 --> 01:47:25,720
+Yes, okay.
+
+1269
+01:47:27,760 --> 01:47:28,200
+Cool.
+
+1270
+01:47:30,860 --> 01:47:40,760
+Yes, okay, let me jump out here so I can copy this and see how you get on that.
+
+1271
+01:47:40,760 --> 01:47:46,060
+So who do I send this to? If I make a text file.
+

@@ -1,0 +1,10 @@
+{
+  "id": "x_vln2",
+  "description": "Vln2: consonanza=centro-sinistra (-0.17, semicerchio), dissonanza=centro-destra (+0.50). Incrocio con Viola.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_x",
+  "mapping_function": "linear(0.24->0.43 : -0.17 -> 0.50)",
+  "objects": ["violin_2"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

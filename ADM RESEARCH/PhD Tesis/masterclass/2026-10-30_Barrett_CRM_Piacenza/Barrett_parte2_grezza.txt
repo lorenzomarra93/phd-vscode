@@ -1,0 +1,1293 @@
+as material and how to discover interesting features in the rural towns and use them as models for self-sifices and compositional processes.
+And I'm going to start off with this example. Again, this is quite old, but it shows you very simple ways of combining this object-based and scene-based approach to composing.
+So this is 14 years old, this picture.
+But what I was doing is that in my right-hand right-hand right-hand right-hand right-hand
+is my SPS200 first-order microphone to record the complete scene.
+And then I have four mono microphones which are distributed around making close mic recordings
+of some sounds that I'm interested in.
+So I've got a DK4060 at a grate at the bottom here where the water is coming down with the
+stones underneath, which is quite nice sound.
+I had a pair of Neumann KM48s in a tree back to back and I had another DPA around the corner
+where the entrance of the building was. So I'm doing an eight channel recording. Four channels
+are the ambisonics recording and I got four spot mics. And so what this means is that I can
+I know where my spot mics are in space.
+So I can then synthesise an object-based sound field
+with those four spot microphones in their correct positions.
+And on their own, they don't sound very interesting.
+But then if I play simultaneously back the encapsulated sound field recording together,
+then I can start working with a sort of hyper-reality
+because now I've got these spot mics, I can increase the volume slightly
+which was not possible to do from the sound field recording. The other thing
+which is then interesting is that I've got mono microphones signals or four
+channels I can apply all my favorite sound transformation techniques and start
+to abstract those sounds out into a more surreal composed sound picture.
+One of the problems with ampersandial recordings is that they're very difficult to transform.
+You can do simple things.
+You can rotate the sound field and the VST plug-ins lie you to this, no problem at all.
+You can transpose it with the tape transposition type pitch shift, which means that your sound
+in frequency and the reflections are going to be spaced further apart so it sounds like the space
+is bigger so you can make a safe space sound bigger by transposing it down or smaller by
+transposing it up but as soon as you apply any spectral transformations or other kinds of
+transformations you're in danger of losing the correlation between these vocal harmonic channels
+and as soon as you do that you lose your sound picture it becomes something else which could be
+interesting but you'll lose the information for the real world from your picture so they're very
+difficult to work with if you want to do a lot of transformations. It's great if you're
+just cutting and pasting and rotating the sound. But then it was interesting to be able
+to combine it with mono channels with sound transformation. And of course that can be
+indoors as well, so I was doing the same thing in the studio. So you can do what you want
+But let's play a sound example because I've been talking for ages.
+This is a very simple example from a piece which was then composed using these recordings.
+So this piece was finished in 2016, so it's quite old.
+And what I'm going to do, because I'm playing in stereo here,
+and I'm actually going to cheat
+and I'll tell you why I'm cheating in a minute
+so it makes something a bit more
+suspicious
+I'll pop that up there
+and don't ask me about the settings I'll explain
+later
+my source, just to prove
+that I'm not cheating in that respect
+is a 7th order
+ambisonic source here
+I mean I don't care
+it's like a mono channel
+to me when I'm, you know, if I do this
+then you can just watch
+but yeah there it is 64 and it also has a second layer which is a third order no sorry it's a sixth
+order 2d layer um i'll explain why that was later it was because of history really and decoders and
+concert systems um i don't work like that so much now it makes it a bit complicated but anyway as
+you see i'm dropping in towards the end of the piece because it's very long and it's a very simple
+section but it's where i've taken these recordings and you will be able to hear the sound scene and
+you'll hear the spot microphones which are being transformed. I'll play it for a couple of minutes.
+Okay, so back to how you're listening. I'm using this because it's a quick decoder.
+It does have a, I could decode a stereo with a virtual microphone pair.
+You can maybe do that first. I actually had the binaural setting set up, but binaural doesn't
+really work over loud speakers because you get cross-correlation problems. However, these
+speakers are quite far apart and you probably won't notice the difference and it gives a
+bit more spatial sensation. So actually let's do the final one. We can do some cross-tests
+later. I've got two other decoders set up here which I can show you. Anyway, let's listen.
+I don't know what the volume is going to be like.
+So it's a very simple sound scene but you can already hear that I'm putting a simple
+as we're building on some of the droplets.
+I'm sorry.
+I'm sorry.
+Okay, so stop that there.
+Stop it there.
+Stop it.
+There we are.
+Okay, so eight channel recording.
+Right, these further transformations.
+Would it be very difficult to do if I didn't have the spot microphone?
+But it would be very difficult to do if I didn't have the encapsulator to sound good as well.
+Okay, I should explain what you're seeing here.
+This is the one piece of software.
+I'm going to give you a list of software later.
+You probably have most of it already, but it's nice to have a list of the tricky, nice tools.
+This video number which isn't free.
+So what Harpex is doing is it takes...
+I actually had the wrong loop, but that was basically,
+I should have had that.
+Oops.
+That maybe sounded a bit strange.
+I don't know why it sounded a bit strange.
+OK.
+We won't go back there.
+So what you're looking here is a picture of the sound field
+from above.
+Red colors are lower frequencies.
+Colder colors, blues and so forth are higher frequencies.
+So it's showing a decomposition of the sound field.
+And you can take different outputs.
+So I did show you the stereo before.
+I don't think you'll hear a great difference here as I said because the speakers are quite
+okay apart.
+So that's a virtual back-to-back cardio impaired.
+That's the binaural.
+You definitely will hear a difference there, but you might hear a difference there.
+Yes, in the centre, I like the people.
+But at least you hear a difference.
+Yes, yes.
+And the other option I have here is, this is a UHJ stereo decoder.
+So maybe you've heard of UHJ because you're being self-assonished, but you've probably never heard of UHJ.
+Who's heard of UHJ?
+It was an argument of a thesis of another guy about the decoding, Kevin.
+Right. Okay, so for those of you...
+The sound technicians did study this.
+Right, okay, so those of you who don't know what UHD is, it's a really, really old format,
+and it was when Soundfield first made the Soundfield microphone, how are you going to play in stereo?
+And so the UHD decoder, it's a stereo decoder, but what it does is that it takes the horizontal components of the Soundfield,
+and then I won't say folds them back because it does a bit more than that but
+it creates a stereo picture from the horizontal component so it counts for
+what's behind you and brings it back into the front and this is just an
+implementation of that now the reason I don't want to go into too much detail
+really and tell you to use this is because this is a VST but it was actually a
+JS
+I'm using it
+It's only for first order
+But you have to give it FUMA
+If you haven't given it FUMA input
+You're not going to get a good output
+It's going to be wrong
+This has to have FUMA input
+So I have Ambix
+We haven't talked about formats yet
+But Ambix has different formats
+And it's history again
+Everybody fighting to get
+Their format as the standard
+on what's called ambix which is a acn sn3d and to do the channel order and the channel
+weighting or the volume of the channels um but this is made using fuma which is the output
+native output of the soundfield microphone and so i have to convert my piece which is in ambix
+or acn sn3d into fuma using this converter and this is another one of these nice little pieces
+of free VST software. So if you've been using the JS Transcoder into UHJ and you have been
+converting your Ambix into FUMA, you want to download the Ambix VST package and there will
+be a converter there. Okay so now having said that we can listen again.
+So I'll put the stereo there.
+Okay, and then let's cross test that with the stereo from Harpex.
+Now, it will be sharper in half-ex, but what you are doing is missing some information
+which is here and here. So if I were to rotate the sound build,
+I do, okay, let's put it, let's put the blue drips in the back.
+Okay, now we've got drips at the back and we've got the resonance on it.
+I think that's it.
+So when I do that I have to add a rotator here.
+Actually it doesn't give me the degrees it's rotated because I need to rotate.
+If I'm going to do this I'll put a rotate here but I have a better idea.
+What I can do then is to output...
+and now I'm outputting there.
+It's difficult for me to tell where I'm sitting, but you should get more of what was back into the blend and into the sound field.
+So, I mean, generally when I'm making masters for a stereo CD, I use the UHJ, because I find that I lose too much with a normal stereo decoder,
+and you don't dare do binaural on a CD
+unless you say it's a binaural release
+yeah okay it was a bit of a diversion
+didn't have to go there
+let's take that off
+and I thought I'd back to where it was
+okay good
+so
+I'll back over here
+Yes. So, you know, all sorts of fun with Amphisonics microphones.
+The nice thing about it is that you don't really have to worry about the direction it's facing.
+Stick it up and then you can rotate it in the studio afterwards.
+I mean, you might think that's sort of trivial, but actually it's really useful when you're outdoors recording
+because you don't know where the sound is suddenly going to come from.
+So, for example, if I had been, if I was a bit clever, I would have had my recording device when the student protests were outside.
+reflections bouncing off the building so I knew they were coming around the corner but you know
+if I had the microphone up I wouldn't wouldn't matter if I was pointing in the wrong direction
+because I get back in the studio and then I can rotate it afterwards you know so it's uh it's a
+it's a nice way of not having to think so much actually about the technology and just using your
+ears and listening and then in the studio later dealing with um the direction of the sound of
+So right now we're going to dig into something which gets a little bit more complicated.
+And I'm going to talk about how to consider making images.
+So we talked about the problem on our sounds.
+and I'm going to come back to that after an example. So I have to bear with me slightly.
+I've got the material on an external USB hard disk and I know it's going to stop up a little
+bit when I get to dense materials but let's see how far we get.
+So, what I'm going to do is to play you some extracts from a piece called Touch, which
+I'll be playing in the little concert lecture on.
+and so this is one of this isn't the final mix but it's got some of the materials that's sending
+to different places inside it so what I'm actually I'll leave that yeah I can see that I can leave
+So I'm doing two things here because I want different kinds of encoding.
+Now there are two ways of encoding ambisonics. You can encode the sound with a VST plugin on the surface of a sphere, which is what the IEM encoder,
+So this is one BST plugin that can do that.
+I've got another one.
+I've got a couple of layers of those.
+So you can set up these encoders with your points,
+and you can automate the movement of those points,
+or you can leave them static.
+So it's all normal track automation in Reaper.
+And then I put that on a bus,
+and then I can send my tracks to each of those channels as an object-based encoding.
+Okay, but what we've got to remember, this is sound on the surface of a sphere.
+And I don't want the sound on the surface of a sphere all the time.
+The thing about this, it's a panner.
+It's just a panner, I'm a solid panner.
+So it's really simple.
+Dry sound, point in space.
+You can see I've got lots of points,
+but that's because I'm trying to stop you hearing specific points sometimes.
+points and you'll hear those and sometimes i want it to be more of a cloud um but the problem is that
+it is on the surface of the sphere and it feels very uh panning like because of that now um but
+that's what abisonics encoding is however you can make it more interesting um if you look at
+this software, this is FAT5.
+It's a package of Max Objects.
+They're also for PD.
+And are there super...
+Maybe they're super collider versions,
+if any of you are using super collider, I forget.
+But it's mainly Max PD.
+And it's free.
+You can download it from the Icon Forum,
+just with a free membership.
+You don't have to pay.
+And what this does is that it adds perceptual features.
+So...
+Sorry, can you just zoom the function a little bit?
+I tried zoom before and I had a problem actually just trying to zoom this window.
+It doesn't want to zoom...
+Yeah, I can try...
+Yeah, it will only zoom the max.
+Oh just the patch, I beg your pardon.
+Is that better, you want a bit more?
+This is the interesting thing here, the red bit and the bits attached to it.
+We'll come back to that, that's less interesting at the moment.
+But the point is now, although in theory it's the surface of the sphere, it's adding perceptual features.
+So when a sound is, actually if I, I don't know if I just move it manually.
+Okay.
+So you can see, so here, down the bottom here, is the basic panning, azimuth distance, right?
+If I do, then I can do elevation as well.
+but in addition we have I have air absorption turned off but I can turn that on so as your
+sound moves further away you get the correct air absorption as you would do in the real world
+absorption is a high filter high pass or high shelf attenuation as you move the sound further away
+as you move it further away it will also decrease in amplitude with the normal distance based
+amplitude roll off and you can scale those so you don't have to have real world cues you can scale
+them to as you want to or you can turn them off sometimes I turn off air because it can make my
+sound you know I want to keep it bright you can have a Doppler effect as well and what for me is
+maybe one of the most interesting things is that as you move closer here's my virtual listener as
+I move close to the listener it scales do you remember the W channel as I move close to the
+listener it scales the W channel so that when the sound gets close it feels like
+it's all around you and then it becomes more directional as it moves away.
+And these are all tricks tricking our perception into thinking the sound is
+coming towards us and passing it in the way or at least isn't on the surface of the sphere
+it's coming into the space it's not really it's all these perceptual cues. In addition
+it has a
+reverb engine
+which again is calculated correctly
+with respect to the distance of the sound which you can turn on
+and off and you can set the volume of
+the reverb
+and you send those
+OSC messages
+the other nice thing about
+it is
+that
+let me just play because once I
+press play it will set up the
+I'm sending, okay so this is a routine, this is very important.
+I have to send out of Reaper into Max two things.
+I have to send sound, so I'm using black hole to connect them.
+I don't risk this in a concert because it can crash.
+But in the studio it's fine.
+I know it's not fine.
+So, good.
+The other thing I'm sending out, which I don't need to set up because it's already set up,
+is I'm sending OSC messages for the spatial data.
+And for that I'm using another free little tool from Urcam called POSCA, VST plugin.
+They also have something called OSCA which is embedded with more information if you want more metadata.
+And normal OSC sends, so you've got an internal IP, you could have an external IP if you send it between computers and you set the port number and so forth.
+and so I have all my spatial messaging set up in this track for different sources.
+So it's just automation, and I can record automation from SPAT back into Reaper.
+So I can, for example, move sound in SPAT and then record that back into the tracks in Reaper
+and then edit it and fine-tune it.
+now we're going into max
+and now if I go back to max I need to set up the audio output mixer
+which is there
+okay I'm gonna hope that I don't get a CPU problem because my hard disk isn't so fast
+there's too much data to copy off here onto my SSD for the class because I got
+So let me just press play so I can get my sources up and running.
+And then I will show you the other nice feature of using spat for your sources.
+Spat is the best.
+Spat is the best.
+Okay, I'm not getting any sound out.
+Why would that be?
+Oh, it doesn't.
+Yeah, I'm wondering if I'm having problems actually with the mixer.
+because this did play fine before and it might be...
+Okay, I'm going to try a smaller other size.
+See if that's better.
+Okay, that's a bit better.
+right so i've set up the messages have not been sent in here
+you do not go to their own website you go to github and you have two options
+you can download the source code and compile it to your computer
+if you're finding problems with the other option which is search online and you'll get an installer
+I from GitHub.
+Oh, yeah.
+So just search for black hole.
+Go to the fountain and get the stuff.
+Go to the source, go to the original source.
+It's GitHub.
+Yeah.
+The installer gives you 64 channels.
+Yeah, there's another installer online.
+I compiled my own actually, but I checked before I came here and I got a link where
+you can, actually I think it's at the, my last slide I have a link for everything and
+I think I've got the black hole link for the downloading installer.
+If you have problems installing it because you've got an older operating system or I haven't upgraded to 27 yet because I've got some stuff that I don't want to stop working. But if you've upgraded to 27 you might have to compile it because this install is the 26 and the other.
+I think I have a link to each other.
+Right, okay, so.
+Let's have a look.
+Now, the nice thing, there's, oh, I'm going to stick that up there.
+Actually, there's no idea for this one.
+Right, okay, so I've got two here which look identical.
+And I can show more of this later in another example.
+You can see that at the back, okay?
+Yes? Yeah, okay. So this is from the top and this is from the side.
+Okay, the first thing you'll notice is that it doesn't
+force you to put your sound on the surface of the sphere. It allows you to
+work in 2D, essentially, and bring the sound through the space.
+And then, of course, it's tricking the ear, because actually the speakers are on
+you're decoding to the surface of the sphere.
+but it means that you're not locked to that
+spherical interface that I am
+the other really cool thing about this
+is that you no longer just have to think about
+the listener being in the middle and the sources
+keeping spaced around you
+I can make the listener position editable
+so here's my listener
+And look what happens to my sources.
+Right, so I am now, instead of moving the sources, I'm moving the listener and this is the result.
+Okay, and now that is super interesting in an example I'm going to play a couple of slides on.
+and you can imagine how useful this is you can set up a world of sounds which are over there
+and then you can bring your head in and explore them okay so it's popping back in the center
+right okay so that's the beauty of scratch there are many other nice things about it but that's
+the main thing everything is controlled and say by different data commands and
+if you don't know spat it's the help files are really good you just click on
+the help on it shows you how to use it so you don't need the most of knowledge
+beforehand the biggest complicated thing is the messages for me
+You can remember it's OSC messaging, so you have to have the slash beforehand.
+Every time I write something, error, error.
+Yeah, no, it's right here.
+So everything is OSC messaging.
+The format always has a slash beforehand.
+Yeah, but at least it tells you the error.
+And sometimes it tells you what the error is.
+And that's something because I haven't got some stuff loaded.
+Yeah, where was I?
+Yes.
+Okay.
+the workflow now i have in my reader session um one chunk of sounds
+which are encoded in IEM okay i'll call that the simple encoder um this is because
+i just want them to be really clear on the surface of the sphere or clearly in its direction and i
+don't want to add any stuff. This object called SPAT SPAT has a CPU overhead and
+it's really based on the reverb because the reverb is a two-part reverb.
+It's based, the early reflection is based on Erkan's perceptual model which is a
+delay model and then the late tail is based on the convolutional model.
+and the more
+this number is called internals
+that's the number of
+ambisonics
+or images it makes
+or reflections I should say it makes
+in the reverb model
+so though it says 8, it's doing more than 8 reflections
+it's 8 models in
+the reverberation world
+which is many more than
+8 reflections because it goes up exponentially
+so this has a CPU overhead
+so I've got 24 inputs there
+I'm not using them all in the example I show.
+I'm using maybe four or five.
+But I would knock out my CPU if I made that 60.
+Okay, so I outsource the stuff where I'm happy for a clear directional sound
+into the IEM padder.
+And then I do the fancy stuff like I want here.
+Of course, in SPAT, of course, that has a normal padder as well called SPAT pan,
+which is the same as the IEM, very steep looking.
+okay but this means that I've got
+I need to send a stream from the IM encoder
+into one decoder because I need one decoder for the whole thing
+to listen so that's why I have
+one ADC which is channel 65 up
+which are my monostreams and spatial data
+going out of Reaper into the stat encoder
+and then I'm just taking the first four channels of my encoded IM plugin.
+I'm encoding in seventh order, but here I'm only decoding first order.
+If I've got this set up correctly, I've got it first order into the final decoder.
+So I don't actually need more than first order for the decoder.
+And also here you see that I'm encoding in seventh order.
+I'm actually decoding now just the first four channels, the first four circle hominics.
+That's all I need because it's a stereo decoder.
+Okay, so it might hack a little bit because of the speed of speed, but let's just see what we've got.
+Um, okay.
+Maybe have a look here as well, if the striker's working.
+So you see I've got lots of sources set up but at the moment I'm only using
+four other things.
+Now it's starting to struggle with everything going on.
+I won't go through playing all this, but I have down the bottom here some already encoded files.
+I don't know about you, but I like the old-fashioned way of mixing.
+Sometimes when I have something which really works, a little study of its own, I just want to render it out.
+so many automation channels, so many sounds moving around.
+Actually, you know, you can have maybe 20 sounds,
+and the result is really simple.
+But it's a lot of information, a lot of data passing around.
+And sometimes I just want to record that out as an encoded sound file.
+And I think that's probably what I have here.
+I wonder if I can solo those.
+Maybe that will play them on their own.
+Let's just see.
+So, I never know what this is. This is actually a 6-order, which is why it's now back in the
+reprocession. So there's no reason why you can't just mix in your encoded recordings
+with your current materials that you are encoding in real time as long as you send it through the same decoder.
+I think that's what those are.
+So you can see they're very immersed in this close mic recording.
+I wouldn't normally do the 64 channels of my layers of the normal rotating disc.
+I don't normally use the SD.
+Okay.
+Yeah, maybe we close up on that and move on.
+Any questions actually before I move on?
+Actually you were very clear
+Okay good
+I mean there's lots of things to say about that
+but I won't bother saying so much
+So when you get the automation in from Reaper
+Reaper's automation goes from minus 1 to plus 1
+So then you just have to scale it
+But of course there are objects to do that
+In Max you just use a scale object
+minus one to plus one is going to be minus five meters to plus five meters for example.
+This is messy, it wasn't meant to be shown.
+I do have a question about the automation.
+I had the same problem, like it's a lot of automation.
+Each source has three automation at a time.
+How do you manage it visually?
+There are a few little tricks with automation in Reaper.
+So when it comes to sending into SPAT using Tosca, so for example, let's go and have a
+look at my Tosca track, which is labeled somewhere.
+I always label my tracks so I know that this is going into SPAT channels 1 and 2.
+So here are my automations.
+I'll just show all of them active.
+so with Tosca you set it has the OSC syntax will be param1, param2, param3
+and each Tosca instance has 32 parameters so enough for say 10 sources if you're going to do
+three-dimensional coordinates.
+I always work in
+Cartesian
+and not polar.
+Because Cartesian is
+okay, that takes you back to this picture.
+Cartesian, that's a good picture to go,
+allows me to do this.
+So then I've got my
+cloud of sources
+and I have to move the listener
+with Cartesian coordinates,
+with XYZ, to be able
+change the proximity to the source. Polar coordinates aren't going to help me with that.
+So I'm always working with XYZ when I'm working with SPAT. With the IM, you might suggest
+use polar because that's all it really understands. Yeah, so all of these are XYZ.
+Sometimes, however, I forget Z and I'm just working with XY. I'm just working in a 2D
+plane and I have the Z fixed, you know, so maybe I have some sounds which are always
+which always going to be done there but let's say I've got three the one thing
+which is a bit bulky is that yes you've got to have all these automation tracks
+you can't color code them which I'm really irritated about it would be nice
+to be able to color code and say you can know that that's three is source one the next three is source two
+the thing to remember is that what's a real pain with read fun the only thing
+was a bit of a pain which I wish they would solve but I can't think how they
+could change it really is that okay so this is my automation tracks for my sources which are here
+so if I am in my composition I want to move this I've lost the automation because the automation
+was up the top in the Tosca track okay they're not linked however so this is what I do
+I always have a dummy audio file here so that when I move at least the automation goes with it.
+Just any sound phones put their volume to zero and that means that at least if I move this whole
+chunk over to here the automation will follow. Maybe it can help to use the razor grouping
+Yes, I think that was two versions of VeePer.
+That worked, yes, I haven't actually started looking at it yet, but yes, that will probably
+also help a lot.
+Because ideally you want to say that these automation tracks are actually grouped to,
+for example, these SAMs.
+and then when it comes into
+comes into stat then I always just put all the
+the massaging in the sub-tatcher
+and so this is a bit messy
+so I'm just taking these
+this is coming in from 1, from 2, from 3
+from 4 in from Reaper and then
+you can see actually here I'm only working with
+and then controlling the source back into SPAT.
+But once you've got one instance,
+then you just keep repeating it,
+just changing the parameter itself.
+I mean, in a way, it's not the genius way,
+but also with the IAM plug,
+because you have the same problem.
+Each source will have three automation tracks.
+Now, if you download OSCQR,
+the metadata and the configuration file which makes things a little bit more transparent
+but um oscar was a bit buggy when i made this and if i swap out tosca for oscar then i'll
+lose my automation so that's why i haven't done it but if you're going to start newly with this
+i would suggest having a look at oscar but you have to understand the configuration file that
+goes with it because that says okay these channels are actually going to be xyz for source one without
+all the parameter stuff. So it does some things for you but you have to set up a configuration
+file so you need to be able to feel confident about doing that. If not you use Tosca which
+is the simpler version.
+Okay good.
+I'll go over with my mouse and I'll click that.
+Let's close that one up then.
+No, I don't want to save that.
+Okay, and let's close that.
+of that.
+Alright, okay.
+Yeah, okay, so,
+SPAT makes this sort of thing easier.
+So I'm often making complex images
+out of many individual mono sounds, mono sources.
+One thing I didn't show in SPAT is that you can control
+the yaw of the source, the direction is pointing.
+So if it's pointing backwards, then you lose the high frequency.
+If it's pointing forward, you get all the high frequencies.
+make these clusters you saw how I could move the listener around that means if I
+got a cluster and they're pointing in different directions as I move around I
+will reveal different characters of this cloud interactively and so when I make
+these clouds these are all slightly different they have some similarity but
+they also have differences in them because if you have more the same it just collapses right into a mono
+just as if you had mono left and right here you collapsed mono. Okay good let's move on.
+We started talking about data already, it's going to be more data talk or numbers talk,
+motion into south.
+I don't want to go back in time
+again too much, but
+do you know, or have you read
+Dennis Morley's Spectrum Morphology?
+No.
+Okay.
+You remember his remote surrogacy
+idea.
+We can use familiarity to an object
+and transfigure it into something.
+Yeah, so when you hear something and it's abstract, but it has qualities which connect to something you understand.
+So it's not actually sounding, that information, but it has a connection which draws on some kind of morphology that you understand.
+So the remote surrogacy is that layer where the source itself doesn't tell you what's going on.
+It's actually the way it is moving and the spectral changes in it.
+Let's take that one stage further. If I do this, it doesn't make a sound. But you can
+maybe imagine what kind of sound that might make. I work a lot with performers, I do a
+lot of work with live electronics and instruments. This was some years ago now. I was thinking
+what happens if we want to take motion which is not audible and make that audible because
+performers i mean the way their body moves it's so interconnected with their instruments and the
+the sounds that they get from their instruments um what happens if we sonify or turn into sound
+the body movements which aren't inherently sounding. So to do that I was lucky enough
+to get access to some high speed motion tracking camera systems at the University of Oslo and
+this was just one of the tests and the reason I'm showing this is because it will explain
+how I compose in voluntary expression which I play in the concert tonight which is again
+another old piece in 2017 so each of these dots is being recorded by a high
+speed 3d camera system to create a data set which defines how that dot moves in
+space and it has a millimeter spatial accuracy and less than a millisecond
+temporal accuracy they're very they're for scientific work very accurate was a
+Qolsys motion capture camera system.
+And
+okay, so
+that's four points off the symbol
+and the two green dots I think
+is my thumbs. So it's a reduced set
+of points.
+So basically how you make something
+audible is use sonification.
+So
+sonification is just a way of taking data
+and turning it into sound and there are different ways of
+sonifying data.
+but this is a parameter mapping
+signification
+so let me play some examples
+which yeah these ones
+okay so
+and I've got a couple of videos here as well
+so I don't have to keep talking
+I'm very concerned
+I go here
+and let's have a look
+so example 3a
+is
+This is just the real sound of the symbol and the motion tracking.
+Ah, have I got sound out from my computer? Hold on, I've got to set the sound out from here, going to the sound craft.
+There.
+No, it should be sound.
+So, each of those points creates a dataset which looks something like this.
+just a big load of numbers
+okay
+time
+actual absolute time
+xyz and the last one is time step
+okay but once you've got that
+and if you're a bit savvy with max or super collider
+then you can sonify that and turn that into sound
+so I'm no longer interested in the symbol sound
+I'm interested in
+sonifying the motion of the points
+So the next example is lung sonification, which is, I forget what it is, let's see.
+Okay, so that's for choosing one of these points, one data point.
+I'll play another example, which is a slightly different signification, exactly the same data set.
+I'm sorry.
+Okay, so once you've got data, what the really nice thing is then about sonification is that
+you can of course change the scaling of the mapping to emphasize features in the sound.
+So the movement of this is maybe very small, by simply increasing the range of how that
+movement is mapped to the sound transformation, then you can start to bring out things you're
+A long time ago now I made an interactive sonification front end in Max because what's cool is that if you can interact with that in real time.
+Things have got so much easier now. I can't show you the Max patch anymore because it's broken and I can't possibly rebuild it because I don't use this anymore.
+but I won't play the whole thing.
+I would just maybe...
+Yeah, so it's a simple...
+So I've got my data coming in
+and I map it to different parameters.
+I decide how fast the data plays back.
+I decide if there's filtering going on
+as well as the actual sonification.
+You can select what input sound I'm sonifying.
+So this is a granular-based sonification, just to be clear.
+so each data point is mapped to a grain which is selected from a sound file and then that grain
+has to have an extent or a duration with an envelope on it right so and there'll be a set
+amount of overlap to make a smooth sound or if i extend it short grain size except in the time
+of the solidification making it slow then it's going to be
+and so
+and
+but what's kind of nice is that once you've made your max patch you can then
+integrate midi controllers and then you simply use a midi phaser to say
+I'm going to increase the volume scaling I'm going to increase the pitch scaling
+or the filtering scaling
+you know it sounds like a sort of obvious thing to do but
+it's one of
+one of the most interesting things I think is to be able to interact in real time
+and it can be really part of the composition.
+Faster computers makes it so much easier now.
+So before, when there was offline rendering,
+because the computer wasn't faster,
+then you just couldn't do the real-time interaction,
+and it was a much more laborious process,
+which is also why signification, I think,
+was really boring in the early years.
+It was just a MIDI controller,
+or MIDI data going to a synthesizer.
+Signification is much more interesting now.
+And, of course, I'm using SPAT,
+active listening zone in the middle.
+Yeah, I want to play that.
+Anyway, I'll play it loud.
+I've done the examples.
+Okay, but I will play something which is
+from the beginning of involuntary expression because I think this is kind of cool just to
+show, really, once you've got data, I mean I was always
+for composers but once you've got numerical data which is extracted from
+the sound then you can really do anything now because Max has also got so
+much easier to use and it used to be Max MSP and then you can map that to so
+many things you could map data simply to filter cutoff you can map it to the
+spatialization you can map it to pitch shifting you can map it to even a VST
+plugin loaded in that so you could then map the data to the VST plugin.
+And the data can come from all kinds of sources. You don't have these fancy camera systems like that.
+You could take a video, for example, and map the
+colour changes. Or you can take a real sound input and
+map the volume changes of that sound
+or the centroid change. Centroid is the pitch focus or the spectral focus
+spectral weight of the sound. You can map the
+changes of all kinds of sound parameters over time, send that out as data and use that data
+to control something else. So I'm so happy how things have changed over the years because
+it's been really difficult. It's much easier and much more fun as you think about composing
+and not about programming. Okay, back to this piece then. So the title of voluntary expression
+This originated in an experiment at the University of Oslo.
+They have a competition each year called the competition for standing still.
+And they have 100 people in the motion capture lab and they put little dots on their head
+for the camera to pick up and they play the music.
+And the competition is who can stand the most still.
+Because actually standing still is very difficult.
+you are constantly moving, you're breathing and you've got these little movements in your body.
+And they wanted to find out whether playing different kinds of music would make people involuntarily move.
+Okay, they got a prize if they, the person that stood most still.
+So they really had to try to stand still.
+And anyway, so I got hold of these 100 data sets.
+I thought this would be interesting to sonify and see what happens.
+See if we could hear different zones of the room with different patterns of activity.
+Maybe we can hear one person's moving a lot and they infect other people around them because you do also get this social interaction which is something which can also be quite subconscious.
+Okay, so what I will do is I'm going to open a repossession again, which is here.
+okay so this is uh just um how many this is 17 of the 100 points okay so 100 is a lot um
+and uh oh yes the format this is just in third order fuma okay so that means my uh
+playback i need to select fuma as the input um i've got that there for a reason i don't know
+I'll find out in a minute. And let's play, let's check I've got that going out to, not
+the black hole anymore, back out to the mixer. Okay, let's solo just one of these.
+Okay, so that's one person trying to stand still.
+Simple mapping, you can hear it's a pit shift going on.
+And the spatial movement, of course.
+The spatial placement is depending on the guy?
+This is where they are in the room.
+Okay.
+Yeah, so actually this cluster of 17, you'll see they're actually all at the back.
+disc I didn't think that they were from I should maybe have them distributed but you'll see this is a cluster of bag
+so another one
+let's take one slightly further away
+okay so I've added an extra scaling to the movement to bring it out because I'm moving really not much at all
+you're expanding that then so that we can do i don't know why you're doing it stationary but
+um
+They were all in the back of the room.
+The people were in the back of the room.
+This festival was at the back, but they were throughout the whole room.
+It's just these 17, I just grabbed 17 sound files and they happened to all be, yeah.
+Yeah, because I grabbed everything which had C written on it, which was in one zone.
+If I had grabbed A, I probably would have got some which were over here.
+Ah, okay. Just...
+Okay, so not particularly interesting in itself at the moment, but as soon as you start, you
+working on it musically and mixing different layers in different ways so in some ways you could
+say it's just a way of making a solidificating a synthetic result out of data from a real world
+situation so you go all the way from real world through data and out to something which is
+completely abstract if I hadn't told you what it was you would never know what it was and I think
+that's also quite interesting because you if I didn't scale things so much
+then maybe you would have got more of a connection to the source and so just
+because you're going by date into something abstract because the sound
+isn't the real source the data represents the gesture of the source and
+then you can start to backtrack into what the real world is but have one layer
+which is movement for example or tumble change and then sort of connect to it in a more remote way so it's not the precise original sound that you're working with.
+Okay, good. So the whole of, well I wouldn't say all of it, that 80% of the materials in involuntary expression are made like that.
+So I got sounds from a motion from a cellist that I worked with, a motion from a percussionist that I worked with, these standstill data sets.
+Yes. Okay. Let's not look at that for a moment. Let me show you the max patches first.
+and say this is also a few years old now but it starts to look at one of the solutions to your encoded
+or your soundproof recording where i said it's difficult to do anything with the soundproof recording
+but when you start to move into the high order microphones for example you can do this with
+the half-hex microphone because it's fifth order, you can start to decompose the sound
+field into its components with a process called beamforming.
+So I will show you another Max patch because it's more fun doing it in real time, right?
+So if I go back one moment to open that one up, I go here.
+Okay, so here's my
+Yes, please.
+OK.
+That one didn't work.
+It's kind of OK.
+It's just a little better.
+We don't have to do the files.
+I'll be scrolling them off.
+OK.
+So let me open the sound file.
+What have I got here?
+I think I already put something on.
+Let's take an easy one first.
+No, let's take a difficult one first.
+So this is a six-order recording of the street in Paris with some children playing around.
+Let's make sure we've got the output correct.
+Yes, good. And let's turn on. Right. So let's just listen to the straight recording.
+Of course I think it's going to work. No, why don't I get anything out of here?
+Somebody's coming out of here.
+This should play fine because it's one of my hard disk.
+I think my computer doesn't like your audio space actually.
+Okay.
+Let's see.
+Is that not that right?
+Okay.
+Okay.
+So that's the other one.
+
+
+
+
+Okay.
+
+
+
+
+
+
+
+
+So that's the other one.
+Okay.
+Okay.
+Okay.
+Okay.
+
+
+
+
+interest is finding a way to take out the children's voices and they're moving around
+so not always in one position so I can't use a fixed beamer so beamforming do you know what
+beamforming is no okay right so beamforming is where you let me see shall I explain actually
+how it works let's do it the right way it's like an audio spotlight in your ambisonic sound field
+and so it looks at information in a certain angle and gets with everything else.
+Incidentally, Harpex also has a beamformer called the shotgun and you can move that around and search a sound field with it.
+But it's not that accurate but it can be quite useful for similar things.
+but I'm using a beamformer in SPAT
+so what I'm doing is
+taking my
+ampersolic sample in
+and I'm going into the
+beamformer
+it's just max SPAT objects
+it's
+a bit complicated but it's
+not really
+and here's my
+here are my beams
+I have 156 beams
+many there are reasons why I went up to 156 which I can explain later if you want to and that's what
+the beams look like if you want to visualize them right so you can see that each of these loads is
+going to create a mono sound fun and tell me what's in that sound file from that direction so
+I'm essentially making lots of mono sound files but I know the direction that they are from which
+is the most important thing. Right, okay, and this means that, if I close that up,
+there, there, just to prove, there we are, I'm still playing my sound file, and these
+are the 156 amperages, 150 smaller files coming out. So let's close that up because that takes
+So the next thing I want to do, I'm not moving those beams.
+You saw in...
+156, I'm sorry, for the wave field synthesis.
+No, this is 156 beams.
+Analysis beams.
+Analysis beams.
+Beams into a ambisonic space.
+Okay, I can just say the reason for doing 156.
+The ambisonic recording has 49 vocal harmonics.
+So I want to do at least double that.
+because if a sound moves in between
+then I've got something in between the spurgle homoids
+and
+I talked to quite a few people
+who know more than me about this
+mathematically
+and they couldn't give me a good number for the beams
+and the thing is about when you
+when you make a
+regular
+decomposition of a sound field like that
+you can't just
+add them incrementally because you have a certain
+mathematical spacing
+so I'm using a T design
+spacing which is just a mathematical
+way of spacing things over
+a regular sphere
+and
+there's an
+object called SPAT 5 grids
+which will give you
+outputs based on different kinds
+of spacings, they're mathematical
+spacings, they have different names, they space
+things in different ways
+and 156
+was one of the closest
+regular spacing based on the T design to the values that I actually want.
+So it's maybe 40 too many, but it doesn't matter if it's too many, it would be a matter if it's too few.
+So I could probably save it in CPU by reducing that, but this doesn't use much CPU really.
+It's the graphical stuff that uses the CPU these days, not the actual computation behind it.
+Okay, so then what I do is something very straightforward.
+forward. Every 5 milliseconds, I'm looking at the RMS or the volume of each of those
+156 beams. And again, very easy to do with SPAT because SPAT is the multi-channel friend.
+So it's now analysing 156 beams for me and giving me outputs, the levels of each of those.
+this patch starts to get
+but I'm not going to tell you what's going on there
+it's too messy
+but what it's doing is
+looking at each of those beams
+cross correlating them and saying
+which was the highest volume
+at any one point in the 5ms
+so every 5ms
+I know the directional
+maximum in volume
+from my sand field
+I could use
+centroid instead of
+RMS, I could use any
+anything which I can analyse from those beams and that will give me directional information then based on the centroid.
+The results of that then when you want to rebuild what's going on is this and
+And what I chose to do here, okay, so I've got 49 sources, I think, 50 sources, a lot of sources.
+But what you're here seeing is a trace from the past being updated in real time.
+So each time I get a new value come in, every five milliseconds, it then updates a point, a source, the next source.
+So it takes source 1, points 2, point 3, point 4, point 5
+And that's why you get the trace of what's happened
+The trace is interesting because now I'm actually sonifying again
+But I'm taking the real sound input as the source for the sonification
+And each of those sources or those points which have no time to them
+I'm going to give a grain size
+So that's why it's nice to see the trace back in time
+Okay.
+And question.
+This can be done in real time?
+This is real time.
+In concert, for example.
+I wouldn't risk it in concert with this computer.
+It's only a computer that can do it.
+Yeah, this is an M2 Max.
+And yes, I could do this in real time, but this on its own isn't interesting enough.
+I would always have lots of other things going on.
+I'm showing you the basic thing that I can do in real time.
+So you pre-rendered this and used it live?
+I could use this live, but I use this in my studio for generating the app.
+It has to be real-time, because you'll see what I'm doing now, interacting with it.
+Some of these things you can do in offline rendering,
+but if you've got real data coming in, offline rendering can be problematic,
+because you've got to try to synchronize the data with the sound processing,
+and then you get all these other obstacles to get through.
+I also have a question.
+You're using RMS to only visualize...
+No, RMS is analyzing those incoming mono beams
+and telling me which one is the loudest at any point in time.
+And you're changing the size of the sources, the visual sources.
+Okay, I'm not changing the size of the source,
+I'm changing the spatial location.
+So at this, you know, at one moment in time,
+the loudest bit was there and here.
+One thing I will add here, which is not from the source strictly.
+This is from above and this is from the side.
+And you can see that they're changing in proximity.
+Right?
+The beamforming only analyzes direction, not proximity.
+So what I have done here is say that when the sound is loud, it's close.
+And when it's quieter, it's further away.
+inverse that you could do anything to control the proximity it was a just a
+basic assumption I wanted to have some basic assumptions so that wasn't always
+of the surface of the sphere and you'll see why in a minute as well
+okay let's close that up and we'll listen to something which isn't particularly interesting to start off with but it gets more interesting
+So now you can hear what's going on. So each time we hear a point it is mu directional
+maximum. Why isn't there sound all the time? Well there's a lot of noise in the recording,
+background sound which I want to remove so I only send out recognizing you point when I'm above a
+background noise floor okay so there's a lot of thresholding to get rid of noise flaws
+um okay let me tell you what's going on here it's actually quite straightforward again
+This is where I control the grain envelope. So if I make it really short, let's say 20, 20, staccato.
+Okay.
+But let's make that more interesting. Let's make it.
+And you see I've got, inside here, I have some distance air emulation.
+So that's doing the same thing as this FAT patch I showed you earlier.
+It's just doing a filter for high frequency filter based on the distance.
+And also...
+Yeah, well, this is...
+I won't go through that list of stuff, which is doing...
+Tell me the targets are correct and so I get the right location of the sound.
+OK.
+I think I never had this problem with this patch, I think it's actually the...
+Maybe it will be the buffer size of that mixer.
+What is the buffer size of the mixer?
+I don't know.
+Good question.
+I don't know where it's going.
+Okay, I'll try and change it a bit precisely.
+Okay, but let's make it a bit more interesting, because I mean now I've just got my basic decomposition, it's very simple for you.
+And just a question, did you try to apply to the beams other kind of descriptors?
+Yeah, well I've used Centroid, textbook on CPU, I used Flucoma for doing the analysis,
+so I've used different descriptors from Flucoma on the beams, but I have to reduce the number of beams quite often to get on this computer.
+I think it would be interesting.
+The data synchronization, I've had some problems with.
+Thank you very much.
+Right.
+Yes.
+Let's disconnect that one.
+Maybe this is better in the O.
+The current OSB.
+I'll go to the other phones.
+Thank you.
+This is a nice, when you have to work in stereo in a class, this is nice because I can know
+that I'm actually outputting the right thing.
+No sound.
+You're not receiving your phone.
+No, I'm sending.
+Headphone output.
+Let me just double check.
+I am on the headphone output.
+Yes, external headphones.
+Let me just turn the DAC on and off again.
+Yeah, it says external headphones.
+Sorry, Madam. Can we just have the ...
+Oh, okay.
+Exactly, just receive.
+Just receive.
+So why is this?
+Why is this hanging on?
+Can I go?
+I'll just swap it out again and in again, sometimes that can help.
+I'll do a macro speakers.
+Let's make it a bit more interesting.
+Let's add now, I'm just going to add a simple delay to try to cloud out the sound field.
+So, thinking rationally, well why did you do that?
+Well I've got rid of the background noise because I didn't want the noise, but I've
+also lost the sense of the feeling of the sound field.
+So let's see what we can do to bring it back.
+But now we've got the voices isolated.
+So, let's just turn this up.
+Okay, as I said, multi-channel is your friend in SPAC, so this is a 60-channel delay.
+delay beam made it such that every time I get a new source update it's changing
+the random distribution of the delay so you get some sense of going on in the delay field
+Delay calculations.
+So at that stage you can stick in anything you want to.
+You can analyse the sound at the beginning with, say, centroid instead of amplitude and
+after the output, normal effects added in a multi-channel way and then it goes into
+the encoder.
+encoder spat pan which is simple encoding like I am but now it's inside spat because why well I
+don't I don't need the extras that the spat often spat spat give me and also I wouldn't go
+find the patches here we go
+now this will be perception
+above and the side and as before i can move my listener
+and now what's more interesting is that i can move the listeners head to explore
+what's happening in the sound field so let's do this
+I'll see my...
+
+...
+...
+...
+...
+...
+...
+...
+
+...
+
+...
+...
+
+
+...
+The food is open!
+I love this.
+Thank you.
+So, you get the idea. All things fun in SPAD.
+Indeed. Okay.
+So, we need to start to use SPAD.
+Yeah, UDA Day.
+Yes, but it's one o'clock. Let's just speed on a little bit so we can actually stop doing break.
+I'm going to skip some things.
+Any questions about this before I leave it? Because I'll close it up.
+Do you have any questions?
+You have two spot viewers, the other one you visualize how the sources change. How do you do that?
+If you look at the manual it will tell you.
+It started recently, some things I understand.
+that's the one yeah okay so uh let me find out where i got it so here we are so
+my red one is my original and then i've got this other one here right and it's just a mathematical
+change and so what you do is um first of all i have to in my first one i have to say that you
+can move the head because it's normally locked so you don't move by accident and so you do that by
+sending it either a message saying listener movable one you can also click on the little wheel up there
+Can I?
+Or maybe I can't because I got...
+Oh, I can't because I got the back turned off.
+Okay, I can do it now.
+And then you can...
+Can you say listener? No, he doesn't even
+let you do listener editable there.
+These are the things you could do.
+So it's...
+You can send it a message.
+And then you put it into
+a little object
+which I can zoom in on
+like um oh i can't see it anymore called stat 5 abs 2 rel
+and that will give you the relative change of the scene based on the head it's just a math
+I'm sorry, it's too relative.
+Can I turn it even more?
+I wouldn't let you turn it even more.
+I'll just try here, zoom again.
+Yeah, so good.
+This one here.
+That one.
+Okay.
+Okay, thanks.
+Can you explain in the viewer help?
+This will be in the viewer help.
+The viewer help has many pages to it.
+Okay.
+Yeah, no, no, no, no.
+Yeah.
+And then you do...
+There's also some things that I'm doing here
+because I don't want...
+There's some stuff I don't want to come out
+because the more junk you send out, the more CPU it uses.
+And then sometimes you get some error messages
+because it's not relevant to the next object you send it to.
+So I don't want orientation message
+because all the sources have an orientation
+as well as a position.
+And I don't want that
+going to gum up my cpu pipeline so i'm doing uh spot 5 oc root source star for all sources
+and then orientation and then taking everything up in the orientation back out um
+and for some reason why have i got that yes oh yes um i um don't have a little trick
+because I actually want to clip
+what's that?
+That's on
+for some reason I wanted to clip a parameter
+from 0 to 90 maybe so that I can't
+move everything up into the atmosphere
+and maybe we don't
+have to do this now, I haven't checked because this is an old patch
+but you have to un-slashify
+to get out of the OSC
+parsing syntax
+That's probably the elevation
+since the position is that one
+It is because it's the xy, no it's y, xyz.
+It was something dragged out of a piece which I was making so it was something to do that.
+But sometimes you have to go out of osc syntax into normal old-fashioned max syntax
+by getting the slashes, which is why you have the object called spat5osc unslashify.
+then you can massage your data and then over see slashify to put it back into
+Okay, so that is basically what that explains, so I'm going to talk about that now.
+I'm going to skip this and show that later.
+This one, spaces instrument. I like working with reverb, but I particularly like working with outdoor reverb.
+I'm wondering what the hell is outdoor reverb? Well, every space has a reverb. Just because it's outdoors, it doesn't mean there's no reverb.
+you want you could maybe call it something else you could call it the reflection field but um
+outdoor spaces um they they do have an acoustic fingerprint which are quite distinctive i mean
+you've all experienced walking from a road into a forest and of course the soundboard changes
+because the trees and the birds but the acoustic changes a lot too um and um why can't we use that
+of a composition, the piece. Well, one of the problems is that you've got to try to capture
+it in a certain way which allows you to enhance it, to bring it out more, because it is quite
+subtle, these changes. I mean, children run around clapping their hands, snapping their
+feet and playing with flutter echoes, right, but they're putting a lot of energy in. But
+But we can do the same.
+We can...
+I'm going to skip over that stuff
+to show you some pictures.
+So,
+do you know how you do an impulse response recording?
+Right?
+Well, everything you do indoors, you can do outdoors.
+And if you've got an ambisonics microphone,
+you can do it in 3D.
+So, I've been doing quite a lot of outdoor
+impulse response recordings using the Eigenmic.
+This was just the M32,
+so it's just fourth order, so it's really old.
+I probably use the Harpex microphone because it has the low noise floor now.
+And the doors at the fortress in Oslo.
+There's another one with some colleagues in Venice, beautiful indoor courtyard, another work.
+That's also back in Oslo down at an area called the Barcode,
+It's a new area for offices and housing, these interesting architectural features.
+This was also a project where I was using LiDAR scanning to do visual 3D scans for a multimedia project I was working on.
+But we're also doing the impulse response recordings as well.
+I can like this high on the side here.
+Yeah, we'll skip over that.
+And I'm going to skip over that because we don't have much time.
+this was an outdoor installation using the real impulse response recordings so I was taking a
+impulse response recording from here there and I made a sound installation where I played the
+material back through that impulse response recording and then put the sound back in this
+space I then had an eight channel ambisonics ray outdoors so you could say that I've taken
+in the real acoustic and just made it louder so you can hear it and then put the composition
+through that acoustic. But I mean these aren't easy to work with, QD impulse response recordings.
+And I'm going to give an example of something which is more straightforward, which actually
+isn't a fancy impulse response recording. And it's an example from this piece that I'm
+I'm going to try to pronounce Pesaro correctly.
+Thank you.
+It's fine.
+Let me open the session.
+It's a reper session so I can show parts of the piece.
+Which is here.
+So, I was visiting David Monaki.
+his sonosphera space and I didn't come prepared with my impulse response recording equipment
+But it was a really wonderful sound escape.
+And the soil is in this museum building.
+Have you guys been there?
+Yeah.
+I'm so low on the pulse.
+OK, you haven't been on this, then.
+I know it's created by David Monarch.
+Yeah.
+He's back and forth between Rome and Besson.
+What if you've got the opportunity to listen to a piece of art music?
+I think they use it for tourism most of the time now, unfortunately.
+But if there's a concert of electroacoustic music, then it's well worth getting here.
+Anyway, the building is a museum and it has this fabulous courtyard as you walk in.
+And this is one of the things I love about Italy, your indoor courtyards which are open to the sky.
+We can't have those in Norway, it's too cold, we'll just fill up with metres of snow in the winter.
+And also the sound world outside and I really wanted to try to capture this in some way,
+capture the feeling of it, but I didn't have any equipment with me.
+So I ended up just doing some recordings, normal sound recordings, and with my, what
+did I have with me, I had my SPS 200, so I had my first order microphone, that was all.
+And I clapped a bit, trying to make my own impulse response, I didn't have a balloon
+to pop or anything. And I came out with these materials and I really wanted to make a piece,
+and I really wanted to work with the acoustic in some way.
+So, what can we do?
+Well, one of the interesting things that,
+I guess you've probably heard this more than I had because you live here,
+these indoor atriums, they have a resonance to them,
+probably because of the brick walls.
+And, of course, what do you do to bring out a resonance?
+use analysis of the centroid and use feedback of that frequency.
+And then the sounds come in and they hit the feedback frequency,
+then it blows up in the resonance.
+Okay, straightforward.
+Right, let me play some examples.
+And then I can show you a few little tricks on how to do that.
+Because again, it's some 3DSP plug-ins,
+so you can do it in real time and repo as well.
+So I'm going to play marker 12, it says.
+Okay, this is a raw straight recorder.
+Let me check my decoder.
+Oh, I got that in stereo. Let's put that back to this one.
+I think the rest will guess.
+It's not particularly interesting recording, it's got some very loud birds in it.
+There is a problem with Silvia Lanzalone because of your contract for Latina.
+So what I suggest is that we stop a bit earlier because there is something urgent I have.
+I told them I'm not going to do anything today because I have you guys.
+Let's carry on shall we and we'll deal with this later.
+I'm sorry they keep calling me.
+Okay, recording. Another recording. Chance recording. I love it when things are starting.
+March 16th.
+Here, come on. Here we go.
+So this is inside of here too, and we can get that, we can get that resin.
+It's very clear fish resin too, straight forward.
+It's Swiss flag around.
+Hello?
+So, lots of normal, nice recordings.
+taking little bits of those and using those in the convolution source. So I need to convolve
+ambisonics to ambisonics which is not trivial as I said, I mentioned impulse response recording is
+convolution. Normally when you have an impulse response recording you've got a source, so the
+impulse which is your loudspeaker which has one point in space and you have your microphone which
+so a 3D microphone, in another point in space.
+So a strict convolution puts a mono sound in,
+and what you get out is that mono sound sounding
+in the position where your loudspeaker was,
+and the microphone sounding in the position it was.
+Okay, that's fine if you put mono inputs,
+but if you've got an ambisonic source,
+for example I've got ambisonic recordings
+which I want to reconvolve with an ambisonic impulse response,
+things get more tricky,
+because there isn't really a good way to do that.
+you can't just convolve
+wxyz
+or 1234
+your ambisonic channels
+because that's not an ambisonic
+convolution
+there isn't a great way of doing it
+I know Andrew Farina he tried to do a matrix for that
+and the result is very muddy and messy
+it doesn't work for me
+I don't quite understand his
+the notes that he added to that convolver
+so
+What I found the easiest way that gets a result at least which kind of works is I have my ambisonic source and I decode it to a loudspeaker array, virtual loudspeaker array. I have my ambisonic impulse and I decode it to the same virtual loudspeaker array and then I convolve speaker 1, speaker 1, speaker 2, speaker 2, speaker 3 and then I re-encode that back into ambisonics.
+what you do get is a amplitude pull in the direction where the loudspeaker was
+but we have some tools which can suppress that which are free
+and let me play let me just play now some sections I'm actually just going to play from here
+and what you'll see in my repossession is that I have some alternation tracks here
+and I have one, two, three, four, five different convolutions
+which have five different resonant frequencies extracted from the real space
+and all I'm doing is turning them on and off
+I'm just going to play
+I hope it's going to work
+I'm sorry.
+So these are the source materials, Ampsanx Republic source materials, and they're being
+convolved in real time on these tracks.
+I might open up the call there, for example.
+So I'm using the MCFX convolver, it's a plug-in switch.
+I sent you the dial opening.
+okay so you very simple way you don't need fancy equipment to take the impulse responses and
+So you're kind of then playing musically with the resonant features of the source space.
+And of course the nice thing about doing everything in repud like this is because I'm sending,
+although I'm turning the input to the convolver off, I'm not actually turning the convolver off,
+so you don't get a sudden cut in the sound, you still get the tail, which is why you don't get things going up, on and off.
+It's sending the, I can say, cutting off the input and not cutting off the convolver.
+So it's just a simple bus route.
+Okay.
+Okay, I think it's time to stop there, isn't it?
+If you are interested in trying to download and install some things as much,
+is there something I can send this to?
+So this is the most useful pre-ambisonic software list.
+I can send it to somebody who can then distribute it.
+Send me to via WhatsApp maybe or via mail,
+and I will put on the Discord channel this group.
+Right.
+
+I'll drop it to you in just a moment.
+I'll just talk through it.
+So Ambix is...
+We can look at this actually.
+Let's look at it this afternoon.
+Okay?
+but if you can try to install them yes yes yes yes yes yes yes so they're all free the only one
+that isn't free is is hot pics oh yeah there's the uh black hole link okay the one with more channels
+I think so, yeah.
+Let's put it on Discord server.
+Let's do it.
+Look at this, there's 64...
+Workload.
+Okay, that one is 64.
+I need to have to find 128.
+Okay.
+That's why I was...
+I'll have to search 128.
+It might be that I actually compiled that...
+Okay, but you can at least get the 64 channels.
+That one, yeah.
+You've got that one, okay.
+But do another search and you'll probably find a hundred percent.
+Yes, okay.
+Cool.
+Yes, okay, let me jump out here so I can copy this and see how you get on that.
+So who do I send this to? If I make a text file.

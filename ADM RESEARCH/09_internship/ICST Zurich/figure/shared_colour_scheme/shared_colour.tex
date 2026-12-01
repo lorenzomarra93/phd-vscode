@@ -1,0 +1,54 @@
+% How shared colour is measured (pipeline/somiglianza.py, version 2), 24 Nov 2026.
+% Panels: make_panels.py (real analysis of the 18 Nov test pair). Assembly and text: this file.
+% Compile: tectonic shared_colour.tex
+% PNG:     pdftoppm -png -r 300 -singlefile shared_colour.pdf shared_colour
+
+\documentclass[11pt,tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{ink}{HTML}{1F2A44}
+\definecolor{colA}{HTML}{2A5B8C}
+\definecolor{colB}{HTML}{D9822B}
+\definecolor{mid}{HTML}{5E6878}
+\definecolor{mark}{HTML}{B03A2E}
+\newcommand{\A}{\textcolor{colA}{\textbf{A}}}
+\newcommand{\B}{\textcolor{colB}{\textbf{B}}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small, text=ink,
+  pan/.style={inner sep=0pt, anchor=north},
+  ttl/.style={anchor=south west, inner sep=0pt, font=\small},
+  capt/.style={anchor=north west, inner sep=0pt, text width=3.95cm, align=flush left, font=\footnotesize,
+              text=ink},
+  arr/.style={-{Stealth[length=5pt,width=4pt]}, ink, line width=0.6pt},
+  alab/.style={font=\scriptsize\itshape, above=1pt, text=mid},
+]
+\def\dx{5.45}
+\foreach \k/\f in {0/a,1/b,2/c,3/d,4/e}
+  \node[pan] (p\f) at (\k*\dx,0) {\includegraphics{panel_\f.pdf}};
+
+% titles
+\node[ttl] at ($(pa.north west)+(0.05,0.2)$) {\textbf{(a)} Two sounds};
+\node[ttl] at ($(pb.north west)+(0.05,0.2)$) {\textbf{(b)} Short-time spectra};
+\node[ttl] at ($(pc.north west)+(0.05,0.2)$) {\textbf{(c)} Colour profiles at $t$};
+\node[ttl] at ($(pd.north west)+(0.05,0.2)$) {\textbf{(d)} Overlap at $t$};
+\node[ttl] at ($(pe.north west)+(0.05,0.2)$) {\textbf{(e)} Shared colour over time};
+
+% captions
+\node[capt] at ($(pa.south west)+(0.05,-0.2)$) {\A: sawtooth at 220\,Hz.\\ \B: the same sound through a low-pass filter that slowly closes.};
+\node[capt] at ($(pb.south west)+(0.05,-0.2)$) {Energy of each frequency, frame by frame (Fourier transform, 4096 points, 25 frames per second). \textcolor{mark}{Dashed}: the frame at time~$t$.};
+\node[capt] at ($(pc.south west)+(0.05,-0.2)$) {At $t=30$\,s: energy summed in 24 critical bands, compressed ($E^{0.23}$) and scaled to sum~1. The profile keeps the colour and drops the level.};
+\node[capt] at ($(pd.south west)+(0.05,-0.2)$) {Grey: the part the two profiles share.\\[4pt]
+  $c(t) = \sum_{b=1}^{24} \min\bigl(p^{A}_{b},\, p^{B}_{b}\bigr)$\\[4pt]
+  Here $c = 0.55$.};
+\node[capt] at ($(pe.south west)+(0.05,-0.2)$) {The same for every frame.\\ $c = 1$: same bands in the same proportions; $c = 0$: no band in common.};
+
+% arrows between panels (at mid height of the plots)
+\foreach \u/\v/\l in {a/b/STFT, b/c/24 bands, c/d/compare, d/e/every frame}
+  \draw[arr] ($(p\u.east)+(0.08,0.12)$) -- node[alab] {\l} ($(p\v.west)+(-0.08,0.12)$);
+\end{tikzpicture}
+\end{document}

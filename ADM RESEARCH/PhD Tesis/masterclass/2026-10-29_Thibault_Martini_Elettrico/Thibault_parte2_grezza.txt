@@ -1,0 +1,66 @@
+in the possibilities of music.
+And so in that sense, that tool to me works quite well,
+where we improvise with sounds.
+I'll go back to my slides because I'm going to forget things.
+So we go back to the idea of musical data sets.
+So now we're hoping that we have a tool that allows us fast iteration
+recording sounds, hearing what it sounds like in a generative engine.
+And if it doesn't sound good, like the percussions, where things are kind of two-segregated,
+and they will not go from one another, then you go back and perform other improvisations.
+And so what we should have done with our percussion data set
+is probably not have one improv with just the Reco Reco
+and one improv with just the bells.
+We should have had one long improv
+where we go from Reco Reco to the bells to the demon.
+And so that they all kind of blend together
+and so that the model is capable of jumping
+from one to the other in a seamless way.
+Right?
+And as right now, my different recordings,
+to segregate it and segment it. So there will be a way of doing that. You can add a recording
+of the piece itself, right? And all of a sudden, because this is a piece we actually play live,
+we take percussion instruments and we go from one to the other, and our whole goal is to
+blend them actually. And so it will kind of be perfect. Because if I note on top of my
+individual recordings the performance, then probably the model will find ways of going
+to the other. And so this is kind of what I have for you. There's lots more to say.
+This is not the right one. There's lots more to say. It asks questions in terms of morphologies,
+in terms of term diversity that you want to put in, in terms of how much and how many
+hours that you need to put in. And also it asks questions whether can we do AI on our
+I think we are in that era where, for sure, large companies, they want to delocalize GPUs, and they want you to be dependent on their services because they're going to sell it to you as fast as they can, right?
+So as citizens and academics, it's kind of our challenge that we need to find alternative realities, alternative possibilities of what that world is.
+And so we're very lucky because we depend on a VE called Staple Audio.
+So this company, Stability AI, they're relatively nice.
+They share their models open source.
+And I think a fraction of a second to say we're in this era where we need to legislate or we need to pass laws on AI.
+And I think large companies, if they build their model, business models on the knowledge of all humanity, it should go back to the humanity.
+So it seems to me logical that large companies that profit from the knowledge of humanity should make it available to humanity.
+If ChagPT wants to continue their venture, good, but it would be required in my vision that they share their models so that we can use it in alternative ways.
+So that's one thing that I'm thinking.
+I think having CC0 data sets is quite important.
+So we started sharing around data sets.
+But navigation is a new paradigm for me in terms of music.
+So we need to learn to move around sounds and improvise with them and what does it mean navigating sounds.
+Okay? I'll stop there. I have to say one last thing.
+Obviously, my research is funded, so thank you to the Fonds de Recherche de Québec and the Social Sciences and Humanities Research Council of Canada that funded this.
+The beginning of this research is it's not over.
+and all that to say, if you want to use the things, it's free, it's open source, it's on GitHub.
+You scan that QR code and basically you need Python installed on your machine.
+So Google it, Python, you'll find the installer and once you have the installer,
+help yourself with that element, we're in that area where, oh, I have this repo, I want to install it, I want it to work.
+We tried as hard as we could to make the installation as easy as possible.
+That's a mission on my part because I teach musicians, I don't teach coders.
+And so if you go and make it up, you'll be able to see the procedure.
+It is literally like three stages.
+You create your, you drop the repo, you create a virtual environment,
+you install the dependencies and you're good to go you started okay so it's
+relatively for a fan for work if you use it reach out I want to know what you do
+with it I want to know how you use it what's wrong with it we're in this
+development phase I didn't talk about the methodology but to me it's super
+important as a community and that's why I come and talk to you we need to
+exchange what works what doesn't work how we want it to work right and I my job is to develop new code
+play music with it and see how it interacts but one person is not enough like we need to be a large
+community that exchange on how it can be okay so that's about it yes absolutely it's not it's not a
+what can we do with it?
+And since it's open source, use it and modify it
+and change everything you want in it, okay?
+That's it tonight.

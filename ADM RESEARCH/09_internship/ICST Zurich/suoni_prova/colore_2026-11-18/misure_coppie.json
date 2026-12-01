@@ -1,0 +1,56 @@
+[
+ {
+  "coppia": "C1",
+  "descrizione": "controllo: stesso spettro",
+  "sovrapposizione": 0.997,
+  "spostamento_bande": 0.013
+ },
+ {
+  "coppia": "C2a",
+  "descrizione": "filtro 3 kHz",
+  "sovrapposizione": 0.824,
+  "spostamento_bande": 2.352
+ },
+ {
+  "coppia": "C2b",
+  "descrizione": "filtro 1,2 kHz",
+  "sovrapposizione": 0.642,
+  "spostamento_bande": 4.789
+ },
+ {
+  "coppia": "C2c",
+  "descrizione": "filtro 500 Hz",
+  "sovrapposizione": 0.449,
+  "spostamento_bande": 7.156
+ },
+ {
+  "coppia": "C3a",
+  "descrizione": "semitono",
+  "sovrapposizione": 0.928,
+  "spostamento_bande": 0.319
+ },
+ {
+  "coppia": "C3b",
+  "descrizione": "quinta",
+  "sovrapposizione": 0.671,
+  "spostamento_bande": 1.446
+ },
+ {
+  "coppia": "C3c",
+  "descrizione": "ottava",
+  "sovrapposizione": 0.682,
+  "spostamento_bande": 2.323
+ },
+ {
+  "coppia": "C4",
+  "descrizione": "formante 500 / 1500 Hz",
+  "sovrapposizione": 0.805,
+  "spostamento_bande": 1.169
+ },
+ {
+  "coppia": "C5",
+  "descrizione": "sinusoide / rumore stretto, 1 kHz",
+  "sovrapposizione": 0.869,
+  "spostamento_bande": 0.131
+ }
+]

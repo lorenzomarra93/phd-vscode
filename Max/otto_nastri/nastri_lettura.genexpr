@@ -1,0 +1,503 @@
+// nastri_lettura.genexpr - Otto nastri, primo gen~: lettura dei due file con grani lunghi (Max 9)
+// Uscite 1-8: flusso A delle voci 1-8; uscite 9-16: flusso B delle voci 1-8.
+// Ogni coppia A/B va in un fluid.audiotransport~, che fa il passaggio fra gli spettri.
+//
+// Grani lunghi alla Arbhar: 1-4 grani sovrapposti per voce (Intensita'), 0,1-4 s (Grano),
+//   dissolvenze morbide (Forma: 0 = Hann, 1 = quasi rettangolare con dissolvenze brevi);
+//   ogni grano legge A e B nello stesso punto relativo, cosi' i due flussi restano allineati.
+// Varispeed: la velocita' di lettura porta la nota di ciascun file all'altezza della voce
+//   (Fondamentale, Slop verso la scala, Vibrato, Vita, Wow e Flutter del nastro).
+// Grani in fase: un grano nuovo parte dal punto in cui il grano precedente della voce e' in fase con lui
+//   (prima un numero intero di periodi, poi la giuntura cercata WSOLA entro mezzo periodo: Verhelst e Roelands 1993)
+//   (spostato di un numero intero di periodi del campione, period = sr del file / nota del file), cosi' le
+//   dissolvenze si sommano come un nastro continuo e non si cancellano; somma normalizzata sulle finestre.
+// Livella: ogni grano misura il proprio volume (inseguitore di ~80 ms sul segnale letto, prima della finestra)
+//   e viene corretto verso il livello comune dei campioni (-12 dBFS), fra -12 e +12 dB: i saltelli dovuti al
+//   volume del file che cresce e cala dentro il tratto letto spariscono. Il grano nuovo parte dalla misura
+//   del grano precedente della voce. 0 = nessuna correzione.
+//   Poi la somma dei grani: il suo volume (inseguitore di ~50 ms) e' riportato a quello atteso, la media dei
+//   volumi dei grani pesata dalle finestre, fra -6 e +6 dB. Corregge i cali nelle dissolvenze quando due
+//   grani non sono davvero in fase (intonazione del file che si muove, vibrato).
+// Appiattisci: ogni grano legge alla velocita' che porta la nota LOCALE del file (traccia in cent rispetto alla
+//   nota del file, buffer~ on_A_f0 / on_B_f0, da fluid.bufpitch~ ripulita da otto_nastri.js, una finestra ogni
+//   hopf0 campioni) all'altezza della voce: i grani sovrapposti escono alla stessa frequenza e non battono fra
+//   loro (con un'intonazione che deriva di +-20 cent i battimenti davano saltelli di 2,5 dB a ogni grano).
+// Freeze: la posizione si ferma (niente scorrimento ne' dispersione).
+// Strike: i grani in corso si chiudono in 20 ms e ne parte uno nuovo con un attacco di 5 ms.
+
+Param pos(0.5, min=0, max=1);
+Param scan(0, min=-1, max=1);
+Param freeze(0, min=0, max=1);
+Param disp(0, min=0, max=2000);
+Param grano(1500, min=100, max=4000);
+Param intens(2, min=1, max=4);
+Param forma(0.6, min=0, max=1);
+Param spread(0.25, min=0, max=1);
+Param slop(0, min=0, max=1);
+Param vib(0, min=0, max=1);
+Param life(0.15, min=0, max=1);
+Param wow(0.2, min=0, max=1);
+Param flutter(0.15, min=0, max=1);
+Param freq(261.626, min=20, max=4000);
+Param seed(1);
+Param strike(0);
+Param deg1(0);
+Param deg2(0);
+Param deg3(0);
+Param deg4(0);
+Param deg5(0);
+Param deg6(0);
+Param deg7(0);
+Param deg8(0);
+Param mapA(0);
+Param mapB(1);
+Param rootA(261.626);
+Param rootB(261.626);
+Param srA(48000);
+Param srB(48000);
+Param gainA(1);
+Param gainB(1);
+Param livella(0.7, min=0, max=1);
+Param appiatt(1, min=0, max=1);
+Param f0okA(0);
+Param f0okB(0);
+Param hopf0(256);
+
+Buffer bA("on_A");
+Buffer bB("on_B");
+Buffer fA("on_A_f0");
+Buffer fB("on_B_f0");
+
+Data rng(8);
+Data drift(8);
+Data dtar(8);
+Data dtim(8);
+Data jit(8);
+Data jtar(8);
+Data jtim(8);
+Data vph(8);
+Data vrate(8);
+Data wph(8);
+Data wrate(8);
+Data fph(8);
+Data frate(8);
+Data poff(8);
+Data degs(8);
+Data degt(8);
+Data gclk(8);
+Data glast(8);
+Data oa(8);
+Data ob(8);
+// grani: 8 voci x 6 posti
+Data gage(48);
+Data gdur(48);
+Data gfi(48);
+Data gfo(48);
+Data gia(48);
+Data gib(48);
+Data gea(48);
+Data geb(48);
+Data poa(8);
+Data pob(8);
+Data gca(8);
+Data gcb(8);
+Data rts(2);
+Data srs(2);
+Data lens(2);
+Data gns(2);
+Data mps(2);
+
+History lastseed(-1);
+History laststrike(0);
+History scanpos(0);
+History sm_pos(0.5);
+History sm_slop(0);
+History sm_freq(261.626);
+
+M = 2147483647;
+sr = samplerate;
+c30 = 1 - exp(-1 / (0.03 * sr));
+c150 = 1 - exp(-1 / (0.15 * sr));
+cl80 = 1 - exp(-1 / (0.08 * sr));
+cl50 = 1 - exp(-1 / (0.05 * sr));
+cdr = 1 - exp(-1 / (0.9 * sr));
+cj = 1 - exp(-1 / (0.06 * sr));
+
+poke(mps, mapA, 0);
+poke(mps, mapB, 1);
+poke(rts, max(rootA, 1), 0);
+poke(rts, max(rootB, 1), 1);
+poke(srs, max(srA, 1), 0);
+poke(srs, max(srB, 1), 1);
+poke(lens, max(dim(bA), 1), 0);
+poke(lens, max(dim(bB), 1), 1);
+poke(gns, gainA, 0);
+poke(gns, gainB, 1);
+
+// ---------------------------------------------------------------- nuovo caso
+if (seed != lastseed) {
+	for (i = 0; i < 8; i += 1) {
+		x = (floor(abs(seed)) * 7919 + (i + 1) * 104729) % (M - 1) + 1;
+		for (w = 0; w < 4; w += 1) {
+			x = (x * 16807) % M;
+		}
+		x = (x * 16807) % M;
+		poke(vrate, 4.6 + 1.2 * x / M, i);
+		x = (x * 16807) % M;
+		poke(vph, x / M, i);
+		x = (x * 16807) % M;
+		poke(wrate, 0.3 + 0.6 * x / M, i);
+		x = (x * 16807) % M;
+		poke(wph, x / M, i);
+		x = (x * 16807) % M;
+		poke(frate, 6 + 4 * x / M, i);
+		x = (x * 16807) % M;
+		poke(fph, x / M, i);
+		x = (x * 16807) % M;
+		poke(poff, x / M - 0.5, i);
+		x = (x * 16807) % M;
+		poke(gclk, x / M * 0.2 * sr, i);
+		poke(glast, -1, i);
+		poke(gca, 1, i);
+		poke(gcb, 1, i);
+		poke(rng, x, i);
+		poke(dtim, 0, i);
+		poke(jtim, 0, i);
+	}
+	lastseed = seed;
+}
+
+// ---------------------------------------------------------------- controlli
+po = sm_pos + (pos - sm_pos) * c30;
+sm_pos = po;
+sl = sm_slop + (slop - sm_slop) * c30;
+sm_slop = sl;
+fr0 = sm_freq + (freq - sm_freq) * c30;
+sm_freq = fr0;
+fz = freeze > 0.5;
+scp = scanpos;
+if (fz == 0) {
+	scp = scanpos + scan * 0.1 / sr;
+	scp = scp - floor(scp);
+}
+scanpos = scp;
+dsp_ms = (fz == 0) ? disp : 0;
+
+poke(degt, deg1, 0);
+poke(degt, deg2, 1);
+poke(degt, deg3, 2);
+poke(degt, deg4, 3);
+poke(degt, deg5, 4);
+poke(degt, deg6, 5);
+poke(degt, deg7, 6);
+poke(degt, deg8, 7);
+
+t1 = clamp(sl / 0.6, 0, 1);
+amp_dr = 60 * t1 * t1 * (3 - 2 * t1);
+t2 = clamp((sl - 0.45) / 0.55, 0, 1);
+q = t2 * t2 * (3 - 2 * t2);
+
+gdurs = clamp(grano, 100, 4000) * 0.001 * sr;
+ffrac = 0.5 - 0.45 * clamp(forma, 0, 1);
+fos = max(gdurs * ffrac, 0.005 * sr);
+inten = clamp(intens, 1, 4);
+passo = max((gdurs - fos) / inten, 0.01 * sr);
+
+// strike: chiude i grani in corso in 20 ms e fa ripartire subito tutte le voci
+colpo = 0;
+if (strike != laststrike) {
+	colpo = 1;
+	laststrike = strike;
+	for (j = 0; j < 48; j += 1) {
+		ag = peek(gage, j);
+		du = peek(gdur, j);
+		if (ag < du) {
+			fo2 = min(0.02 * sr, du - ag);
+			poke(gfo, fo2, j);
+			poke(gdur, ag + fo2, j);
+		}
+	}
+}
+
+for (i = 0; i < 8; i += 1) {
+	x = peek(rng, i);
+
+	// deriva lenta (Slop) e instabilita' veloce (Vita)
+	tm = peek(dtim, i) - 1;
+	if (tm <= 0) {
+		x = (x * 16807) % M;
+		poke(dtar, 2 * x / M - 1, i);
+		x = (x * 16807) % M;
+		tm = sr * (0.4 + 1.6 * x / M);
+	}
+	poke(dtim, tm, i);
+	dv = peek(drift, i);
+	dv = dv + (peek(dtar, i) - dv) * cdr;
+	poke(drift, dv, i);
+	tm = peek(jtim, i) - 1;
+	if (tm <= 0) {
+		x = (x * 16807) % M;
+		poke(jtar, 2 * x / M - 1, i);
+		x = (x * 16807) % M;
+		tm = sr * (0.04 + 0.08 * x / M);
+	}
+	poke(jtim, tm, i);
+	jv = peek(jit, i);
+	jv = jv + (peek(jtar, i) - jv) * cj;
+	poke(jit, jv, i);
+
+	dg = peek(degs, i);
+	dg = dg + (peek(degt, i) - dg) * c150;
+	poke(degs, dg, i);
+
+	vp = peek(vph, i) + peek(vrate, i) / sr;
+	vp = vp - floor(vp);
+	poke(vph, vp, i);
+	wp = peek(wph, i) + peek(wrate, i) / sr;
+	wp = wp - floor(wp);
+	poke(wph, wp, i);
+	fp = peek(fph, i) + peek(frate, i) / sr;
+	fp = fp - floor(fp);
+	poke(fph, fp, i);
+
+	cents = (1 - q) * amp_dr * dv + q * dg + vib * 18 * sin(twopi * vp) + life * 7 * jv
+		+ wow * 25 * sin(twopi * wp) + flutter * 6 * sin(twopi * fp);
+	f = clamp(fr0 * pow(2, cents / 1200), 1, sr * 0.45);
+
+	// ------------------------------------------------ nuovo grano
+	gc = peek(gclk, i) - 1;
+	if (colpo > 0) {
+		gc = 0;
+	}
+	if (gc <= 0) {
+		slot = -1;
+		for (k = 0; k < 6; k += 1) {
+			if (slot < 0) {
+				if (peek(gage, i * 6 + k) >= peek(gdur, i * 6 + k)) {
+					slot = k;
+				}
+			}
+		}
+		if (slot >= 0) {
+			gi = i * 6 + slot;
+			x = (x * 16807) % M;
+			jt = (2 * x / M - 1) * dsp_ms * 0.001;
+			pr = po + spread * peek(poff, i) * 0.5 + scp;
+			pr = pr - floor(pr);
+			la = peek(lens, 0);
+			lb = peek(lens, 1);
+			ta = wrap(pr * la + jt * peek(srs, 0), 0, la);
+			tb = wrap(pr * lb + jt * peek(srs, 1), 0, lb);
+			gl = peek(glast, i);
+			if (colpo == 0 && gl >= 0) {
+				if (peek(gage, gl) < peek(gdur, gl)) {
+					ra0 = peek(gia, gl);
+					rb0 = peek(gib, gl);
+					cza = 0;
+					czb = 0;
+					if (peek(mps, 0) < 0.5) {
+						if (f0okA > 0.5) {
+							cza = peek(fA, ra0 / hopf0, 0, interp="linear", boundmode="clamp");
+						}
+					}
+					else {
+						if (f0okB > 0.5) {
+							cza = peek(fB, ra0 / hopf0, 0, interp="linear", boundmode="clamp");
+						}
+					}
+					if (peek(mps, 1) < 0.5) {
+						if (f0okA > 0.5) {
+							czb = peek(fA, rb0 / hopf0, 0, interp="linear", boundmode="clamp");
+						}
+					}
+					else {
+						if (f0okB > 0.5) {
+							czb = peek(fB, rb0 / hopf0, 0, interp="linear", boundmode="clamp");
+						}
+					}
+					pa = peek(srs, 0) / (peek(rts, 0) * pow(2, cza / 1200));
+					pb = peek(srs, 1) / (peek(rts, 1) * pow(2, czb / 1200));
+					da = ta - ra0;
+					da = da - la * floor(da / la + 0.5);
+					db = tb - rb0;
+					db = db - lb * floor(db / lb + 0.5);
+					ta = wrap(ra0 + pa * floor(da / pa + 0.5), 0, la);
+					tb = wrap(rb0 + pb * floor(db / pb + 0.5), 0, lb);
+					// giuntura cercata (WSOLA): entro mezzo periodo, il punto la cui forma d'onda somiglia di piu'
+					// a quella che il grano in corso sta per leggere (correlazione su un periodo, passo 2 campioni)
+					for (st2 = 0; st2 < 2; st2 += 1) {
+						pp = (st2 == 0) ? pa : pb;
+						r0 = (st2 == 0) ? ra0 : rb0;
+						t0 = (st2 == 0) ? ta : tb;
+						bsel = peek(mps, st2);
+						ll = min(floor(pp), 1200);
+						half = floor(pp * 0.5);
+						best = t0;
+						bestc = -1000000;
+						for (cc = -half; cc <= half; cc += 2) {
+							num = 0;
+							en = 0;
+							for (jj = 0; jj < ll; jj += 2) {
+								// dichiarate prima dell'if: in GenExpr una variabile nata in un ramo non esiste fuori
+								x1 = 0;
+								x2 = 0;
+								if (bsel < 0.5) {
+									x1 = peek(bA, r0 + jj, 0, boundmode="wrap");
+									x2 = peek(bA, t0 + cc + jj, 0, boundmode="wrap");
+								}
+								else {
+									x1 = peek(bB, r0 + jj, 0, boundmode="wrap");
+									x2 = peek(bB, t0 + cc + jj, 0, boundmode="wrap");
+								}
+								num = num + x1 * x2;
+								en = en + x2 * x2;
+							}
+							sc = num / sqrt(en + 0.000000000001);
+							if (sc > bestc) {
+								bestc = sc;
+								best = t0 + cc;
+							}
+						}
+						if (st2 == 0) {
+							ta = wrap(best, 0, la);
+						}
+						else {
+							tb = wrap(best, 0, lb);
+						}
+					}
+				}
+			}
+			poke(gia, ta, gi);
+			poke(gib, tb, gi);
+			ia0 = 0.0625 / max(peek(gns, 0) * peek(gns, 0), 0.000001);
+			ib0 = 0.0625 / max(peek(gns, 1) * peek(gns, 1), 0.000001);
+			if (gl >= 0) {
+				ia0 = peek(gea, gl);
+				ib0 = peek(geb, gl);
+			}
+			poke(gea, ia0, gi);
+			poke(geb, ib0, gi);
+			poke(glast, gi, i);
+			poke(gdur, gdurs, gi);
+			poke(gfo, fos, gi);
+			poke(gfi, (colpo > 0) ? 0.005 * sr : fos, gi);
+			poke(gage, 0, gi);
+		}
+		gc = passo;
+	}
+	poke(gclk, gc, i);
+
+	// ------------------------------------------------ grani attivi: due flussi, A e B
+	sa = 0;
+	sb = 0;
+	ws = 0;
+	da = 0;
+	db = 0;
+	for (k = 0; k < 6; k += 1) {
+		gi = i * 6 + k;
+		ag = peek(gage, gi);
+		du = peek(gdur, gi);
+		if (ag < du) {
+			ja = peek(gia, gi);
+			jb = peek(gib, gi);
+			va = 0;
+			vb = 0;
+			if (peek(mps, 0) < 0.5) {
+				va = peek(bA, ja, 0, interp="linear", boundmode="wrap");
+			}
+			else {
+				va = peek(bB, ja, 0, interp="linear", boundmode="wrap");
+			}
+			if (peek(mps, 1) < 0.5) {
+				vb = peek(bA, jb, 0, interp="linear", boundmode="wrap");
+			}
+			else {
+				vb = peek(bB, jb, 0, interp="linear", boundmode="wrap");
+			}
+			ui = clamp(ag / max(peek(gfi, gi), 1), 0, 1);
+			uo = clamp((du - ag) / max(peek(gfo, gi), 1), 0, 1);
+			wi = sin(halfpi * ui);
+			wo = sin(halfpi * uo);
+			wg = wi * wi * wo * wo;
+			qa = peek(gea, gi) + (va * va - peek(gea, gi)) * cl80;
+			qb = peek(geb, gi) + (vb * vb - peek(geb, gi)) * cl80;
+			poke(gea, qa, gi);
+			poke(geb, qb, gi);
+			la_g = clamp(0.25 / max(peek(gns, 0), 0.000001) / sqrt(max(qa, 0.0000000001)), 0.25, 4);
+			lb_g = clamp(0.25 / max(peek(gns, 1), 0.000001) / sqrt(max(qb, 0.0000000001)), 0.25, 4);
+			ka = mix(1, la_g, livella);
+			kb = mix(1, lb_g, livella);
+			sa = sa + wg * va * ka;
+			sb = sb + wg * vb * kb;
+			da = da + wg * sqrt(qa) * ka;
+			db = db + wg * sqrt(qb) * kb;
+			ws = ws + wg;
+			cla = 0;
+			clb = 0;
+			if (peek(mps, 0) < 0.5) {
+				if (f0okA > 0.5) {
+					cla = peek(fA, ja / hopf0, 0, interp="linear", boundmode="clamp");
+				}
+			}
+			else {
+				if (f0okB > 0.5) {
+					cla = peek(fB, ja / hopf0, 0, interp="linear", boundmode="clamp");
+				}
+			}
+			if (peek(mps, 1) < 0.5) {
+				if (f0okA > 0.5) {
+					clb = peek(fA, jb / hopf0, 0, interp="linear", boundmode="clamp");
+				}
+			}
+			else {
+				if (f0okB > 0.5) {
+					clb = peek(fB, jb / hopf0, 0, interp="linear", boundmode="clamp");
+				}
+			}
+			ra = f / (peek(rts, 0) * pow(2, cla * appiatt / 1200)) * peek(srs, 0) / sr;
+			rb = f / (peek(rts, 1) * pow(2, clb * appiatt / 1200)) * peek(srs, 1) / sr;
+			poke(gia, wrap(ja + ra, 0, peek(lens, 0)), gi);
+			poke(gib, wrap(jb + rb, 0, peek(lens, 1)), gi);
+			poke(gage, ag + 1, gi);
+		}
+	}
+	nrm = 1 / max(ws, 0.25);
+	ya = sa * nrm;
+	yb = sb * nrm;
+	pa2 = peek(poa, i) + (ya * ya - peek(poa, i)) * cl50;
+	pb2 = peek(pob, i) + (yb * yb - peek(pob, i)) * cl50;
+	poke(poa, pa2, i);
+	poke(pob, pb2, i);
+	ca = 1;
+	cb = 1;
+	if (ws > 0.05 && pa2 > 0.0000000001) {
+		ca = clamp(da * nrm / sqrt(pa2), 0.5, 2);
+	}
+	if (ws > 0.05 && pb2 > 0.0000000001) {
+		cb = clamp(db * nrm / sqrt(pb2), 0.5, 2);
+	}
+	ga2 = peek(gca, i) + (mix(1, ca, livella) - peek(gca, i)) * cl50;
+	gb2 = peek(gcb, i) + (mix(1, cb, livella) - peek(gcb, i)) * cl50;
+	poke(gca, ga2, i);
+	poke(gcb, gb2, i);
+	poke(oa, ya * ga2 * peek(gns, 0), i);
+	poke(ob, yb * gb2 * peek(gns, 1), i);
+	poke(rng, x, i);
+}
+
+out1 = peek(oa, 0);
+out2 = peek(oa, 1);
+out3 = peek(oa, 2);
+out4 = peek(oa, 3);
+out5 = peek(oa, 4);
+out6 = peek(oa, 5);
+out7 = peek(oa, 6);
+out8 = peek(oa, 7);
+out9 = peek(ob, 0);
+out10 = peek(ob, 1);
+out11 = peek(ob, 2);
+out12 = peek(ob, 3);
+out13 = peek(ob, 4);
+out14 = peek(ob, 5);
+out15 = peek(ob, 6);
+out16 = peek(ob, 7);

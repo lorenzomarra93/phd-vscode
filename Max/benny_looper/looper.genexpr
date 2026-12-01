@@ -1,0 +1,451 @@
+// Benny "fx.varispeed.looper" (James Holden, Hippocratic License 3.0), ispirato a softcut di monome norns,
+// estratto come effetto Max for Live. Modifiche rispetto all'originale:
+//  - buffer proprio del device (prima: "Waves.1" di Benny);
+//  - parametri come Param (prima: peek dal voice_parameter_buffer), aggiornati a ogni vettore come prima;
+//  - aggiunti: freeze (record 0, preserve 1), stop con dissolvenza (stp), dissolvenza in ms.
+// Il motore di lettura/scrittura con dissolvenze in più fasi è invariato.
+Buffer buff("vsl.looper.buf");
+
+History current_position(0);
+History next_position(0);
+History current_read(0);
+History current_write(0);
+History playing(0);
+
+History slowcounter(0);
+History channel,rate,rinv,start(0),end(1000000),looplen(1000000),enabled(0),record,preserve,xfade,ixfade,modein2;
+History length(0),ilength(0),before_end,before_start;
+History posmod_last(0), last_write(0);
+History fade_offset(0), fade_stage(0), fade_count(0);
+
+History r_level(0), r2_level(0), w_level(0), w2_level(0), w_p(1), w2_p(1);
+History ixr, ixw, ixw2, write_enable(0);
+History ixp(0);
+
+History ot(-1), oj(-1), os(-1);
+
+Param channel_p(0, min=0, max=1);      // canale del buffer (0 = sinistro, 1 = destro)
+Param rate_p(1, min=-16, max=16);      // velocità di lettura/scrittura
+Param start_p(0, min=0, max=1);        // inizio del loop (frazione del buffer)
+Param end_p(0.25, min=0, max=1);       // fine del loop
+Param loop_on(1, min=0, max=1);        // loop attivo
+Param rec_p(1, min=0, max=1);          // livello di registrazione
+Param pres_p(0, min=0, max=1);         // quanto del vecchio contenuto si conserva
+Param xf_ms(10, min=1, max=100);       // dissolvenza dei salti, ms
+Param freeze(0, min=0, max=1);         // congela: record 0, preserve 1
+Param tr(-1);                          // riparti dall'inizio (cambia valore per attivare)
+Param ju(-1);                          // salta alla posizione in campioni
+Param stp(-1);                         // ferma con dissolvenza
+
+slowcounter-=1;
+if(slowcounter<0){ // una volta per vettore, come in Benny
+	slowcounter=vectorsize;
+	length = dim(buff);
+	ilength = 1/length;
+	channel = floor(channel_p);
+	rate = rate_p;
+	start = floor(length * start_p);
+	end = floor(length * end_p);
+	if(end>=start){
+		looplen = end-start;
+	}else{
+		looplen = length - start + end;
+	}
+	oe=enabled;
+	enabled = (loop_on>0.5);
+	if(looplen==0){
+		enabled=0;
+		playing=0;
+	}
+	if(enabled>oe) playing=1;
+	record = freeze ? 0 : rec_p;
+	preserve = freeze ? 1 : pres_p;
+	xfade = samplerate*0.001*xf_ms;
+	if(xfade<10)xfade=10;
+	ixfade = 1/xfade;
+	modein2 = 0;
+	before_end = end - xfade;
+	if(before_end<0) before_end += length;
+	before_start = start + 2 * xfade;
+	if(before_start>length) before_start -= length;
+	if((stp!=os)&&(fade_stage == 0)){
+		os = stp;
+		if(stp>-1 && playing){
+			fade_stage = -3; fade_count = xfade;
+			r_level = 1; w_level = 1; r2_level = 0; w2_level = 0;
+		}
+	}
+	if(fade_stage == 0){
+		if(tr!=ot){
+			ot = tr;
+			if(tr>-1){
+				if(playing){
+					fade_offset = next_position - start;
+					fade_stage = 0.5;
+					fade_count = xfade;
+				}else{
+					playing = 1;
+					fade_offset = 0;
+					fade_stage = 0.5;
+					fade_count = xfade;
+				}
+			}	
+		}
+		if(ju!=oj){
+			oj = ju;
+			if(ju>-1){
+				if(playing){
+					fade_offset = next_position - ju;
+					fade_stage = 0.5;
+					fade_count = xfade;
+				}else{
+					playing = 1;
+					fade_offset = 0;
+					fade_stage = 0.5;
+					fade_count = xfade;
+				}
+			}	
+		}
+	}
+	write_enable = (record>0) || (preserve<1);
+}
+
+ws=0; fill=0;
+diag = 0; 
+if(playing){
+	step=0;
+	r2=slide(rate,1024,2048);
+	if(modein2==0){
+		step = r2 * (1+in2);
+		posmod_last = 0;
+	}else{
+		i2l = in2 * length;
+		step = i2l - posmod_last;
+		if(step>xfade){
+			fade_offset = step;
+			fade_stage = 0.5;
+			fade_count = xfade;
+			step = 0;
+			//set up a jump!
+		}
+		step += r2;
+		posmod_last = i2l;
+	}
+	
+	next_position += step;
+	if(next_position>=length) next_position-=length;
+	if(next_position<0) next_position+=length;
+	
+	np_i = floor(next_position);
+	dir = ((step>0)?1:-1);
+	np_i2 = np_i + dir;
+	
+	if(np_i2>=length)np_i2-=length;
+	if(np_i2<0)np_i2+=length;
+	np_f = next_position - np_i;
+	
+	if(step<0) np_f = 1-np_f;
+	
+	if(fade_stage != 0){ // originale: > 0 (gli stadi negativi, cioè la fermata con dissolvenza, non venivano mai eseguiti)
+		fade_count = fade_count + 1;
+		if(fade_count >= xfade){ //stage change
+			fade_count = 0;
+			fade_stage += 1;			
+			if(fade_stage==-2){
+				ixw = -ixfade;		
+				ixr = -ixfade;
+				ixp = ixfade * (1 - preserve);
+			}else if(fade_stage==-1){
+				playing = 0;
+				fade_stage = 0;
+			}else if(fade_stage > 4){
+				fade_stage = 0;
+				next_position += fade_offset;
+				if(next_position>=length) next_position-=length;
+				if(next_position<0) next_position+=length;
+				np_i = floor(next_position);
+				np_f = next_position-np_i;
+				current_position += fade_offset;
+				if(current_position>=length) current_position-=length;
+				if(current_position<0) current_position+=length;
+				np_i2 = np_i + 1;//dir;
+				if(np_i2>=length) np_i2-=length;
+				//if(np_i2<0) np_i2+=length;
+
+				fade_offset = 0;
+				w_level = 1; //w2 _level;
+				w2_level = 0;
+				r_level = 1; //r2_level;
+				r2_level = 0;
+				//w2_p = 1;
+				w_p = preserve;
+				//swap read heads
+				//swap write heads
+			}else if(fade_stage > 3){
+				//start write head 1 fade out / preserve->1 fade
+				w_level = 1;
+				ixw = -ixfade;
+				ixp = ixfade * (1 - preserve);
+			}else{//if it gets 2,3,it fires write2 fadein then read xfade.
+				// if it gets 2.5 it fires both at once and moves on to the next stage.
+ 				if(fade_stage > 2.4){
+					//set read head 2 offset (same as write head 2 offset below)
+					//start read head xfade
+					r_level = 1;
+					r2_level = 0;
+					ixr = -ixfade;
+				}
+				if((fade_stage > 1.9)&&(fade_stage < 2.6)){
+					//set write head 2 offset (this is done when loop/jump triggered - fade_offset)
+					//start write head 2 fade in / 1->preserve fade
+					w_level = 1;
+					w2_level = 0;
+					r_level = 1;
+					r2_level = 0;
+					w2_p = 1;
+					ixw2 = ixfade;
+					ixp = -(1 - preserve) * ixfade;
+				}
+			}
+		}
+		//if(dir==-1)np_f = 1-np_f;
+		current_read = r_level * (peek(buff, np_i, channel)  * (1-np_f) + np_f*peek(buff, np_i2, channel));
+
+		if(fade_stage<0){ //fade to halt
+			w_level += ixw;
+			r_level += ixr;
+			w2_level+=ixw;
+			r2_level+=ixr;
+			w_level = max(w_level,0);
+			w2_level = max(w2_level,0);
+			r_level = max(r_level,0);
+			r2_level = max(r2_level,0);
+			w_p += ixp;
+			w2_p = max(w_p, w2_p);
+		}else if(fade_stage>3.4){
+			//start write head 1 fade out / preserve->1 fade
+			w_level += ixw;
+			w_p += ixp;				
+		}else{
+ 			if(fade_stage>2.4){
+				//read head xfade
+				r_level += ixr;
+				r2_level -= ixr;
+			}
+			if((fade_stage>1.9)&&(fade_stage<2.6)){
+				w2_level += ixw2;
+				w2_p += ixp;
+				// write head 2 fade in / preserve from 1 to value
+			}
+		}			
+		if(r2_level>0){
+			h2 = next_position + fade_offset;
+			if(h2>=length) h2-=length;
+			if(h2<0) h2+=length;
+			h2_i = floor(h2);
+			h2_i2 = h2_i + 1;//dir;
+			if(h2_i2>=length)h2_i2-=length;
+			//if(h2_i2<0)h2_i2+=length;
+			h2_f = h2 - h2_i;
+			//if(dir==-1)h2_f = 1-h2_f;
+			//current_read *= sqrt(r_level);
+			current_read += r2_level * (peek(buff, h2_i, channel) * (1-h2_f) + h2_f*peek(buff, h2_i2, channel));
+		}
+	}else{ // not in a fade stage
+		w_p = preserve;
+		w2_p = preserve;
+		//if(dir==-1)np_f = 1-np_f;
+		current_read = (peek(buff, np_i, channel)) * (1-np_f) + np_f*(peek(buff, np_i2, channel));
+		if(step<0){
+			if((next_position<=before_start)&&!((start>end)&&(next_position>=start))){
+				if(enabled){
+					fade_offset = end + 2 * xfade - next_position; //looplen;
+					if(fade_offset<0) fade_offset+=length;
+					fade_stage = 1;
+					fade_count = xfade;
+				}else{
+					fade_stage = -2; //fade out both reading and writing, then stop.
+				}
+			}
+		}else{
+			if((next_position>=before_end)&&!((start>end)&&(next_position>=start))){
+				if(enabled){
+					fade_offset = start - xfade - next_position;//-looplen;
+					if(fade_offset>0)fade_offset-=length;
+					fade_stage = 1;
+					fade_count = xfade;
+				}else{
+					fade_stage = -2; //fade out both reading and writing, then stop.
+				}
+			}
+		}
+
+	}	
+	
+	if(write_enable){
+		current_write += in1 * step * record; //this isn't the whole thing - if a written sample goes over the boundary into the next one then the overhang is carried over
+		
+		if(np_i != current_position){
+			carryover = dir * in1 * np_f * record;
+			current_write -= carryover;
+			fill = abs(np_i-current_position);
+
+			w = current_write;
+ 			//if(abs(step)>1) w /= abs(step);
+			if(fill<=1){
+				if(fade_stage != 0){
+					h2 = current_position + fade_offset;
+					if(h2>=length) h2-=length;
+					if(h2<0) h2+=length;
+					h2_i = floor(h2);
+					poke(buff,w*w2_level,h2_i,channel, w2_p);
+					poke(buff,w*w_level,current_position,channel,w_p);
+				}else{
+					poke(buff,w,current_position,channel,w_p);
+				}
+			}else{
+				ws = current_write/fill;
+				coeff = (ws - last_write) / abs(step);
+				w = last_write;
+				
+				if(step>0){
+					if(np_i>current_position){ //one for loop, as it hasn't wrapped
+						if(fade_stage != 0){
+							pg = -ixp/step;
+							po = w2_p;
+							h2_i = floor(current_position + fade_offset);
+							while(current_position<np_i){
+								w += coeff;
+								po += pg;
+								if(h2_i>=length) h2_i-=length;
+								poke(buff,w*w2_level,h2_i,channel, po);
+								poke(buff,w*w_level,current_position,channel,w_p);
+								h2_i+=1;
+								current_position+=1;
+							}	
+						}else{	
+							while(current_position<np_i){
+								w += coeff;
+								poke(buff,w,current_position,channel,preserve);
+								current_position+=1;
+							}
+						}
+					}else{ // this write wraps over the end of the loop, doing it like this saves a bunch of ifs
+						if(fade_stage != 0){ // TWO writes during fade stages 1-3
+							//could make this a bit more efficient by splitting out the second head
+							//but omg that would be long
+							pg = -ixp/step;
+							po = w2_p;
+							h2_i = floor(current_position + fade_offset);
+							while(current_position<=length){
+								w += coeff;
+								po += pg;
+								if(h2_i>=length) h2_i-=length;
+								poke(buff,w*w2_level,h2_i,channel, po);
+								poke(buff,w*w_level,current_position,channel,w_p);
+								current_position+=1;
+								h2_i+=1;
+							}
+							current_position = 0;
+							while(current_position<np_i){
+								w += coeff;
+								po += pg;
+								if(h2_i>=length) h2_i-=length;
+								poke(buff,w*w2_level,h2_i,channel, po);
+								poke(buff,w*w_level,current_position,channel,w_p);
+								current_position+=1;
+								h2_i+=1;
+							}	
+						}else{
+							while(current_position<=length){
+								w += coeff;
+								poke(buff,w,current_position,channel,preserve);
+								current_position+=1;
+							}
+							current_position = 0;
+							while(current_position<np_i){
+								w += coeff;
+								poke(buff,w,current_position,channel,preserve);
+								current_position+=1;
+							}
+						}						
+					}
+				}else{ //###### REVERSE WRITE
+					if(np_i<current_position){ //one for loop, as it hasn't wrapped
+						if(fade_stage != 0){
+							pg = -ixp/step;
+							po = w2_p;
+							h2_i = floor(current_position + fade_offset);
+							if(h2_i>=length)h2_i-=length;
+							while(current_position>np_i){
+								w += coeff;
+								po += pg;
+								if(h2_i<0) h2_i+=length;
+								poke(buff,w*w2_level,h2_i,channel, po);
+								poke(buff,w*w_level,current_position,channel,w_p);
+								current_position -= 1;
+								h2_i -= 1;
+							}	
+						}else{
+							while(current_position>np_i){
+								w += coeff;
+								poke(buff,w,current_position,channel,preserve);
+								current_position-=1;
+							}
+						}					
+					}else{
+						if(fade_stage != 0){ // TWO writes during fade stages 1-3
+							pg = -ixp/step;
+							po = w2_p;
+							h2_i = floor(current_position + fade_offset);
+							if(h2_i>=length)h2_i-=length;
+							while(current_position>0){
+								w += coeff;
+								po += pg;
+								if(h2_i<0) h2_i+=length;
+								poke(buff,w*w2_level,h2_i,channel, po);
+								poke(buff,w*w_level,current_position,channel,w_p);
+								current_position-=1;
+								h2_i-=1;
+							}
+							current_position = length-1;
+							while(current_position>np_i){
+								w += coeff;
+								po += pg;
+								if(h2_i<0) h2_i+=length;
+								poke(buff,w*w2_level,h2_i,channel, po);
+								poke(buff,w*w_level,current_position,channel,w_p);
+								current_position-=1;
+								h2_i-=1;
+							}	
+						}else{
+							while(current_position>0){
+								w += coeff;
+								poke(buff,w,current_position,channel,preserve);
+								current_position-=1;
+							}
+							current_position = length-1;
+							while(current_position>np_i){
+								w += coeff;
+								poke(buff,w,current_position,channel,preserve);
+								current_position-=1;
+							}
+						}
+					}			
+				}
+			}
+			last_write = w;
+			current_position = np_i;
+			current_write = carryover;
+		}
+	}else if(np_i != current_position){
+		current_position = np_i;
+		current_write = 0;
+		last_write = 0;	
+	}
+}
+
+out1 = current_read;
+out2 = current_position * ilength;
+//out3 = w_p;
+//out4 = preserve; //fade_stage / 5; //r2_level;

@@ -1,0 +1,350 @@
+// armonici_sintesi.genexpr - Otto armonici, primo gen~: sintesi additiva dagli armonici dei campioni (Max 9)
+// Uscite 1-8: le 8 voci (vanno al gen~ d'uscita, lo stesso di Otto nastri).
+//
+// Gli armonici: buffer~ oa_A_harm e oa_B_harm, scritti da otto_armonici.js: una finestra ogni 2048 campioni
+//   del file, 33 valori per finestra (ampiezze degli armonici 1..32 alla nota locale + quota di rumore).
+// Ogni voce legge le finestre nel punto Posizione + Spread * scarto della voce + scorrimento (relativo, 0..1),
+//   interpola fra due finestre e fra A e B (in dB, con il morph della voce m1..m8), e leviga le ampiezze
+//   con la Lentezza (secondi). Nessun grano: 32 oscillatori per voce (rotazione complessa, rinormalizzata),
+//   esattamente armonici della frequenza della voce (Fondamentale, Slop verso la scala, Vibrato, Wow, Flutter).
+// Vita: ogni armonico ha una piccola deriva d'ampiezza (+-3 dB) e d'intonazione (+-2 cent).
+// Aria: rumore moltiplicato per la somma degli armonici (sincrono col periodo), dosato sulla quota di rumore
+//   misurata nel campione.
+// Controllo ogni 32 campioni: frequenze, bersagli delle ampiezze, derive.
+
+Param pos(0.5, min=0, max=1);
+Param scan(0.05, min=-1, max=1);
+Param freeze(0, min=0, max=1);
+Param lent(0.5, min=0.02, max=5);
+Param nharm(32, min=1, max=32);
+Param aria(0.3, min=0, max=1);
+Param spread(0.25, min=0, max=1);
+Param slop(0, min=0, max=1);
+Param vib(0, min=0, max=1);
+Param life(0.3, min=0, max=1);
+Param wow(0.1, min=0, max=1);
+Param flutter(0.05, min=0, max=1);
+Param freq(261.626, min=20, max=4000);
+Param seed(1);
+Param strike(0);
+Param deg1(0);
+Param deg2(0);
+Param deg3(0);
+Param deg4(0);
+Param deg5(0);
+Param deg6(0);
+Param deg7(0);
+Param deg8(0);
+Param m1(0);
+Param m2(0);
+Param m3(0);
+Param m4(0);
+Param m5(0);
+Param m6(0);
+Param m7(0);
+Param m8(0);
+Param mapA(0);
+Param mapB(1);
+Param gainA(1);
+Param gainB(1);
+Param nfA(0);
+Param nfB(0);
+Param harmokA(0);
+Param harmokB(0);
+Param rootA(261.626);
+Param rootB(261.626);
+Param srA(48000);
+Param srB(48000);
+
+Buffer hA("oa_A_harm");
+Buffer hB("oa_B_harm");
+
+// voci
+Data rng(8);
+Data drift(8);
+Data dtar(8);
+Data dtim(8);
+Data vph(8);
+Data vrate(8);
+Data wph(8);
+Data wrate(8);
+Data fph(8);
+Data frate(8);
+Data poff(8);
+Data degs(8);
+Data degt(8);
+Data md(8);
+Data nlev(8);
+Data ntgt(8);
+Data vout(8);
+// armonici: 8 voci x 32
+Data amp(256);
+Data tgt(256);
+Data px(256);
+Data py(256);
+Data cw(256);
+Data sw(256);
+Data jit(256);
+Data jtar(256);
+Data jtim(256);
+Data det(256);
+
+History lastseed(-1);
+History scanpos(0);
+History tick(0);
+History sm_pos(0.5);
+History sm_slop(0);
+History sm_freq(261.626);
+
+M = 2147483647;
+sr = samplerate;
+c150 = 1 - exp(-1 / (0.15 * sr / 32));
+cdr = 1 - exp(-1 / (0.9 * sr / 32));
+cj = 1 - exp(-1 / (0.5 * sr / 32));
+ca = 1 - exp(-1 / (max(lent, 0.02) * sr));
+
+// ---------------------------------------------------------------- nuovo caso
+if (seed != lastseed) {
+	for (i = 0; i < 8; i += 1) {
+		x = (floor(abs(seed)) * 7919 + (i + 1) * 104729) % (M - 1) + 1;
+		for (w = 0; w < 4; w += 1) {
+			x = (x * 16807) % M;
+		}
+		x = (x * 16807) % M;
+		poke(vrate, 4.6 + 1.2 * x / M, i);
+		x = (x * 16807) % M;
+		poke(vph, x / M, i);
+		x = (x * 16807) % M;
+		poke(wrate, 0.3 + 0.6 * x / M, i);
+		x = (x * 16807) % M;
+		poke(wph, x / M, i);
+		x = (x * 16807) % M;
+		poke(frate, 6 + 4 * x / M, i);
+		x = (x * 16807) % M;
+		poke(fph, x / M, i);
+		x = (x * 16807) % M;
+		poke(poff, x / M - 0.5, i);
+		for (k = 0; k < 32; k += 1) {
+			j = i * 32 + k;
+			x = (x * 16807) % M;
+			th0 = twopi * x / M;
+			poke(px, cos(th0), j);
+			poke(py, sin(th0), j);
+			x = (x * 16807) % M;
+			poke(det, 2 * x / M - 1, j);
+			poke(jtim, 0, j);
+		}
+		poke(rng, x, i);
+		poke(dtim, 0, i);
+	}
+	lastseed = seed;
+}
+
+// ---------------------------------------------------------------- controlli
+fz = freeze > 0.5;
+scp = scanpos;
+if (fz == 0) {
+	scp = scanpos + scan * 0.1 / sr;
+	scp = scp - floor(scp);
+}
+scanpos = scp;
+
+tk = tick + 1;
+ctl = 0;
+if (tk >= 32) {
+	tk = 0;
+	ctl = 1;
+}
+tick = tk;
+
+if (ctl > 0) {
+	po = sm_pos + (pos - sm_pos) * c150;
+	sm_pos = po;
+	sl = sm_slop + (slop - sm_slop) * c150;
+	sm_slop = sl;
+	fr0 = sm_freq + (freq - sm_freq) * c150;
+	sm_freq = fr0;
+	poke(degt, deg1, 0);
+	poke(degt, deg2, 1);
+	poke(degt, deg3, 2);
+	poke(degt, deg4, 3);
+	poke(degt, deg5, 4);
+	poke(degt, deg6, 5);
+	poke(degt, deg7, 6);
+	poke(degt, deg8, 7);
+	poke(md, m1, 0);
+	poke(md, m2, 1);
+	poke(md, m3, 2);
+	poke(md, m4, 3);
+	poke(md, m5, 4);
+	poke(md, m6, 5);
+	poke(md, m7, 6);
+	poke(md, m8, 7);
+	t1 = clamp(sl / 0.6, 0, 1);
+	amp_dr = 60 * t1 * t1 * (3 - 2 * t1);
+	t2 = clamp((sl - 0.45) / 0.55, 0, 1);
+	q = t2 * t2 * (3 - 2 * t2);
+	nh = floor(clamp(nharm, 1, 32));
+	selA = (mapA < 0.5) ? 0 : 1;
+	selB = (mapB < 0.5) ? 0 : 1;
+	okA = (selA == 0) ? harmokA : harmokB;
+	okB = (selB == 0) ? harmokA : harmokB;
+	nfa = (selA == 0) ? nfA : nfB;
+	nfb = (selB == 0) ? nfA : nfB;
+	for (i = 0; i < 8; i += 1) {
+		x = peek(rng, i);
+		tm = peek(dtim, i) - 32;
+		if (tm <= 0) {
+			x = (x * 16807) % M;
+			poke(dtar, 2 * x / M - 1, i);
+			x = (x * 16807) % M;
+			tm = sr * (0.4 + 1.6 * x / M);
+		}
+		poke(dtim, tm, i);
+		dv = peek(drift, i);
+		dv = dv + (peek(dtar, i) - dv) * cdr;
+		poke(drift, dv, i);
+		dg = peek(degs, i);
+		dg = dg + (peek(degt, i) - dg) * c150;
+		poke(degs, dg, i);
+		vp = peek(vph, i) + 32 * peek(vrate, i) / sr;
+		vp = vp - floor(vp);
+		poke(vph, vp, i);
+		wp = peek(wph, i) + 32 * peek(wrate, i) / sr;
+		wp = wp - floor(wp);
+		poke(wph, wp, i);
+		fp = peek(fph, i) + 32 * peek(frate, i) / sr;
+		fp = fp - floor(fp);
+		poke(fph, fp, i);
+		cents = (1 - q) * amp_dr * dv + q * dg + vib * 18 * sin(twopi * vp)
+			+ wow * 25 * sin(twopi * wp) + flutter * 6 * sin(twopi * fp);
+		f = clamp(fr0 * pow(2, cents / 1200), 1, sr * 0.45);
+
+		// punto di lettura nelle finestre degli armonici
+		pr = po + spread * peek(poff, i) * 0.5 + scp;
+		pr = pr - floor(pr);
+		fa = pr * max(nfa - 1, 0);
+		fb = pr * max(nfb - 1, 0);
+		fa0 = floor(fa);
+		fb0 = floor(fb);
+		wa = fa - fa0;
+		wb = fb - fb0;
+		fa1 = min(fa0 + 1, max(nfa - 1, 0));
+		fb1 = min(fb0 + 1, max(nfb - 1, 0));
+		mi = clamp(peek(md, i), 0, 1);
+
+		// rumore misurato (ultimo valore della finestra)
+		na = 0;
+		nb = 0;
+		if (okA > 0.5) {
+			if (selA == 0) {
+				na = mix(peek(hA, fa0 * 33 + 32), peek(hA, fa1 * 33 + 32), wa);
+			}
+			else {
+				na = mix(peek(hB, fa0 * 33 + 32), peek(hB, fa1 * 33 + 32), wa);
+			}
+		}
+		if (okB > 0.5) {
+			if (selB == 0) {
+				nb = mix(peek(hA, fb0 * 33 + 32), peek(hA, fb1 * 33 + 32), wb);
+			}
+			else {
+				nb = mix(peek(hB, fb0 * 33 + 32), peek(hB, fb1 * 33 + 32), wb);
+			}
+		}
+		poke(ntgt, mix(na, nb, mi), i);
+
+		for (k = 0; k < 32; k += 1) {
+			j = i * 32 + k;
+			// deriva lenta dell'ampiezza di ogni armonico (Vita)
+			tj = peek(jtim, j) - 32;
+			if (tj <= 0) {
+				x = (x * 16807) % M;
+				poke(jtar, 2 * x / M - 1, j);
+				x = (x * 16807) % M;
+				tj = sr * (0.3 + 0.9 * x / M);
+			}
+			poke(jtim, tj, j);
+			jv = peek(jit, j);
+			jv = jv + (peek(jtar, j) - jv) * cj;
+			poke(jit, jv, j);
+
+			fk = (k + 1) * f * pow(2, life * 2 * peek(det, j) / 1200);
+			at = 0;
+			if (k < nh && fk < sr * 0.45) {
+				aa = 0;
+				ab = 0;
+				if (okA > 0.5) {
+					if (selA == 0) {
+						aa = mix(peek(hA, fa0 * 33 + k), peek(hA, fa1 * 33 + k), wa);
+					}
+					else {
+						aa = mix(peek(hB, fa0 * 33 + k), peek(hB, fa1 * 33 + k), wa);
+					}
+				}
+				if (okB > 0.5) {
+					if (selB == 0) {
+						ab = mix(peek(hA, fb0 * 33 + k), peek(hA, fb1 * 33 + k), wb);
+					}
+					else {
+						ab = mix(peek(hB, fb0 * 33 + k), peek(hB, fb1 * 33 + k), wb);
+					}
+				}
+				aa = aa * gainA;
+				ab = ab * gainB;
+				at = exp((1 - mi) * log(aa + 0.00001) + mi * log(ab + 0.00001)) - 0.00001;
+				at = max(at, 0) * dbtoa(life * 3 * jv);
+			}
+			poke(tgt, at, j);
+			wk = twopi * fk / sr;
+			poke(cw, cos(wk), j);
+			poke(sw, sin(wk), j);
+			// rinormalizza l'oscillatore
+			ox = peek(px, j);
+			oy = peek(py, j);
+			rr = sqrt(ox * ox + oy * oy);
+			if (rr > 0) {
+				poke(px, ox / rr, j);
+				poke(py, oy / rr, j);
+			}
+		}
+		poke(rng, x, i);
+	}
+}
+
+// ---------------------------------------------------------------- sintesi
+for (i = 0; i < 8; i += 1) {
+	s = 0;
+	for (k = 0; k < 32; k += 1) {
+		j = i * 32 + k;
+		a = peek(amp, j);
+		a = a + (peek(tgt, j) - a) * ca;
+		poke(amp, a, j);
+		ox = peek(px, j);
+		oy = peek(py, j);
+		c = peek(cw, j);
+		sn = peek(sw, j);
+		nx = ox * c - oy * sn;
+		ny = ox * sn + oy * c;
+		poke(px, nx, j);
+		poke(py, ny, j);
+		s = s + a * ny;
+	}
+	nl = peek(nlev, i);
+	nl = nl + (peek(ntgt, i) - nl) * ca;
+	poke(nlev, nl, i);
+	x = peek(rng, i);
+	x = (x * 16807) % M;
+	poke(rng, x, i);
+	nz = 2 * x / M - 1;
+	poke(vout, s + nz * s * aria * 2 * sqrt(max(nl, 0)), i);
+}
+
+out1 = peek(vout, 0);
+out2 = peek(vout, 1);
+out3 = peek(vout, 2);
+out4 = peek(vout, 3);
+out5 = peek(vout, 4);
+out6 = peek(vout, 5);
+out7 = peek(vout, 6);
+out8 = peek(vout, 7);

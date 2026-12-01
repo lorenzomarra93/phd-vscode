@@ -1,0 +1,362 @@
+// Tangle Space v2: rete 8x8 a farfalla, dal riverbero all'eco tagliando i percorsi.
+// Basato sulla lezione di Tom Erbe sul Plexiphon (2026) e sul manuale Make Noise; codice originale.
+// Generato da make_gen.py: non modificare a mano.
+
+onepole_lp(x, fc) { History z(0); a = 1 - exp(-twopi * clip(fc, 10, samplerate * 0.45) / samplerate); z += a * (x - z); return z; }
+
+Delay dL0(96000);
+Delay apL0(4800);
+Delay dL1(96000);
+Delay apL1(4800);
+Delay dL2(96000);
+Delay apL2(4800);
+Delay dL3(96000);
+Delay apL3(4800);
+Delay dL4(96000);
+Delay apL4(4800);
+Delay dL5(96000);
+Delay apL5(4800);
+Delay dL6(96000);
+Delay apL6(4800);
+Delay dL7(96000);
+Delay apL7(4800);
+Delay erL(48000);
+Delay dR0(96000);
+Delay apR0(4800);
+Delay dR1(96000);
+Delay apR1(4800);
+Delay dR2(96000);
+Delay apR2(4800);
+Delay dR3(96000);
+Delay apR3(4800);
+Delay dR4(96000);
+Delay apR4(4800);
+Delay dR5(96000);
+Delay apR5(4800);
+Delay dR6(96000);
+Delay apR6(4800);
+Delay dR7(96000);
+Delay apR7(4800);
+Delay erR(48000);
+History envc(0), grs(1), envo(0);
+
+Param level(1, min=0, max=2);
+Param mixp(0.5, min=0, max=1);
+Param couple(0.3, min=0, max=1);
+Param plexus(0.3, min=0, max=1);
+Param sizep(0.5, min=0, max=1);
+Param diffuse(0.4, min=0, max=1);
+Param decayp(0.5, min=0, max=1);
+Param colorp(0.65, min=0, max=1);
+Param skew(0, min=0, max=1);
+Param skewmode(0, min=0, max=1);
+Param sendp(1, min=0, max=1);
+
+sk = slide(skew, 2000, 2000) * 0.3;
+skR = (skewmode > 0.5) ? sk : -sk;
+pL = clip(slide(plexus, 2000, 2000) + sk, 0, 1);
+szL = clip(slide(sizep, 4000, 4000) + sk, 0, 1);
+coL = clip(slide(colorp, 2000, 2000) + sk, 0, 1);
+pR = clip(slide(plexus, 2000, 2000) + skR, 0, 1);
+szR = clip(slide(sizep, 4000, 4000) + skR, 0, 1);
+coR = clip(slide(colorp, 2000, 2000) + skR, 0, 1);
+dif = slide(diffuse, 2000, 2000);
+dec = slide(decayp, 2000, 2000);
+cpl = slide(couple, 2000, 2000);
+snd = slide(sendp, 200, 200);
+
+// ingresso: guadagno oltre 1 con saturazione morbida, send (non tocca il mix)
+xL = tanh(in1 * level);
+xR = tanh(in2 * level);
+sL = xL * snd; sR = xR * snd;
+
+// materiale nell'anello: Diffuse toglie acuti e aumenta la diffusione insieme
+damp = 16000 * pow(1500 / 16000, dif);
+apg = dif * 0.6;
+t60 = 0.3 * pow(100, dec);                 // da 0,3 a 30 s
+over = (dec > 0.92) ? (dec - 0.92) * 0.6 : 0;   // oltre il 100%: sustain controllato dal compressore
+phs = elapsed / samplerate;
+// ---------------- rete L
+totL = mstosamps(5 * pow(480, szL));      // lunghezza dell'anello: da 5 ms a 2,4 s
+thL = pow(1 - pL, 1.8) * (1 - pL * 0.12 * sin(pL * 9)) * pi * 0.25;   // curva 1,8 + irregolarità volute
+qL = pL;                                  // ingresso/uscita si stringono presto: grappoli leggibili
+modL = (1 - pL) * min(mstosamps(0.35), totL * 0.004);   // modulazione scalata con Size
+apsL = clip(totL / mstosamps(220), 0.05, 1);                 // allpass scalati con Size
+apgL = apg * (1 - pL);                                        // meno diffusione verso l'eco
+lenL0 = max(totL * 0.152840 + modL * sin(twopi * 0.11 * phs + 0), 4);
+yL0 = dL0.read(lenL0, interp="linear");
+yL0 = onepole_lp(yL0, damp);
+vL0 = apL0.read(max(mstosamps(1.130) * apsL, 2));
+uL0 = yL0 + apgL * vL0;
+apL0.write(uL0);
+yL0 = vL0 - apgL * uL0;
+gL0 = min(pow(10, -3 * lenL0 / (t60 * samplerate)) + over, 1.15);
+lenL1 = max(totL * 0.150700 + modL * sin(twopi * 0.17 * phs + 1), 4);
+yL1 = dL1.read(lenL1, interp="linear");
+yL1 = onepole_lp(yL1, damp);
+vL1 = apL1.read(max(mstosamps(1.370) * apsL, 2));
+uL1 = yL1 + apgL * vL1;
+apL1.write(uL1);
+yL1 = vL1 - apgL * uL1;
+gL1 = min(pow(10, -3 * lenL1 / (t60 * samplerate)) + over, 1.15);
+lenL2 = max(totL * 0.147017 + modL * sin(twopi * 0.23 * phs + 2), 4);
+yL2 = dL2.read(lenL2, interp="linear");
+yL2 = onepole_lp(yL2, damp);
+vL2 = apL2.read(max(mstosamps(1.610) * apsL, 2));
+uL2 = yL2 + apgL * vL2;
+apL2.write(uL2);
+yL2 = vL2 - apgL * uL2;
+gL2 = min(pow(10, -3 * lenL2 / (t60 * samplerate)) + over, 1.15);
+lenL3 = max(totL * 0.134163 + modL * sin(twopi * 0.29 * phs + 3), 4);
+yL3 = dL3.read(lenL3, interp="linear");
+yL3 = onepole_lp(yL3, damp);
+vL3 = apL3.read(max(mstosamps(1.790) * apsL, 2));
+uL3 = yL3 + apgL * vL3;
+apL3.write(uL3);
+yL3 = vL3 - apgL * uL3;
+gL3 = min(pow(10, -3 * lenL3 / (t60 * samplerate)) + over, 1.15);
+lenL4 = max(totL * 0.126230 + modL * sin(twopi * 0.37 * phs + 4), 4);
+yL4 = dL4.read(lenL4, interp="linear");
+yL4 = onepole_lp(yL4, damp);
+vL4 = apL4.read(max(mstosamps(2.030) * apsL, 2));
+uL4 = yL4 + apgL * vL4;
+apL4.write(uL4);
+yL4 = vL4 - apgL * uL4;
+gL4 = min(pow(10, -3 * lenL4 / (t60 * samplerate)) + over, 1.15);
+lenL5 = max(totL * 0.112414 + modL * sin(twopi * 0.43 * phs + 5), 4);
+yL5 = dL5.read(lenL5, interp="linear");
+yL5 = onepole_lp(yL5, damp);
+vL5 = apL5.read(max(mstosamps(2.290) * apsL, 2));
+uL5 = yL5 + apgL * vL5;
+apL5.write(uL5);
+yL5 = vL5 - apgL * uL5;
+gL5 = min(pow(10, -3 * lenL5 / (t60 * samplerate)) + over, 1.15);
+lenL6 = max(totL * 0.092820 + modL * sin(twopi * 0.53 * phs + 6), 4);
+yL6 = dL6.read(lenL6, interp="linear");
+yL6 = onepole_lp(yL6, damp);
+vL6 = apL6.read(max(mstosamps(2.530) * apsL, 2));
+uL6 = yL6 + apgL * vL6;
+apL6.write(uL6);
+yL6 = vL6 - apgL * uL6;
+gL6 = min(pow(10, -3 * lenL6 / (t60 * samplerate)) + over, 1.15);
+lenL7 = max(totL * 0.083817 + modL * sin(twopi * 0.61 * phs + 7), 4);
+yL7 = dL7.read(lenL7, interp="linear");
+yL7 = onepole_lp(yL7, damp);
+vL7 = apL7.read(max(mstosamps(2.710) * apsL, 2));
+uL7 = yL7 + apgL * vL7;
+apL7.write(uL7);
+yL7 = vL7 - apgL * uL7;
+gL7 = min(pow(10, -3 * lenL7 / (t60 * samplerate)) + over, 1.15);
+cbL = cos(thL); sbL = sin(thL);
+mL0_0 = cbL * yL0 + sbL * yL1;
+mL0_1 = -sbL * yL0 + cbL * yL1;
+mL0_2 = cbL * yL2 + sbL * yL3;
+mL0_3 = -sbL * yL2 + cbL * yL3;
+mL0_4 = cbL * yL4 + sbL * yL5;
+mL0_5 = -sbL * yL4 + cbL * yL5;
+mL0_6 = cbL * yL6 + sbL * yL7;
+mL0_7 = -sbL * yL6 + cbL * yL7;
+mL1_0 = cbL * mL0_0 + sbL * mL0_2;
+mL1_2 = -sbL * mL0_0 + cbL * mL0_2;
+mL1_1 = cbL * mL0_1 + sbL * mL0_3;
+mL1_3 = -sbL * mL0_1 + cbL * mL0_3;
+mL1_4 = cbL * mL0_4 + sbL * mL0_6;
+mL1_6 = -sbL * mL0_4 + cbL * mL0_6;
+mL1_5 = cbL * mL0_5 + sbL * mL0_7;
+mL1_7 = -sbL * mL0_5 + cbL * mL0_7;
+mL2_0 = cbL * mL1_0 + sbL * mL1_4;
+mL2_4 = -sbL * mL1_0 + cbL * mL1_4;
+mL2_1 = cbL * mL1_1 + sbL * mL1_5;
+mL2_5 = -sbL * mL1_1 + cbL * mL1_5;
+mL2_2 = cbL * mL1_2 + sbL * mL1_6;
+mL2_6 = -sbL * mL1_2 + cbL * mL1_6;
+mL2_3 = cbL * mL1_3 + sbL * mL1_7;
+mL2_7 = -sbL * mL1_3 + cbL * mL1_7;
+zL0 = 1 * mL2_7 * gL0;
+zL1 = -1 * mL2_0 * gL1;
+zL2 = 1 * mL2_1 * gL2;
+zL3 = 1 * mL2_2 * gL3;
+zL4 = -1 * mL2_3 * gL4;
+zL5 = 1 * mL2_4 * gL5;
+zL6 = -1 * mL2_5 * gL6;
+zL7 = -1 * mL2_6 * gL7;
+// ---------------- rete R
+totR = mstosamps(5 * pow(480, szR));      // lunghezza dell'anello: da 5 ms a 2,4 s
+thR = pow(1 - pR, 1.8) * (1 - pR * 0.12 * sin(pR * 9)) * pi * 0.25;   // curva 1,8 + irregolarità volute
+qR = pR;                                  // ingresso/uscita si stringono presto: grappoli leggibili
+modR = (1 - pR) * min(mstosamps(0.35), totR * 0.004);   // modulazione scalata con Size
+apsR = clip(totR / mstosamps(220), 0.05, 1);                 // allpass scalati con Size
+apgR = apg * (1 - pR);                                        // meno diffusione verso l'eco
+lenR0 = max(totR * 0.152840 + modR * sin(twopi * 0.11 * phs + 0), 4);
+yR0 = dR0.read(lenR0, interp="linear");
+yR0 = onepole_lp(yR0, damp);
+vR0 = apR0.read(max(mstosamps(1.130) * apsR, 2));
+uR0 = yR0 + apgR * vR0;
+apR0.write(uR0);
+yR0 = vR0 - apgR * uR0;
+gR0 = min(pow(10, -3 * lenR0 / (t60 * samplerate)) + over, 1.15);
+lenR1 = max(totR * 0.150700 + modR * sin(twopi * 0.17 * phs + 1), 4);
+yR1 = dR1.read(lenR1, interp="linear");
+yR1 = onepole_lp(yR1, damp);
+vR1 = apR1.read(max(mstosamps(1.370) * apsR, 2));
+uR1 = yR1 + apgR * vR1;
+apR1.write(uR1);
+yR1 = vR1 - apgR * uR1;
+gR1 = min(pow(10, -3 * lenR1 / (t60 * samplerate)) + over, 1.15);
+lenR2 = max(totR * 0.147017 + modR * sin(twopi * 0.23 * phs + 2), 4);
+yR2 = dR2.read(lenR2, interp="linear");
+yR2 = onepole_lp(yR2, damp);
+vR2 = apR2.read(max(mstosamps(1.610) * apsR, 2));
+uR2 = yR2 + apgR * vR2;
+apR2.write(uR2);
+yR2 = vR2 - apgR * uR2;
+gR2 = min(pow(10, -3 * lenR2 / (t60 * samplerate)) + over, 1.15);
+lenR3 = max(totR * 0.134163 + modR * sin(twopi * 0.29 * phs + 3), 4);
+yR3 = dR3.read(lenR3, interp="linear");
+yR3 = onepole_lp(yR3, damp);
+vR3 = apR3.read(max(mstosamps(1.790) * apsR, 2));
+uR3 = yR3 + apgR * vR3;
+apR3.write(uR3);
+yR3 = vR3 - apgR * uR3;
+gR3 = min(pow(10, -3 * lenR3 / (t60 * samplerate)) + over, 1.15);
+lenR4 = max(totR * 0.126230 + modR * sin(twopi * 0.37 * phs + 4), 4);
+yR4 = dR4.read(lenR4, interp="linear");
+yR4 = onepole_lp(yR4, damp);
+vR4 = apR4.read(max(mstosamps(2.030) * apsR, 2));
+uR4 = yR4 + apgR * vR4;
+apR4.write(uR4);
+yR4 = vR4 - apgR * uR4;
+gR4 = min(pow(10, -3 * lenR4 / (t60 * samplerate)) + over, 1.15);
+lenR5 = max(totR * 0.112414 + modR * sin(twopi * 0.43 * phs + 5), 4);
+yR5 = dR5.read(lenR5, interp="linear");
+yR5 = onepole_lp(yR5, damp);
+vR5 = apR5.read(max(mstosamps(2.290) * apsR, 2));
+uR5 = yR5 + apgR * vR5;
+apR5.write(uR5);
+yR5 = vR5 - apgR * uR5;
+gR5 = min(pow(10, -3 * lenR5 / (t60 * samplerate)) + over, 1.15);
+lenR6 = max(totR * 0.092820 + modR * sin(twopi * 0.53 * phs + 6), 4);
+yR6 = dR6.read(lenR6, interp="linear");
+yR6 = onepole_lp(yR6, damp);
+vR6 = apR6.read(max(mstosamps(2.530) * apsR, 2));
+uR6 = yR6 + apgR * vR6;
+apR6.write(uR6);
+yR6 = vR6 - apgR * uR6;
+gR6 = min(pow(10, -3 * lenR6 / (t60 * samplerate)) + over, 1.15);
+lenR7 = max(totR * 0.083817 + modR * sin(twopi * 0.61 * phs + 7), 4);
+yR7 = dR7.read(lenR7, interp="linear");
+yR7 = onepole_lp(yR7, damp);
+vR7 = apR7.read(max(mstosamps(2.710) * apsR, 2));
+uR7 = yR7 + apgR * vR7;
+apR7.write(uR7);
+yR7 = vR7 - apgR * uR7;
+gR7 = min(pow(10, -3 * lenR7 / (t60 * samplerate)) + over, 1.15);
+cbR = cos(thR); sbR = sin(thR);
+mR0_0 = cbR * yR0 + sbR * yR1;
+mR0_1 = -sbR * yR0 + cbR * yR1;
+mR0_2 = cbR * yR2 + sbR * yR3;
+mR0_3 = -sbR * yR2 + cbR * yR3;
+mR0_4 = cbR * yR4 + sbR * yR5;
+mR0_5 = -sbR * yR4 + cbR * yR5;
+mR0_6 = cbR * yR6 + sbR * yR7;
+mR0_7 = -sbR * yR6 + cbR * yR7;
+mR1_0 = cbR * mR0_0 + sbR * mR0_2;
+mR1_2 = -sbR * mR0_0 + cbR * mR0_2;
+mR1_1 = cbR * mR0_1 + sbR * mR0_3;
+mR1_3 = -sbR * mR0_1 + cbR * mR0_3;
+mR1_4 = cbR * mR0_4 + sbR * mR0_6;
+mR1_6 = -sbR * mR0_4 + cbR * mR0_6;
+mR1_5 = cbR * mR0_5 + sbR * mR0_7;
+mR1_7 = -sbR * mR0_5 + cbR * mR0_7;
+mR2_0 = cbR * mR1_0 + sbR * mR1_4;
+mR2_4 = -sbR * mR1_0 + cbR * mR1_4;
+mR2_1 = cbR * mR1_1 + sbR * mR1_5;
+mR2_5 = -sbR * mR1_1 + cbR * mR1_5;
+mR2_2 = cbR * mR1_2 + sbR * mR1_6;
+mR2_6 = -sbR * mR1_2 + cbR * mR1_6;
+mR2_3 = cbR * mR1_3 + sbR * mR1_7;
+mR2_7 = -sbR * mR1_3 + cbR * mR1_7;
+zR0 = 1 * mR2_7 * gR0;
+zR1 = -1 * mR2_0 * gR1;
+zR2 = 1 * mR2_1 * gR2;
+zR3 = 1 * mR2_2 * gR3;
+zR4 = -1 * mR2_3 * gR4;
+zR5 = 1 * mR2_4 * gR5;
+zR6 = -1 * mR2_5 * gR6;
+zR7 = -1 * mR2_6 * gR7;
+// compressore nell'anello (tiene il sustain oltre il 100%)
+e2 = (zL0 * zL0 + zL1 * zL1 + zL2 * zL2 + zL3 * zL3 + zL4 * zL4 + zL5 * zL5 + zL6 * zL6 + zL7 * zL7 + zR0 * zR0 + zR1 * zR1 + zR2 * zR2 + zR3 * zR3 + zR4 * zR4 + zR5 * zR5 + zR6 * zR6 + zR7 * zR7) / 16;
+envc += ((e2 > envc) ? 0.002 : 0.00005) * (e2 - envc);
+rms = sqrt(envc);
+gr = (rms > 0.35) ? 0.35 / rms : 1;
+grs += (gr - grs) * ((gr < grs) ? 0.01 : 0.0003);
+// couple: percorsi incrociati fra le due reti (rotazione, ortogonale)
+ph = cpl * pi * 0.5; cc = cos(ph); ss = sin(ph);   // fino a 90°: il percorso incrociato sostituisce quello interno
+wL0 = (cc * zL0 + ss * zR3) * grs;
+wR3 = (-ss * zL0 + cc * zR3) * grs;
+wL1 = (cc * zL1 + -ss * zR4) * grs;
+wR4 = (ss * zL1 + cc * zR4) * grs;
+wL2 = (cc * zL2 + ss * zR5) * grs;
+wR5 = (-ss * zL2 + cc * zR5) * grs;
+wL3 = (cc * zL3 + -ss * zR6) * grs;
+wR6 = (ss * zL3 + cc * zR6) * grs;
+wL4 = (cc * zL4 + ss * zR7) * grs;
+wR7 = (-ss * zL4 + cc * zR7) * grs;
+wL5 = (cc * zL5 + -ss * zR0) * grs;
+wR0 = (ss * zL5 + cc * zR0) * grs;
+wL6 = (cc * zL6 + ss * zR1) * grs;
+wR1 = (-ss * zL6 + cc * zR1) * grs;
+wL7 = (cc * zL7 + -ss * zR2) * grs;
+wR2 = (ss * zL7 + cc * zR2) * grs;
+// scrittura: con plexus basso l'ingresso entra in tutte le linee, con plexus alto solo nella prima
+dL0.write(wL0 + sL * ((1 - qL) * 1 * 0.3536 + qL));
+dL1.write(wL1 + sL * ((1 - qL) * -1 * 0.3536));
+dL2.write(wL2 + sL * ((1 - qL) * 1 * 0.3536));
+dL3.write(wL3 + sL * ((1 - qL) * -1 * 0.3536));
+dL4.write(wL4 + sL * ((1 - qL) * -1 * 0.3536));
+dL5.write(wL5 + sL * ((1 - qL) * 1 * 0.3536));
+dL6.write(wL6 + sL * ((1 - qL) * -1 * 0.3536));
+dL7.write(wL7 + sL * ((1 - qL) * 1 * 0.3536));
+dR0.write(wR0 + sR * ((1 - qR) * 1 * 0.3536 + qR));
+dR1.write(wR1 + sR * ((1 - qR) * -1 * 0.3536));
+dR2.write(wR2 + sR * ((1 - qR) * 1 * 0.3536));
+dR3.write(wR3 + sR * ((1 - qR) * -1 * 0.3536));
+dR4.write(wR4 + sR * ((1 - qR) * -1 * 0.3536));
+dR5.write(wR5 + sR * ((1 - qR) * 1 * 0.3536));
+dR6.write(wR6 + sR * ((1 - qR) * -1 * 0.3536));
+dR7.write(wR7 + sR * ((1 - qR) * 1 * 0.3536));
+// uscita: da tutte le linee (riverbero) a una sola uscita, la fine della catena (eco)
+wetL = ((1 - qL) * 1 * 0.3536) * yL0 + ((1 - qL) * 1 * 0.3536) * yL1 + ((1 - qL) * -1 * 0.3536) * yL2 + ((1 - qL) * -1 * 0.3536) * yL3 + ((1 - qL) * 1 * 0.3536) * yL4 + ((1 - qL) * -1 * 0.3536) * yL5 + ((1 - qL) * 1 * 0.3536) * yL6 + ((1 - qL) * -1 * 0.3536 + qL) * yL7;
+wetR = ((1 - qR) * 1 * 0.3536) * yR0 + ((1 - qR) * 1 * 0.3536) * yR1 + ((1 - qR) * -1 * 0.3536) * yR2 + ((1 - qR) * -1 * 0.3536) * yR3 + ((1 - qR) * 1 * 0.3536) * yR4 + ((1 - qR) * -1 * 0.3536) * yR5 + ((1 - qR) * 1 * 0.3536) * yR6 + ((1 - qR) * -1 * 0.3536 + qR) * yR7;
+// prime riflessioni: crescono con Size, tempi scorrelati dalla rete, più presenti verso il riverbero
+erL.write(sL);
+ertL = min(totL * 0.09, 47000);
+wetL += (1 - qL) * 0.25 * (0.8 * erL.read(ertL * 0.31) + -0.65 * erL.read(ertL * 0.47) + 0.55 * erL.read(ertL * 0.59) + -0.45 * erL.read(ertL * 0.73) + 0.35 * erL.read(ertL * 0.89) + -0.28 * erL.read(ertL * 1.0));
+erR.write(sR);
+ertR = min(totR * 0.09, 47000);
+wetR += (1 - qR) * 0.25 * (0.8 * erR.read(ertR * 0.31) + -0.65 * erR.read(ertR * 0.47) + 0.55 * erR.read(ertR * 0.59) + -0.45 * erR.read(ertR * 0.73) + 0.35 * erR.read(ertR * 0.89) + -0.28 * erR.read(ertR * 1.0));
+// Color: equalizzatore d'uscita a scaffale, neutro a 0.65 (ore 14). Sotto: bassi su, acuti giù; sopra: il contrario, più dolce
+tlL = (coL - 0.65) / ((coL < 0.65) ? 0.65 : 0.35);
+gloL = dbtoa(-12 * tlL);
+ghiL = dbtoa((tlL > 0 ? 8 : 12) * tlL);
+floL = 220 * (1 + 0.5 * tlL);
+fhiL = 2800 * (1 - 0.3 * tlL);
+loL = onepole_lp(wetL, floL);
+hiL = wetL - onepole_lp(wetL, fhiL);
+wetL = wetL + (gloL - 1) * loL + (ghiL - 1) * hiL;
+tlR = (coR - 0.65) / ((coR < 0.65) ? 0.65 : 0.35);
+gloR = dbtoa(-12 * tlR);
+ghiR = dbtoa((tlR > 0 ? 8 : 12) * tlR);
+floR = 220 * (1 + 0.5 * tlR);
+fhiR = 2800 * (1 - 0.3 * tlR);
+loR = onepole_lp(wetR, floR);
+hiR = wetR - onepole_lp(wetR, fhiR);
+wetR = wetR + (gloR - 1) * loR + (ghiR - 1) * hiR;
+mx = slide(mixp, 1000, 1000);
+o1 = xL * (1 - mx) + wetL * mx;
+o2 = xR * (1 - mx) + wetR * mx;
+out1 = o1;
+out2 = o2;
+lv = max(abs(o1), abs(o2));
+envo = (lv > envo) ? lv : envo * 0.9995;
+out3 = envo;

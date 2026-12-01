@@ -1,0 +1,36 @@
+# Ambienti Python (si ricreano)
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+
+# Sistema, Drive, Claude locale
+.DS_Store
+.tmp*/
+.tmp 2.driveupload/
+.claude/settings.local.json
+
+# Installer e cache
+*.dmg
+*.reapeaks
+
+# Audio e video (restano sul Mac e su Drive)
+*.wav
+*.WAV
+*.aif
+*.aiff
+*.mp4
+*.mov
+*.mkv
+*.m4a
+*.mp3
+*.flac
+
+# File sopra i 50 MB
+ADM RESEARCH/06_bibliography/tesi_ircam/fiorini.pdf
+ADM RESEARCH/06_bibliography/tesi_ircam/ghisi.pdf
+ADM RESEARCH/08_paper_i3da_2026/bibliography PAPER I3DA/Hillier_Paul_Arvo_Part.pdf
+ADM RESEARCH/06_bibliography/Immersive.Sound.Volume.II.The.Design.and.Practice.of.Binaural.and.Multi-Channel.Experiences/Immersive Sound Volume II; The - Agnieszka Roginska.pdf
+
+# Repository esterni clonati (si riscaricano)
+ADM RESEARCH/PhD Tesis/strumenti/esterni/WAEnderer/

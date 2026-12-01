@@ -1,0 +1,2060 @@
+1
+00:00:00,000 --> 00:00:07,240
+body and so to me these technologies were kind of always using the engagement and swiping the
+
+2
+00:00:07,240 --> 00:00:13,260
+kid on top of it they're problematic in terms of the environment because they're very large models
+
+3
+00:00:13,260 --> 00:00:19,600
+hosted on large servers they use up a lot of electricity water it's the same kind of concerns
+
+4
+00:00:19,600 --> 00:00:26,640
+that we have with the managing islands on a daily basis right i mean they are not to the extent of
+
+5
+00:00:27,320 --> 00:00:31,340
+very large language models, but they're big and you want to take it out.
+
+6
+00:00:31,680 --> 00:00:33,440
+So there's that.
+
+7
+00:00:33,740 --> 00:00:40,320
+And the biggest problem, I think, in those platforms is that most of them are
+
+8
+00:00:41,140 --> 00:00:43,080
+the different things, I'd say.
+
+9
+00:00:43,380 --> 00:00:50,300
+So they are very problematic because mostly those companies, they did it without sending it,
+
+10
+00:00:50,360 --> 00:00:54,120
+but they ripped all internet in terms of music.
+
+11
+00:00:54,120 --> 00:01:06,600
+They collected large collections of data sets, like I mean, millions of songs, and they basically trained models on those music that they stole,
+
+12
+00:01:06,840 --> 00:01:13,380
+and without any respect for copyrights or for retribution of the artists.
+
+13
+00:01:13,820 --> 00:01:18,200
+And here we are, we're all artists, we all want to make a living of making music, I assume,
+
+14
+00:01:18,200 --> 00:01:29,320
+and we were wondering how can we engage with such platforms that stole basically the music of everyone.
+
+15
+00:01:29,780 --> 00:01:37,700
+So is it difficult to start taking music off those platforms if they've stolen everyone?
+
+16
+00:01:38,120 --> 00:01:43,120
+So basically I'm just laying the ground. I did a little exercise this morning.
+
+17
+00:01:43,120 --> 00:01:50,760
+So you heard our music last night and I like to call it a sci-fi western, that track means
+
+18
+00:01:50,760 --> 00:01:57,200
+sci-fi western and it's kind of a journey through different like, tableau, what I would
+
+19
+00:01:57,200 --> 00:01:57,460
+say.
+
+20
+00:01:57,680 --> 00:02:04,660
+And so I tried to generate a one minute track out of those tools with how I would describe
+
+21
+00:02:04,660 --> 00:02:07,360
+yesterday's music and it sounded like this.
+
+22
+00:02:17,300 --> 00:02:27,760
+I mean it sounds good, but not exactly what I consider acusematic noise rock.
+
+23
+00:02:30,260 --> 00:02:35,580
+It looks like it's generating the guitar track.
+
+24
+00:02:35,580 --> 00:02:43,020
+So those models are basically really good at doing average things, but that's really not why we're here.
+
+25
+00:02:43,220 --> 00:02:48,120
+We want to expand what it means to make music, hence it's a bit frustrating.
+
+26
+00:02:49,040 --> 00:02:53,980
+There are ways that you can force them into territories in Canada.
+
+27
+00:02:55,240 --> 00:03:01,060
+There are ways that you can force them into directions that are weird.
+
+28
+00:03:01,060 --> 00:03:07,720
+There's a colleague of mine called Guilhemo Iguerlo and he works with Ulliu in particular
+
+29
+00:03:07,720 --> 00:03:16,000
+and he's found that actually tags like music that was trained in those models are tagged
+
+30
+00:03:16,000 --> 00:03:22,280
+and if you can find tags you can actually go to artists although you never find the exact music
+
+31
+00:03:22,280 --> 00:03:26,940
+you can say find Bon Iver really precisely and it sounds like Bon Iver's music
+
+32
+00:03:27,500 --> 00:03:33,020
+or you can kind of stretch it as soon as you use words like plunder phonics,
+
+33
+00:03:33,060 --> 00:03:41,100
+as soon as you use, like there's a certain semantic field that's not covered by the model
+
+34
+00:03:41,100 --> 00:03:43,720
+and if you bring it there, it starts making weird noises.
+
+35
+00:03:44,300 --> 00:03:46,500
+If you want, you could investigate that.
+
+36
+00:03:46,680 --> 00:03:50,220
+But I think the whole concept is thinking of those models
+
+37
+00:03:50,220 --> 00:03:52,880
+and how can we think of them outside of the box?
+
+38
+00:03:52,880 --> 00:03:59,260
+soon. But anyway, so this exists and we're all aware of it. And at the same time, in
+
+39
+00:03:59,260 --> 00:04:05,260
+terms of the generated volume, the other thing we've seen is musical VAs. Okay, so if you
+
+40
+00:04:05,260 --> 00:04:11,440
+do maths, you've seen the NN object. It was developed at the camp by Philip Isling in
+
+41
+00:04:11,440 --> 00:04:18,400
+his lab and it was very promising. So 2021, it first came out and we started investigating
+
+42
+00:04:18,400 --> 00:04:24,000
+And then last year, Philip left the camp and went to the private sector.
+
+43
+00:04:24,260 --> 00:04:27,120
+So that's already kind of a difficulty for us.
+
+44
+00:04:27,540 --> 00:04:37,720
+He then worked with a Japanese company called Myrto, and they developed like plugins where they sell the finished product.
+
+45
+00:04:37,720 --> 00:04:46,860
+I mean, I'm an academic, I think in terms of open knowledge, but I mean, those musical
+
+46
+00:04:46,860 --> 00:04:51,500
+VEEs were already much more interesting than what we see online, okay?
+
+47
+00:04:52,180 --> 00:04:57,500
+So, it, like, they allows, are, is everyone aware of rave?
+
+48
+00:04:57,820 --> 00:04:59,460
+Have you ever heard of rave?
+
+49
+00:05:00,100 --> 00:05:03,040
+Yeah, there's a couple of people saying yes, but not everyone.
+
+50
+00:05:03,320 --> 00:05:05,000
+Like, I have my patch loaded.
+
+51
+00:05:05,000 --> 00:05:08,440
+That's why I mean I flip-flopped between demos and stuff.
+
+52
+00:05:08,960 --> 00:05:15,080
+So basically, the basic idea of rain loaded inside of the...
+
+53
+00:05:15,080 --> 00:05:22,720
+So the model is a rain model, but it's loaded inside of an object in MaxFult and then we build it.
+
+54
+00:05:22,940 --> 00:05:27,900
+And the basic function is it allows us to transfer time, okay?
+
+55
+00:05:27,900 --> 00:05:37,100
+Okay, so if I told everyone about the drum loop and max, I'll make sure you hear it.
+
+56
+00:05:37,220 --> 00:05:39,240
+Okay, so why is it happening?
+
+57
+00:05:42,900 --> 00:05:44,520
+and set
+
+58
+00:05:53,920 --> 00:05:57,400
+others are actually creating noise right now
+
+59
+00:05:57,400 --> 00:05:57,960
+good
+
+60
+00:06:07,340 --> 00:06:09,980
+This place is making noise right now.
+
+61
+00:06:10,720 --> 00:06:14,500
+So, you've heard that track before, right?
+
+62
+00:06:14,680 --> 00:06:16,960
+This is an example of audio in Max.
+
+63
+00:06:17,840 --> 00:06:18,100
+Okay?
+
+64
+00:06:18,560 --> 00:06:21,740
+Well, and then you can timbre kind of transfer.
+
+65
+00:06:22,740 --> 00:06:26,160
+And so we have basically the same sound.
+
+66
+00:06:27,960 --> 00:06:29,500
+but pass through a voice panel.
+
+67
+00:06:31,460 --> 00:06:35,420
+So then we can hear the same sound
+
+68
+00:06:35,420 --> 00:06:38,140
+re-create it through voice.
+
+69
+00:06:39,060 --> 00:06:41,240
+So that was already something interesting.
+
+70
+00:06:47,620 --> 00:06:49,840
+So we have this thing,
+
+71
+00:06:50,220 --> 00:06:54,320
+but eventually they developed the decode method
+
+72
+00:06:54,320 --> 00:07:00,880
+which allows us to kind of move freely into the model, which was actually quite interesting,
+
+73
+00:07:01,240 --> 00:07:10,440
+because then we could do this thing, so we could be somewhere in the timbre space of the model,
+
+74
+00:07:10,720 --> 00:07:13,680
+and we could...
+
+75
+00:07:17,460 --> 00:07:23,740
+And so through faders we can, or through our body, we can start moving around and do the
+
+76
+00:07:23,740 --> 00:07:24,680
+work.
+
+77
+00:07:24,960 --> 00:07:31,220
+So that felt really promising and then I started teaching that and all my students were like
+
+78
+00:07:31,220 --> 00:07:35,260
+amazing, how can I put my own sound in there, my own sounds in there.
+
+79
+00:07:35,440 --> 00:07:40,880
+And then oh, we started investigating, okay you need a big GPU, you need to let it train
+
+80
+00:07:40,880 --> 00:07:46,840
+for a week for it to work kind of good and then you start using your own model
+
+81
+00:07:46,840 --> 00:07:52,160
+you pay for GPUs online that's another problem and you start training your model
+
+82
+00:07:52,160 --> 00:07:55,840
+and all of a sudden it comes back one week later and it sounds like crap
+
+83
+00:07:57,320 --> 00:08:03,680
+you're like one week away from having developed the sounds that you put in there
+
+84
+00:08:03,680 --> 00:08:09,160
+the data set and it's not very interesting and you don't really know
+
+85
+00:08:10,880 --> 00:08:17,280
+from it like say i've played the guitar and it requires three hours of audio minimum and so you
+
+86
+00:08:17,280 --> 00:08:21,840
+start playing the guitar in front of your microphone and you play for one hour two hours
+
+87
+00:08:21,840 --> 00:08:29,100
+you start being out of ideas and you've managed to get to three hours of audio and you train it for
+
+88
+00:08:29,100 --> 00:08:35,580
+a week and it comes back and it sounds like crap so what can you change can you how how are you
+
+89
+00:08:35,580 --> 00:08:41,400
+supposed to know what the different what other things you should do in terms of
+
+90
+00:08:41,400 --> 00:08:46,800
+volume right like should I have played single notes on the guitar should I have
+
+91
+00:08:46,800 --> 00:08:54,900
+played chords only should I do free improvs and I don't know actually a large
+
+92
+00:08:54,900 --> 00:09:00,240
+number of free improvs it will be hard to know because you create a three hour of
+
+93
+00:09:00,240 --> 00:09:04,120
+audio, you send it away for a week, it comes back a week later.
+
+94
+00:09:04,900 --> 00:09:12,700
+We're kind of back to the days where Max Matthews was using music, his music software
+
+95
+00:09:12,700 --> 00:09:17,420
+in the lab, in the Bell Laboratories, creating sine waves overnight.
+
+96
+00:09:18,340 --> 00:09:20,100
+So it's kind of that feeling.
+
+97
+00:09:20,660 --> 00:09:25,340
+And so they were interesting, but at the same time super problematic.
+
+98
+00:09:25,340 --> 00:09:33,280
+super problematic so we kind of started wondering okay so considering that ecosystem now that there's
+
+99
+00:09:33,280 --> 00:09:43,180
+neuraly instruments so like how can we develop something that is more intuitive and more
+
+100
+00:09:43,180 --> 00:09:49,620
+interactive for musicians basically okay so the explanation is that either you interact with text
+
+101
+00:09:49,620 --> 00:09:58,820
+and it creates boring music, or it's promising, but it requires incredible amounts of resources and time.
+
+102
+00:09:59,400 --> 00:10:04,560
+And that to me was how we've stated our problem, so how can we change that?
+
+103
+00:10:05,140 --> 00:10:11,080
+So we developed research questions, and so talking about the context a little bit more,
+
+104
+00:10:11,240 --> 00:10:18,780
+so I come from an extra acoustic music as well as you, like I started doing acousmatic music in 2005.
+
+105
+00:10:19,620 --> 00:10:28,800
+or something like that. And I studied Schnaffard, Chillon, I studied also, we talked about spectromorphology
+
+106
+00:10:28,800 --> 00:10:35,480
+probably with Dennis Smalley. So to me those are important things. But over time, electrochristic
+
+107
+00:10:35,480 --> 00:10:41,920
+music has always been my core practice, but I've always wanted to embody the music, play
+
+108
+00:10:41,920 --> 00:10:47,640
+with my body, and that's what I researched a lot through my years of practice. And so
+
+109
+00:10:49,620 --> 00:10:53,460
+looking at the landscape of generative volume,
+
+110
+00:10:53,740 --> 00:10:55,280
+and we figured out something.
+
+111
+00:10:55,660 --> 00:10:58,240
+OK, I won't go into the hypothesis too thinly.
+
+112
+00:11:00,880 --> 00:11:03,640
+And we used the research creation to do it.
+
+113
+00:11:03,760 --> 00:11:06,420
+So let's look at generative models.
+
+114
+00:11:06,800 --> 00:11:11,760
+And so we started unpacking some generative volume models.
+
+115
+00:11:11,760 --> 00:11:14,720
+They are available open source.
+
+116
+00:11:15,200 --> 00:11:18,440
+And you can kind of open the hood of the car
+
+117
+00:11:19,640 --> 00:11:25,220
+see the transmissions, see the different components that allow you to drive your car.
+
+118
+00:11:25,460 --> 00:11:30,620
+And if you're a bit co-literate, but less and less considering the Lansan,
+
+119
+00:11:31,000 --> 00:11:34,060
+but if you're a bit co-literate, you can find your way through that.
+
+120
+00:11:34,640 --> 00:11:42,820
+So, Suno, Ubiou, Sable, Bumi, they all have this kind of generative models
+
+121
+00:11:42,820 --> 00:11:46,180
+that are in two different components.
+
+122
+00:11:47,060 --> 00:11:55,660
+So there is a component that is called Autoencoder, the variation of Autoencoder, and this first
+
+123
+00:11:55,660 --> 00:12:02,600
+model, all it does, I'll go back to that slide, all it does is data compression.
+
+124
+00:12:04,080 --> 00:12:13,240
+So it receives audio and its job is to encode that audio into something that is smaller
+
+125
+00:12:13,240 --> 00:12:14,360
+in representation.
+
+126
+00:12:16,180 --> 00:12:21,760
+So we don't need to know the math, we don't need to know how the neural network is built.
+
+127
+00:12:22,560 --> 00:12:30,780
+So this model, the V, what its job is, is to take audio, encode it into something very much smaller,
+
+128
+00:12:31,120 --> 00:12:39,140
+and eventually be able to reconstruct the audio from that representation that is much smaller.
+
+129
+00:12:39,140 --> 00:12:47,740
+Okay, so how does it work? Basically, you send, you give it tons of audio. So RAIN works like this as well.
+
+130
+00:12:48,020 --> 00:12:56,020
+So you give it audio, it generates a series of numbers and it tries to regenerate the audio.
+
+131
+00:12:56,200 --> 00:13:00,280
+If it doesn't work, it will replace the number in that list.
+
+132
+00:13:00,280 --> 00:13:02,560
+eventually is going to understand
+
+133
+00:13:02,560 --> 00:13:04,620
+what you've from audio
+
+134
+00:13:04,620 --> 00:13:06,940
+represented with a list
+
+135
+00:13:06,940 --> 00:13:08,420
+of, right now, about
+
+136
+00:13:08,420 --> 00:13:10,120
+64 numbers, okay?
+
+137
+00:13:10,300 --> 00:13:12,100
+So, how does it really work?
+
+138
+00:13:12,380 --> 00:13:14,520
+It takes a slice of 50
+
+139
+00:13:14,520 --> 00:13:16,640
+millisecond to 100 millisecond
+
+140
+00:13:16,640 --> 00:13:18,580
+of audio, okay? So, think of
+
+141
+00:13:18,580 --> 00:13:20,140
+a short glib of audio,
+
+142
+00:13:21,080 --> 00:13:21,720
+but
+
+143
+00:13:22,440 --> 00:13:24,680
+100 millisecond of audio is
+
+144
+00:13:24,680 --> 00:13:28,080
+4,410
+
+145
+00:13:28,080 --> 00:13:29,860
+samples, right?
+
+146
+00:13:30,280 --> 00:13:39,640
+a tenth of the sampling rate so that time if we say 16 bits that's i don't know something like
+
+147
+00:13:40,460 --> 00:13:49,200
+40 kilobytes 40 kilobytes is quite a long list of numbers so those models are very good at
+
+148
+00:13:49,200 --> 00:13:57,460
+compressing the representation so 100 milliseconds about you ends up being 64 numbers okay so huge
+
+149
+00:13:57,460 --> 00:14:04,120
+compression rate, but they're really good at doing it eventually over time. And so this
+
+150
+00:14:04,120 --> 00:14:11,940
+part of the model is linked to another model that we call the diffusion model. And a diffusion
+
+151
+00:14:11,940 --> 00:14:21,580
+model, what it does is it receives texts and is able to generate sequences of those. And
+
+152
+00:14:21,580 --> 00:14:24,280
+And it's through a learning process that it develops that.
+
+153
+00:14:24,620 --> 00:14:30,240
+So it again takes a large collection of audio with tags,
+
+154
+00:14:30,600 --> 00:14:32,540
+with actual text tags.
+
+155
+00:14:33,380 --> 00:14:38,720
+So for the model that I know best is stable audio.
+
+156
+00:14:39,120 --> 00:14:41,500
+And they use Freesound.
+
+157
+00:14:41,780 --> 00:14:43,880
+Does everyone know Freesound.org?
+
+158
+00:14:44,360 --> 00:14:51,360
+So Freesound.org is a large collection
+
+159
+00:14:51,580 --> 00:14:58,560
+user sounds and users are required to identify and tag their sounds.
+
+160
+00:14:59,120 --> 00:15:05,920
+And so eventually a model is capable of generating audio, well it's capable of
+
+161
+00:15:05,920 --> 00:15:12,680
+understanding that audio, a certain sound file, is represented by
+
+162
+00:15:12,680 --> 00:15:17,780
+I don't know, a creek, like, or waves of the ocean.
+
+163
+00:15:18,300 --> 00:15:24,000
+So if you think of a wave of oceans, you kind of know what the sand will be like, right?
+
+164
+00:15:24,240 --> 00:15:31,140
+But it could be small waves, it could be big waves, the beach could be pebbles or it could be sand.
+
+165
+00:15:31,420 --> 00:15:33,460
+There's a large variety of that, okay?
+
+166
+00:15:33,700 --> 00:15:41,420
+So you have to give it, again, millions of hours of audio for it to really understand the length,
+
+167
+00:15:43,080 --> 00:15:49,380
+between words and audio, but eventually he gets there, and that's what uses a lot of
+
+168
+00:15:49,380 --> 00:15:52,780
+power in machines, and lots of power in GPUs.
+
+169
+00:15:53,040 --> 00:15:53,120
+Okay?
+
+170
+00:15:53,900 --> 00:16:01,160
+So, and that's to me where the problems stand, because I don't want to interact with audio
+
+171
+00:16:01,160 --> 00:16:03,380
+through text, right?
+
+172
+00:16:03,640 --> 00:16:09,960
+But this part to me seems quite interesting, and it relates also to what Ray was doing
+
+173
+00:16:09,960 --> 00:16:10,560
+already.
+
+174
+00:16:10,560 --> 00:16:16,100
+So we went on with this concept that this was really interesting.
+
+175
+00:16:20,360 --> 00:16:24,280
+And we did it up this little algorithm here.
+
+176
+00:16:25,460 --> 00:16:27,360
+I'll try to make it clear.
+
+177
+00:16:27,820 --> 00:16:30,400
+So we still have a VE that is here.
+
+178
+00:16:30,560 --> 00:16:34,500
+So in green we have the encoder and we have the decoder.
+
+179
+00:16:34,520 --> 00:16:38,800
+And we have the latent representation of the audio here.
+
+180
+00:16:40,560 --> 00:16:51,160
+numerical values there. For a slice of audio, it's a list of 60000 numbers. So with the
+
+181
+00:16:51,160 --> 00:16:57,780
+experience we had with mosaic and concatenative synthesis, we did something that is double.
+
+182
+00:16:57,780 --> 00:17:08,580
+So we give the model an object and we have a parallel stream. We do two things in parallel.
+
+183
+00:17:09,020 --> 00:17:16,280
+So we encode the audio into latent and at the same time we extract its audio features.
+
+184
+00:17:16,280 --> 00:17:24,280
+So just like in Flucoma, we go and get the loudness, the pitch, we go and get the NFCCs,
+
+185
+00:17:25,340 --> 00:17:31,180
+we go and get the centroid, the kurtosis, a bunch of numerical values that describe
+
+186
+00:17:31,180 --> 00:17:33,880
+the timbre of the audio that we input.
+
+187
+00:17:34,460 --> 00:17:42,660
+And so by adding those two strings, we connect a corpus of audio that exists in two worlds.
+
+188
+00:17:42,660 --> 00:17:44,920
+it exists as
+
+189
+00:17:44,920 --> 00:17:46,680
+timbre data
+
+190
+00:17:46,680 --> 00:17:49,120
+and it exists inside
+
+191
+00:17:49,120 --> 00:17:51,340
+of our VE as something abstract
+
+192
+00:17:51,340 --> 00:17:52,960
+that we have a hard time
+
+193
+00:17:52,960 --> 00:17:55,060
+understanding but it's a compressed
+
+194
+00:17:55,060 --> 00:17:56,700
+representation of the audio
+
+195
+00:17:56,700 --> 00:17:59,240
+so those two things sit
+
+196
+00:17:59,240 --> 00:18:01,240
+side by side and if
+
+197
+00:18:01,240 --> 00:18:03,360
+they sit side by side we can
+
+198
+00:18:03,360 --> 00:18:04,620
+then create
+
+199
+00:18:06,080 --> 00:18:06,800
+work
+
+200
+00:18:06,800 --> 00:18:09,520
+so that's the idea that I just told you
+
+201
+00:18:09,520 --> 00:18:11,120
+so we provide audio
+
+202
+00:18:12,660 --> 00:18:24,040
+So into the encoder, keep it latent, extract the features and send it into, like we project it in a smaller dimensionality and then we have a timbre space.
+
+203
+00:18:25,500 --> 00:18:30,900
+So when that happens, it creates this kind of timbre space.
+
+204
+00:18:31,820 --> 00:18:40,860
+So we have now our corpora, each little slice of volume is now a dot in a graph that is 3D actually.
+
+205
+00:18:41,060 --> 00:18:44,920
+I think I can start it so you can see that it moves.
+
+206
+00:18:45,200 --> 00:18:52,400
+We can see that sounds, probably the sounds that are there are like, they sound similar, right?
+
+207
+00:18:52,580 --> 00:18:57,680
+And sounds that are there also sound similar, and those in that area they do too.
+
+208
+00:18:57,680 --> 00:19:26,900
+Okay? But, so this space is, there's a correlation with timbre. Okay? So, like, sounds that are similar will end up aggregate in an area that is, kind of like, that makes sense. But then, what we actually do is we do not, we do not play back the sound file itself. We send the, I'll do this.
+
+209
+00:19:27,680 --> 00:19:38,680
+Yeah, so instead, once we navigate that 3D space that I just showed you, we recall the latent sequence and it reconstructs the audio.
+
+210
+00:19:39,220 --> 00:19:56,940
+Okay, so it's a bit of a detour, it seems, but the advantage is now we can put 30 seconds of audio or we can put 17 hours of audio and it will load into a RAM and we'll be able to move around that.
+
+211
+00:19:58,200 --> 00:20:05,540
+space of audio because it's being compressed so much that it's really easy to recover.
+
+212
+00:20:05,920 --> 00:20:15,220
+Think of your laptop and try to load at a buffer in Max and try to load 17 hours of audio into a buffer.
+
+213
+00:20:15,640 --> 00:20:17,580
+How long do you think it's going to take?
+
+214
+00:20:17,740 --> 00:20:24,480
+First, do you have something like 40 gigabytes of RAM on your computer?
+
+215
+00:20:24,760 --> 00:20:25,640
+That's the first question.
+
+216
+00:20:25,640 --> 00:20:33,120
+and how long will it take for your computer to go on the hard drive, collect all those
+
+217
+00:20:33,120 --> 00:20:38,480
+files and put it inside of a buffer and then how do you navigate it anyway.
+
+218
+00:20:38,940 --> 00:20:42,140
+So that was kind of the idea behind it.
+
+219
+00:20:43,160 --> 00:20:50,800
+And so we started developing Wonder on that basis that we could actually create large
+
+220
+00:20:50,800 --> 00:20:55,400
+large camera space and be able to recall them relatively easy.
+
+221
+00:20:55,860 --> 00:21:02,920
+Okay, so that's all fine and good. Does it work? Is that probably the question. Can I use it? That's probably the other question.
+
+222
+00:21:03,200 --> 00:21:10,200
+And so that's where we spent a huge amount of time to actually develop it.
+
+223
+00:21:10,940 --> 00:21:14,920
+And so let's go into something like a demo.
+
+224
+00:21:15,680 --> 00:21:21,060
+For now, I have to say my hope is that we have a VST plugin by next year.
+
+225
+00:21:21,520 --> 00:21:24,380
+Right now it works really well as a Python script.
+
+226
+00:21:25,000 --> 00:21:31,480
+So I know my student musicians, they don't do Python except if I force them.
+
+227
+00:21:32,140 --> 00:21:36,900
+In today's world, if you have a chance to learn Python, please do so.
+
+228
+00:21:36,900 --> 00:21:42,820
+right you'll be a better citizen actually you'll be a more encompassing
+
+229
+00:21:42,820 --> 00:21:49,400
+person in our post-digital post-human world right so learn Python it's gonna
+
+230
+00:21:49,400 --> 00:21:55,380
+it's one of the simplest programming language there is and it's used
+
+231
+00:21:55,380 --> 00:22:02,980
+everywhere and it's super it's useful for everyone okay so right now it lives as a
+
+232
+00:22:03,760 --> 00:22:13,540
+So we will load it and to be honest my hope is that eventually we will be able to share it with you as a BSC.
+
+233
+00:22:14,220 --> 00:22:18,760
+So I start my Python script, that's why I call it the Y, that's the terminal.
+
+234
+00:22:19,060 --> 00:22:23,060
+If you've never been in the terminal of your computer, learn how to use the terminal.
+
+235
+00:22:23,340 --> 00:22:25,880
+That's the other thing that you need to learn today.
+
+236
+00:22:27,540 --> 00:22:28,300
+What's the day?
+
+237
+00:22:28,580 --> 00:22:30,760
+Well, from today on this.
+
+238
+00:22:30,760 --> 00:22:31,960
+How long will it take you to put that in time?
+
+239
+00:22:32,640 --> 00:22:33,640
+Five minutes.
+
+240
+00:22:35,920 --> 00:22:41,800
+So the reality is, it's kind of antitentical of how fast the world goes.
+
+241
+00:22:42,000 --> 00:22:47,340
+We have to go back to antique displays of machines like this.
+
+242
+00:22:47,740 --> 00:22:48,560
+But it's networks.
+
+243
+00:22:50,140 --> 00:22:54,000
+So when we start our Python script, it starts with a web server.
+
+244
+00:22:54,380 --> 00:22:58,480
+And so basically Wanderer lives in a web page.
+
+245
+00:22:59,560 --> 00:23:07,120
+So this is the wonderer and right now it doesn't show anything because there's nothing loaded.
+
+246
+00:23:10,200 --> 00:23:15,720
+Quickly I'll just show you a little bit small model so that you understand what it looks like.
+
+247
+00:23:16,360 --> 00:23:26,280
+So you load the corpus. Right now it's loaded in GPU so it's importing all of the sounds into the related representation in my GPU.
+
+248
+00:23:27,460 --> 00:23:32,320
+I've taken a small collection of sounds. I'll play the sounds first.
+
+249
+00:23:34,620 --> 00:23:39,060
+So that's Corporal from Mosaic and we have done.
+
+250
+00:23:40,440 --> 00:23:43,540
+Alright, so I've taken clarinet sound.
+
+251
+00:23:48,160 --> 00:24:11,140
+Okay, so I got a clarinetist to come into a studio and she did like single notes with different articulations with monothonics and with building sounds and stuff like that.
+
+252
+00:24:11,140 --> 00:24:19,120
+So I have a bunch of that and I've loaded it into my Wanderer.
+
+253
+00:24:19,520 --> 00:24:22,540
+And it looks like this. We can move around.
+
+254
+00:24:22,800 --> 00:24:27,980
+We can see that it's created a certain representation.
+
+255
+00:24:28,720 --> 00:24:29,540
+It can move.
+
+256
+00:24:30,920 --> 00:24:32,860
+And is this still Tom?
+
+257
+00:24:33,500 --> 00:24:36,500
+Yes. So this organization is Tom.
+
+258
+00:24:36,500 --> 00:24:45,000
+So what we can get now is that it understood the series of sounds as being quite distinct here.
+
+259
+00:24:45,560 --> 00:24:50,380
+And this type of sound we'll go and listen to them and see what it sounds like.
+
+260
+00:24:50,920 --> 00:24:53,560
+And then maybe in this area too.
+
+261
+00:24:54,400 --> 00:25:00,880
+So it is the access point is the number but we're not generating back value.
+
+262
+00:25:00,880 --> 00:25:05,300
+So you see, my collection is not that big, it's 11 minutes of audio.
+
+263
+00:25:05,480 --> 00:25:07,440
+We could have loaded that in a buffer still.
+
+264
+00:25:07,840 --> 00:25:12,800
+But it allows me to see the 11 minutes of audio relatively easily.
+
+265
+00:25:14,420 --> 00:25:19,360
+And I go on to starting my environment.
+
+266
+00:25:22,880 --> 00:25:25,380
+Oh, and I think that's all silence.
+
+267
+00:25:25,840 --> 00:25:26,760
+So it's...
+
+268
+00:25:26,760 --> 00:25:27,780
+Yeah, there you go.
+
+269
+00:25:34,220 --> 00:25:38,820
+Okay, so in this area I've got my note of phonics.
+
+270
+00:25:39,980 --> 00:25:42,240
+Very high-pitched note in this area.
+
+271
+00:25:44,420 --> 00:25:47,060
+Very soft timbre in this area.
+
+272
+00:25:50,220 --> 00:25:52,600
+Let's say my note of phonics around here, right?
+
+273
+00:25:57,600 --> 00:26:00,800
+And so right now I'm not seeing it, okay, just...
+
+274
+00:26:00,880 --> 00:26:05,200
+just stay where you want and do what you want.
+
+275
+00:26:05,660 --> 00:26:07,780
+But the reality is I can actually,
+
+276
+00:26:08,000 --> 00:26:11,180
+I have many ways of making it interact.
+
+277
+00:26:11,680 --> 00:26:14,200
+And so right now it's kind of trying to recreate
+
+278
+00:26:14,200 --> 00:26:16,760
+a time where I'm seeing like that
+
+279
+00:26:16,760 --> 00:26:21,020
+a kind of chromatic scale right here as a line.
+
+280
+00:26:24,680 --> 00:26:25,200
+Okay?
+
+281
+00:26:25,660 --> 00:26:27,440
+And so right now it's kind of,
+
+282
+00:26:27,440 --> 00:26:31,440
+I'm asking it to stay where it is in terms of timbre.
+
+283
+00:26:31,740 --> 00:26:37,780
+Now I'm going to ask it to instead generate contiguous notes.
+
+284
+00:26:40,060 --> 00:26:51,540
+And all of a sudden I have this little algorithm that can start moving on its own,
+
+285
+00:26:51,540 --> 00:26:57,900
+but that is representing my collection of sound.
+
+286
+00:26:58,580 --> 00:26:58,620
+Okay?
+
+287
+00:26:59,140 --> 00:27:02,180
+And so that's the realization that we have,
+
+288
+00:27:02,320 --> 00:27:07,980
+is we need to have, we need to let it kind of do its thing,
+
+289
+00:27:08,180 --> 00:27:09,880
+recreate the sound that it wants.
+
+290
+00:27:10,140 --> 00:27:14,200
+So we created this little robot that knows about the camera
+
+291
+00:27:14,200 --> 00:27:16,440
+and that moves around the camera.
+
+292
+00:27:16,780 --> 00:27:17,140
+Okay?
+
+293
+00:27:17,360 --> 00:27:18,820
+And that's how we control it.
+
+294
+00:27:18,820 --> 00:27:24,680
+You can always stay on the same timbre and don't move around.
+
+295
+00:27:25,240 --> 00:27:26,640
+Just stay on the same...
+
+296
+00:27:26,640 --> 00:27:27,240
+I'm sorry.
+
+297
+00:27:29,640 --> 00:27:31,940
+And never jump and never drift.
+
+298
+00:27:33,620 --> 00:27:35,580
+And it will stay in the loop.
+
+299
+00:27:36,700 --> 00:27:39,520
+Okay? So it's kind of stuck in that area for now.
+
+300
+00:27:41,680 --> 00:27:44,500
+Until I let it open up, I would like you to go over there.
+
+301
+00:27:48,320 --> 00:27:56,720
+and now it's kind of stuck in that area and you can also tell it to generate longer so right now
+
+302
+00:27:56,720 --> 00:28:04,140
+it generates like mini short windows at a time right so it's it's a bit more responsive but you
+
+303
+00:28:04,140 --> 00:28:07,320
+We can also generate longer windows of audio.
+
+304
+00:28:11,120 --> 00:28:17,000
+And now we'll have this kind of loop that gets created in the environment.
+
+305
+00:28:17,440 --> 00:28:23,340
+And we can tell it, ok, that loop I like, but I would like it to evolve.
+
+306
+00:28:23,620 --> 00:28:29,640
+So I'll reduce the timbre wall, and I will augment the drift.
+
+307
+00:28:31,880 --> 00:28:34,600
+and slowly it will become something else
+
+308
+00:28:35,540 --> 00:28:36,860
+maybe too slowly
+
+309
+00:28:36,860 --> 00:28:50,840
+come on, you can do it
+
+310
+00:28:51,920 --> 00:28:53,660
+you can go somewhere else
+
+311
+00:28:59,200 --> 00:29:04,340
+Okay, so maybe it's a, it doesn't like, I'll kind of go there instead.
+
+312
+00:29:04,880 --> 00:29:17,100
+Just by the, okay, so I still have this kind of harmonic texture, but I can kind of go there instead.
+
+313
+00:29:17,580 --> 00:29:20,320
+And we'll find a way to go into those down.
+
+314
+00:29:25,040 --> 00:29:28,540
+So it allows you to move around the camera kind of freely.
+
+315
+00:29:28,780 --> 00:29:33,400
+And if I let it go, so to me this is not a really good data set.
+
+316
+00:29:33,660 --> 00:29:40,220
+It's just a simple data set that allows me to display the behavior of the system.
+
+317
+00:29:40,700 --> 00:29:46,140
+But if we want better data, the question is what kind of data set is interesting in that.
+
+318
+00:29:46,460 --> 00:29:50,980
+So to show you quickly, I was telling you where it takes a week to encode.
+
+319
+00:29:50,980 --> 00:29:58,160
+Okay, so we will unload this model and I will record the super short data sets for you to see.
+
+320
+00:29:59,460 --> 00:30:06,020
+So let's go and find the data set.
+
+321
+00:30:09,480 --> 00:30:15,340
+I'm sure I have user audio already and I have one called test and it's the Apache break.
+
+322
+00:30:15,340 --> 00:30:19,400
+everyone who's the passion you've heard that a million times i'm sure
+
+323
+00:30:28,680 --> 00:30:34,520
+okay so you've heard that used in a bunch of hip hop tunes
+
+324
+00:30:38,200 --> 00:30:40,280
+it's not long it's eight seconds
+
+325
+00:30:40,280 --> 00:30:46,660
+I use a very short sound just because it allows me to go quickly.
+
+326
+00:30:47,720 --> 00:30:55,640
+I did it last night with an hour and a half of percussion and it took me 10 minutes to get my model.
+
+327
+00:30:55,640 --> 00:31:01,200
+Okay? So I open browse for my sounds.
+
+328
+00:31:13,020 --> 00:31:18,780
+Okay? So I give it a folder and it sees only one file.
+
+329
+00:31:18,780 --> 00:31:35,460
+And so basically I just do, I start encoding and what it does is right now it passes the sound through the VAE encoder and it connects both the latents and the descriptors.
+
+330
+00:31:35,460 --> 00:31:44,080
+It's already done, but just to show you what I was telling you earlier, we've just done this bit.
+
+331
+00:31:44,780 --> 00:31:51,620
+So we've given it all your files, and it's done both those path-collected latent sequences and timeless phase.
+
+332
+00:31:52,580 --> 00:31:58,440
+And so once we have that, there's a second stage to the algorithm, which is train.
+
+333
+00:31:58,900 --> 00:32:03,640
+Now we have to train a little algorithm that knows how to move around time.
+
+334
+00:32:06,100 --> 00:32:08,740
+By default, it works really well with 2,000 and POP.
+
+335
+00:32:08,800 --> 00:32:09,760
+I tested it again.
+
+336
+00:32:09,960 --> 00:32:14,000
+But just so that it goes quickly, I'm going to ask it 500 and POPs.
+
+337
+00:32:14,240 --> 00:32:19,260
+And now we're training a little robot to move around our town or space.
+
+338
+00:32:19,980 --> 00:32:22,340
+And by the way, all of this is done on our machine.
+
+339
+00:32:23,240 --> 00:32:25,100
+It's not sent to a server.
+
+340
+00:32:26,640 --> 00:32:31,900
+It will do as fast as it can with the machine that you have, which is to me what it's all about.
+
+341
+00:32:31,900 --> 00:32:37,200
+We don't necessarily want to buy $12,000 computers so that we can do audio.
+
+342
+00:32:37,520 --> 00:32:43,820
+We don't necessarily want to do and learn relatively quickly too when we see the learning rate right now going.
+
+343
+00:32:44,940 --> 00:32:49,580
+And so my little robot is basically learning to align timbre.
+
+344
+00:32:49,900 --> 00:32:59,040
+Okay, so it knows that after this type of clarinet harmonic or this type of kick in the Apache break, there should be a snare.
+
+345
+00:32:59,040 --> 00:33:06,640
+and after the snare there should be a high act and so that's his job it learns how to like
+
+346
+00:33:07,220 --> 00:33:12,540
+reorganize the little window to body and so I'm almost done so is this happening on
+
+347
+00:33:12,540 --> 00:33:19,620
+a plug-in or on the ground well it's so that's a really good question it's located in my browser
+
+348
+00:33:19,620 --> 00:33:25,520
+okay so the main interface for now is in my browser but it's not connected to the internet
+
+349
+00:33:26,720 --> 00:33:38,560
+It's just that the user interface is a web page because it was easier to code that than to do a proper UI with everything figured out.
+
+350
+00:33:39,020 --> 00:33:47,760
+So, because the tools are really efficient to do web pages, so we coded all the sliders and buttons as a web page.
+
+351
+00:33:47,760 --> 00:33:51,720
+and it really just talks to my interface back there.
+
+352
+00:33:52,340 --> 00:33:54,680
+And now it's unhappy for a reason.
+
+353
+00:33:55,080 --> 00:33:59,560
+You know why? Because I've poorly encoded my model.
+
+354
+00:33:59,720 --> 00:34:04,400
+So I'll just do it again and I'll edit the maximum.
+
+355
+00:34:06,200 --> 00:34:08,780
+And that's my fault, I will remove that thing.
+
+356
+00:34:08,940 --> 00:34:14,160
+So I say the maximum length of those is one second and that's 0.1.
+
+357
+00:34:14,160 --> 00:34:16,580
+You won't have it, it will be fixed at night.
+
+358
+00:34:19,780 --> 00:34:21,820
+It will be about 3.4 this morning.
+
+359
+00:34:22,520 --> 00:34:24,240
+Yes, that's kind of what I do.
+
+360
+00:34:25,840 --> 00:34:27,280
+And maximum is 3.
+
+361
+00:34:27,540 --> 00:34:30,460
+So I'll re-encode my dataset.
+
+362
+00:34:30,800 --> 00:34:32,760
+I'll have to start to encode again.
+
+363
+00:34:36,560 --> 00:34:38,440
+I'm here I am, encode.
+
+364
+00:34:38,440 --> 00:34:47,700
+it sees the proper holder and I change those parameters that I'm not happy with anyway.
+
+365
+00:34:55,960 --> 00:35:00,300
+It's creating my thunder space and I will retrain it.
+
+366
+00:35:00,480 --> 00:35:04,600
+I will say 300 pokes instead so it goes faster.
+
+367
+00:35:04,600 --> 00:35:09,800
+But as I said, the 200 is certainly good.
+
+368
+00:35:10,100 --> 00:35:13,000
+And to answer for your question properly, Stephen,
+
+369
+00:35:13,780 --> 00:35:17,200
+this web page communicates with this terminal.
+
+370
+00:35:17,580 --> 00:35:20,040
+It does not go on the internet or anything like that.
+
+371
+00:35:20,300 --> 00:35:20,980
+It's just there.
+
+372
+00:35:21,580 --> 00:35:24,700
+And now it should be.
+
+373
+00:35:27,780 --> 00:35:29,080
+And hopefully it works.
+
+374
+00:35:36,720 --> 00:35:40,440
+So it asks what is the training loss and stuff like that.
+
+375
+00:35:40,580 --> 00:35:45,960
+I don't have time to go into it, but if you ever train models in Fukuoma, say Fukuoma and Max,
+
+376
+00:35:46,240 --> 00:35:54,120
+or if you've ever seen how models are trained, they usually have training on their limbs.
+
+377
+00:35:54,300 --> 00:35:59,540
+So now I managed to get it working, and so I can load in my Apache brick.
+
+378
+00:35:59,540 --> 00:36:04,600
+and obviously there's a lot less points in my class because it's nine seconds of audio
+
+379
+00:36:05,100 --> 00:36:13,660
+but i can do i can tell it okay well start generating sound okay so right now it's kind
+
+380
+00:36:13,660 --> 00:36:21,840
+of stuck in in peace right and it starts to it tries to stay in that same pound or area
+
+381
+00:36:22,580 --> 00:36:29,160
+But already it creates sonic material that could be used in our world.
+
+382
+00:36:29,620 --> 00:36:31,120
+So that's quite interesting.
+
+383
+00:36:31,680 --> 00:36:35,320
+But then we can generate new type new morphologies.
+
+384
+00:36:37,100 --> 00:36:41,820
+And they kind of understood that there are different beats you can get out of it.
+
+385
+00:36:44,240 --> 00:36:49,860
+And so already you can think of creating a little beat and loading it in there.
+
+386
+00:36:51,840 --> 00:36:59,620
+express it in 90 seconds obviously. But it kind of weighs into that flat of the camera
+
+387
+00:36:59,620 --> 00:37:10,020
+and it moves around and it recreates sounds, which is quite fun. And if you want, you can
+
+388
+00:37:10,020 --> 00:37:17,720
+also give it, you can tell it, no, I want you to stay on my own kicks. And so if you try
+
+389
+00:37:17,720 --> 00:37:31,860
+that we have a high jump rate but no drift and we just start that again and so you see now it's kind of stuck into high acts and eventually my jumps on rounds
+
+390
+00:37:33,740 --> 00:37:35,780
+or i can tell it moves on rounds
+
+391
+00:37:37,660 --> 00:37:40,060
+it's got the low end kicks there
+
+392
+00:37:47,900 --> 00:37:51,820
+Alright, so it's kind of fun that that dataset is way too small.
+
+393
+00:37:52,800 --> 00:37:57,340
+What gets really, really fun is if you load a lot more audio into it.
+
+394
+00:37:57,620 --> 00:38:00,120
+I have time, I have 15 minutes, that sounds good.
+
+395
+00:38:00,320 --> 00:38:05,240
+So I think we can go into other datasets.
+
+396
+00:38:05,640 --> 00:38:07,420
+I've analyzed a whole bunch of them.
+
+397
+00:38:07,600 --> 00:38:13,380
+So I will unload that Apache break, and instead I will go and have a look at what I have here.
+
+398
+00:38:13,380 --> 00:38:25,020
+it can be fun to have music you can use it as a remixing tool so right now I have rehab by Amy Winehouse loaded
+
+399
+00:38:26,040 --> 00:38:28,500
+which is which can be fun
+
+400
+00:38:28,500 --> 00:38:31,220
+I hope it works it's coming along
+
+401
+00:38:34,140 --> 00:38:42,380
+yeah so that's Amy Winehouse it's quite uniform because if you know the mix you know how a mix is a sausage as a waveform
+
+402
+00:38:43,420 --> 00:38:46,340
+and all of the sounds are mixed together, right?
+
+403
+00:38:46,620 --> 00:38:49,100
+And so for sure it's a hard time to differentiate
+
+404
+00:38:50,580 --> 00:38:53,720
+elements in that tune and sees it more uniform.
+
+405
+00:38:54,280 --> 00:38:57,040
+But it allows you to sit in that.
+
+406
+00:38:59,300 --> 00:39:02,220
+And you can tell it now, you don't have to
+
+407
+00:39:02,220 --> 00:39:06,600
+you don't have to stay in the same type of
+
+408
+00:39:06,600 --> 00:39:08,680
+tanger, so that's getting ears.
+
+409
+00:39:08,900 --> 00:39:11,580
+You can generate new phone issues.
+
+410
+00:39:18,180 --> 00:39:22,600
+and so it creates a new path for the song right
+
+411
+00:39:22,600 --> 00:39:26,980
+and so that's
+
+412
+00:39:26,980 --> 00:39:28,220
+given those parts
+
+413
+00:39:28,220 --> 00:39:31,340
+and given the larger hand notes
+
+414
+00:39:35,380 --> 00:39:38,220
+and so you could adjust
+
+415
+00:39:39,500 --> 00:39:41,260
+and so you could adjust
+
+416
+00:39:41,260 --> 00:39:45,420
+the behavior of the robot so that it moves a lot less.
+
+417
+00:39:45,520 --> 00:39:48,980
+So instead, we don't want it to jump,
+
+418
+00:39:49,180 --> 00:39:50,300
+we just want it to trick.
+
+419
+00:39:59,020 --> 00:40:01,780
+It kind of helps, so there's that shape,
+
+420
+00:40:01,900 --> 00:40:06,440
+the roof, and then it slowly brings it somewhere else.
+
+421
+00:40:10,380 --> 00:40:17,300
+Okay, it makes you hear sound through material that you understand, but what's really powerful
+
+422
+00:40:17,300 --> 00:40:19,400
+is when you put your own shit in there, right?
+
+423
+00:40:19,500 --> 00:40:23,860
+When you put your own sound in there, and that's really what you wanted, is how can
+
+424
+00:40:23,860 --> 00:40:28,740
+you load your own sound quickly and get it to make new music out of it?
+
+425
+00:40:29,000 --> 00:40:31,180
+So we've done that a bunch of times.
+
+426
+00:40:32,600 --> 00:40:35,340
+For sure, it's difficult to...
+
+427
+00:40:36,440 --> 00:40:41,320
+I work with Danny Piazza quite a lot, who's co-author on that paper.
+
+428
+00:40:41,940 --> 00:40:44,480
+And David is a boucle afinado.
+
+429
+00:40:44,640 --> 00:40:46,660
+He plays boucle synthesizer.
+
+430
+00:40:46,800 --> 00:40:49,980
+He has the easel and he has a large tunerity system.
+
+431
+00:40:50,280 --> 00:40:52,400
+And so he plays boucle every fucking day.
+
+432
+00:40:52,560 --> 00:40:54,460
+And he's so enthusiastic about it.
+
+433
+00:40:55,100 --> 00:40:59,680
+And we made four different representations of the boucle.
+
+434
+00:40:59,940 --> 00:41:02,740
+So he plays the easel live.
+
+435
+00:41:02,740 --> 00:41:14,260
+But we also, when he was in his bachelor degree, he did an emulation of the easel in Max with the Lopaz gate as an analog emulation.
+
+436
+00:41:14,580 --> 00:41:17,200
+It was a spring verb in other than any. He's quite paladin.
+
+437
+00:41:17,860 --> 00:41:21,560
+And then we did that in Mosaic as well, as you've seen.
+
+438
+00:41:21,720 --> 00:41:27,420
+And now in there, I'll show you what the dataset sounds like so you have a bit of an idea.
+
+439
+00:41:33,380 --> 00:41:40,480
+and so we made a piece called Burnt Memory because it's all about the buchla that will be loud maybe
+
+440
+00:41:43,560 --> 00:41:47,940
+so he's given me about an hour and a half minute of improv on his buchla
+
+441
+00:41:48,860 --> 00:41:50,920
+so I cannot play it all for you
+
+442
+00:41:56,200 --> 00:41:57,680
+I'm going to move a little further down.
+
+443
+00:41:57,840 --> 00:41:58,460
+Thanks, you're smart.
+
+444
+00:42:00,240 --> 00:42:00,720
+Right?
+
+445
+00:42:00,900 --> 00:42:02,160
+A bit more bass.
+
+446
+00:42:03,400 --> 00:42:04,300
+Faster bass.
+
+447
+00:42:08,780 --> 00:42:13,120
+So it's the same boucle patch, but he's now with a lot of reverb.
+
+448
+00:42:13,520 --> 00:42:16,840
+And so he's played the boucle for an hour and ten minutes.
+
+449
+00:42:17,120 --> 00:42:21,700
+And he's given me that as a challenge to use it as a composition material.
+
+450
+00:42:22,180 --> 00:42:26,280
+and he's also got noisy things like that as well.
+
+451
+00:42:27,760 --> 00:42:31,480
+And so he's had a good fun and he's giving me a second one
+
+452
+00:42:33,540 --> 00:42:36,100
+with a second improv with the same patch.
+
+453
+00:42:39,800 --> 00:42:45,600
+Right? Things that are quite different.
+
+454
+00:42:45,740 --> 00:42:47,700
+So it gives you kind of the camera.
+
+455
+00:42:47,700 --> 00:42:53,320
+And so I loaded that into a wanderer.
+
+456
+00:42:53,840 --> 00:42:58,040
+And my job was to play with the wanderer in a performance
+
+457
+00:42:58,040 --> 00:43:01,520
+where there were those four representations
+
+458
+00:43:01,940 --> 00:43:05,220
+of the same .
+
+459
+00:43:05,440 --> 00:43:13,080
+And so this is the result of his recordings.
+
+460
+00:43:13,080 --> 00:43:17,020
+like it makes for a quite tight unit dataset.
+
+461
+00:43:17,500 --> 00:43:21,380
+It looks like there's not a lot of points, but it's just because they're quite condensed.
+
+462
+00:43:22,180 --> 00:43:25,080
+And so if we start the algorithm...
+
+463
+00:43:28,460 --> 00:43:30,600
+Oh, so you see, I like it.
+
+464
+00:43:30,700 --> 00:43:33,780
+I like it because it kind of always starts in that little area
+
+465
+00:43:33,780 --> 00:43:37,740
+where there's just very super soft sound.
+
+466
+00:43:38,380 --> 00:43:43,320
+And all of a sudden you can actually augment how much you want it to drift.
+
+467
+00:43:45,680 --> 00:43:50,180
+And I'm going to tell you, do natural sounding sounds instead.
+
+468
+00:43:52,720 --> 00:43:57,960
+And so I have this quite static tamper, but I can say, oh, go there instead.
+
+469
+00:43:58,540 --> 00:44:03,840
+And you see I have this area instead, and it creates other tamper all of a sudden.
+
+470
+00:44:03,840 --> 00:44:07,180
+and okay so from there maybe you go there.
+
+471
+00:44:08,580 --> 00:44:10,380
+And what's nice is this one,
+
+472
+00:44:10,680 --> 00:44:13,460
+so that's where I was before but I can jump there.
+
+473
+00:44:16,700 --> 00:44:17,640
+How is it?
+
+474
+00:44:17,960 --> 00:44:21,980
+Because it's got a lot more connection in that area.
+
+475
+00:44:22,580 --> 00:44:25,880
+And it's now become kind of a day journey
+
+476
+00:44:25,880 --> 00:44:27,160
+that does its own thing.
+
+477
+00:44:28,540 --> 00:44:31,100
+It's moving around my collection.
+
+478
+00:44:33,180 --> 00:44:40,480
+and because of the behavior I've given it, it's moving if it can, sometimes it gets stuck.
+
+479
+00:44:40,880 --> 00:44:42,060
+That's what's so funny about it.
+
+480
+00:44:42,220 --> 00:44:46,540
+So I'm going to let it don't drift so much.
+
+481
+00:44:49,060 --> 00:44:51,000
+And I'm going to set it somewhere else.
+
+482
+00:44:51,100 --> 00:44:53,780
+Obviously, some odd and noisy stuff ends up in here.
+
+483
+00:44:55,500 --> 00:44:59,740
+And I'm going to tell them, okay, do not hear your sequences.
+
+484
+00:45:04,400 --> 00:45:07,740
+and now I can define the noisy area of the synth
+
+485
+00:45:08,500 --> 00:45:14,680
+and so I could, and what we're currently developing is how we can push it to go somewhere
+
+486
+00:45:14,680 --> 00:45:18,300
+but we like to give it a soft touch, a soft push
+
+487
+00:45:18,300 --> 00:45:22,600
+or we like to be able to kind of push it far away from the thumb
+
+488
+00:45:22,600 --> 00:45:25,120
+but if I just go here for instance
+
+489
+00:45:26,400 --> 00:45:28,740
+that's it, please go here
+
+490
+00:45:32,820 --> 00:45:33,620
+I'll see.
+
+491
+00:45:34,820 --> 00:45:36,140
+That's where I wanted to go.
+
+492
+00:45:36,500 --> 00:45:40,320
+So it's able to go back to see where it sits at the keyboard.
+
+493
+00:45:47,900 --> 00:45:48,420
+Okay?
+
+494
+00:45:51,300 --> 00:45:54,900
+And so I have this synthesizer that just moves around.
+
+495
+00:45:55,260 --> 00:45:56,620
+It doesn't stay.
+
+496
+00:45:56,620 --> 00:46:00,820
+And it will, like if I let it run, it will run forever.
+
+497
+00:46:01,120 --> 00:46:06,260
+Although it's only got an hour of music, it will always be combined with the audio in different ways
+
+498
+00:46:06,260 --> 00:46:11,080
+and generate new music out there, in a way, or new material.
+
+499
+00:46:11,300 --> 00:46:12,560
+It's not really music yet.
+
+500
+00:46:12,700 --> 00:46:16,700
+It's kind of having a synthesizer as a part of your setup.
+
+501
+00:46:16,940 --> 00:46:21,060
+So you might have that, and you might have other things at the same time, right?
+
+502
+00:46:22,140 --> 00:46:25,800
+Anyway, so that kind of shows you a little bit how the tool is working.
+
+503
+00:46:26,620 --> 00:46:31,380
+This morning, I'll show you one last or a forah and go to my conclusion.
+
+504
+00:46:33,860 --> 00:46:37,960
+So this morning I encoded the percussion that I was studying.
+
+505
+00:46:38,280 --> 00:46:39,340
+Where did I put that?
+
+506
+00:46:39,500 --> 00:46:40,420
+Oh, it's called binaural.
+
+507
+00:46:41,540 --> 00:46:43,600
+Binaural recording of percussions.
+
+508
+00:46:44,220 --> 00:46:45,620
+And I'll load it.
+
+509
+00:46:45,960 --> 00:46:51,300
+And you'll see it's all like little hand percussions for another piece of mine.
+
+510
+00:46:51,580 --> 00:46:56,380
+And if you start it, it will generate textures.
+
+511
+00:46:58,640 --> 00:47:00,500
+So it's a lot softer.
+
+512
+00:47:08,400 --> 00:47:14,500
+As you can see the corporeal is organized quite differently.
+
+513
+00:47:16,040 --> 00:47:17,820
+It's got families of sound.
+
+514
+00:47:17,820 --> 00:47:19,580
+Is it kind of normal?
+
+515
+00:47:19,880 --> 00:47:21,820
+Because if I go into the...
+

@@ -1,0 +1,944 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\renewcommand{\citepunct}{,} % group multiple cites compactly: [6,7] not [6], [7]
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Score-Driven Spatial Automation:\\A Rule-Based Pipeline for Object-Based Audio Composition}
+
+\author{\IEEEauthorblockN{Lorenzo Marra}
+\IEEEauthorblockA{\textit{PhD in Arte e patrimonio culturale come strumenti di ricerca pratica per progetti di innovazione di rilevanza internazionale} \\
+\textit{Conservatorio di Musica ``Arrigo Pedrollo'' di Vicenza}\\
+Vicenza, Italy}
+}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a rule-based pipeline that transforms a musical
+score into spatial automation for object-based rendering. A
+Compositional Rule Engine (CRE) reads a MusicXML file, extracts
+musical descriptors (dynamics and harmonic features), and maps them
+deterministically onto Cartesian ADM-OSC coordinates, one object per
+voice. Finally, a global calibration stage balances the whole scene.
+The engine computes the mean horizontal position over the entire piece
+and shifts every voice so that this mean is zero. On a 13-chord
+excerpt from an original string quartet, every voice of the ten triads
+stays in front of the listener, while the tension peak places three of
+its four voices behind. Calibration removes a leftward bias that R1
+produces when the harmony stays in one key, but it weakens the link
+between dynamics and distance. As a technical proof of
+concept, the paper presents the CRE as a compositional paradigm that
+links musical writing to spatial parameters; its results therefore
+describe the spatial geometry of the scene, not how it is perceived.
+\end{abstract}
+
+\begin{IEEEkeywords}
+spatial audio, object-based audio, ADM, music composition,
+rule-based systems, symbolic music analysis, immersive audio,
+MusicXML
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+Spatial audio usually enters music production late. As
+Dobos~\cite{dobos_spatial} observes, it arrives after the music has
+been written and before it is performed or played back, at the mixing
+stage, often without a spatial--musical concept behind it.
+Object-based standards such as the Audio Definition Model
+(ADM)~\cite{itu_bs2076} make per-object automation technically
+straightforward, yet the score, where the composer's intent is written
+down, plays no part in the spatial result. We propose to derive space
+from the score. An explicit rule, designed by the composer, converts
+musical features such as harmony and dynamics into the positions of
+sounds. We call such a rule a \emph{compositional formula}: a rule
+that derives one musical dimension from another.
+
+This approach shares the premise of \emph{speaker agnosticism}, ``the
+notion that assumes that spatiomorphologies~\cite{smalley_spectromorphology}
+are independent of reproduction and encoding technologies, inducing a
+`relativist' spatial thinking''~\cite{catena2024}. The pipeline writes
+object positions as ADM metadata, independent of any loudspeaker
+layout, and leaves decoding to the renderer. Although the rules output
+geometric coordinates, what the composer designs is a set of
+relations, not single positions. The output is geometric; the
+compositional logic is relational.
+
+Composing through formulas has a long history. Fux's
+eighteenth-century counterpoint treatise~\cite{fux_gradus} derived
+whole voices from a \textit{cantus firmus} through strict mappings
+between intervals, motions, and dissonance treatment. In the
+twentieth century, Xenakis~\cite{xenakis_formalized} reformulated
+composition itself as a mathematical operation; Stockhausen's
+\textit{Formelkomposition}~\cite{maconie_stockhausen} projected a
+single melodic-rhythmic kernel across all temporal scales of a work;
+the spectral composers~\cite{grisey_spectral,murail_complex} derived
+harmonic material from the spectral analysis of a sound; and P\"art's
+\textit{tintinnabuli} technique~\cite{hillier_part} generated a second
+voice from the first through a triadic rule. These approaches differ
+in style and aesthetic but share one move: one musical dimension is
+derived from another through an explicit formula. The CRE extends that
+move to space, deriving spatial behaviour from harmony, dynamics,
+and register through formulas that the composer designs.
+
+This paper therefore asks whether the musical features already
+contained in a score can drive the spatial placement and movement of
+its individual instruments, or ``voices.'' Three paradigms currently
+shape spatial control in immersive music (Fig.~\ref{fig:paradigms}).
+\textit{Manual} authoring is the default: the composer draws every
+spatial gesture by hand, which gives complete control but scales
+poorly. \textit{Generative} methods, algorithmic or learning-based,
+scale far better, yet they obscure the link between score and space,
+and their output is hard to trace back to a compositional decision.
+Between these two lies \textit{rule-based} spatialization, in which
+the composer designs an explicit set of mappings from musical
+descriptors to spatial parameters and the system executes them
+automatically from the score. In a manual workflow the spatial
+parameter easily drifts apart from the rest of the musical material.
+Designing rules rather than drawing curves turns its shaping into a
+deliberate act authored by the composer.
+
+This paper contributes:
+\begin{itemize}
+  \item a three-level model of rule-based spatialization (L1 patch
+    design, L2 score writing, L3 rule execution) that treats rule
+    design as a compositional act distinct from note writing, placed
+    between manual and generative control;
+  \item a pipeline that reads a plain MusicXML score, extracts
+    per-voice and per-chord descriptors with music21, and emits
+    ADM-OSC through three serial rules: harmonic tension shapes the
+    chord's 3D voicing (R1), mean dynamics scales its distance (R2),
+    and mean pitch shifts its height (R3);
+  \item a global calibration stage that enforces a piece-level
+    constraint the per-chord rules cannot see, demonstrated on
+    horizontal balance, with an account of what it preserves and what
+    it changes;
+  \item a case study on a string-quartet excerpt that reports, for
+    each chord, the descriptors, the rule outputs and the resulting
+    geometry.
+\end{itemize}
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}[
+    font=\scriptsize, node distance=4mm,
+    para/.style={rectangle, draw, rounded corners=2pt, align=center,
+                 text width=1.85cm, minimum height=2.0cm, inner sep=3pt},
+    hi/.style={para, very thick, fill=black!5}
+  ]
+    \node[para] (man) {\textbf{Manual}\\[4pt] hand-drawn\\ automation\\[4pt]
+      \textit{full control,\\ poor scaling}};
+    \node[hi, right=of man] (rule) {\textbf{Rule-based}\\ \textit{(this work)}\\[4pt]
+      design the\\ mapping once\\[4pt] \textit{control \&\\ scale}};
+    \node[para, right=of rule] (gen) {\textbf{Generative}\\[4pt] algorithm\\ decides\\[4pt]
+      \textit{scales,\\ opaque}};
+    \draw[-{Stealth[length=2.5mm]}, thick]
+      ([yshift=-3mm]man.south west) -- ([yshift=-3mm]gen.south east);
+    \node[anchor=north west, text=black!60]
+      at ([yshift=-3.5mm]man.south west) {compositional transparency};
+    \node[anchor=north east, text=black!60]
+      at ([yshift=-3.5mm]gen.south east) {automation \& scale};
+  \end{tikzpicture}
+  \caption{Three paradigms of spatial control. Rule-based
+    spatialization sits between fully manual authoring and fully
+    generative algorithms, preserving compositional agency while
+    scaling beyond hand-drawn automation.}
+  \label{fig:paradigms}
+\end{figure}
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{Space as a Compositional Parameter}
+
+The idea that space is a primary compositional dimension, not a
+post-compositional staging choice, runs through electroacoustic
+music since the mid-twentieth century. Wishart~\cite{wishart_sonicart} argues that spatial motion
+is a structurally articulable compositional dimension (with its own
+grammar of gesture, transformation and counterpoint) rather than a
+post-compositional mixing concern, placing it alongside pitch, timbre
+and rhythm as a primary parameter of sonic art. Smalley embedded spatial motion into the notion of sound-shape through
+spectromorphology~\cite{smalley_spectromorphology} and later argued that
+space should become the primary structural category of acousmatic
+music, the analytical pivot around which temporal organisation is
+arranged rather than the reverse~\cite{smalley_spaceform}.
+Br\"ummer~\cite{bruemmer_composition} discusses parameter mapping (the
+translation of musical attributes onto spatial position) as a
+``highly efficient and variable way of exploiting the space'' (p.~52),
+and, looking ahead to spatialization, calls for systems that
+``implement specific rules as software agents for the distribution
+and movement of sounds'' (p.~58). More recently, and consistent with
+this lineage, Dobos~\cite{dobos_spatial} proposes treating spatial
+location and movement as a fifth intrinsic quality of the note,
+after pitch, timbre, duration and loudness, and a parameter of
+compositional design rather than post-production; he reports that
+spatial location and movement alone can convey distinct emotional
+content independent of pitch, harmony, and rhythm, and notes that
+spatial decisions still remain confined, ``with an overwhelmingly wide
+margin,'' to the recording, mixing and mastering stages, absent from the
+composition phase.
+
+\subsection{Score-Based Spatial Notation}
+
+Inscribing spatial intent within a conventional score faces a
+representational asymmetry: staff notation reduces musical information
+to a two-dimensional plane (pitch against time) while spatial
+parameters (azimuth, elevation, distance, spread) are continuous,
+multi-dimensional, and environment-dependent.
+Merlier~\cite{merlier_space_notation} traces this tension across
+decades of electroacoustic practice, noting that by 2005 virtually
+all DAW software was judged inadequate for spatial notation due to
+lack of readability, insufficient graphic abstraction, and the
+difficulty of editing spatial trajectories.
+
+Composers have long devised workarounds. Xenakis attached informal
+performance instructions in works such as
+\textit{Terretektorh}~\cite{xenakis_terretektorh}; Stockhausen and
+Brant similarly used separate annotations and stage layouts for their
+spatial works. Later work explored animated and electronic score
+formats~\cite{hope_animated} that offload spatial display to a
+dynamic graphical layer. The most
+systematic solution is the Spatialization Symbolic Music Notation
+(SSMN)~\cite{ellberger_ssmn_2014, ellberger_ssmn_2015}, a library
+of graphical symbols (trajectories, source placements, room
+characteristics) that composers insert into a MuseScore editor and
+transmit as OSC to a dedicated renderer.
+
+Each of these approaches shares an \emph{inscription} logic: every
+spatial element must be explicitly placed or parameterised by the
+composer, whether as score symbols, animated graphics, or patch objects.
+The cognitive and notational overhead is comparable to drawing
+automation curves in a DAW; in effect, a second compositional layer
+is authored in parallel with the musical score. Inscription also
+\emph{freezes} the spatial interpretation: once a symbol is placed,
+its spatial behaviour is determined independently of the surrounding
+musical context, reducing both interpretive flexibility and
+compositional immediacy.
+
+A complementary view recognises the DAW timeline itself as a form of
+spatial score: automation lanes encode spatial trajectories in a
+time-aligned, machine-executable format, arguably more appropriate
+for continuous spatial parameters than any two-dimensional staff
+representation. The generative question then becomes: what produces
+those automation curves? In current practice, they are authored by
+hand during post-production and, as Dobos~\cite{dobos_spatial}
+observes, are absent from the composition phase entirely. The system presented
+here fills that gap by reading the musical score and generating
+ADM-compliant spatial automation from its existing content, without
+supplementary notation.
+
+\subsection{Rule-Based and Algorithmic Spatialization}
+
+Algorithmic methods produce spatial behaviour from formal procedures.
+At the rendering substrate, vector-base amplitude
+panning~\cite{pulkki_vbap}, distance-based amplitude panning
+(DBAP)~\cite{lossius_dbap}, Wave Field Synthesis~\cite{baalman_wfs}
+and Ambisonic encoding~\cite{zotter_frank_ambisonics} provide
+loudspeaker-agnostic positioning machinery on top of which
+higher-level spatial logic can be authored. Above the substrate,
+computer-aided composition environments such as
+OpenMusic~\cite{schumacher_bresson_cac} treat spatial parameters as
+abstract musical materials and drive spatialization algorithmically
+from compositional processes; Barrett's spatio-musical
+composition strategies~\cite{barrett_spatiomusical} relate, from a
+primarily aesthetic standpoint, musical structure to spatial
+deployment. Some systems derive space from the sound itself: spectral
+spatialization distributes the frequency content of a signal across
+loudspeakers~\cite{kimboyle_spectral,normandeau_timbre}, and Yang and
+von Coler~\cite{yang_autogenous} map audio features, extracted in real
+time, onto the geometry of the loudspeaker array. Generative systems,
+by contrast, drive spatial trajectories from autonomous (often
+probabilistic) algorithms whose internal logic is not exposed at the
+score level.
+
+Each of these approaches makes a trade-off the present work seeks to
+avoid. Substrate libraries are agnostic to musical content: they
+spatialise whatever signal is fed to them, without inspecting the
+score that produced it. Signal-driven mappings read the sound, not the
+harmonic or formal function it has in the piece. Computer-aided
+composition environments sit
+closer to the composer but require the spatial logic to be coded
+inside a programming environment, separate from the conventional
+score. Generative systems hide the rule layer entirely. The pipeline
+described here is rule-based and explicit, yet, unlike CAC
+environments, operates directly on a plain MusicXML score, with no
+patch or parallel spatial program to author.
+
+% =====================================================================
+\section{System Architecture}\label{sec:system}
+
+\subsection{Design Foundations}
+
+The pipeline rests on three design commitments.
+
+First, the score defines and drives every spatial decision, without
+a parallel annotation layer or dedicated spatial symbols. This
+commitment lets us ask how musical features can be transformed into
+spatial coordinates, so that the spatial parameter connects directly
+to the compositional choices that produced the score.
+
+Second, the rules---the transformations between score and
+space---are compositional acts: each mapping from a musical
+descriptor to a spatial parameter is a deterministic function the
+composer designs:
+\begin{itemize}
+  \item space becomes a design object, controlled in relation to
+    musical form;
+  \item the system admits upstream calibration of all spatial
+    gestures from a single rule layer.
+\end{itemize}
+A \emph{rule}, throughout this paper, denotes exactly that: a deterministic function from a musical feature to a spatial parameter.
+
+Third, ADM-OSC connects the rule engine---a Python script---to the
+renderer, carrying the time-varying $(x, y, z)$ coordinates that the
+engine derives from the MusicXML (or MIDI) score for each sonic
+object.
+
+Three technical choices follow.
+
+\textbf{Object-based audio.} Channel-based formats commit spatial
+information to a specific loudspeaker configuration at production
+time. Object-based audio instead transmits per-object metadata
+(azimuth, elevation, distance, spread) separately from the audio
+signal, so the same content renders coherently across heterogeneous
+reproduction systems~\cite{ebu_audio_types}. The metadata layer
+offers a further advantage for this research: as data, it lends
+itself to the full range of analysis and transformation techniques
+developed in data-science workflows.
+
+\textbf{ADM as interchange metadata.} The Audio Definition Model
+(ITU-R BS.2076~\cite{itu_bs2076}), developed from EBU Tech
+3364~\cite{ebu_3364}, is the ITU-R metadata model for channel-based,
+scene-based and object-based audio. Adopting ADM rather
+than a proprietary schema keeps the pipeline portable across
+renderers and aligned with existing post-production workflows.
+Immersive audio is gaining ground in music streaming, gaming, live
+sound and broadcasting, and ADM is becoming the standard metadata
+model in several of these sectors: serial ADM in broadcast, ADM BWF
+or XML files in the studio~\cite{zbyszynski_admosc}.
+
+\textbf{ADM-OSC as control layer.} The ADM-OSC
+protocol~\cite{adm_osc} standardises object-based positioning data
+in live production ecosystems by carrying the Audio Definition Model
+over Open Sound Control (OSC), enabling real-time streaming between
+compliant sources and renderers. The Compositional Rule Engine sits
+at this interface: it emits ADM-aligned per-object parameters as OSC
+messages and delegates rendering to existing tools that accept
+ADM-OSC, such as Nuendo with its Dolby Atmos renderer, used here, or
+SPAT Revolution~\cite{zbyszynski_admosc}.
+
+\subsection{Pipeline Overview}
+
+A standard MusicXML score feeds the system. The score analyser
+extracts a per-voice descriptor table from whatever the composer has
+already notated: pitches, pitch classes, dynamics. The Compositional
+Rule Engine reads that table and converts its values into a stream
+of spatial parameters. An optional calibration stage then enforces
+piece-level constraints on the finished timeline. ADM-OSC messages
+carry the stream to the
+renderer (Fig.~\ref{fig:pipeline}).
+
+The ADM-OSC stream is time-aligned to the DAW timeline that hosts
+the audio objects and the renderer: each message updates the
+$(x, y, z)$ parameters of the corresponding object's panner, and
+those updates can be captured as standard automation curves in the
+DAW.
+
+\begin{figure}[!t]
+  \centering
+  \begin{tikzpicture}[
+    node distance=4mm,
+    block/.style={rectangle, draw, rounded corners=2pt,
+                  text width=0.87\columnwidth, align=center,
+                  minimum height=0.9cm, font=\small},
+    arr/.style={->, >=Stealth, thick},
+    lbl/.style={font=\scriptsize, right=1.5mm, text=black!50}
+  ]
+    \node[block] (xml)  {MusicXML Score};
+    \node[block, below=of xml]  (sa)  {Score Analyser \textit{(music21)}\\[1pt]
+      {\scriptsize per-voice: pitch $\cdot$ PC $\cdot$ velocity\quad
+       chord-level: tension $t$ $\cdot$ $\bar v$ $\cdot$ $\bar p$}};
+    \node[block, below=of sa]   (cre) {Compositional Rule Engine (CRE)\\[1pt]
+      {\scriptsize R1:\;$(\mathrm{pc}_i,\,p_i,\,t)$ $\to$ angle\,+\,height\quad
+                   R2:\;$\bar v$ $\to$ distance\quad
+                   R3:\;$\bar p$ $\to$ height shift}};
+    \node[block, below=of cre]  (cal) {Global Calibration \textit{(optional)}\\[1pt]
+      {\scriptsize piece-level constraint, here: time-weighted mean of $x$ $=0$}};
+    \node[block, below=of cal]  (osc) {ADM-OSC Output\\[1pt]
+      {\scriptsize \texttt{/adm/obj/$n$/xyz}: 250\,ms glide ending on each chord onset, then held}};
+    \node[block, below=of osc]  (pan) {Object Panners\\[1pt]
+      {\scriptsize per-object $(x, y, z)$, optionally captured as DAW automation}};
+    \node[block, below=of pan]  (ren) {Immersive Renderer \textit{(e.g.~Dolby Atmos)}};
+    \draw[arr] (xml) -- node[lbl]{parse} (sa);
+    \draw[arr] (sa)  -- node[lbl]{descriptor table} (cre);
+    \draw[arr] (cre) -- node[lbl]{parameter stream} (cal);
+    \draw[arr] (cal) -- node[lbl]{timeline} (osc);
+    \draw[arr] (osc) -- (pan);
+    \draw[arr] (pan) -- (ren);
+  \end{tikzpicture}
+  \caption{End-to-end pipeline. A plain MusicXML score is the sole
+    input; the analyser extracts musical descriptors that the CRE
+    maps to per-object ADM-OSC parameters; an optional calibration
+    stage enforces piece-level constraints; the panners position each
+    object in $(x, y, z)$---optionally captured as DAW
+    automation---before the renderer produces the final spatial
+    output.}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{Score Analyser}\label{sec:score_analyser}
+
+The analyser turns the score into the descriptor table the rules
+need. Its central quantity is the chord's harmonic tension $t$, a
+scalar in $[0, 1]$: the mean dissonance weight of the intervals between simultaneous notes. The
+path from notes to $t$ runs through two abstractions standard in
+post-tonal set theory~\cite{forte_atonal}: pitch class and interval class.
+
+For each voice $i$ active at a chord event, the analyser extracts
+three quantities. The \textbf{pitch class}
+($\mathrm{pc}_i \in \{0, \ldots, 11\}$) is the MIDI pitch modulo 12,
+with $0 = \mathrm{C}$, $1 = \mathrm{C}\sharp$, $\ldots$,
+$11 = \mathrm{B}$: a representation of the note that strips the
+octave. PC is the symbolic counterpart of the note's \emph{chroma}. The \textbf{dynamic velocity}
+$v_i \in [0, 1]$ maps the symbolic dynamic levels
+(\textit{pppp}--\textit{ffff}) to a normalised scale; the value
+steps with each marking, and a hairpin ramps it linearly toward a
+fixed target, \textit{ff} for a crescendo and \textit{p} for a
+diminuendo, whatever marking follows. The \textbf{MIDI pitch}
+$p_i \in \{0, \ldots, 127\}$ (60~=~C4) keeps the octave that the
+pitch class discards, so it gives the actual register of each voice.
+Two quantities derive from it, and they feed
+different rules: R1 uses each voice's own $p_i$, through its distance
+from the chord's mean pitch, to order the voices vertically
+\emph{within} the chord; R3 uses only the chord mean $\bar p$ and
+moves the whole chord as a rigid block. No rule maps the pitch of a
+single voice directly to its absolute height. The lowest and highest
+pitches of the piece, $p_{\min}$ and $p_{\max}$, anchor R3.
+
+Harmonic tension aggregates the chord's intervallic content. For
+every unordered pair of voices sounding at the event, the analyser
+computes the interval between their pitch classes and reduces it to
+one of six \emph{interval classes} (ICs)~\cite{forte_atonal}, in which
+inversionally related intervals (e.g.\ a minor second and a major
+seventh) collapse into one category. The reduction is invariant under
+octave displacement. Each IC carries a dissonance weight $w_k$
+(Table~\ref{tab:weights}); unison and octave pairs (IC~0) carry zero.
+These weights are a compositional choice (an L1 design decision), not
+a perceptual measurement; another weighting would express another
+harmonic sensibility. The tension $t$ is the arithmetic mean of the
+weights over all voice pairs, octave pairs included as zeros, which
+keeps $t$ in $[0, 1]$ whatever the number of voices; a single sounding
+voice gives $t = 0$. The analyser is built on
+music21~\cite{cuthbert_music21}, which supplies the pitch-class
+machinery.
+
+\begin{table}[ht]
+\caption{Dissonance weight $w_k$ assigned to each interval class. The
+  weights are a compositional choice (L1), not a perceptual measurement.}
+\label{tab:weights}
+\centering
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}clcl@{}}
+\toprule
+IC & Intervals & $w_k$ & Character \\
+\midrule
+1 & m2, M7   & 1.00 & semitone (sharpest dissonance) \\
+2 & M2, m7   & 0.70 & whole tone \\
+3 & m3, M6   & 0.20 & minor third / major sixth \\
+4 & M3, m6   & 0.15 & major third / minor sixth \\
+5 & P4, P5   & 0.05 & perfect fourth / fifth \\
+6 & tritone  & 0.85 & augmented fourth \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two examples make the chain concrete. A C major triad
+$\{\mathrm{C}, \mathrm{E}, \mathrm{G}\}$ contains one minor third, one
+major third and one fifth, so $t = (0.20 + 0.15 + 0.05)/3 \approx 0.13$.
+A semitone cluster $\{\mathrm{C}, \mathrm{C}\sharp, \mathrm{D}\}$
+contains two semitones and one whole tone, so
+$t = (1.00 + 1.00 + 0.70)/3 = 0.90$. Transposing a chord or moving its
+voices by octaves leaves $t$ unchanged, and no tonal centre is
+assumed. Doublings lower $t$, because each unison or octave pair adds
+a zero to the mean.
+
+
+Alongside $t$, the analyser computes two further chord-level
+descriptors: the \textbf{mean velocity} $\bar{v} \in [0, 1]$
+(arithmetic mean of $v_i$ over the active voices), used by R2, and
+the \textbf{mean MIDI pitch} $\bar{p}$,
+used by R3.
+
+The score first passes through music21's \texttt{chordify} method,
+which collapses simultaneous events into a sequence of chord moments,
+one at every point where at least one voice changes; moments at which
+no voice sounds produce no event. At each moment the analyser inspects
+every part separately and records which note, if any, is sounding (a
+double stop counts as its top note). This per-part lookup preserves
+the identity of each voice. Resting voices are inactive at the event
+and contribute nothing to $t$, $\bar v$ or $\bar p$.
+
+\subsection{Compositional Rule Engine}
+
+\subsubsection{Three-Level Compositional Model}
+
+The CRE rests on a three-level conceptual model that separates
+composer agency from algorithmic execution:
+\begin{itemize}
+  \item \textbf{L1 --- Patch design}: the layer at which rule design
+    happens. Choosing which musical descriptors connect to which
+    spatial axes, and what formula maps them, is a compositional
+    decision in the same sense as choosing intervals or dynamics.
+  \item \textbf{L2 --- Score writing}: the composer writes notes,
+    dynamics, and structure. This is the MusicXML score.
+  \item \textbf{L3 --- Rule execution}: the engine applies L1 to L2
+    deterministically, producing the per-voice spatial timeline.
+\end{itemize}
+
+This paper demonstrates the model with a fixed L1: we designed the
+rules R1--R3 below once and encoded them in the engine, and in the
+case study the composer, who is also the author, acts at L2 only, by
+writing the score. Exposing L1 as a composer-facing interface, such
+as a patch file, a graphical editor or a domain-specific language, is
+future work; the engine is already organised around the rule layer
+that such an interface would expose. What this paper shows is that
+the separation works: a fixed L1 turns any L2 score into a
+deterministic spatial output. P\"{a}rt's \textit{tintinnabuli}
+technique~\cite{hillier_part} fits the model closely: the composer
+writes the melody (L2) and the triadic rule (L1), and the
+tintinnabuli voice (L3) follows mechanically.
+
+\subsubsection{Rule Definitions}
+
+The three rules act \emph{in series} on each chord event
+(Table~\ref{tab:rules}): R1 builds a 3D shape from the chord's
+harmony, R2 resizes it according to the mean dynamics, and R3 moves it
+up or down according to the mean pitch. Each rule changes one property
+of the chord (shape, size, height) and leaves the others as they are,
+so the spatial unit is the chord, not the single voice. Coordinates
+follow ADM-OSC, with the listener at the origin: $x$ runs from left
+($-1$) to right ($+1$), $y$ from rear ($-1$) to front ($+1$), and $z$
+from low to high.
+
+\textbf{R1 --- Harmonic tension $\to$ voicing geometry.} R1 gives each
+voice a direction from its pitch class and lets the chord's tension
+decide how far the voices spread around the listener. It sets angle
+and height only; distance belongs to R2.
+
+\emph{Angle.} R1 places each voice on the unit circle,
+$(x_i, y_i) = (\cos\theta_i, \sin\theta_i)$, at the angle
+\begin{equation}
+\theta_i = (1-t)\,\frac{\pi\,\mathrm{pc}_i}{11} + t\,\frac{2\pi\,\mathrm{pc}_i}{12}.
+\label{eq:r1theta}
+\end{equation}
+The first term spreads the twelve pitch classes over the front half
+only, from C on the right ($\theta = 0$) to B on the left
+($\theta = \pi$); the second spreads them over the full circle, like
+the hours on a clock face. The tension $t$ blends the two. At $t = 0$
+every voice lies in front ($y \geq 0$). At $t = 1$ pitch class~6 lies
+exactly to the left ($y = 0$) and pitch classes 7--11 move behind the
+listener. In between, rising tension opens the chord from the front
+toward the rear. Two consequences follow. Dividing by 11 uses the
+whole front arc, but C and B, a semitone apart, end up on opposite
+sides. And unlike $t$, R1 depends on transposition: each pitch class
+keeps its own direction, so a passage that dwells on some pitch
+classes leans toward their side, and a modulation moves the scene.
+
+\emph{Height.} The vertical coordinate adds two terms:
+\begin{equation}
+z_i = t\,\sin\!\left(2\theta_i + \phi\,k_i\right)
+      + \lambda\,\frac{p_i - \bar p}{12}.
+\label{eq:r1z}
+\end{equation}
+The first term is zero at $t = 0$ and grows with tension, so consonant
+chords stay on the horizontal plane and dissonant ones leave it. The
+phase $\phi\,k_i$ uses a fixed index $k_i \in \{0, \ldots, N-1\}$ for
+each of the $N$ instruments, so that two voices on the same pitch
+class do not move by the same amount. The second, \emph{octave-rank}
+term separates voices an octave apart, which share an angle: each
+voice moves up or down by $\lambda$ times its distance from the
+chord's mean pitch, measured in octaves. R3 places the whole chord in
+the register of the piece; this term orders the voices inside it.
+
+\textbf{R2 --- Mean dynamics $\to$ distance.} R2 scales the whole
+configuration around the listener:
+\begin{equation}
+(x, y, z) \leftarrow s\,(x, y, z), \qquad
+s = 1 + \kappa\left(\tfrac{1}{2} - \bar v\right).
+\label{eq:r2}
+\end{equation}
+With $\kappa = 0.3$, $s$ goes from $1.15$ at $\bar v = 0$ to $0.85$ at
+$\bar v = 1$; at \textit{mp} ($\bar v = 0.5$) the chord stays where R1
+placed it. Louder chords move closer to the listener, softer ones move
+away. Because the scaling is uniform, the directions and the shape of
+the chord stay the same; only its size and distance change.
+
+\textbf{R3 --- Mean pitch $\to$ height.} R3 moves the configuration up
+or down:
+\begin{equation}
+z \leftarrow z + \Delta z, \qquad
+\Delta z = \frac{2\,(\bar p - p_{\mathrm{mid}})}{p_{\mathrm{range}}},
+\label{eq:r3}
+\end{equation}
+where $p_{\mathrm{mid}} = (p_{\min} + p_{\max})/2$ and
+$p_{\mathrm{range}} = p_{\max} - p_{\min}$. A chord whose mean pitch
+reached the highest note of the piece would rise by~1; in practice
+chord means stay well inside the range, and in the case study
+$\Delta z$ goes from $-0.39$ to $+0.14$. The shift leaves $x$ and $y$
+unchanged, and with them the directions and horizontal distances set
+by R1 and R2.
+
+The engine sends each voice's final $(x, y, z)$, after
+R1$\to$R2$\to$R3, as one ADM object per voice. The rules do not keep
+the coordinates inside the ADM cube $[-1, +1]$: R2 can push the radius
+to 1.15, and R3 can add up to $\pm 1$ to $z$.
+
+\subsubsection{Voice Rest Handling}
+
+When a voice rests, its object stays at the last computed
+$(x, y, z)$: at every chord onset the engine sends a position for
+every object, and a resting voice receives its previous one again.
+The object is never muted or deactivated: the engine writes positional
+metadata only and never touches the audio signal, so a rest is silent
+because the stem is silent. Holding the position keeps the decay of
+the last note where the note sounded, instead of moving it while it
+fades. A voice that has not yet sounded sits at the origin.
+
+\subsubsection{Global Calibration}
+
+R1--R3 are \emph{local}: each acts on one chord. Some compositional
+constraints are \emph{global} and can only be checked over the whole
+piece. Horizontal balance is one of them: because R1 binds each pitch
+class to a direction, a piece that dwells on some pitch classes leans
+toward their side. The calibration stage runs on the finished
+timeline. It computes the mean $\mu$ of $x$ over all positions, each
+weighted by how long it is held (the last one by the median hold),
+and applies
+\begin{equation}
+x \leftarrow c\,(x - \mu), \qquad
+c = \min\!\left(1,\; \frac{1}{\max \lvert x - \mu \rvert}\right).
+\label{eq:cal}
+\end{equation}
+The subtraction slides the whole scene sideways so that its mean
+becomes zero; the factor $c$ compresses it about the centre, and only
+when the slide would push some position outside $[-1, 1]$. The
+constraint is declared once, at L1, and holds for any L2 score.
+
+The two steps keep some relations and change others. The slide keeps
+every distance along $x$ and the left--right order of the voices, but
+it changes their angles and their distances from the listener,
+because sliding a scene sideways is not the same as rotating it. The
+compression also shortens distances along $x$. Neither step touches
+$y$ or $z$, so front/back position and height stay as the rules
+produced them. The calibration therefore gives up part of R1's angles
+and R2's distances in exchange for a global guarantee;
+Sec.~\ref{sec:results} measures how much.
+
+\begin{table}[!t]
+  \caption{Serial rule architecture. Each rule transforms the output
+    of the previous one. The constants are L1 choices: other values
+    give other geometries of the same kind.}
+  \label{tab:rules}
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Rule & Inputs & Action & Eq. & Constants \\
+    \midrule
+    R1 & $\mathrm{pc}_i$, $p_i$, $t$ & angle and height & (\ref{eq:r1theta}), (\ref{eq:r1z}) & $\phi = 0.7$\,rad, $\lambda = 0.3$ \\
+    R2 & $\bar v$ & radial scaling & (\ref{eq:r2}) & $\kappa = 0.3$ \\
+    R3 & $\bar p$ & vertical shift & (\ref{eq:r3}) & none \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Output Layer}\label{sec:output}
+
+The output layer turns the engine's coordinates into a stream that a
+renderer can play. Each voice is bound to one ADM object with a fixed
+index $n$, and each position is sent over UDP as
+\texttt{/adm/obj/$n$/xyz} in the Cartesian namespace of
+ADM-OSC~\cite{adm_osc}, together with a width of zero
+(\texttt{/adm/obj/$n$/w}). The stream follows the music: before each
+chord onset every object moves from its current position to the new
+one along a straight line in Cartesian space, and it arrives exactly on
+the onset, so each chord sounds from its own position. The glide lasts
+250\,ms, a sixteenth of a 4/4 bar at the tempo of the excerpt (60 beats
+per minute): long enough to remove the jump, short enough to keep the
+change on the harmony. The dispatcher sends a position every 20\,ms
+(50\,Hz) during the glide and repeats the held position at 10\,Hz
+until the next one, so that a DAW recording in touch mode keeps
+writing. The glide time is an L1 decision, like the rules. The chord
+stays the spatial unit, since the scene changes when the harmony
+changes, and the glide only shapes the passage from one chord to the
+next. A straight line between two positions on opposite sides passes
+closer to the listener than either end. With a glide time of zero the
+dispatcher sends one position per object at each onset, and every
+trajectory becomes a step function. The calibration acts on the onset
+positions; on the case study the glide shifts the time-weighted mean of
+$x$ by less than $10^{-4}$.
+
+ADM-OSC allows coordinates in $[-1, 1]$ on all three
+axes~\cite{adm_osc}. Our dispatcher, written for a Dolby Atmos target,
+clips $x$ and $y$ to that range and $z$ to $[0, 1]$, because the Atmos
+renderer places no object below the horizontal plane; positions that
+the rules place lower are rendered on the plane. The clipping applies
+to the onset positions, before the glide, so every intermediate
+position stays in range. Up to the dispatcher,
+the pipeline stays renderer-agnostic: any renderer that accepts
+Cartesian ADM-OSC positions can decode the stream to its own layout,
+and a DAW can record it as object automation.
+
+% =====================================================================
+\section{Case Study: A Scored Excerpt}\label{sec:demo}
+
+\subsection{String Quartet: Excerpt and Workflow}
+
+The case study uses an original string quartet composed for this
+work. From it we draw a 25-bar excerpt of thirteen homorhythmic chord
+events---the four voices articulating together, one chord at a
+time---exported as a plain MusicXML score. The excerpt exercises the
+three input dimensions of the pipeline: harmonic tension spanning from
+$t \approx 0.1$ in the consonant passages to $t \approx 0.4$ at the
+A--B$\flat$ clash of bar~19; dynamics from \textit{pianissimo} to
+\textit{fortissimo}; and register over more than three octaves.
+This material exercises only the lower portion of the tension range:
+bar~19 ($t = 0.39$) produces a partial wrap into the rear hemisphere,
+whereas the full regime at $t \to 1$, in which the chord wraps
+completely around the listener, is not reached by this excerpt.
+Fig.~\ref{fig:descriptors} plots the three descriptors across the
+piece: the tension peak at bar~19, the dynamic swell of bars~13--17,
+and the registral leap at bar~13. The aim is qualitative---to check that
+each chord event becomes a 3D figure whose shape, proximity, and
+height follow, respectively, from its harmonic tension, its dynamics,
+and its register, through the rules of
+Section~\ref{sec:system}---rather than a formal evaluation.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_descriptors_timeseries.png}
+  \caption{The three score descriptors that drive the pipeline, across
+    the excerpt: harmonic tension $t$ (R1), mean dynamics $\bar{v}$
+    (R2), and mean pitch $\bar{p}$ (R3). Tension peaks at the bar-19
+    clash, dynamics swell to \textit{fortissimo} over bars~13--17, and
+    the register leaps upward at bar~13.}
+  \label{fig:descriptors}
+\end{figure}
+
+The demonstration runs in three stages. \emph{(a)}~The four quartet
+parts are realised as separate audio stems through a sample-based
+mock-up in Nuendo, each stem assigned to one Dolby Atmos object.
+\emph{(b)}~The same score, exported as MusicXML, feeds the pipeline of
+Section~\ref{sec:system}: music21 extracts the per-chord descriptors
+$(t, \bar{v}, \bar{p})$ and the Compositional Rule Engine applies the
+R1$\to$R2$\to$R3 chain, producing a deterministic per-object
+$(x, y, z)$ timeline---thirteen target positions per voice, one at
+each chord onset.\footnote{The analyser parses
+the MusicXML file afresh at every run. With music21's parse cache, a
+cached score placed the final hairpin at the start of the piece and
+altered the dynamics of five chords.} \emph{(c)}~The timeline is
+streamed to Nuendo as ADM-OSC (\texttt{/adm/obj/$n$/xyz}), with the
+dispatch slaved to the DAW transport over MIDI Time Code (MTC) so that
+the position updates stay aligned with playback. The dispatcher adds
+the two-frame delay of MTC and advances the time code with its own
+clock between updates, which arrive every 80\,ms at 25 frames per
+second, so the 50\,Hz glide moves evenly. Each message drives
+the panner of the object carrying that voice, and the updates are
+captured as object automation. Every instrument's spatial position is
+therefore a deterministic function of the chord it is sounding:
+repeated runs on the same score yield an identical scene, which the
+Dolby Atmos renderer in Nuendo decodes to the monitoring layout.
+
+\subsection{Results}\label{sec:results}
+
+The pipeline assigns a distinct 3D configuration to each of the
+thirteen chord events; no two events share the same geometry.
+Fig.~\ref{fig:results} maps two chords from score to space: the
+opening chord and the tension peak.
+At bar~1 ($t = 0.23$, \textit{pp}), three voices lie in the frontal
+half and the viola's B$\flat$3 lies just behind on the left
+($y = -0.27$); soft dynamics enlarge the chord slightly (R2), and the
+low mean pitch ($\bar{p} = 57.0$~MIDI) places all four voices below
+the horizontal plane (R3).
+At bar~19 ($t = 0.39$), the rules produce a markedly different
+figure: R1's high tension rotates voices into the rear hemisphere
+and breaks the horizontal plane; R3 shifts the whole chord upward
+to reflect the higher mean pitch ($\bar{p} = 65.2$~MIDI). At
+bar~15---one of the dynamically loudest events ($\bar{v} = 0.875$,
+\textit{ff})---the chord contracts toward the listener while its
+azimuthal geometry is unchanged, confirming the independent
+contribution of R2 and R1.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_score_to_objects.png}
+  \caption{Score-to-space transformation at the opening chord and at
+    the tension peak.
+    Bar~1 ($t = 0.23$, \textit{pp}): three voices in the frontal half,
+    the viola just behind on the left.
+    Bar~19 ($t = 0.39$, A--B$\flat$ clash, \textit{p}): the chord
+    wraps into the rear hemisphere and lifts off the horizontal plane.
+    Descriptor values are computed by the score analyser and fed to
+    the full R1$\to$R2$\to$R3 pipeline.}
+  \label{fig:results}
+\end{figure}
+
+Fig.~\ref{fig:scatter} overlays all thirteen events: every voice of
+the ten triads lies in the frontal half; only 5 of the 52 positions
+lie behind the listener, all in chords with $t > 0.2$ (bars~1, 19
+and~21); and the raw scene shows a consistent leftward lean ($x < 0$)
+across most events.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_3d_scatter.png}
+  \caption{All voice positions across the excerpt in one 3D view,
+    coloured by time, with per-voice tracks. The triads stay in the
+    frontal half; 5 of 52 positions, in bars~1, 19 and~21, lie behind.
+    The predominance of points at $x < 0$ reveals the uncalibrated
+    leftward bias corrected in Fig.~\ref{fig:calibration}.}
+  \label{fig:scatter}
+\end{figure}
+
+The scene leans left: 39 of the 52 positions have $x < 0$, and the
+time-weighted mean of $x$ is $-0.41$ (with chords 8\,s apart, all
+weights are equal). The harmony dwells on G, A and B$\flat$, which make
+up 32 of the 52 notes and which R1 places on the left at the low
+tensions of most chords. The calibration shifts the scene by $+0.41$
+and compresses $x$ by $c = 0.78$ (Eq.~\eqref{eq:cal}), so that $x$
+runs from $-0.52$ to $+1.00$ and the mean becomes $0.00$
+(Fig.~\ref{fig:calibration}). The left--right order of the voices
+within every chord survives, and $y$ and $z$ do not change. The
+contrast that carries R1, consonant chords in front and dissonant ones
+reaching the rear, therefore survives intact, and so does the mapping
+of register to height. Angles and
+distances do: the direction of each voice moves by 17\textdegree{} in
+median (29\textdegree{} at most), and the voices on the far left come
+up to 0.53 closer to the listener, so that after calibration distance
+no longer encodes dynamics alone. The correlation between each voice's
+distance and the radius set by R2 drops from 0.95 to 0.21. A rotation
+of 42\textdegree{} about the vertical axis would also bring the mean to
+zero and keep every distance (correlation 0.95), but it would carry the
+right end of the frontal arc behind the listener: seven rear positions
+instead of five, six of them in consonant chords, while the tension
+peak would no longer reach the rear. Which relation to
+keep is itself an L1 decision; a manual workflow faces the same
+trade-off, one automation lane at a time.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_calibration_balance.png}
+  \caption{Per-event scene centroid $x$, before (mean $= -0.41$,
+    leftward bias) and after calibration (mean $= 0.00$). A single
+    map of $x$ (Eq.~\ref{eq:cal}) applies to every chord; $y$ and $z$
+    do not change.}
+  \label{fig:calibration}
+\end{figure}
+
+% =====================================================================
+\section{Discussion and Future Work}\label{sec:discussion}
+
+This work is a first step toward exploring space as a compositional
+parameter. The pipeline described here is a proof of concept rather
+than a finished method, and object-based audio is what makes the
+approach practical.
+
+Because each object's position is carried as digital metadata, spatial
+coordinates can be generated, analysed, and transformed with the
+tools one would use for any other dataset. This is a frontier usually
+approached from a computational standpoint; here, instead, we use those
+tools to build direct, semi-generative connections between musical
+writing and the use of space. The composer can reason at the macro
+level---deciding how the spatial parameter should follow the thread of
+the musical form---and, above all, test whether particular relationships
+between musical features and spatial ``shapes'' can reinforce a
+compositional idea. In this way the pipeline can build complex
+structures that arise from compositional rules embedded in the design
+of the musical form, rather than from individual sound gestures or
+individual instruments. The kinship with P\"{a}rt's
+tintinnabuli~\cite{hillier_part} or Xenakis's stochastic
+formalisms~\cite{xenakis_formalized} is deliberate: in each case
+the composer's intelligence operates at the level of the rule, not the
+individual event.
+
+Calibration is a further benefit of working with metadata: because the
+positions are data, we can control the overall average behaviour of the
+scene and apply a single correction across a large number of values at
+once.
+
+We began with harmonic tension because it reduces readily to a single
+numerical variable that a rule can map onto a geometric axis. Other
+musical features, and
+their combinations, could equally drive the spatial geometry. Nor need
+this architecture stop at the symbolic score: an analysis of audio
+files could feed the CRE directly. Mapping further musical
+parameters---from the score and from audio alike---is the most direct
+line of future research.
+
+\subsection{Limitations and Future Directions}
+
+These claims are bound by several limitations, which should be stated
+clearly. The rules are hand-designed and tied to this case study, so at
+present the system is not open-ended; a natural development would be a
+front-end interface through which the composer could design and edit
+the rules directly.
+
+The calibration is the weakest part of the pipeline. Its aim is to
+keep the geometry of the whole piece from settling on one region of
+the space. The bias it corrects comes from R1, which binds each pitch
+class to a fixed direction, so a piece that stays in one key leans
+toward the side of that key. A correction applied after the rules can
+only trade one relation for another: shifting the scene weakens R2,
+and rotating it weakens the front--rear contrast of R1. A better
+calibration belongs inside the rules. One option treats the origin of
+R1's map as an L1 parameter: in a first test, placing the tonic G in
+front lowers the mean of $x$ from $-0.41$ to $-0.15$, keeps every R2
+distance, and leaves a single rear voice, at the tension peak. More
+generally, calibration could become a search over L1 parameters under
+constraints that the composer declares.
+
+The most significant limitation, however, is perceptual. The engine
+writes positions into a continuous, renderer-agnostic geometry, but a
+real loudspeaker configuration (e.g.\ 7.1.4) renders azimuth through
+phantom images formed between speaker pairs: these are more stable and
+better localised across the frontal pair, but grow ambiguous between
+the lateral and rear pairs~\cite{ratliff_quadraphonic,blauert_spatialhearing}. Systems with more loudspeakers---such as
+Ambisonic domes or Wave Field Synthesis~\cite{zotter_frank_ambisonics,
+baalman_wfs}---convey the origin of a sound in three-dimensional space
+far more accurately. R2 changes the radius written in the metadata:
+a renderer without a distance model turns it into a panning change,
+not into the level and reverberation cues that convey distance.
+Finally, the present study rests on a single
+excerpt with no formal listening test; perceptual tests are an
+important and necessary step before any perceptual claim can be made.
+
+Together, these results demonstrate the central idea: that space can
+be shaped as a formal parameter governed by the composition itself,
+rather than added as a final gesture once the music is finished.
+
+% =====================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
+

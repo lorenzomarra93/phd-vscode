@@ -1,0 +1,10 @@
+{
+  "id": "x_cello",
+  "description": "Vc si allarga leggermente verso l'estremo dx con la tensione. Resta sul lato destro.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_x",
+  "mapping_function": "linear(0.24->0.43 : 0.85 -> 0.5)",
+  "objects": ["cello"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

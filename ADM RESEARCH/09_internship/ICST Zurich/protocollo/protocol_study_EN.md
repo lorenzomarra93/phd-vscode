@@ -1,0 +1,104 @@
+# Protocol for the ICST study
+
+**Version 1.0 · 30 November 2026 · Lorenzo Marra**
+Research: *Timbre Analysis as a Tool for Composing Immersive Space* (ICST, ZHdK, 2 November 2026 to 29 January 2027).
+
+I wrote this protocol before the first sketch. It fixes what I observe and how I record it, and it states in advance what will count as an answer. Changes go at the end, with date and reason; earlier text stays.
+
+## 1. Question
+
+What changes in composing space when a rule proposes relations between sounds from their timbre? When should I follow the rule, adjust it, or reverse it?
+
+- **Q1.** Can the link between timbral distance and spatial distance, in agreement or in contradiction, be heard, and does it help me compose? With which materials?
+- **Q2.** What does the analysis make me hear that I had missed, and where does it fail?
+- **Q3.** Do the relations survive a move to another room?
+
+## 2. What stays fixed
+
+- **One rule.** Timbral distance becomes spatial distance, with a sign. In agreement, similar sounds move closer; in contradiction, they move apart. Extent and distance from the listener stay outside this study.
+- **One tool.** *Timbre and space* (REAPER, Python, a JSFX panel), copied on 30 November into `strumento_v1_2026-11-30/` with SHA-256 checksums. The code does not change unless a bug blocks a sketch; any fix goes into section 10 and into the log, as evidence for Q2.
+- **Starting values of the panel** (labels in Italian): Rule (*Regola*) ±0.8; Strength (*Forza*) 0.6; Transition 300 ms; Sensitivity 0.75; Hold (*Tenuta*) 500 ms; axes brightness (X), noisiness (Y), attack (Z); pitch-normalised brightness; angle only: off. Changing these while composing is a compositional choice, and the automatic log records it.
+- **Material:** modular synthesis (the ICST Serge and my own system), mono dry stems. For each sound I note the main patch settings.
+- **Working position:** the 17-channel composition studio, listening from the centre.
+
+## 3. What I compose
+
+Three sketches of one to two minutes, then a study of six to eight minutes built from them. One REAPER project per sketch.
+
+- **(a)** timbre held, space changing: isolates space;
+- **(b)** timbre and space changing together, in agreement or in contradiction;
+- **(c)** timbre changing, space held: isolates timbre.
+
+## 4. Decision log
+
+The unit is one run of *Apply* (*Applica*) on a time selection. The script records the time (`quando`), the controls, the agreement index before and after, and the displacement, in `timbro_spazio_analisi/registro/registro.csv`. I add one line to `studio_dati/registro/registro_decisioni.csv`, keyed on `quando`:
+
+- **decision:** *kept* (the proposal stays as it is); *adjusted* (I edit the curves by hand, or change Strength or Sensitivity and run again); *reversed* (I flip the sign of the rule); *discarded* (I return to the base with *Restore*);
+- **reason**, from this list:
+  - M1 inaudible: the proposal makes no audible difference;
+  - M2 too strong;
+  - M3 the analysis is wrong: the measure says one thing, my ear another;
+  - M4 formal choice: here I want something else, for the form;
+  - M5 limit of the room or of the rendering;
+  - M6 other, described;
+- **note:** one free line. For *kept* the reason is optional; the note says what I hear.
+
+## 5. Diary
+
+After each session, ten minutes, with three fixed questions:
+
+1. What did I hear that I did not expect?
+2. Where did the analysis show me something I had not heard, and where did it fail?
+3. What will I change next time?
+
+One file per day in `studio_dati/diario/`.
+
+## 6. Control
+
+Two passages, one in agreement and one in contradiction. Each exists in three versions built on one base:
+
+- **hand:** the base, written without looking at the analysis (panel closed, no *Show*);
+- **rule:** the base after *Apply* with the starting values and the sign of the passage, untouched;
+- **random:** the base plus a random displacement of equal size (equal mean displacement per source, equal change times, random direction, seed recorded).
+
+All versions are rendered at equal loudness under neutral codes, and the key stays in a separate file until the listening session. I will write the script for the random version by 20 December; it leaves the tool untouched.
+
+## 7. Listening with colleagues (January)
+
+- Four to six ICST colleagues who did not work on the piece, one or two at a time, in the centre of the studio, about thirty minutes each.
+- Eight excerpts of 10 to 60 seconds: the six control versions and two passages from the study, in random order. Listeners do not know which version they hear.
+- For each excerpt, three questions answered in writing before any discussion:
+  1. How many distinct sounds do you hear?
+  2. As the sound changes, do the positions change with it, against it, or without relation to it? (with / against / no relation / not sure)
+  3. In one or two sentences, what happens in the space?
+- A free discussion follows, recorded with consent. Answers carry anonymous codes (P1 to P6).
+
+The format follows Sharma, Zotter and Frank (2014).
+
+## 8. What I expect, and what would prove me wrong
+
+The analysis is descriptive: counts and examples, no statistical test, and a small sample declared as such.
+
+- **Q1.** I expect the *rule* versions to receive more "with" or "against" answers than the *random* versions. If both receive similar answers, the rule produces no audible relations with this material at these distances.
+- **Q2.** I expect more adjustments and reversals in passages in contradiction than in passages in agreement, mostly for M2 and M4 (expectation A4 in the paper). A majority of M1 would prove me wrong: the rule would be too weak to be useful.
+- **Q2.** Entries marked M3 show where the analysis fails, and with which materials. I have no expectation here; the result is a list.
+- **Q3.** In each further room I first play the study unchanged. Then I may retune only the global controls (Sensitivity, Strength) and the room's decoding, and I note every change. I expect the relations to remain recognisable after global retuning alone. If I have to rewrite passages, the room becomes a co-author of the piece.
+
+## 9. Where the data are
+
+`ICST Zurich/studio_dati/`:
+- `registro/`: after each session, a copy of each project's automatic log, plus `registro_decisioni.csv`;
+- `diario/`: one file per day;
+- `render/`: coded versions and `chiave.csv`;
+- `ascolto/`: answer sheets, consent forms, notes.
+
+Weekly backup.
+
+## 10. Changes
+
+| Date | What changes | Why |
+|---|---|---|
+| 30 Nov 2026 | First sketch: material from *Otto archi*, a Max synth (8 oscillators, one output per voice, `Max/otto_archi/`), instead of modular synthesis. | I want to compose today; the synth logs its parameters next to the audio, so the reason given in section 2 (known parameters) still holds. |
+| 30 Nov 2026 (2) | The first sketch uses *Otto grani* (granular synthesis on pitched samples, `Max/otto_grani/`) instead of *Otto archi*. | I want sample-based material. Synthesis parameters are still logged (with each sample's pitch and gain), but the timbre of the files is not a known parameter: checking the analysis against known values (Q2) covers Morph, Spread and Brightness, not the samples' own timbre. |
+| 30 Nov 2026 (3) | The first sketch uses *Otto nastri* (long phase-aligned grains, varispeed, a spectral passage between two samples with `fluid.audiotransport~`, `Max/otto_nastri/`) instead of *Otto grani*. | I want a stiller, tape-like sound and a passage between two timbres. The amount of passage (interpolation per voice) is a known, logged parameter: it gives the rule a composed and measurable timbral difference between voices. |
+| 30 Nov 2026 (4) | Alongside *Otto nastri* there is *Otto armonici* (additive synthesis from the harmonics of the two samples, `Max/otto_armonici/`); a sketch may use either, and the parameter log records which. | With grains the cello kept ~2.3 dB level hops. The harmonics are measured and logged: for Q2 the timbre becomes a known parameter. |

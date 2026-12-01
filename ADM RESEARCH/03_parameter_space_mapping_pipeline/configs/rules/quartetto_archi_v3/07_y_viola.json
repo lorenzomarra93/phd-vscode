@@ -1,0 +1,10 @@
+{
+  "id": "y_viola",
+  "description": "Vla arretra a META (y +1 → -0.5). Movimento intermedio: meno deciso di Vln1, più di Vln2.",
+  "trigger_parameter": "tension_score",
+  "spatial_target": "position_y",
+  "mapping_function": "linear(0.24->0.43 : 1.0 -> -0.5)",
+  "objects": ["viola"],
+  "temporal_scope": "meso",
+  "smoothing_ms": 800
+}

@@ -1,0 +1,11 @@
+{
+  "default_target": {
+    "name": "mock_local",
+    "host": "127.0.0.1",
+    "port": 9000
+  },
+  "listen_port": 9001,
+  "mode": "realtime",
+  "log_directory": "03_parameter_space_mapping_pipeline/data/osc_logs",
+  "_comment": "Test config: punta al mock_osc_server (porta 9000) invece che a Nuendo (8000)."
+}

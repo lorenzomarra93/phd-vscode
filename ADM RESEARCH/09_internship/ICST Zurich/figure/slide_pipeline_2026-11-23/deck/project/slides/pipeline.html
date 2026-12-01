@@ -1,0 +1,69 @@
+<section id="pipeline" class="pipe">
+<div class="top">
+<h2>From timbre to space: the pipeline</h2>
+<p class="ex">Worked example, rule 1: <span class="ci">i</span> = sawtooth at 220 Hz; <span class="cj">j</span> = the same sawtooth under a low-pass filter closing from 12 kHz to 300 Hz in 40 s</p>
+</div>
+<svg class="fbsvg" width="1728" height="44" viewBox="0 0 1728 44" aria-label="Feedback arrow from step 4, listening, back to step 3, the rule"><path d="M1218 40 V12 H864 V30" fill="none" stroke="#6B4C9A" stroke-width="3" stroke-dasharray="8 6"/><polygon points="855,28 873,28 864,42" fill="#6B4C9A"/></svg>
+<p class="fb">corrections refine the rule</p>
+<div class="card" style="left:96px">
+<h3><span class="num">1</span> Analysis</h3>
+<p class="tag">for each sound</p>
+<p class="op">24 Bark bands, compressed like loudness; energy envelope</p>
+<img class="pic" src="/_blob/fc7696cc6146f3dd02fe3e6213b2ba9b" alt="Band profile of sound j over 40 seconds: the upper bands empty as the filter closes">
+<p class="cap"><span class="cj">j</span>: the high bands empty as the filter closes</p>
+<div class="sp"></div>
+<p class="out">→ P(b, t), E(t)</p>
+</div>
+<div class="card" style="left:450px">
+<h3><span class="num">2</span> Comparison</h3>
+<p class="tag">for each pair (i, j)</p>
+<p class="op">colour in common k = Σ min(Pᵢ, Pⱼ); synchrony c</p>
+<img class="pic" src="/_blob/5f3ef96365c2f8edfddd611d1a90974e" alt="Top: band profiles of i and j at 25 seconds with their shared area in grey. Bottom: two energy envelopes with onsets 80 ms apart">
+<p class="cap">grey: k = 0.64 at 25 s. Below: onsets 80 ms apart, c ≈ 0.05</p>
+<div class="sp"></div>
+<p class="out">→ k(t), c(t) from 0 to 1</p>
+</div>
+<div class="card" style="left:804px">
+<h3><span class="num">3</span> Rule</h3>
+<p class="tag">for each pair (i, j)</p>
+<p class="op">affinity a = k^γ · (1 − p(1 − c)); weight w from −1 to +1</p>
+<img class="pic" src="/_blob/cd00ba2e265b94435d971fd604c097c6" alt="Distance against affinity: a falling line for agreement and a rising dashed line for contradiction, with the example point at affinity 0.64">
+<p class="cap">solid: w = +1, agree; dashed: w = −1, contradict</p>
+<div class="sp"></div>
+<p class="out">→ distance d(t), here 3° → 55°</p>
+</div>
+<div class="card" style="left:1158px">
+<h3><span class="num">4</span> Listening</h3>
+<p class="tag">the composer, in the studio</p>
+<p class="op">d′ = d + Δ, corrected by ear; each Δ is logged</p>
+<img class="pic" src="/_blob/5fdf51f6a626b29883d55c3d9f33b6e0" alt="Proposed distance over 40 seconds and a corrected curve that keeps the sounds closer around 20 seconds; the difference is shaded">
+<p class="cap">solid: proposed; dashed: corrected; shaded: Δ</p>
+<div class="sp"></div>
+<p class="out">→ d′(t) + correction log</p>
+</div>
+<div class="card" style="left:1512px">
+<h3><span class="num">5</span> Rendering</h3>
+<p class="tag">for each room</p>
+<p class="op">home position + d′ → X/Y/Z, sent as ADM-OSC</p>
+<img class="pic" src="/_blob/0ed2f8bb8c3cbae2f7c37739db6e5e1d" alt="Top view of a loudspeaker ring: sound i at the front, sound j moving away from it at 5, 20 and 35 seconds">
+<p class="cap"><span class="ci">i</span> stays home; <span class="cj">j</span> at 5, 20 and 35 s</p>
+<div class="sp"></div>
+<p class="out">→ 3 rooms: studio, dome, WFS</p>
+</div>
+<x-connector class="flow" x1="410" y1="480" x2="448" y2="480" head="end"></x-connector>
+<x-connector class="flow" x1="764" y1="480" x2="802" y2="480" head="end"></x-connector>
+<x-connector class="flow" x1="1118" y1="480" x2="1156" y2="480" head="end"></x-connector>
+<x-connector class="flow" x1="1472" y1="480" x2="1510" y2="480" head="end"></x-connector>
+<div class="comp" style="left:96px"><p>Chooses the sounds and splits them into layers</p></div>
+<div class="comp" style="left:450px"><p>Can compose k: morphing, cross-synthesis</p></div>
+<div class="comp" style="left:804px"><p>Writes w(t) from −1 to +1; tunes γ and p</p></div>
+<div class="comp" style="left:1158px"><p>Listens, corrects Δ(t), notes the reason</p></div>
+<div class="comp" style="left:1512px"><p>Sets home positions; calibrates each room</p></div>
+<x-connector class="up" x1="252" y1="798" x2="252" y2="773" head="end"></x-connector>
+<x-connector class="up" x1="606" y1="798" x2="606" y2="773" head="end"></x-connector>
+<x-connector class="up" x1="960" y1="798" x2="960" y2="773" head="end"></x-connector>
+<x-connector class="up" x1="1314" y1="798" x2="1314" y2="773" head="end"></x-connector>
+<x-connector class="up" x1="1668" y1="798" x2="1668" y2="773" head="end"></x-connector>
+<p class="foot">Solid boxes: computed (Python, Reaper). Dashed boxes: set by the composer. Panels: output of somiglianza.py v2 on the test sounds of 18 Nov 2026; synchrony from a second test pair; the correction in step 4 is drawn as an example.</p>
+<aside>The pipeline has five steps. Solid boxes are what the software computes; dashed boxes are what I decide as a composer. Step 1, analysis, for each sound: the spectrum is grouped into the 24 critical bands of hearing and compressed like loudness, so each sound becomes a band profile over time; I also keep its energy envelope. In the example, sound j is a sawtooth whose low-pass filter closes, so its high bands empty. Step 2, comparison, for each pair: the colour in common k is the sum, band by band, of the smaller of the two profiles. It is 1 when both sounds fill the same bands in the same proportions and 0 when they share nothing. At 25 seconds the two sawtooths share 0.64. Synchrony c asks whether the two envelopes change together: two notes whose onsets are 80 ms apart drop to about 0.05. Step 3, the rule: affinity combines colour and synchrony. The weight w, which I write on the timeline, decides whether space agrees with timbre (w = +1, affine sounds stay close) or contradicts it (w = −1, affine sounds are pulled apart). Here, with w = +1, the proposed distance grows from about 3 to 55 degrees as the filter closes. Step 4, listening: I correct the proposal by ear. The correction is stored as its own curve, so every disagreement between analysis and ear becomes data, and it feeds back into the rule. Step 5, rendering: each sound has a home position; the distance moves the second sound around it, and the positions go out as ADM-OSC to the ICST AmbiPlugins, then to the decoder of each room: the 17-channel studio, the dome and the WFS system.</aside>
+</section>

@@ -1,0 +1,10 @@
+{
+  "id": "y_fixed_front_all",
+  "description": "Regola 'sospendi dinamica': forza Y=+1.0 (front) per tutti e 4 gli strumenti indipendentemente dalla dinamica. Il movimento Y è disattivato in questa versione del case study (paradigma C focalizzato solo su armonia → geometria).",
+  "trigger_parameter": "rms_velocity",
+  "spatial_target": "position_y",
+  "mapping_function": "linear(0.0->1.0 : 1.0 -> 1.0)",
+  "objects": ["violin_1", "violin_2", "viola", "cello"],
+  "temporal_scope": "micro",
+  "smoothing_ms": 0
+}

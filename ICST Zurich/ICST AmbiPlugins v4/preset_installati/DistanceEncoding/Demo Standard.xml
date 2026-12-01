@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<DistanceEncodingPreset>
+  <Settings DistEncMode="1" UnitCircleRadius="0.7208999991416931" DistEncDbUnit="10.0"
+            DistEncDistanceAttenuation="5.0" DistEncCenterCurve="0.01999999955296516"
+            DistEncAdvancedFactor="1.0" DistEncAdvancedExponent="1.0" AirAbsorbtionMode="1"
+            AirAbsorbtionIntensity="4.5"/>
+</DistanceEncodingPreset>

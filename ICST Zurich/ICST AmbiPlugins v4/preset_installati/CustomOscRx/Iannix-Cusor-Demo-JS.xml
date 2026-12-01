@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CustomOscRx>
+  <Settings Enabled="1" OscString="/cursor" CommandString="// demo that parses Iannix cursor messages using JS&#10;&#10;i = 2;          // hard coded channel index&#10;c = s.arg(1);   // cursor index from iannix, used for filtering&#10;&#10;if(c==2)&#10;{&#10;    x = s.arg(6);   // X is taken from the 6th argument&#10;    y = s.arg(7);   // Y is taken from the 7th argument&#10;    z = s.arg(8);   // Z is taken from the 8th argument&#10;    s.setXYZ(i, x, y, z);   // finally set the new position&#10;}&#10;"/>
+</CustomOscRx>
