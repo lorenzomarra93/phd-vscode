@@ -36,6 +36,14 @@ Il venerdì aggiungi in cima **Riepilogo della settimana**: al massimo 10 righe,
 
 Se nei giorni precedenti non ci sono commit nuovi (Lorenzo non ha lavorato), il digest è breve: al massimo 3 fonti e nessuna domanda nuova.
 
+### Se il digest di oggi esiste già
+
+Non fermarti: completalo. Aggiungi le fonti verificate che mancano (fino a 5 in tutto) e aggiorna le altre sezioni, senza cancellare quello che c'è.
+
+### Come verificare una fonte
+
+In quest'ordine: `https://api.openalex.org/works/doi:<DOI>` oppure `https://api.openalex.org/works?search=<titolo>`; poi `https://doi.org/<DOI>` (basta che risolva); poi la pagina dell'editore. Usa `api.crossref.org` solo come ultima scelta e lascia qualche secondo fra una richiesta e l'altra: risponde 429 se lo interroghi troppo in fretta. Non mettere indirizzi email o dati personali nelle richieste.
+
 ### Fonti che non hai potuto aprire
 
 Se la rete della sessione blocca un sito, non inventare e non scartare in silenzio. Prova prima a verificare i metadati da `doi.org`, `api.crossref.org` o `api.openalex.org`. Se nemmeno questi rispondono, metti la fonte in una sezione a parte, **Fonti da verificare**, con il link trovato dalla ricerca web e la frase "non aperta". Queste fonti non entrano mai nella tesi finché qualcuno non le ha verificate.
