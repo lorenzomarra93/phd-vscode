@@ -113,3 +113,4 @@ Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura 
 
 ## Note dell'agente (1 dic 2026)
 - [[idrovo2022]] — *The "Gravitational Pull" of Cuarón's Gravity*: continuità immersiva, piani sequenza e suono 3D (Atmos vs 5.1), ASL come covariata. Lettura parziale (pp. 126–136).
+- [[catena2024_annotazioni]] — Catena e Frisk 2024, nota dalle sottolineature e dai commenti di Lorenzo in Zotero (approccio relativista, prospettiva del video). Coda prioritaria del 1 dic 2026.

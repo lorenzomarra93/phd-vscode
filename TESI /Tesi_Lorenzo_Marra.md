@@ -2,7 +2,7 @@
 title: "Spazio e suono come processo compositivo integrato nelle musiche applicate"
 subtitle: "Metodologie e tecnologie per l'archiviazione e l'analisi"
 author: "Lorenzo Marra"
-date: "Impianto, versione del 1 dicembre 2026"
+date: "Impianto, versione del 1 dicembre 2026 (aggiornata 2026-12-01)"
 ---
 
 # Dati della tesi
@@ -128,7 +128,11 @@ D. regole indipendenti dall'impianto contro ascolto che dipende dall'impianto.
 
 **Note di lavoro**
 
+- 2026-12-01 (digest del cap. 3): Idrovo 2022 su *Gravity*, nota in `literature_notes/idrovo2022.md`; spunto per il corpus: lunghezza media dei piani come covariata della spazialità. Commento di Lorenzo a Catena e Frisk 2024 (nota `catena2024_annotazioni.md`): con il video lo spazio ha una prospettiva, quindi davanti e dietro tornano a contare (§3.5, D4).
+
 **Fonti da vedere**
+
+- Kniaź 2019, per §3.4 (pilota *Sicario*). Kulezic-Wilson 2019 e Audissino 2022, per §3.5 (D5) e §3.7. Smith 2009 e Heldt 2013, per §3.1 e §3.5 (D4). Dienstfrey 2016 e Horton 2017, per §3.2–3.5. Chattopadhyay 2017 e Barbosa e Dizon 2020, per §3.1 e §3.5. Summers, Cook e Famer 2021, per D4. Rada, Mason e Sena 2026, per §3.7. Tutte in `bibliografia/tesi.bib`. Idrovo e Pauletto 2019 non ancora trovato.
 
 ---
 
@@ -503,3 +507,4 @@ Booth, Colomb, Williams, Bizup e FitzGerald, *The Craft of Research*, 4ª ed. (c
 - 2026-12-01: capitolo 4 in prima stesura dal paper I3DA (§4.1–4.9, con il §4.7 inedito su R1 relazionale); copia della versione precedente in `versioni/2026-12-01_prima-del-cap4_…`.
 - 2026-12-01: proposta di struttura del cap. 5 (modello Ghisi) in `proposte/`.
 - 2026-12-01: impianto creato dalla ricapitolazione del 1 dicembre; titoli dei capitoli 3–6 scelti da Lorenzo.
+- 2026-12-01 (prova della domenica): digest del cap. 3 riportato nelle *Note di lavoro* e *Fonti da vedere* del cap. 3; backup in `versioni/2026-12-01_prova-domenica_…`; valutatore esterno sul cap. 4 in `salute_della_tesi.md`.
