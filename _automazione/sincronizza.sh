@@ -55,6 +55,19 @@ if ! git pull -q --rebase --autostash origin main 2>>"$LOG"; then
   exit 1
 fi
 
+# Copia Word della tesi e di ogni versione archiviata, quando il .md è più recente.
+if command -v pandoc >/dev/null; then
+  for md in "TESI /Tesi_Lorenzo_Marra.md" "TESI /versioni/"*.md(N); do
+    docx="${md%.md}.docx"
+    if [[ ! -f "$docx" || "$md" -nt "$docx" ]]; then
+      if pandoc "$md" -o "$docx" --toc --toc-depth=1 2>>"$LOG"; then
+        git add -- "$docx"; log "Word rigenerato: $docx"
+      fi
+    fi
+  done
+  if ! git diff --cached --quiet; then git commit -q -m "copie Word aggiornate"; fi
+fi
+
 if git push -q origin main 2>>"$LOG"; then
   log "caricato su GitHub"
 else

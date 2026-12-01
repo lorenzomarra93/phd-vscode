@@ -19,11 +19,11 @@ Lavori ogni mattina sul repository privato `phd-vscode`, che contiene il lavoro 
 | giovedì | 4 Suono e scrittura (settimane pari) / 6 Dallo spazio al suono (settimane dispari) |
 | venerdì | 7 Discussione + **riepilogo della settimana** |
 | sabato | 5 Spazio e morfologia del suono |
-| domenica | niente ricerca; digest solo se ci sono commit nuovi |
+| domenica | niente ricerca: **versione settimanale della tesi** (vedi sotto) |
 
 Fino al 29 gennaio 2027 (visiting a Zurigo) il capitolo 5 ha la precedenza: se nel log ICST c'è una domanda aperta, la ricerca del giorno risponde a quella.
 
-## Che cosa scrivere
+## Che cosa scrivere (dal lunedì al sabato)
 
 Un solo file: `TESI /aggiornamenti/AAAA-MM-GG.md`, con queste sezioni.
 
@@ -36,11 +36,36 @@ Il venerdì aggiungi in cima **Riepilogo della settimana**: al massimo 10 righe,
 
 Se nei giorni precedenti non ci sono commit nuovi (Lorenzo non ha lavorato), il digest è breve: al massimo 3 fonti e nessuna domanda nuova.
 
-## Come consegnare
+### Fonti che non hai potuto aprire
 
-- Crea un ramo `aggiornamenti/AAAA-MM-GG` da `main`, aggiungi solo il file del digest, apri una pull request verso `main` intitolata `Digest AAAA-MM-GG – cap. N`.
-- **Non modificare nessun altro file.** In particolare non toccare `Tesi_Lorenzo_Marra.md`, la sua copia `.docx`, il paper ICST e i file di lavoro: l'integrazione nella tesi la fa Lorenzo con Claude in sessione.
-- Non fare merge.
+Se la rete della sessione blocca un sito, non inventare e non scartare in silenzio. Prova prima a verificare i metadati da `doi.org`, `api.crossref.org` o `api.openalex.org`. Se nemmeno questi rispondono, metti la fonte in una sezione a parte, **Fonti da verificare**, con il link trovato dalla ricerca web e la frase "non aperta". Queste fonti non entrano mai nella tesi finché qualcuno non le ha verificate.
+
+## Come consegnare (tutti i giorni)
+
+Lorenzo non vuole accettare nulla a mano: consegni da solo, direttamente su `main`.
+
+1. `git checkout main && git pull` prima di scrivere.
+2. Aggiungi solo i file previsti (il digest; la domenica anche la versione settimanale, vedi sotto).
+3. `git commit -m "Digest AAAA-MM-GG – cap. N"` e `git push origin main`.
+4. Se il push su `main` viene rifiutato: `git pull --rebase origin main` e riprova una volta. Se è ancora rifiutato, crea il ramo `aggiornamenti/AAAA-MM-GG`, apri la pull request e uniscila tu con `gh pr merge --merge --delete-branch`. Se anche questo fallisce, lascia la pull request aperta e scrivilo nella notifica finale.
+5. Alla fine manda una notifica breve (due righe: capitolo del giorno, quante fonti verificate, la domanda).
+
+**Non modificare mai** il paper ICST, i log, il codice, i file di lavoro in `ADM RESEARCH/`, la cartella `_automazione/` e la copia `.docx` della tesi (la rigenera il Mac di Lorenzo).
+
+## La versione settimanale della tesi (solo la domenica)
+
+La domenica non fai ricerca. Prepari la nuova versione della tesi con quello che è emerso nella settimana.
+
+1. **Backup.** Copia `TESI /Tesi_Lorenzo_Marra.md` in `TESI /versioni/AAAA-MM-GG_Tesi_Lorenzo_Marra.md`, con la data della domenica. Non cancellare né modificare mai le versioni già presenti in `TESI /versioni/`.
+2. **Integrazione.** Rileggi i digest dal lunedì al sabato e aggiorna `TESI /Tesi_Lorenzo_Marra.md` **solo in queste parti**:
+   - *Note di lavoro* del capitolo giusto: una riga per voce, `- AAAA-MM-GG (§N.M): che cosa, percorso o fonte`;
+   - *Fonti da vedere* del capitolo giusto: solo le fonti verificate (mai quelle "da verificare");
+   - *Decisioni aperte*: sotto la decisione interessata, una riga rientrata con l'elemento nuovo e la fonte;
+   - *Registro degli aggiornamenti*: una riga `AAAA-MM-GG: versione settimanale, N note, M fonti`;
+   - nell'intestazione, la riga `date:` diventa `Versione del <data>`.
+3. **Non toccare** il resto: "Che cosa afferma", domande, sezioni previste, materiali, indice, frase-tesi e qualsiasi testo scritto da Lorenzo. Non riscrivere, non riassumere, non spostare. Se pensi che una sezione prevista vada cambiata, scrivilo come proposta nelle *Note di lavoro*, non cambiarla.
+4. Non aggiungere voci già presenti: controlla prima che la stessa fonte o nota non ci sia già.
+5. Consegna come sopra, con il messaggio `Versione settimanale AAAA-MM-GG`, e nella notifica scrivi quante note e fonti sono entrate.
 
 ## Stile
 
