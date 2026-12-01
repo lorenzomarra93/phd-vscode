@@ -1,0 +1,67 @@
+# Rigenera le copie Word della tesi a ogni modifica dei .md in "TESI /".
+# Così il Word è aggiornato anche quando il Mac di Lorenzo è spento.
+# Il .md è il file master: le modifiche fatte a mano nel .docx vengono sovrascritte
+# (sul Mac, sincronizza.sh le mette prima al sicuro in "TESI /modifiche_word/").
+name: Copie Word della tesi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'TESI */**.md'
+      - 'TESI */figure/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tesi-word
+  cancel-in-progress: false
+
+jobs:
+  word:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /TESI*/
+
+      - name: Installa pandoc
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq pandoc >/dev/null && pandoc --version | head -1
+
+      - name: Rigenera i .docx
+        env:
+          TZ: Europe/Rome
+        run: |
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          D="TESI "
+          converti() {
+            local md="$1" docx="${1%.md}.docx"
+            pandoc "$md" -o "$docx" --toc --toc-depth=2 --resource-path="$(dirname "$md"):$D"
+            echo "Word rigenerato: $docx"
+          }
+          # La tesi: sempre.
+          converti "$D/Tesi_Lorenzo_Marra.md"
+          # Le versioni archiviate non cambiano mai: solo quelle senza .docx.
+          for md in "$D"/versioni/*.md; do
+            [ -e "$md" ] || continue
+            [ -f "${md%.md}.docx" ] || converti "$md"
+          done
+
+      - name: Carica su main
+        run: |
+          git config user.name "copie-word-tesi"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "TESI /"*.docx "TESI /versioni/"*.docx
+          if git diff --cached --quiet; then echo "Niente da aggiornare"; exit 0; fi
+          git commit -q -m "copie Word aggiornate (GitHub)"
+          for i in 1 2 3; do
+            git fetch -q --deepen=50 origin main && git rebase -q origin/main && git push -q origin main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "Push non riuscito"; exit 1

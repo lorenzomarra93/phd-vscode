@@ -33,6 +33,15 @@ if [[ "$(curl -s -m 3 -o /dev/null -w '%{http_code}' 'http://localhost:23119/api
   python3 "$REPO/_automazione/strumenti/zotero_esporta.py" >>"$LOG" 2>&1
 fi
 
+# I .docx della tesi li scrive GitHub: se Lorenzo li ha modificati in Word,
+# la sua versione va al sicuro in "TESI /modifiche_word/" e il file torna com'era,
+# così non nascono conflitti e le modifiche si possono riportare nel .md.
+git diff --name-only -z -- 'TESI /*.docx' 'TESI /versioni/*.docx' | while IFS= read -r -d '' f; do
+  mkdir -p "TESI /modifiche_word"
+  dest="TESI /modifiche_word/${${f:t}%.docx}_$(date '+%Y-%m-%d_%H%M').docx"
+  cp -p -- "$f" "$dest" && git checkout -q -- "$f" && log "modifiche Word messe al sicuro: $dest"
+done
+
 git add -A 2>>"$LOG"
 
 # Nessun file oltre i 50 MB: si tolgono dal commit e si annotano.
@@ -60,18 +69,7 @@ if ! git pull -q --rebase --autostash origin main 2>>"$LOG"; then
   exit 1
 fi
 
-# Copia Word della tesi e di ogni versione archiviata, quando il .md è più recente.
-if command -v pandoc >/dev/null; then
-  for md in "TESI /Tesi_Lorenzo_Marra.md" "TESI /versioni/"*.md(N); do
-    docx="${md%.md}.docx"
-    if [[ ! -f "$docx" || "$md" -nt "$docx" ]]; then
-      if pandoc "$md" -o "$docx" --toc --toc-depth=2 --resource-path="${md:h}:TESI " 2>>"$LOG"; then
-        git add -- "$docx"; log "Word rigenerato: $docx"
-      fi
-    fi
-  done
-  if ! git diff --cached --quiet; then git commit -q -m "copie Word aggiornate"; fi
-fi
+# Le copie Word le rigenera GitHub (.github/workflows/tesi_word.yml) a ogni push dei .md.
 
 if git push -q origin main 2>>"$LOG"; then
   log "caricato su GitHub"
