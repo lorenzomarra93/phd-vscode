@@ -28,6 +28,11 @@ if [[ -d "$MEM" ]]; then
     "$MEM" _automazione/contesto/memoria/ 2>>"$LOG"
 fi
 
+# Zotero (solo se è aperto): libreria e annotazioni per l'agente nel cloud.
+if [[ "$(curl -s -m 3 -o /dev/null -w '%{http_code}' 'http://localhost:23119/api/users/0/items?limit=1')" == "200" ]]; then
+  python3 "$REPO/_automazione/strumenti/zotero_esporta.py" >>"$LOG" 2>&1
+fi
+
 git add -A 2>>"$LOG"
 
 # Nessun file oltre i 50 MB: si tolgono dal commit e si annotano.

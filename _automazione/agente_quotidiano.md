@@ -71,13 +71,15 @@ Il venerdì metti in cima **Riepilogo della settimana** (al massimo 10 righe). S
 ## 3. Modulo A: bibliografia viva (ogni giorno)
 
 `TESI /bibliografia/tesi.bib` è la bibliografia unica della tesi. Stati: `da-leggere`, `letta`, `citata`, `scartata`.
+- Prima di tutto importa la libreria Zotero di Lorenzo, se c'è: `python3 _automazione/strumenti/accademico.py importa _automazione/contesto/zotero/libreria.bib --stato da-leggere` (le voci già presenti vengono saltate). Le voci che hanno annotazioni in `_automazione/contesto/zotero/annotazioni.md` passano a `letta`.
 - Ogni giorno aggiungi da 5 a 10 voci verificate, comprese quelle del digest, con `--capitoli` e `--perche`.
 - Se `controlli.py` o il digest segnalano un testo citato nella tesi o nelle note ma assente da `tesi.bib` (es. Hirst 2011, Idrovo 2019, Fraisse 2022), cercalo e aggiungilo: ha la precedenza.
 - Testi chiave da cui seguire le citazioni: Smalley 2007, Normandeau 2009, Kim-Boyle 2008, Barrett 2002, Kerins 2011, Høier 2014, Catena e Frisk 2024, Ellberger et al. 2015, Schwarz 2007, Kulezic-Wilson 2019. Cerca prima il loro DOI con `cerca`.
 
 ## 4. Modulo B: una nota di lettura al giorno (lunedì–sabato)
 
-1. Prima coda: le note di `ADM RESEARCH/06_bibliography/literature_notes/` con `status: da-leggere` (ce ne sono 15). Poi le voci `da-leggere` di `tesi.bib`.
+0. Coda prioritaria: i testi in `_automazione/contesto/zotero/annotazioni.md` (le sottolineature e i commenti di Lorenzo in Zotero, esportati dal suo Mac) che non hanno ancora una nota completa. Per questi la nota parte dalle **sue** annotazioni: le citazioni testuali sono le sue sottolineature, con la pagina; i suoi commenti vanno riportati come "commento di Lorenzo". Non serve il testo intero.
+1. Poi: le note di `ADM RESEARCH/06_bibliography/literature_notes/` con `status: da-leggere` (ce ne sono 15). Poi le voci `da-leggere` di `tesi.bib`.
 2. Scegli il primo testo che abbia una versione aperta (`aperto DOI`: arXiv, HAL, OAPEN, Zenodo, riviste aperte). Se nessuno è aperto, scegli quello con l'abstract più ricco e scrivi una nota breve segnata `status: da-leggere` e "solo abstract".
 3. Leggi il testo (al massimo uno per giro) e compila la nota con il modello `ADM RESEARCH/06_bibliography/_TEMPLATE_literature_note.md`, usando solo i tag di `tag_glossary.md`. Le citazioni testuali vanno copiate esatte, con la pagina; se non sei sicuro, parafrasa.
 4. Aggiorna `status:` nella nota e `stato` in `tesi.bib` (`letta`). Aggiungi la riga in `ADM RESEARCH/06_bibliography/INDEX.md` se la nota è nuova.
