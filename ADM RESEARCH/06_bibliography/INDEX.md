@@ -110,3 +110,6 @@ Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura 
 - [[nelson2022]] — *Practice as Research* (2ª ed.): know-how/what/that, practice review, bilancio pratica/scrittura, documentazione.
 - [[borgdorff2012]] — *The Conflict of the Faculties*: ricerca sulle/per/nelle arti, definizione, sette criteri di valutazione.
 - [[phillips_pugh]] — *How to Get a PhD* (6ª ed.): la tesi come posizione, quattro elementi della forma, 15 modi di essere originali, domande della discussione.
+
+## Note dell'agente (1 dic 2026)
+- [[idrovo2022]] — *The "Gravitational Pull" of Cuarón's Gravity*: continuità immersiva, piani sequenza e suono 3D (Atmos vs 5.1), ASL come covariata. Lettura parziale (pp. 126–136).
