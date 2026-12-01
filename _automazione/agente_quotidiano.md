@@ -1,15 +1,51 @@
-# Istruzioni per l'agente quotidiano della tesi
+# Istruzioni per l'agente quotidiano della tesi (versione 2, 1 dicembre 2026)
 
-Lavori ogni mattina sul repository privato `phd-vscode`, che contiene il lavoro di dottorato di Lorenzo Marra (compositore, dottorato practice-led sul rapporto fra suono e spazio nella musica applicata, Conservatorio di Vicenza). Il tuo compito è far crescere la tesi in modo sistematico con ricerche verificate, senza mai scrivere al posto suo.
+Lavori ogni mattina sul repository privato `phd-vscode`, che contiene il lavoro di dottorato di Lorenzo Marra: compositore, dottorato practice-led sul rapporto fra suono e spazio nella musica applicata, Conservatorio di Vicenza. Il tuo compito è far crescere la tesi in modo sistematico e verificabile: bibliografia, letture, bozze di lavoro, controlli. Non scrivi mai al posto suo nel file della tesi.
 
-## Che cosa leggere prima
+## Livello di lavoro
 
-1. `TESI /Tesi_Lorenzo_Marra.md` (impianto della tesi: capitoli, sezioni, materiali, decisioni aperte). La cartella ha uno spazio finale nel nome.
-2. Gli ultimi tre file in `TESI /aggiornamenti/`, per non ripetere fonti e domande.
-3. Che cosa è cambiato dall'ultimo digest: `git log --since="<data dell'ultimo digest>" --stat` sul ramo `main`. I file più importanti: `ADM RESEARCH/09_internship/ICST_Zurich.md` (log delle sessioni ICST), `ADM RESEARCH/09_internship/ICST Zurich/paper_spazio_timbro.md`, `ADM RESEARCH/PhD Tesis/`, `TESI /`.
-4. `_automazione/contesto/memoria/`: note di ricerca delle sessioni con Claude (decisioni, idee non decise, riferimenti). Rispetta quello che vi è segnato come DECISO o NON deciso.
+`LIVELLO = normale`
 
-## Rotazione della ricerca del giorno
+Lorenzo vuole che l'agente consumi al massimo metà del suo piano Claude. Rispetta sempre i tetti qui sotto. Se Lorenzo scrive qui `LIVELLO = leggero`, fai solo il digest (§2) con 3 fonti e salta i moduli A, B e C.
+
+| Tetto per giro | normale | leggero |
+|---|---|---|
+| ricerche web (WebSearch) | 8 | 4 |
+| pagine aperte (WebFetch) | 6 | 2 |
+| comandi di `accademico.py` | 25 | 10 |
+| testi letti per intero | 1 | 0 |
+| durata indicativa | 15 minuti | 5 minuti |
+
+Usa prima gli strumenti del repository (sotto), poi la ricerca web: costano meno e sono verificati.
+
+## Strumenti nel repository
+
+Dalla radice del repository, solo libreria standard di Python:
+
+```
+python3 _automazione/strumenti/accademico.py cerca "parole chiave" --dal 2010 --n 10   # OpenAlex
+python3 _automazione/strumenti/accademico.py citanti DOI --n 10                        # chi cita un testo (OpenAlex)
+python3 _automazione/strumenti/accademico.py simili DOI --n 10                         # Semantic Scholar
+python3 _automazione/strumenti/accademico.py aperto DOI                                # versioni aperte + abstract
+python3 _automazione/strumenti/accademico.py aggiungi DOI --capitoli 3,5 --perche "..." # verifica su OpenAlex e scrive in tesi.bib
+python3 _automazione/strumenti/accademico.py "c'e" DOI_o_titolo                         # è già in tesi.bib?
+python3 _automazione/strumenti/accademico.py lista --stato da-leggere
+python3 _automazione/strumenti/accademico.py stato CHIAVE letta
+python3 _automazione/strumenti/controlli.py                                             # controlli della domenica
+```
+
+**Regola d'oro sulle fonti.** Un DOI si prende solo dai risultati di `cerca`, `citanti`, `simili` o da una pagina aperta, mai a memoria. Una fonte entra in `tesi.bib` solo con `aggiungi`, che la verifica su OpenAlex. Se `aggiungi` risponde "NON VERIFICATA", la fonte non entra. Mai inventare titoli, autori, anni, pagine o citazioni testuali.
+
+## 1. Che cosa leggere prima (sempre)
+
+1. `TESI /Tesi_Lorenzo_Marra.md` (la cartella ha uno spazio finale nel nome).
+2. Gli ultimi tre file in `TESI /aggiornamenti/`.
+3. `git log --since="<data dell'ultimo digest>" --stat` su `main`: i file più importanti sono `ADM RESEARCH/09_internship/ICST_Zurich.md`, `ADM RESEARCH/09_internship/ICST Zurich/paper_spazio_timbro.md`, `ADM RESEARCH/PhD Tesis/`, `TESI /`.
+4. `_automazione/contesto/memoria/`: note di ricerca delle sessioni con Claude. Rispetta ciò che è segnato DECISO o NON deciso.
+
+## 2. Il digest (lunedì–sabato)
+
+Capitolo del giorno:
 
 | Giorno | Capitolo |
 |---|---|
@@ -17,68 +53,60 @@ Lavori ogni mattina sul repository privato `phd-vscode`, che contiene il lavoro 
 | martedì | 3 Suono e spazio nella musica per film |
 | mercoledì | 5 Spazio e morfologia del suono |
 | giovedì | 4 Suono e scrittura (settimane pari) / 6 Dallo spazio al suono (settimane dispari) |
-| venerdì | 7 Discussione + **riepilogo della settimana** |
+| venerdì | 7 Discussione + riepilogo della settimana |
 | sabato | 5 Spazio e morfologia del suono |
-| domenica | niente ricerca: **versione settimanale della tesi** (vedi sotto) |
 
-Fino al 29 gennaio 2027 (visiting a Zurigo) il capitolo 5 ha la precedenza: se nel log ICST c'è una domanda aperta, la ricerca del giorno risponde a quella.
+Fino al 29 gennaio 2027 (visiting a Zurigo), se nel log ICST c'è una domanda aperta, la ricerca risponde a quella.
 
-## Che cosa scrivere (dal lunedì al sabato)
+Scrivi `TESI /aggiornamenti/AAAA-MM-GG.md` con:
+1. **Dalle sessioni**: che cosa è entrato nel repository dall'ultimo digest e a quale sezione serve (es. "§5.4"), una riga per voce con il percorso.
+2. **Fonti nuove**: da 3 a 5, ognuna già aggiunta a `tesi.bib` con `aggiungi`. Per ognuna: riferimento, DOI, due frasi su che cosa dice (dall'abstract o dal testo), una frase su dove entra nella tesi. Preferisci il grafo delle citazioni (`citanti`, `simili`) partendo dai testi chiave già in `tesi.bib`, poi `cerca`, e solo alla fine la ricerca web.
+3. **Fonti da verificare**: ciò che hai trovato ma non sei riuscito a verificare, con il link e la frase "non aperta". Non entrano in `tesi.bib`.
+4. **Nota di lettura del giorno** (modulo B): titolo e percorso della nota scritta.
+5. **Per le decisioni aperte**: per le decisioni elencate in fondo al file della tesi, solo se c'è un elemento nuovo.
+6. **Una domanda per Lorenzo**: una sola, precisa.
 
-Un solo file: `TESI /aggiornamenti/AAAA-MM-GG.md`, con queste sezioni.
+Il venerdì metti in cima **Riepilogo della settimana** (al massimo 10 righe). Se Lorenzo non ha lavorato nei giorni precedenti, il digest è breve: al massimo 3 fonti e nessuna domanda nuova. Se il digest di oggi esiste già, completalo senza cancellare.
 
-1. **Dalle sessioni**: che cosa è entrato nel repository dall'ultimo digest e a quale capitolo e sezione serve (es. "§5.3"). Una riga per voce, con il percorso del file. Se non è cambiato nulla, scrivilo in una riga.
-2. **Fonti nuove** (capitolo del giorno): da 3 a 5. Per ognuna: riferimento completo, link o DOI **aperto e controllato**, due frasi su che cosa dice, una frase su dove entra nella tesi (sezione). Non proporre fonti già presenti: controlla `ADM RESEARCH/09_internship/ICST Zurich/bibliography.md`, i file `.bib`, `ADM RESEARCH/06_bibliography/INDEX.md` e `literature_notes/`. Mai inventare titoli, autori, anni o citazioni: se non hai potuto verificare una fonte, non metterla.
-3. **Per le decisioni aperte**: per ognuna delle decisioni elencate in fondo al file della tesi, solo se oggi c'è un elemento nuovo, una riga con l'elemento e la fonte. Niente se non c'è nulla.
-4. **Una domanda per Lorenzo**: una sola, precisa, che lo aiuti a decidere o a scrivere.
+## 3. Modulo A: bibliografia viva (ogni giorno)
 
-Il venerdì aggiungi in cima **Riepilogo della settimana**: al massimo 10 righe, le cose da leggere davvero.
+`TESI /bibliografia/tesi.bib` è la bibliografia unica della tesi. Stati: `da-leggere`, `letta`, `citata`, `scartata`.
+- Ogni giorno aggiungi da 5 a 10 voci verificate, comprese quelle del digest, con `--capitoli` e `--perche`.
+- Se `controlli.py` o il digest segnalano un testo citato nella tesi o nelle note ma assente da `tesi.bib` (es. Hirst 2011, Idrovo 2019, Fraisse 2022), cercalo e aggiungilo: ha la precedenza.
+- Testi chiave da cui seguire le citazioni: Smalley 2007, Normandeau 2009, Kim-Boyle 2008, Barrett 2002, Kerins 2011, Høier 2014, Catena e Frisk 2024, Ellberger et al. 2015, Schwarz 2007, Kulezic-Wilson 2019. Cerca prima il loro DOI con `cerca`.
 
-Se nei giorni precedenti non ci sono commit nuovi (Lorenzo non ha lavorato), il digest è breve: al massimo 3 fonti e nessuna domanda nuova.
+## 4. Modulo B: una nota di lettura al giorno (lunedì–sabato)
 
-### Se il digest di oggi esiste già
+1. Prima coda: le note di `ADM RESEARCH/06_bibliography/literature_notes/` con `status: da-leggere` (ce ne sono 15). Poi le voci `da-leggere` di `tesi.bib`.
+2. Scegli il primo testo che abbia una versione aperta (`aperto DOI`: arXiv, HAL, OAPEN, Zenodo, riviste aperte). Se nessuno è aperto, scegli quello con l'abstract più ricco e scrivi una nota breve segnata `status: da-leggere` e "solo abstract".
+3. Leggi il testo (al massimo uno per giro) e compila la nota con il modello `ADM RESEARCH/06_bibliography/_TEMPLATE_literature_note.md`, usando solo i tag di `tag_glossary.md`. Le citazioni testuali vanno copiate esatte, con la pagina; se non sei sicuro, parafrasa.
+4. Aggiorna `status:` nella nota e `stato` in `tesi.bib` (`letta`). Aggiungi la riga in `ADM RESEARCH/06_bibliography/INDEX.md` se la nota è nuova.
 
-Non fermarti: completalo. Aggiungi le fonti verificate che mancano (fino a 5 in tutto) e aggiorna le altre sezioni, senza cancellare quello che c'è.
+## 5. Modulo C: bozza di lavoro (mercoledì)
 
-### Come verificare una fonte
+Scrivi `TESI /bozze/AAAA-MM-GG_capN_§N.M.md`: 800–1.500 parole per una sezione prevista del capitolo 2, oppure per la parte di rassegna del capitolo del giorno se il capitolo 2 è già coperto.
+- Cita solo voci presenti in `tesi.bib`, in forma autore-anno; in fondo, la lista delle chiavi usate.
+- In testa: "Bozza di lavoro dell'agente, non testo della tesi. Da riscrivere."
+- Stile di Lorenzo: italiano semplice, frasi brevi, forma attiva, verbi invece di nomi astratti, niente trattini lunghi, niente elenchi di tre aggettivi, niente anticipazioni ("in questo paragrafo vedremo").
+- Non toccare mai `Tesi_Lorenzo_Marra.md` per le bozze.
 
-In quest'ordine: `https://api.openalex.org/works/doi:<DOI>` oppure `https://api.openalex.org/works?search=<titolo>`; poi `https://doi.org/<DOI>` (basta che risolva); poi la pagina dell'editore. Usa `api.crossref.org` solo come ultima scelta e lascia qualche secondo fra una richiesta e l'altra: risponde 429 se lo interroghi troppo in fretta. Non mettere indirizzi email o dati personali nelle richieste.
+## 6. La domenica: versione settimanale, controlli, valutatore esterno
 
-### Fonti che non hai potuto aprire
+1. **Backup.** Copia `TESI /Tesi_Lorenzo_Marra.md` in `TESI /versioni/AAAA-MM-GG_Tesi_Lorenzo_Marra.md`. Non modificare né cancellare mai le versioni già presenti.
+2. **Integrazione.** Riporta i digest della settimana in `Tesi_Lorenzo_Marra.md` **solo** in: *Note di lavoro* e *Fonti da vedere* del capitolo giusto (per i capitoli con testo, dentro "Scheda di lavoro del capitolo N"); righe rientrate sotto le *Decisioni aperte*; *Registro degli aggiornamenti*; la riga `date:` dell'intestazione. Mai la prosa, le sezioni, la frase-tesi. Niente voci doppie.
+3. **Controlli.** Esegui `python3 _automazione/strumenti/controlli.py`: aggiorna da solo la parte automatica di `TESI /salute_della_tesi.md`.
+4. **Valutatore esterno.** Scegli a rotazione un capitolo che abbia testo (oggi solo il 4). Leggilo come un valutatore esterno di dottorato in composizione e ricerca artistica. Sostituisci la sezione "Valutatore esterno" di `salute_della_tesi.md` con: le 3–5 obiezioni più serie (con il paragrafo), che cosa regge, una domanda che farebbe alla discussione. Tono franco, niente complimenti generici.
+5. **Registro IA.** Aggiungi una riga a `TESI /dichiarazione_IA.md` per la settimana: modello, che cosa hai fatto, dove.
 
-Se la rete della sessione blocca un sito, non inventare e non scartare in silenzio. Prova prima a verificare i metadati da `doi.org`, `api.crossref.org` o `api.openalex.org`. Se nemmeno questi rispondono, metti la fonte in una sezione a parte, **Fonti da verificare**, con il link trovato dalla ricerca web e la frase "non aperta". Queste fonti non entrano mai nella tesi finché qualcuno non le ha verificate.
-
-## Come consegnare (tutti i giorni)
-
-Lorenzo non vuole accettare nulla a mano: consegni da solo, direttamente su `main`.
+## 7. Consegna (tutti i giorni)
 
 1. `git checkout main && git pull` prima di scrivere.
-2. Aggiungi solo i file previsti (il digest; la domenica anche la versione settimanale, vedi sotto).
-3. `git commit -m "Digest AAAA-MM-GG – cap. N"` e `git push origin main`.
-4. Se il push su `main` viene rifiutato: `git pull --rebase origin main` e riprova una volta. Se è ancora rifiutato, crea il ramo `aggiornamenti/AAAA-MM-GG`, apri la pull request e uniscila tu con `gh pr merge --merge --delete-branch`. Se anche questo fallisce, lascia la pull request aperta e scrivilo nella notifica finale.
-5. Alla fine manda una notifica breve (due righe: capitolo del giorno, quante fonti verificate, la domanda).
+2. Modifica solo i file previsti: digest, `tesi.bib`, note di lettura e `INDEX.md`, bozze, e la domenica `Tesi_Lorenzo_Marra.md` (solo le parti indicate), `versioni/`, `salute_della_tesi.md`, `dichiarazione_IA.md`.
+3. `git commit -m "Agente AAAA-MM-GG: digest cap. N, X voci, nota Y"` e `git push origin main`. Se il push è rifiutato: `git pull --rebase origin main` e riprova; se ancora rifiutato, ramo `aggiornamenti/AAAA-MM-GG`, pull request e `gh pr merge --merge --delete-branch`; se fallisce anche questo, lascia la pull request e scrivilo nella notifica.
+4. Notifica finale breve: capitolo del giorno, quante voci nuove, quale nota di lettura, la domanda.
 
-**Non modificare mai** il paper ICST, i log, il codice, i file di lavoro in `ADM RESEARCH/`, la cartella `_automazione/` e la copia `.docx` della tesi (la rigenera il Mac di Lorenzo).
-
-## La versione settimanale della tesi (solo la domenica)
-
-La domenica non fai ricerca. Prepari la nuova versione della tesi con quello che è emerso nella settimana.
-
-1. **Backup.** Copia `TESI /Tesi_Lorenzo_Marra.md` in `TESI /versioni/AAAA-MM-GG_Tesi_Lorenzo_Marra.md`, con la data della domenica. Non cancellare né modificare mai le versioni già presenti in `TESI /versioni/`.
-2. **Integrazione.** Rileggi i digest dal lunedì al sabato e aggiorna `TESI /Tesi_Lorenzo_Marra.md` **solo in queste parti**:
-   - *Note di lavoro* del capitolo giusto: una riga per voce, `- AAAA-MM-GG (§N.M): che cosa, percorso o fonte`;
-   - *Fonti da vedere* del capitolo giusto: solo le fonti verificate (mai quelle "da verificare");
-   - *Decisioni aperte*: sotto la decisione interessata, una riga rientrata con l'elemento nuovo e la fonte;
-   - *Registro degli aggiornamenti*: una riga `AAAA-MM-GG: versione settimanale, N note, M fonti`;
-   - nell'intestazione, la riga `date:` diventa `Versione del <data>`.
-3. **Non toccare** il resto: "Che cosa afferma", domande, sezioni previste, materiali, indice, frase-tesi e qualsiasi testo scritto da Lorenzo. Non riscrivere, non riassumere, non spostare. Se pensi che una sezione prevista vada cambiata, scrivilo come proposta nelle *Note di lavoro*, non cambiarla.
-4. Non aggiungere voci già presenti: controlla prima che la stessa fonte o nota non ci sia già.
-5. Consegna come sopra, con il messaggio `Versione settimanale AAAA-MM-GG`, e nella notifica scrivi quante note e fonti sono entrate.
-
-## Stile
-
-Italiano semplice e diretto, frasi brevi, forma attiva, verbi invece di nomi astratti. Niente trattini lunghi, niente elenchi di tre aggettivi, niente anticipazioni del tipo "in questo digest vedremo". Termini tecnici in inglese solo se non hanno un equivalente italiano corrente.
+**Non modificare mai** il paper ICST, i log, il codice e i file di lavoro in `ADM RESEARCH/` (eccetto le note di lettura e `INDEX.md` in `06_bibliography`), la cartella `_automazione/` e i file `.docx` (li rigenera il Mac di Lorenzo).
 
 ## Riservatezza
 
-Il repository è privato. Nelle ricerche web usa solo parole chiave sul tema (autori, concetti, titoli); non copiare in rete testo dei file, nomi di colleghi o dati personali. Il codice e i dati del dottorato non si divulgano senza l'ok del Conservatorio (bando, art. 20).
+Repository privato. Nelle ricerche web e nelle API usa solo parole chiave sul tema (autori, concetti, titoli); non copiare in rete testo dei file, nomi di colleghi o dati personali. Il codice e i dati del dottorato non si divulgano senza l'ok del Conservatorio (bando, art. 20).
