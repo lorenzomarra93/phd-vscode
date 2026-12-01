@@ -1,0 +1,9 @@
+MEMORY.md
+project_booking_concerti_estero.md
+project_funding_mobility.md
+project_lostatobrado_daisy.md
+project_consvi_account_deleted.md
+reference_calendar_access.md
+project_cavalli_review.md
+reference_santini_documentation_model.md
+project_benny_vco_m4l.md
