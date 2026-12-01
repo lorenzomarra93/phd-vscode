@@ -60,7 +60,7 @@ if command -v pandoc >/dev/null; then
   for md in "TESI /Tesi_Lorenzo_Marra.md" "TESI /versioni/"*.md(N); do
     docx="${md%.md}.docx"
     if [[ ! -f "$docx" || "$md" -nt "$docx" ]]; then
-      if pandoc "$md" -o "$docx" --toc --toc-depth=1 2>>"$LOG"; then
+      if pandoc "$md" -o "$docx" --toc --toc-depth=2 --resource-path="${md:h}:TESI " 2>>"$LOG"; then
         git add -- "$docx"; log "Word rigenerato: $docx"
       fi
     fi

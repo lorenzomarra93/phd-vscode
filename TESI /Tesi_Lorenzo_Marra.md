@@ -13,7 +13,7 @@ date: "Impianto, versione del 1 dicembre 2026"
 - **Periodo:** 1 dicembre 2024 – novembre 2027. Visiting: ICST, ZHdK Zurigo (2 nov 2026 – 29 gen 2027); University of Greenwich, Londra (1 feb – 30 apr 2027).
 - **Misura prevista:** circa 200 pagine, di cui ~175 di testo (55–60.000 parole), più bibliografia, appendici e portfolio a parte.
 - **Lingua:** da decidere (vedi *Decisioni aperte*). Sintesi in inglese obbligatoria (Regolamento Rovigo, art. 25).
-- **Stato:** impianto. Nessun capitolo in stesura.
+- **Stato:** impianto; capitolo 4 in prima stesura.
 
 # Frase-tesi (provvisoria)
 
@@ -32,7 +32,7 @@ Lo spazio diventa un parametro di scrittura quando nasce da regole esplicite che
 | 1 | Introduzione | 15 | 5.000 | per ultimo |
 | 2 | Contesto e metodo | 25 | 8.000 | materiale sparso |
 | 3 | Suono e spazio nella musica per film | 25 | 8.000 | metodo pronto, dati no |
-| 4 | Suono e scrittura | 25 | 8.000 | pronto da scrivere |
+| 4 | Suono e scrittura | 25 | 8.000 | **prima stesura** (1 dic 2026) |
 | 5 | Spazio e morfologia del suono | 30 | 10.000 | in corso (ICST) |
 | 6 | Dallo spazio al suono | 25 | 8.000 | da fare (Greenwich) |
 | 7 | Discussione | 20 | 7.000 | da fare |
@@ -133,6 +133,214 @@ D. regole indipendenti dall'impianto contro ascolto che dipende dall'impianto.
 ---
 
 # 4. Suono e scrittura
+
+> *Prima stesura, 1 dicembre 2026, scritta con Claude a partire dall'articolo Marra (2026), "Score-Driven Spatial Automation: A Rule-Based Pipeline for Object-Based Audio Composition", presentato a I3DA 2026 (Venezia, 20 novembre 2026). I §4.2–4.6 riprendono l'articolo in forma più ampia; il §4.7 è inedito. Da rileggere e riscrivere con la mia voce; i numeri vengono tutti dall'articolo o dalle prove del 5 novembre 2026.*
+
+Nella battuta 9 del caso di studio il quartetto suona un accordo di Si bemolle maggiore, e le quattro voci stanno davanti all'ascoltatore. Nella battuta 10 il quartetto suona un cluster cromatico, e le quattro voci vanno dietro. Fra le due battute il registro quasi non cambia. Nessuno ha disegnato queste posizioni: le ha ricavate dalla partitura una regola che ho scritto prima di scrivere le note. Questo capitolo racconta come.
+
+> **Opera e materiali collegati**
+>
+> - *Dodici accordi per quartetto d'archi* (2026), partitura scritta per il caso di studio. Realizzazione con campioni in Nuendo 14, Renderer Dolby Atmos 7.1.4, ascolto in binaurale. Non eseguita dal vivo.
+> - Codice: `ADM RESEARCH/03_parameter_space_mapping_pipeline/src/cre/paper_rules.py` (analisi e regole); materiali del caso di studio in `ADM RESEARCH/08_paper_i3da_2026/test 2 accordi/`.
+>
+> **Estratti**
+>
+> - Video della partitura con la scena in 3D: `test 2 accordi/video/score_video_test2_44_raw_3d_silent.mp4` (bb. 9–10: *minuto da segnare*).
+> - Versione con dinamica continua: `score_video_test2_44_raw_3d_continuous_silent.mp4`.
+
+## 4.1 Lo spazio arriva tardi
+
+Nella produzione musicale lo spazio entra di solito tardi. Arriva dopo la scrittura e prima dell'esecuzione o dell'ascolto, nel mixaggio, spesso senza un'idea musicale dello spazio alle spalle (Dobos 2024). I formati a oggetti come l'Audio Definition Model (ITU-R BS.2076) rendono facile scrivere un'automazione per ogni oggetto, ma la partitura, dove il compositore fissa le sue intenzioni, non entra nel risultato spaziale. Nella musica per film questo ritardo è la regola: lo spazio della musica lo decide il mix, cue per cue, come mostra il capitolo 3.
+
+Propongo di ricavare lo spazio dalla partitura. Una regola esplicita, scritta dal compositore, trasforma caratteri musicali come l'armonia e la dinamica nelle posizioni dei suoni. Chiamo una regola di questo tipo *formula compositiva*: una regola che ricava una dimensione musicale da un'altra.
+
+Comporre per formule ha una storia lunga. Il trattato di contrappunto di Fux ricavava voci intere da un *cantus firmus* con corrispondenze rigide fra intervalli, moti e trattamento della dissonanza (Fux 1971). Nel Novecento Xenakis ha riscritto la composizione come operazione matematica (Xenakis 1992); la *Formelkomposition* di Stockhausen proietta un solo nucleo melodico e ritmico su tutte le scale temporali di un'opera (Maconie 2005); i compositori spettrali ricavano l'armonia dall'analisi dello spettro di un suono (Grisey 2000; Murail 2005); il *tintinnabuli* di Pärt genera una seconda voce dalla prima con una regola triadica (Hillier 1997). Sono tecniche molto diverse, ma in tutte una dimensione musicale nasce da un'altra attraverso una formula esplicita. Qui la stessa idea arriva allo spazio: la posizione nasce dall'armonia, dalla dinamica e dal registro.
+
+Oggi il controllo dello spazio nella musica immersiva segue tre vie. La via **manuale** è quella abituale: il compositore disegna ogni gesto spaziale a mano, con pieno controllo ma con un lavoro che cresce con il numero dei suoni. Le vie **generative**, algoritmiche o basate sull'apprendimento, reggono qualsiasi quantità di suoni, ma nascondono il legame fra partitura e spazio: il risultato non si riconduce a una decisione del compositore. Fra le due sta la via **per regole**: il compositore progetta una volta le corrispondenze fra caratteri musicali e parametri spaziali, e il sistema le applica alla partitura. Nel lavoro manuale lo spazio tende a staccarsi dal resto del materiale; una regola lo tiene legato alla partitura, perché il compositore la progetta insieme alle note.
+
+Chi ha cercato di scrivere lo spazio in partitura ha seguito quasi sempre una logica di *iscrizione*. Xenakis allegava istruzioni di esecuzione a lavori come *Terretektorh* (Xenakis 1966); Stockhausen e Brant usavano annotazioni e piante della sala; più tardi sono arrivate le partiture animate (Hope 2017) e la notazione SSMN sviluppata all'ICST di Zurigo, una libreria di simboli grafici per traiettorie, posizioni e caratteri della sala, inviati via OSC a un renderer (Ellberger et al. 2014; 2015). Merlier (2018) ricostruisce questa tensione fra notazione e spazio lungo decenni di pratica elettroacustica. In tutti questi casi il compositore colloca o parametrizza a mano ogni elemento spaziale: scrive un secondo strato della composizione accanto alla partitura. E l'iscrizione congela lo spazio: una volta posato il simbolo, il suo comportamento non dipende più dalla musica che lo circonda.
+
+La pipeline di questo capitolo non aggiunge segni. Legge quello che è già scritto e ne ricava le posizioni. Condivide la premessa dell'approccio *speaker agnostic* descritto da Catena e Frisk (2024): le posizioni si scrivono come metadati ADM, indipendenti dall'impianto, e la decodifica resta al renderer. Le regole producono coordinate geometriche, ma quello che il compositore progetta è un insieme di rapporti, non posizioni singole.
+
+La domanda del capitolo è questa: **i caratteri musicali già contenuti in una partitura possono guidare la posizione e il movimento delle sue voci?**
+
+## 4.2 Progettare le regole, scrivere la partitura, eseguire
+
+Separo il lavoro del compositore da quello dell'algoritmo con un modello a tre livelli.
+
+- **L1, progettare le regole.** Il compositore sceglie quali caratteri musicali collegare a quali assi dello spazio, e con quale formula. È una decisione compositiva, come la scelta degli intervalli o delle dinamiche.
+- **L2, scrivere la partitura.** Il compositore scrive note, dinamiche e struttura. Qui la partitura è un file MusicXML.
+- **L3, eseguire.** Il motore applica L1 a L2 in modo deterministico e produce la linea del tempo spaziale di ogni voce.
+
+Il *tintinnabuli* di Pärt entra in questo modello senza forzature: il compositore scrive la melodia (L2) e la regola triadica (L1), e la voce *tintinnabuli* (L3) ne segue meccanicamente. Nessuno chiama meccanica la musica di Pärt, perché la libertà sta nella regola. Lo stesso vale qui: la rigidità sta in L3, dove il motore esegue; la libertà sta in L1, dove cambiare una regola cambia la drammaturgia spaziale di tutto il brano.
+
+Un'immagine aiuta a dire che cosa resta da fare dopo le regole. Nella scultura tradizionale il modello in gesso si trasferisce al marmo con la macchinetta di punti, e la rifinitura si fa sul marmo. Le regole sono la sbozzatura: danno la forma grezza della scena, indipendente dall'impianto. Il renderer è la macchinetta che porta il modello su un impianto preciso. La rifinitura a mano nella DAW, sul risultato, resta possibile e legittima. L'immagine illustra, non dimostra: l'argomento resta quello che le regole producono, e che si può misurare.
+
+In questo studio L1 è fissato. Ho progettato le tre regole del §4.4 una volta, le ho scritte nel codice, e nel caso di studio ho agito solo su L2, scrivendo la partitura. Esporre L1 al compositore, con un file di regole, un editor grafico o un piccolo linguaggio, resta lavoro futuro. Quello che il capitolo mostra è che la separazione funziona: un L1 fissato trasforma una partitura L2 in un'uscita spaziale deterministica.
+
+## 4.3 Dalla partitura ai descrittori
+
+Il motore legge la partitura con music21 (Cuthbert e Ariza 2010) e ricava una tabella di descrittori. La grandezza centrale è la tensione armonica dell'accordo, $t$, un numero fra 0 e 1. Per arrivarci il motore passa per due astrazioni della teoria degli insiemi post-tonale (Forte 1973): la classe di altezza e la classe d'intervallo.
+
+Per ogni voce $i$ attiva in un accordo il motore estrae tre valori.
+
+- La **classe di altezza** $\mathrm{pc}_i \in \{0, \ldots, 11\}$, cioè l'altezza MIDI modulo 12, con 0 = Do. Toglie l'ottava e tiene il *croma* della nota.
+- La **dinamica** $v_i \in [0, 1]$, che traduce i segni da *pp* (0,25) a *fff* (1) a passi di 0,125. Una forcella porta il valore in modo lineare verso un obiettivo fisso, *ff* per il crescendo e *p* per il diminuendo.
+- L'**altezza MIDI** $p_i$, che conserva l'ottava che la classe di altezza toglie e quindi il registro reale della voce.
+
+La tensione riassume il contenuto intervallare dell'accordo. Per ogni coppia di voci che suonano insieme il motore calcola l'intervallo fra le classi di altezza e lo riduce a una delle sei classi d'intervallo, in cui gli intervalli rivolti (una seconda minore e una settima maggiore, per esempio) diventano la stessa categoria. A ogni classe corrisponde un peso di dissonanza $w_k$ (tabella 4.1); unisoni e ottave pesano zero. La tensione $t$ è la media dei pesi su tutte le coppie, quindi resta fra 0 e 1 qualunque sia il numero delle voci.
+
+**Tabella 4.1.** Peso di dissonanza per classe d'intervallo. I pesi sono una scelta compositiva (L1), non una misura percettiva.
+
+| Classe | Intervalli | $w_k$ | Carattere |
+|---|---|---|---|
+| 1 | 2m, 7M | 1,00 | semitono, la dissonanza più aspra |
+| 2 | 2M, 7m | 0,70 | tono |
+| 3 | 3m, 6M | 0,20 | terza minore, sesta maggiore |
+| 4 | 3M, 6m | 0,15 | terza maggiore, sesta minore |
+| 5 | 4G, 5G | 0,05 | quarta e quinta giusta |
+| 6 | tritono | 0,85 | quarta eccedente |
+
+Ho tenuto l'ordine consueto, dal semitono alla quinta, e ho lasciato un salto largo fra seconde e terze (0,70 contro 0,20), perché $t$ reagisse soprattutto a seconde, settime e tritoni. Un'altra pesatura esprimerebbe un'altra sensibilità armonica. Una triade di Do maggiore contiene una terza minore, una terza maggiore e una quinta: $t = (0{,}20 + 0{,}15 + 0{,}05)/3 \approx 0{,}13$. Un cluster di semitoni Do–Do♯–Re contiene due semitoni e un tono: $t = 0{,}90$. Trasporre un accordo o spostare le sue voci di ottava non cambia $t$, e non serve nessun centro tonale. I raddoppi abbassano $t$, perché ogni unisono o ottava aggiunge uno zero alla media.
+
+Accanto a $t$ il motore calcola la **dinamica media** $\bar v$ e l'**altezza media** $\bar p$ delle voci attive. Prima di tutto la partitura passa per `chordify`, che la riduce a una successione di momenti accordali, uno per ogni punto in cui almeno una voce cambia. In ogni momento il motore guarda le parti una per una e registra quale nota suona in ciascuna, così ogni voce conserva la sua identità. Le voci in pausa non contano per $t$, $\bar v$ e $\bar p$.
+
+Un dettaglio tecnico ha avuto conseguenze musicali, e lo racconto perché mostra dove l'analisi può sbagliare senza che nessuno se ne accorga. Nelle prime versioni il motore leggeva le dinamiche *dopo* `chordify`. Alcuni segni tornavano con la posizione azzerata, e l'ultima dinamica del brano finiva all'inizio. Le tabelle di maggio erano sbagliate per questo motivo, e me ne sono accorto solo a novembre, rileggendo i valori battuta per battuta. Ora il motore legge dinamiche e posizioni prima di `chordify`. Una regola è trasparente solo se è trasparente anche quello che legge.
+
+![I dodici accordi e, battuta per battuta, i tre descrittori: tensione $t$ (R1), dinamica media $\bar v$ (R2), altezza media $\bar p$ (R3). Le linee tratteggiate segnano i valori in cui R2 e R3 lasciano l'accordo dov'è.](figure/cap4/fig_descriptors_timeseries.png)
+
+## 4.4 Tre regole in serie
+
+Le tre regole agiscono **in serie** su ogni accordo (tabella 4.2). R1 costruisce una forma tridimensionale dall'armonia, R2 la ingrandisce o la rimpicciolisce secondo la dinamica, R3 la alza o la abbassa secondo il registro. Ogni regola cambia una sola proprietà dell'accordo (forma, grandezza, altezza) e lascia le altre come sono. L'unità spaziale è quindi l'accordo, non la voce singola. Le coordinate seguono ADM-OSC, con l'ascoltatore nell'origine: $x$ va da sinistra ($-1$) a destra ($+1$), $y$ da dietro ($-1$) a davanti ($+1$), $z$ dal basso all'alto.
+
+**R1: dalla tensione alla forma dell'accordo.** R1 dà a ogni voce una direzione dalla sua classe di altezza, e la tensione dell'accordo decide quanto le voci si aprono attorno all'ascoltatore. Ogni voce sta sul cerchio unitario, $(x_i, y_i) = (\cos\theta_i, \sin\theta_i)$, all'angolo
+
+$$\theta_i = (1-t)\,\frac{\pi\,\mathrm{pc}_i}{11} + t\,\frac{2\pi\,\mathrm{pc}_i}{12}.$$
+
+Il primo termine distribuisce le dodici classi di altezza solo sulla metà davanti, dal Do a destra al Si a sinistra; il secondo le distribuisce su tutto il cerchio, come le ore su un quadrante. La tensione mescola i due. Con $t = 0$ tutte le voci stanno davanti; con $t = 1$ la classe 6 sta esattamente a sinistra e le classi da 7 a 11 vanno dietro. Fra i due estremi, la tensione che cresce apre l'accordo dal davanti verso il retro.
+
+L'altezza somma due termini:
+
+$$z_i = t\,\sin\!\left(2\theta_i + \phi\,k_i\right) + \lambda\,\frac{p_i - \bar p}{12}.$$
+
+Il primo vale zero per $t = 0$ e cresce con la tensione: le voci di un accordo dissonante salgono o scendono di quantità diverse, quelle di un accordo consonante restano vicine a un piano. La fase $\phi\,k_i$ usa un indice fisso per ogni strumento, così due voci sulla stessa classe di altezza non si spostano della stessa quantità. Il secondo termine separa le voci a distanza di ottava, che hanno lo stesso angolo: ogni voce sale o scende di $\lambda$ volte la sua distanza dall'altezza media dell'accordo, misurata in ottave.
+
+**R2: dalla dinamica alla distanza.** R2 scala tutta la configurazione attorno all'ascoltatore:
+
+$$(x, y, z) \leftarrow s\,(x, y, z), \qquad s = 1 + \kappa\left(\tfrac{1}{2} - \bar v\right).$$
+
+Con $\kappa = 0{,}3$, $s$ va da 1,15 a dinamica minima a 0,85 a dinamica massima; a *mp* l'accordo resta dove l'ha messo R1. Gli accordi forti si avvicinano, quelli deboli si allontanano. La scala è uniforme, quindi direzioni e forma restano le stesse.
+
+**R3: dal registro all'altezza.** R3 sposta la configurazione in verticale:
+
+$$z \leftarrow z + \Delta z, \qquad \Delta z = \frac{2\,(\bar p - p_{\mathrm{mid}})}{p_{\mathrm{range}}},$$
+
+dove $p_{\mathrm{mid}}$ e $p_{\mathrm{range}}$ sono il centro e l'estensione del registro di tutto il brano. Nel caso di studio $\Delta z$ va da $-0{,}54$ a $+0{,}66$. Lo spostamento lascia $x$ e $y$ come sono.
+
+**Tabella 4.2.** Le tre regole in serie. Le costanti sono scelte di L1: altri valori danno altre geometrie dello stesso tipo.
+
+| Regola | Ingressi | Azione | Costanti |
+|---|---|---|---|
+| R1 | $\mathrm{pc}_i$, $p_i$, $t$ | angolo e altezza | $\phi = 0{,}7$ rad, $\lambda = 0{,}3$ |
+| R2 | $\bar v$ | scala radiale | $\kappa = 0{,}3$ |
+| R3 | $\bar p$ | spostamento verticale | nessuna |
+
+**Le pause.** Quando una voce tace, il suo oggetto resta all'ultima posizione calcolata. Il motore scrive solo metadati di posizione e non tocca mai il segnale: una pausa è silenziosa perché lo stem è silenzioso. Tenere la posizione lascia la coda dell'ultima nota dove la nota ha suonato, invece di spostarla mentre si spegne. Questa memoria della posizione è la prima parte del motore che ha uno *stato*: la scena non dipende solo dall'accordo presente. Il capitolo 7 torna su questo punto, perché è uno dei luoghi in cui lo spazio può portare forma propria invece di ripetere quella della partitura.
+
+**L'uscita.** Ogni voce corrisponde a un oggetto ADM con un indice fisso. Il motore invia ogni posizione via UDP come `/adm/obj/n/xyz`, nello spazio di nomi cartesiano di ADM-OSC (Zbyszyński et al. 2023). Gli oggetti non saltano da un accordo all'altro: prima di ogni attacco si muovono in linea retta verso la nuova posizione e la raggiungono esattamente sull'attacco, così ogni accordo suona dal suo posto. Il glissando dura 250 ms, un sedicesimo di battuta a 60 battiti al minuto; durante il glissando il motore invia una posizione ogni 20 ms, poi ripete la posizione ferma dieci volte al secondo, perché Nuendo, quando registra l'automazione in modalità *touch*, rilascia il parametro appena i messaggi si fermano. Anche la durata del glissando è una scelta di L1. Il renderer Dolby Atmos non mette oggetti sotto il piano orizzontale, quindi il motore taglia $z$ a $[0, 1]$; fino a quel punto la pipeline non dipende dal renderer.
+
+## 4.5 La calibrazione: una regola che guarda tutto il brano
+
+R1, R2 e R3 sono **locali**: ognuna agisce su un accordo. Alcuni vincoli compositivi sono **globali** e si possono controllare solo sull'intero brano. Uno riguarda il davanti. L'udito distingue meglio le direzioni davanti a sé (Mills 1958), e le immagini fantasma sono più stabili fra i due altoparlanti frontali (Ratliff 1974; Blauert 1997). R1 non ne tiene conto, perché lega ogni classe di altezza a una direzione: un brano si sistema dove stanno le sue classi di altezza. Ho quindi scelto di favorire il palcoscenico frontale, il settore fra i canali anteriori sinistro e destro a ±30° (ITU-R BS.2051). È una scelta di L1, non un risultato percettivo, e non deve appiattire la scena: le posizioni più larghe del brano restano dove le hanno messe le regole.
+
+La calibrazione lavora sulla linea del tempo finita. Legge l'angolo $\psi$ di ogni voce rispetto al davanti e trova $E$, l'angolo massimo che il brano raggiunge su quel lato. Poi attira la voce verso il davanti lungo una curva esponenziale:
+
+$$\lvert\psi\rvert \leftarrow E\,\frac{e^{k\lvert\psi\rvert/E} - 1}{e^{k} - 1}.$$
+
+Una voce che sta davanti, o all'estremo del suo lato, resta ferma; tutte le altre si avvicinano al davanti di una quantità che cresce con $k$. Ogni voce conserva il lato, il raggio orizzontale e l'altezza. Ho scelto $k = 1{,}5$. Il motore abbassa $k$ solo se una voce del picco di tensione uscisse dal retro, perché R1 riserva il retro alla tensione.
+
+Spostare un suono verso il davanti è un'operazione antica in Ambisonics: la *forward dominance* di Gerzon regola l'equilibrio fra davanti e dietro (Gerzon e Barton 1992), e il *warping* angolare la estende agli ordini alti (Kronlachner 2014). Quelle trasformazioni agiscono sul segnale e ignorano la musica. La calibrazione agisce sui metadati e rispetta le regole: distanza, altezza e ordine delle direzioni restano quelli prodotti dalle regole.
+
+Arrivare a questa forma ha richiesto diversi tentativi, e il percorso dice qualcosa sulle regole in generale. Le prime calibrazioni lavoravano *a posteriori* su tutta la scena e ognuna sacrificava una regola. Spostare e comprimere la scena, come nella prima versione del paper, rompeva R2: la correlazione fra dinamica e distanza scendeva da 0,95 a 0,21. Ruotarla di 42° rompeva R1: voci di accordi consonanti finivano dietro e il picco di tensione perdeva il retro. Una rotazione minima, entro ±30°, conservava le regole ma inseguiva un obiettivo debole, il baricentro della scena. L'attrazione verso il davanti cambia obiettivo: non bilancia la scena, la avvicina al palcoscenico frontale, e sacrifica una cosa sola, gli angoli fra le voci dentro l'accordo, dichiarandolo. Una calibrazione non è neutra: è un'altra regola, e come le altre appartiene al compositore. Non adatta le regole alla percezione; le adatta all'impianto e al tipo di sala.
+
+## 4.6 Banco di prova: dodici accordi per quartetto d'archi
+
+Il caso di studio è una partitura di dodici accordi omoritmici per quartetto d'archi, scritta per questo lavoro, con un ampio arco di dinamica, registro e tensione. Il flusso di lavoro ha tre passi. (a) Una realizzazione con campioni in Nuendo suona le quattro parti, e ogni parte alimenta un oggetto Dolby Atmos. (b) Il file MusicXML entra nella pipeline: il motore ricava $(t, \bar v, \bar p)$ per ogni accordo e applica R1, R2 e R3. Il risultato sono dodici posizioni d'arrivo per voce, una per attacco. (c) Il motore invia le posizioni a Nuendo come ADM-OSC e segue il trasporto della DAW con il MIDI Time Code, compensando i due fotogrammi di ritardo del codice e facendo avanzare il tempo con il proprio orologio fra un aggiornamento e l'altro. La sessione gira con il Renderer Dolby Atmos di Nuendo 14 in configurazione 7.1.4, ascoltata in cuffia attraverso il downmix binaurale. Ogni posizione è funzione dell'accordo che suona: rilanciare la pipeline sulla stessa partitura dà la stessa linea del tempo.
+
+![Battute 9 e 10 viste dall'alto, prima della calibrazione. B. 9 (Si bemolle maggiore): tutte le voci davanti; violino I e violoncello, a due ottave, condividono una direzione. B. 10 (cluster cromatico): tutte e quattro le voci dietro. Il cerchio tratteggiato è il raggio fissato da R2.](figure/cap4/fig_score_to_top.png)
+
+La pipeline trasforma i dodici accordi in dodici figure tridimensionali diverse, 48 posizioni in tutto, ognuna riconducibile a un descrittore e a una regola. Le regole restano distinte anche nel risultato: la tensione cambia la forma dell'accordo, dinamica e registro lo ridimensionano o lo spostano in verticale.
+
+**La tensione ha l'effetto più forte.** Gli accordi consonanti restano davanti, quelli dissonanti si aprono attorno all'ascoltatore. I sei accordi meno tesi tengono ogni voce nella metà davanti, e ogni posizione dietro l'ascoltatore appartiene a uno degli accordi più dissonanti. Le battute 9 e 10 mostrano il contrasto nella forma più netta. Poiché R1 dà a ogni classe di altezza la sua direzione, anche una nota tenuta può viaggiare: il La che il violino II tiene nelle battute 1–3 scivola dal lato sinistro a dietro l'ascoltatore mentre l'armonia attorno diventa più tesa.
+
+**Il registro sposta la figura senza deformarla.** Quando un accordo torna in un'altra ottava, le voci conservano le loro direzioni e tutta la figura cambia altezza: la quinta vuota della battuta 1 torna alla battuta 12 tre ottave sopra e sale di 1,20. Lungo il brano la scena sale con il registro.
+
+**La dinamica lascia la traccia più debole.** R2 cambia il raggio al massimo del 15 %, e il motore legge $\bar v$ una volta per accordo, sull'attacco, quindi la distanza non segue una forcella dentro la battuta.
+
+![Le 48 posizioni del caso di studio in una sola vista 3D, prima della calibrazione. Il colore indica la battuta, il simbolo lo strumento; le linee sottili uniscono le posizioni successive di ogni voce.](figure/cap4/fig_3d_scatter.png)
+
+**Il renderer tiene solo la metà alta.** R3 centra l'altezza sul centro del registro del brano, quindi gli accordi della metà bassa tendono a cadere sotto l'ascoltatore: 24 posizioni su 48, fra cui tutte le voci delle battute 1–4, che il motore solleva sul piano orizzontale. Lì il termine d'ottava non separa più le note a distanza di ottava, e i tre Re della battuta 1 diventano un solo punto. Le regole conservano la geometria intera, e un renderer che mette sorgenti sotto l'ascoltatore potrebbe usarla; per Atmos, R3 potrebbe collocare il registro più in alto, un'altra scelta di L1.
+
+**La calibrazione rende la scena più frontale e conserva il contrasto di R1.** La quota di posizioni entro 30° dal davanti raddoppia, dal 19 % al 38 %, mentre la posizione più larga di ogni lato resta dov'era. Nessuna voce cambia lato, altezza o distanza dall'ascoltatore, e su ogni lato le voci conservano il loro ordine dal davanti al retro. Quattro voci che R1 aveva messo appena dietro il lato vengono avanti. Solo i tre accordi più dissonanti tengono voci dietro, e il cluster le tiene tutte e quattro. Il prezzo si paga dentro gli accordi, dove gli angoli fra le voci cambiano di 33° in mediana e non seguono più R1. Se un brano abbia bisogno di quegli angoli o del palcoscenico frontale, lo decide il compositore in L1.
+
+![Le posizioni viste dall'alto, prima e dopo la calibrazione, con il davanti in alto. La calibrazione attira le voci verso il palcoscenico frontale (settore grigio); i due estremi del brano (anelli) restano fermi.](figure/cap4/fig_calibration_front.png)
+
+## 4.7 Dalla posizione al rapporto
+
+Il caso di studio funziona, ma riascoltandolo e rileggendo i numeri ho trovato in R1 un difetto che il paper non poteva affrontare, perché era già accettato. Lo racconto qui per intero, perché porta al capitolo successivo.
+
+**La diagnosi.** La tensione è un rapporto fra note. R1 invece dà un posto a ogni nota presa da sola, la sua classe di altezza, e lascia alla tensione solo il compito di aprire o chiudere il ventaglio. Il cerchio cromatico, poi, lavora al contrario rispetto all'idea da cui ero partito: sul cerchio due note a distanza di semitono sono vicine. Su un estratto di quartetto usato nelle prime prove (tredici accordi), le coppie a semitono o a settima distano in media 22°, le consonanze 87°. L'accordo teso dovrebbe aprirsi, e invece le note che si urtano si toccano. Togliere il Do a destra non basta: ricentrando ogni accordo sul cerchio, 13 voci finiscono dietro e 10 di queste in accordi consonanti. E lo stesso brano trasposto nelle dodici tonalità sposta tutta la scena: la media di $x$ va da $-0{,}53$ a $+0{,}16$, le voci dietro da 0 a 17.
+
+**Una proposta.** Il 5 novembre ho provato una R1 che dipende dai rapporti fra le voci. Ogni strumento ha un posto fisso, in ordine di partitura: $-30°$, $-10°$, $+10°$, $+30°$ (violino I, violino II, viola, violoncello), con la coppia frontale ai lati. Ogni voce ha la sua tensione $d_i$, la media dei pesi fra lei e le altre voci; la media dei $d_i$ è la tensione dell'accordo. La voce si allontana dal davanti, sul suo lato, secondo la sua tensione:
+
+$$\psi_i = \lvert a_i\rvert + \pi \sin^2\!\left(\frac{\pi\, d_i}{2}\right), \qquad z_i = (d_i - t) + 0{,}3\,\frac{p_i - \bar p}{12}.$$
+
+La curva a S lascia ordinate le triadi e manda dietro solo le voci davvero tese: in un accordo di settima di dominante il Fa va dietro, il Si di lato, il Re quasi non si muove.
+
+**Tabella 4.3.** R1 attuale e R1 relazionale sullo stesso estratto di quartetto (prove del 5 novembre 2026).
+
+| | R1 attuale | R1 relazionale |
+|---|---|---|
+| Distanza media, semitono o settima | 22° | 133° |
+| Distanza media, consonanze | 87° | 47° |
+| Media di $x$, senza calibrazione | $-0{,}41$ | $+0{,}01$ |
+| Media di $x$ nelle 12 trasposizioni | da $-0{,}53$ a $+0{,}16$ | sempre $+0{,}01$ |
+| Voci dietro nelle 12 trasposizioni | da 0 a 17 | sempre 2 |
+| Accordi con due voci a meno di 5° | 12 | 0 |
+| Cambi di lato | 12 | 0 |
+| Forme diverse su 13 accordi | 13 | 9 |
+
+L'invarianza alla trasposizione e l'assenza di cambi di lato vengono dalla costruzione, non sono una scoperta. Il prezzo è reale. L'armonia non si vede più, si vede solo la tensione: Sol minore e Re minore hanno la stessa forma. Una nota ferma si muove se cambia l'accordo attorno. Un urto spinge entrambe le voci, perché la regola non sa quale delle due è la dissonanza. E con un estratto quasi sempre consonante la scena resta calma: per giudicare la regola serve un caso di studio che attraversi la tensione.
+
+Ho deciso di lasciare R1 com'è nel paper: il Do a destra può essere una scelta compositiva, e il paper era già accettato. Ma la diagnosi resta, e va oltre R1. Una regola che dà un posto a ogni suono preso da solo non può rappresentare un carattere che nasce dal rapporto fra i suoni. È la stessa conclusione da cui parte il lavoro all'ICST (capitolo 5): lì le regole non leggono più i valori dei singoli suoni ma i loro rapporti, e lo spazio nasce dalla distanza fra due timbri, non dalla posizione di ciascuno.
+
+## 4.8 Limiti
+
+**I risultati descrivono una geometria, non un ascolto.** Non ho fatto test d'ascolto, e ho controllato la scena in cuffia, in binaurale, non su altoparlanti. Su un impianto come il 7.1.4 le immagini fantasma sono stabili fra i due frontali e diventano ambigue ai lati e dietro (Ratliff 1974; Blauert 1997). Questo indebolisce proprio il contrasto più forte di R1, perché R1 manda la tensione dietro, ed è una delle ragioni della calibrazione frontale. Impianti con più altoparlanti, come le cupole ambisoniche o la Wave Field Synthesis, rendono la direzione molto meglio (Zotter e Frank 2019; Baalman 2010): è uno dei motivi per cui il lavoro del capitolo 5 si svolge nelle sale dell'ICST.
+
+**La distanza è la più fragile.** R2 cambia il raggio scritto nei metadati, ma un renderer senza modello di distanza lo traduce in un cambio di panning, senza le variazioni di livello e di riverbero che fanno sentire la distanza.
+
+**R1 dipende dalla tonalità.** Trasponendo i dodici accordi nelle altre undici tonalità, la media di $x$ si sposta fra $-0{,}36$ e $+0{,}15$; il cluster tiene tutte e quattro le voci dietro in due tonalità e nessuna in quattro; in sei tonalità alcuni accordi consonanti mandano voci dietro. La tonalità di Re si adatta bene a R1. Se l'origine del cerchio diventasse un parametro di L1, per esempio con la tonica davanti, la scena seguirebbe la tonica e non le classi di altezza assolute. Il §4.7 propone una via più radicale.
+
+**La calibrazione scambia un rapporto con un altro.** Gli angoli fra le voci non seguono più R1, e una sola posizione isolata fissa la scala di tutto il suo lato. La premessa vale dove l'ascoltatore ha un davanti, come in una sala da concerto o al cinema; una cupola o un'installazione chiedono un altro riferimento.
+
+**L'analisi è stretta.** L'unità spaziale è l'accordo, perché la tensione appartiene all'accordo; melodia e condotta delle voci entrano solo attraverso il glissando fra un accordo e l'altro. Il motore legge la notazione tradizionale: tecniche estese e partiture grafiche gli sfuggono, e lì un'analisi dell'audio potrebbe prendere il posto della notazione. È la strada del capitolo 5.
+
+**Il banco di prova è piccolo.** Lo studio poggia su una sola partitura breve, realizzata con campioni e non eseguita dal vivo, e le regole vivono in codice Python che ho scritto per questo lavoro. Un compositore che volesse cambiare una regola avrebbe bisogno di un'interfaccia.
+
+## 4.9 Che cosa resta
+
+Lo spazio entra ancora tardi nella maggior parte delle produzioni. Per armonia, dinamica e registro la risposta alla domanda del §4.1 è sì: i caratteri già scritti in una partitura possono guidare la posizione delle sue voci. Tre regole legano forma, grandezza e altezza di ogni accordo alle sue note; una calibrazione globale favorisce il davanti senza cancellare i contrasti che le regole creano. Negli accordi del caso di studio quelli consonanti restano davanti, il cluster della battuta 10 va dietro, la quinta vuota torna tre ottave sopra con ogni voce nella sua direzione. Nessuno ha disegnato queste posizioni.
+
+Il risultato conta meno per le singole posizioni che per il punto in cui sposta la decisione spaziale. Nel lavoro manuale lo spazio si scrive tardi, gesto per gesto e lontano dalla partitura; in quello generativo lo decide un processo che il compositore non legge. Per regole, il compositore progetta una volta il rapporto fra musica e spazio, in L1, e la partitura lo porta attraverso tutto il brano. Le regole sono esplicite, quindi ogni posizione si può ricondurre a un descrittore, discutere e cambiare; l'uscita è un insieme di metadati ADM, quindi la scena raggiunge qualunque renderer li legga.
+
+Due domande restano aperte e passano ai capitoli successivi. La prima nasce dal §4.7: se una regola che dà un posto a ogni nota non riesce a rappresentare un rapporto, che cosa succede quando la regola legge direttamente i rapporti fra i suoni, e quando i suoni non hanno una partitura? È la domanda del capitolo 5. La seconda nasce dal §4.4 e dal §4.5: la memoria della posizione e la calibrazione sono le sole parti del motore che guardano oltre l'accordo presente. Se lo spazio porta una forma propria, e non si limita a ripetere quella della partitura, la porta lì. È la domanda del capitolo 7.
+
+### Riferimenti del capitolo
+
+Baalman 2010; Blauert 1997; Catena e Frisk 2024; Cuthbert e Ariza 2010; Dobos 2024; Ellberger et al. 2014, 2015; Forte 1973; Fux 1971; Gerzon e Barton 1992; Grisey 2000; Hillier 1997; Hope 2017; ITU-R BS.2051 (2022); ITU-R BS.2076 (2025); Kronlachner 2014; Maconie 2005; Marra 2026; Merlier 2018; Mills 1958; Murail 2005; Ratliff 1974; Xenakis 1966, 1992; Zbyszyński et al. 2023; Zotter e Frank 2019. Voci complete in `i3da conference /Score_Driven…/references.bib`, da riportare nella bibliografia generale.
+
+## Scheda di lavoro del capitolo 4
 
 **Che cosa afferma.** Regole esplicite possono ricavare i metadati spaziali dalla partitura (armonia, dinamica, registro) già nella scrittura; progettare le regole è un atto compositivo, e la calibrazione sull'impianto rende il risultato portabile senza tradire le regole.
 
@@ -292,5 +500,6 @@ Booth, Colomb, Williams, Bizup e FitzGerald, *The Craft of Research*, 4ª ed. (c
 
 # Registro degli aggiornamenti
 
+- 2026-12-01: capitolo 4 in prima stesura dal paper I3DA (§4.1–4.9, con il §4.7 inedito su R1 relazionale); copia della versione precedente in `versioni/2026-12-01_prima-del-cap4_…`.
 - 2026-12-01: proposta di struttura del cap. 5 (modello Ghisi) in `proposte/`.
 - 2026-12-01: impianto creato dalla ricapitolazione del 1 dicembre; titoli dei capitoli 3–6 scelti da Lorenzo.
