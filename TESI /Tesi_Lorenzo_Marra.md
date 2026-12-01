@@ -191,6 +191,8 @@ D. regole indipendenti dall'impianto contro ascolto che dipende dall'impianto.
 
 **Note di lavoro**
 
+- 2026-12-01 (tutto il cap.): proposta di struttura in 12 paragrafi sul modello Ghisi, con il paper ICST come base per §5.1–5.6: `TESI /proposte/cap5_spazio_morfologia_2026-12-01.md`. NON decisa.
+
 **Fonti da vedere**
 
 ---
@@ -290,4 +292,5 @@ Booth, Colomb, Williams, Bizup e FitzGerald, *The Craft of Research*, 4ª ed. (c
 
 # Registro degli aggiornamenti
 
+- 2026-12-01: proposta di struttura del cap. 5 (modello Ghisi) in `proposte/`.
 - 2026-12-01: impianto creato dalla ricapitolazione del 1 dicembre; titoli dei capitoli 3–6 scelti da Lorenzo.
