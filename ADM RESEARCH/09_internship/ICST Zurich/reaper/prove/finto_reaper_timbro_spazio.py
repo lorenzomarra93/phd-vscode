@@ -62,7 +62,7 @@ end
 local enc_par = {}
 for s = 1, 16 do for _, a in ipairs({"X","Y","Z","Gain"}) do enc_par[#enc_par + 1] = a .. " " .. s end end
 local pan_par = {"Modo","Regola","Forza","Transizione","Sensibilita","Asse X","Asse Y",
-                 "Solo l'angolo","Prima sorgente","Brillantezza","Asse Z","Tenuta"}
+                 "Solo l'angolo","Prima sorgente","Brillantezza","Asse Z","Tenuta","Categorie"}
 local nomi = {"dente secco","quadra secca","dente scuro","rumore secco","sinusoide","rumore scuro","quadra morbida","dente rumore"}
 for k = 1, NTRACCE do traccia(nomi[k], {}, true, k) end
 TE = traccia("Multi-AmbiEncoder", {{nome = "VST3: AmbiEncoder_64ch (ICST)", par = enc_par, val = ENC_VAL}}, false, 0)
@@ -216,11 +216,16 @@ if __name__ == "__main__":
     base_x5 = P.enc_val[4 * 4]
 
     # pannello: modo, regola, forza, transizione, sensibilita, asse orizzontale, asse verticale, solo angolo, prima, brill
-    pan = [0, 0.8, 0.6, 300, 0.8, 1, 2, 0, 1, 0, 0, 500]
+    # v1.2: + asse Z (3 = densita'), tenuta 2000 ms, categorie
+    pan = [0, 0.8, 0.6, 300, 0.8, 1, 2, 0, 1, 0, 3, 2000, 1]
 
     g = P.lancia(SCRIPT, pan, sel=(2.0, 26.0), titolo="1. MOSTRA: non scrive niente")
     print("  stato:", P.ext.get("ICST_timbro_spazio|stato", "(vuoto)"), " curve di 1 invariate:", P.curva(1, "X") == base_x1,
           " gmem serie", P.gmem.get(0), "N", P.gmem.get(1), "punti", P.gmem.get(2), "stati", P.gmem.get(5))
+    N_, NQ_ = int(P.gmem[1]), 6
+    print("  v1.2: categorie in gmem", P.gmem.get(17), " Z base sorgente 1-3:", [P.gmem.get(400000 + k) for k in range(3)],
+          " qualita' stato 0 sorgente 1:", [round(P.gmem.get(300000 + q, -9), 3) for q in range(NQ_)],
+          " primo evento sorgente 1:", [round(P.gmem.get(270000 + (0 * 500 + 1) * NQ_ + q, -9), 3) for q in range(NQ_)])
 
     pan[0] = 1
     g = P.lancia(SCRIPT, pan, sel=(2.0, 26.0), titolo="2. APPLICA, regola +0,8 (accordo), forza 60 %")

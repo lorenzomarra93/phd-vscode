@@ -1,4 +1,5 @@
--- Timbro e spazio: quattro qualita' per evento, scarto sopra l'automazione. Un tasto. 26 novembre 2026.
+-- Timbro e spazio: sei qualita' per evento, scarto sopra l'automazione. Un tasto. 26 novembre 2026;
+-- v1.2 del 1 dicembre 2026 (qualita' per la forma, categorie, pannello senza gruppi e con lo spazio in 3D).
 --
 -- Uso: pannello "Timbro e spazio" (timbro_spazio_pannello.jsfx) su una traccia qualsiasi;
 --      selezione temporale; seleziona le tracce dei suoni (da 1 a 8, nell'ordine del progetto);
@@ -12,10 +13,11 @@
 --      modificato l'automazione a mano, lo script se ne accorge e chiede se usarla come nuova base.
 --      Per tornare alla tua automazione: timbro_spazio_ripristina.lua.
 --   2. ANALISI. Esporta l'audio delle tracce (gli item, prima degli effetti) e lancia
---      pipeline/timbro_spazio.py analizza: eventi e cinque qualita' (attacco, brillantezza, rumorosita',
---      forma fine e, dalla v1.1 del 1 dicembre 2026, altezza). Se audio e selezione non sono cambiati, riusa l'analisi precedente.
---   3. REGOLA. Lancia pipeline/timbro_spazio.py applica con i controlli del pannello: posizione dopo la
---      regola = base + Forza x scarto, sul piano orizzontale (X/Y); Z resta quello della base.
+--      pipeline/timbro_spazio.py analizza: eventi e sei qualita' (v1.2: attacco come baricentro temporale,
+--      brillantezza, rumorosita', densita', altezza, dinamica). Se audio e selezione non sono cambiati, riusa l'analisi precedente.
+--   3. REGOLA. Lancia pipeline/timbro_spazio.py applica con i controlli del pannello (con Categorie, tre
+--      livelli per qualita'): posizione dopo la regola = base + Forza x scarto, sul piano orizzontale (X/Y);
+--      Z resta quello della base (il pannello lo mostra nella vista 3D dello spazio).
 --   4. SCRITTURA. In modo Applica scrive X e Y delle sorgenti nell'encoder, solo dentro la selezione.
 --      In modo Mostra non scrive niente.
 --   5. PANNELLO. Passa al pannello (memoria condivisa gmem "ICST_timbro_spazio") base, risultato, stati,
@@ -24,7 +26,7 @@
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-12-01-altezza"   -- cambia quando cambia l'analisi: l'analisi vecchia non si riusa
+local VERSIONE     = "2026-12-01-v1.2"   -- cambia quando cambia l'analisi: l'analisi vecchia non si riusa
 local PANEL_NAME   = "timbro e spazio"
 local ENCODER_NAME = "ambiencoder"
 local GMEM         = "ICST_timbro_spazio"
@@ -39,14 +41,14 @@ local BLOCCO       = 4096
 local TITOLO       = "Timbro e spazio"
 -- cursori del pannello (indice del parametro)
 local P = { modo = 0, regola = 1, forza = 2, transizione = 3, sensibilita = 4, ax = 5, ay = 6,
-            solo_angolo = 7, prima = 8, brill = 9, az = 10, tenuta = 11 }
+            solo_angolo = 7, prima = 8, brill = 9, az = 10, tenuta = 11, categorie = 12 }
 -- memoria condivisa (stessa mappa nel pannello)
 local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, nstati = 5, modo = 6, ax = 7, ay = 8, regola = 9,
-            forza = 10, sens = 11, angolo = 12, t1 = 13, trans = 14, az = 15, tenuta = 16, sorg = 20, nomi = 40,
-            base = 1000, fin = 70000, acc = 140000, st_t = 150000, st_q = 300000, st_g = 220000, ev = 250000,
-            evq = 270000 }
-local QNOMI = { "attacco", "brillantezza", "rumorosita'", "forma fine", "altezza", "nessuno" }
-local NQ = 5      -- qualita' per evento e per stato (v1.1: + altezza)
+            forza = 10, sens = 11, angolo = 12, t1 = 13, trans = 14, az = 15, tenuta = 16, cat = 17, sorg = 20,
+            nomi = 40, base = 1000, fin = 70000, acc = 140000, st_t = 150000, st_q = 300000, st_g = 220000,
+            ev = 250000, evq = 270000, z = 400000 }
+local QNOMI = { "attacco", "brillantezza", "rumorosita'", "densita'", "altezza", "dinamica", "nessuno" }
+local NQ = 6      -- qualita' per evento e per stato (v1.2)
 
 local function avviso(s) reaper.MB(s, TITOLO, 0) end
 local function clamp(v, a, b) return math.max(a, math.min(b, v)) end
@@ -96,7 +98,8 @@ local sensibilita = clamp(par(P.sensibilita), 0, 1)
 local ax          = clamp(math.floor(par(P.ax) + 0.5), 0, NQ - 1)
 local ay          = clamp(math.floor(par(P.ay) + 0.5), 0, NQ - 1)
 local az          = clamp(math.floor(par(P.az) + 0.5), 0, NQ)
-local tenuta      = clamp(par(P.tenuta), 0, 2000)
+local tenuta      = clamp(par(P.tenuta), 0, 5000)
+local categorie   = (par(P.categorie) >= 0.5)
 local solo_angolo = (par(P.solo_angolo) >= 0.5)
 local prima       = clamp(math.floor(par(P.prima) + 0.5), 1, 64)
 local brill       = (par(P.brill) >= 0.5) and "assoluta" or "riferita"
@@ -379,8 +382,9 @@ fb:close()
 local RIS, STATI = cartella .. "/risultato.csv", cartella .. "/stati.csv"
 os.remove(RIS); os.remove(STATI)
 local cmd = string.format('"%s" "%s" applica "%s" "%s" "%s" "%s" --regola %.4f --forza %.4f --transizione %.1f '
-  .. '--sensibilita %.4f --ax %d --ay %d --az %d --tenuta %.1f%s', PYTHON, SCRIPT_PY, EVENTI, FILE_B, RIS, STATI,
-  regola, forza, transizione, sensibilita, ax, ay, az, tenuta, solo_angolo and " --solo-angolo" or "")
+  .. '--sensibilita %.4f --ax %d --ay %d --az %d --tenuta %.1f%s%s', PYTHON, SCRIPT_PY, EVENTI, FILE_B, RIS, STATI,
+  regola, forza, transizione, sensibilita, ax, ay, az, tenuta, solo_angolo and " --solo-angolo" or "",
+  categorie and " --categorie" or "")
 local uscita = esegui(cmd)
 if not uscita then avviso("Python si e' fermato durante la regola: il messaggio e' nella console.") return end
 
@@ -401,7 +405,9 @@ end
 
 local R = leggi_csv(RIS)
 local S, testa_s = leggi_csv(STATI)
-local E = leggi_csv(EVENTI)
+local E, testa_e = leggi_csv(EVENTI)
+local QCOL = 11                                    -- colonna di q_attacco, cercata per nome
+for i, nome in ipairs(testa_e or {}) do if nome == "q_attacco" then QCOL = i end end
 if not R or #R ~= npunti or not S then avviso("I file del risultato mancano o sono incompleti:\n" .. RIS) return end
 
 local FX, FY, ACC_B, ACC_F, SC = {}, {}, {}, {}, {}
@@ -483,6 +489,7 @@ W(G.serie, -1)                                     -- dati in scrittura
 W(G.n, N); W(G.npunti, npunti); W(G.t0, t0); W(G.dt, dt); W(G.nstati, nstati); W(G.modo, modo)
 W(G.ax, ax); W(G.ay, ay); W(G.regola, regola); W(G.forza, forza); W(G.sens, sensibilita)
 W(G.angolo, solo_angolo and 1 or 0); W(G.t1, t1); W(G.trans, transizione); W(G.az, az); W(G.tenuta, tenuta)
+W(G.cat, categorie and 1 or 0)
 for k = 1, N do
   W(G.sorg + k - 1, sorg[k].num)
   local nm = nomi[k] or ""
@@ -495,6 +502,7 @@ for g = 1, npunti do
     local o = ((g - 1) * N + (k - 1)) * 2
     W(G.base + o, BX[i]); W(G.base + o + 1, BY[i])
     W(G.fin + o, modo == 1 and FX[i] or BX[i]); W(G.fin + o + 1, modo == 1 and FY[i] or BY[i])
+    W(G.z + i - 1, BZ[i])                            -- altezza nello spazio: quella della base (la regola non la tocca)
   end
   W(G.acc + (g - 1) * 2, ACC_B[g] or 0); W(G.acc + (g - 1) * 2 + 1, ACC_F[g] or 0)
 end
@@ -521,7 +529,7 @@ for _, r in ipairs(E or {}) do
     if conta[k] < MAX_EVENTI then
       conta[k] = conta[k] + 1
       W(G.ev + (k - 1) * 500 + conta[k], t)
-      for q = 1, NQ do W(G.evq + ((k - 1) * 500 + conta[k]) * NQ + q - 1, tonumber(r[10 + q]) or -1) end
+      for q = 1, NQ do W(G.evq + ((k - 1) * 500 + conta[k]) * NQ + q - 1, tonumber(r[QCOL + q - 1]) or -1) end
     end
   end
 end
@@ -539,7 +547,7 @@ for _, v in ipairs(SC) do sc_max = math.max(sc_max, v) end
 local quando = os.date("%Y-%m-%d_%H%M%S")
 local reg = cartella .. "/registro/registro.csv"
 local INTESTA = "quando,t0,t1,modo,regola,forza,transizione_ms,sensibilita,asse_oriz,asse_vert,solo_angolo,"
-  .. "brillantezza,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,asse_z,tenuta_ms\n"
+  .. "brillantezza,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,asse_z,tenuta_ms,categorie,versione\n"
 local nuovo = true
 local fv = io.open(reg, "r")
 if fv then
@@ -548,7 +556,7 @@ if fv then
   fv:close()
   nuovo = false
   local prima_riga = tutto:match("^[^\n]*")
-  if prima_riga and not prima_riga:find("tenuta_ms", 1, true) then
+  if prima_riga and not prima_riga:find("versione", 1, true) then
     local fw = io.open(reg, "w")
     if fw then fw:write(INTESTA .. tutto:sub(#prima_riga + 2)) fw:close() end
   end
@@ -556,11 +564,11 @@ end
 local fr = io.open(reg, "a")
 if fr then
   if nuovo then fr:write(INTESTA) end
-  fr:write(string.format("%s,%.3f,%.3f,%s,%.2f,%.2f,%.0f,%.2f,%s,%s,%d,%s,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s,%.0f\n",
+  fr:write(string.format("%s,%.3f,%.3f,%s,%.2f,%.2f,%.0f,%.2f,%s,%s,%d,%s,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s,%.0f,%d,%s\n",
     quando, t0, t1, modo == 1 and "applica" or "mostra", regola, forza, transizione, sensibilita,
     QNOMI[ax + 1], QNOMI[ay + 1], solo_angolo and 1 or 0, brill, prima, prima + N - 1,
     acc_b, modo == 1 and acc_f or acc_b, modo == 1 and sc_med or 0, modo == 1 and sc_max or 0,
-    quando .. "_risultato.csv", QNOMI[az + 1], tenuta))
+    quando .. "_risultato.csv", QNOMI[az + 1], tenuta, categorie and 1 or 0, VERSIONE))
   fr:close()
   local a, b = io.open(RIS, "r"), io.open(cartella .. "/registro/" .. quando .. "_risultato.csv", "w")
   if a and b then b:write(a:read("a")) end
@@ -569,13 +577,6 @@ if fr then
 end
 
 -- 8. riassunto -----------------------------------------------------------------------------------
-local forme = {}
-for s = 1, nstati do forme[S[s][3]] = (forme[S[s][3]] or 0) + 1 end
-local ff = {}
-for f, n in pairs(forme) do ff[#ff + 1] = { f, n } end
-table.sort(ff, function(a, b) return a[2] > b[2] end)
-local ftxt = {}
-for i = 1, math.min(3, #ff) do ftxt[#ftxt + 1] = string.format("%s (%d)", ff[i][1], ff[i][2]) end
 local nev, ncambi, vuote = 0, 0, {}
 for k = 1, N do
   nev, ncambi = nev + n_ev[k], ncambi + n_cambi[k]
@@ -583,7 +584,7 @@ for k = 1, N do
 end
 local righe_s = {}
 for k = 1, N do
-  righe_s[#righe_s + 1] = string.format("  traccia '%s' -> sorgente %d: %d eventi, %d cambi di timbro",
+  righe_s[#righe_s + 1] = string.format("  traccia '%s' -> sorgente %d: %d eventi, %d cambi",
     nomi[k], sorg[k].num, n_ev[k], n_cambi[k])
 end
 local msg = {
@@ -591,8 +592,9 @@ local msg = {
     modo == 1 and "APPLICA (scrive X/Y dentro la selezione)" or "MOSTRA (non scrive niente)", enc_nome),
   table.concat(righe_s, "\n"),
   string.format("Analisi: %s; %d eventi, %d cambi di timbro, %d stati. Brillantezza %s.", riuso and "riusata (audio e selezione invariati)" or "nuova", nev, ncambi, #S, brill),
-  string.format("Mappa del timbro: X %s, Y %s, Z %s. Sensibilita' (soglia della regola) %.2f. Gruppi piu' frequenti: %s.",
-    QNOMI[ax + 1], QNOMI[ay + 1], QNOMI[az + 1], sensibilita, table.concat(ftxt, ", ")),
+  string.format("Mappa del timbro: X %s, Y %s, Z %s. Sensibilita' (soglia della regola) %.2f. %s.",
+    QNOMI[ax + 1], QNOMI[ay + 1], QNOMI[az + 1], sensibilita,
+    categorie and "Categorie: tre livelli per qualita'" or "Valori continui (senza categorie)"),
   string.format("Regola %+.2f, forza %.0f %%, transizione %.0f ms, tenuta minima %.0f ms%s.", regola, forza * 100, transizione, tenuta, solo_angolo and ", solo l'angolo" or ""),
   string.format("Accordo fra timbro e spazio (+1 simili vicini e diversi lontani, -1 il contrario): automazione %+.2f%s.", acc_b,
     modo == 1 and string.format(", dopo la regola %+.2f", acc_f) or ""),

@@ -404,6 +404,7 @@ Baalman 2010; Blauert 1997; Catena e Frisk 2024; Cuthbert e Ariza 2010; Dobos 20
 **Note di lavoro**
 
 - 2026-12-01 (tutto il cap.): proposta di struttura in 12 paragrafi sul modello Ghisi, con il paper ICST come base per §5.1–5.6: `TESI /proposte/cap5_spazio_morfologia_2026-12-01.md`. NON decisa.
+- 2026-12-01 (§5.2, §5.4): quali descrittori funzionano musicalmente. Le dimensioni più solide sono attacco e brillantezza, poi la struttura fine dello spettro (Caclin 2005); il flusso spettrale cade quando variano le altre. Per l'attacco, il baricentro temporale dell'attacco spiega più del tempo 10–90 % (Kazazis, Depalle, McAdams 2021). Altezza e brillantezza interferiscono in modo simmetrico (Allen e Oxenham 2014): centroide corretto per la f0 se l'ascoltatore astrae dalla nota (Marozeau e de Cheveigné 2007), assoluto altrimenti (Schubert e Wolfe 2006). Lessico condiviso: luminosità, tessitura, massa (Zacharakis et al. 2014). Ghisi 2017: un solo parametro percettivo per concatenazione, "traiettoria in uno spazio" (pp. 39–40); basso livello affidabile, medio livello musicale ma dipendente dall'implementazione (pp. 25–26); mancano ruvidità, inarmonicità, baricentro temporale (p. 107); MFCC per abbinare (*Mon corps parle tout seul*), scartati per la risintesi (p. 138). Lo strumento *timbro e spazio* ricalca già il trio di Caclin + armonicità; modifiche possibili NON decise: baricentro dell'attacco, ruvidità, controllo di correlazione brillantezza/forma. Nel paper ICST §2.3 e §4.3.
 
 **Fonti da vedere**
 

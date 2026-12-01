@@ -1,12 +1,16 @@
-"""Timbro e spazio: cinque qualita' per evento e scarto sopra l'automazione (26 novembre 2026;
-v1.1 del 1 dicembre 2026: l'altezza come quinta qualita').
+"""Timbro e spazio: sei qualita' per evento e scarto sopra l'automazione (26 novembre 2026;
+v1.1 del 1 dicembre 2026: l'altezza; v1.2 del 1 dicembre 2026: qualita' scelte per la forma).
 
 Due comandi.
 
-1. ANALIZZA: per ogni traccia trova gli eventi (attacchi) e misura quattro qualita' del timbro, il piu'
-   possibile indipendenti dall'altezza, e l'altezza stessa come quinta qualita', ciascuna fra 0 e 1:
-     attacco       0 morbido .. 1 secco       tempo d'attacco 10-90 % in scala logaritmica
-                                              (500 ms -> 0, 3 ms -> 1)
+1. ANALIZZA: per ogni traccia trova gli eventi (attacchi) e misura sei qualita', ciascuna fra 0 e 1.
+   Le quattro del nucleo (v1.2) sono quelle che portano forma: poche categorie riconoscibili, quasi
+   indipendenti, e corrispondono ai comandi del materiale (filtro, rumore, inviluppo, clock):
+     attacco       0 morbido .. 1 secco       baricentro temporale dell'attacco (fra il 10 e il 95 % del picco),
+                                              in scala logaritmica: 270 ms -> 0, 1,6 ms -> 1 (= un attacco
+                                              lineare di 500 ms e di 3 ms). Spiega gli spazi timbrici meglio del
+                                              tempo d'attacco e si ordina bene anche quando e' brevissimo
+                                              (Kazazis, Depalle, McAdams 2021)
      brillantezza  0 scuro .. 1 brillante     baricentro del profilo per banda critica (24 bande Bark,
                                               energia^0,3, bande oltre 60 dB sotto la piu' forte escluse).
                                               Suoni armonici: la 'ricetta' delle armoniche riportata a 220 Hz,
@@ -15,44 +19,53 @@ Due comandi.
      rumorosita'   0 armonico .. 1 rumoroso   rapporto armonico/rumore HNR = 10 log10(r / (1 - r)), con r il picco
                                               dell'autocorrelazione normalizzata (periodi fra 0,67 e 20 ms), come
                                               in Praat; 30 dB -> 0, -5 dB -> 1
-     forma fine    0 cavo .. 1 pieno          quota di energia delle armoniche pari (2, 4, 6..) sul totale
-                                              delle armoniche dalla 2 in su; 1 = dente di sega, 0 = onda
-                                              quadra. Vuota se l'evento non e' armonico o non ha armoniche
-                                              sopra la fondamentale (sinusoide).
+     densita'      0 rado .. 1 denso          attacchi al secondo della stessa traccia in una finestra di 3 s
+                                              centrata sull'evento, in scala logaritmica: 1 attacco in 3 s -> 0,
+                                              8 al secondo -> 1. E' la qualita' della sezione, non della nota.
+   Altre due, a disposizione come assi:
      altezza       0 grave .. 1 acuto         fondamentale f0 (autocorrelazione, la stessa della rumorosita'),
                                               in ottave fra 50 e 1500 Hz (un semitono = 0,017); vuota se il
-                                              suono non e' armonico. Con la brillantezza 'riferita' le due
-                                              qualita' sono separate: colore senza altezza, e altezza.
+                                              suono non e' armonico.
+     dinamica      0 piano .. 1 forte         loudness con la pesatura K (ITU-R BS.1770), massimo della loudness
+                                              su 400 ms nei primi 2 s dell'evento; -54 LUFS -> 0, -6 LUFS -> 1.
+                                              Si misura sull'audio della traccia prima del fader.
+   La forma fine (quota delle armoniche pari) resta nel file come valore grezzo, non piu' come qualita'.
    Le misure spettrali si fanno sulla parte tenuta dell'evento (dal picco fino a 0,6 s dopo).
-   Un suono gia' in corso all'inizio della selezione e' un evento d'INIZIO (attacco sconosciuto). Dentro un
-   suono lungo, ogni 0,25 s si rimisurano brillantezza, rumorosita', forma e altezza: se una si sposta di
-   almeno 0,15 (l'altezza di almeno 1 semitono, --soglia-altezza) e resta spostata anche nella finestra dopo,
-   si apre uno stato nuovo (CAMBIO), con l'attacco dell'evento.
+   Un suono gia' in corso all'inizio della selezione e' un evento d'INIZIO, uno che entra dal niente senza
+   attacco netto un evento d'ENTRATA (in entrambi l'attacco non si conosce). Dentro un suono lungo, ogni
+   0,25 s si rimisurano brillantezza, rumorosita', altezza e dinamica: se una si sposta di almeno 0,15
+   (l'altezza di almeno 1 semitono, --soglia-altezza; la dinamica solo se sale, cosi' il decadimento di una
+   nota non conta e un crescendo si') e resta spostata anche nella finestra dopo, si apre uno stato nuovo
+   (CAMBIO), con l'attacco dell'evento.
      python timbro_spazio.py analizza USCITA_eventi.csv T1.wav T2.wav ... [--t0 0]
 
 2. APPLICA: dati gli eventi e l'automazione di base delle sorgenti (posizioni X/Y/Z nel tempo), calcola
    la posizione dopo la regola.
      - stato: ogni sorgente tiene le qualita' del suo ultimo evento; lo stato cambia solo a un attacco;
+     - CATEGORIE (--categorie): ogni qualita' si riduce a tre livelli (0-1/3, 1/3-2/3, 2/3-1, cioe' per
+       esempio scuro / medio / brillante); la stessa combinazione di categorie da' la stessa distanza, cosi'
+       un materiale che torna riporta la stessa disposizione nello spazio;
      - distanza di timbro d fra due sorgenti sulle qualita' scelte come assi della mappa 3D (X, Y, Z; Z puo'
        mancare), media quadratica, fra 0 e 1; con una transizione lineare di TRANSIZIONE ms quando
        lo stato cambia;
-     - gruppi: due sorgenti stanno nello stesso gruppo se 1 - d >= SENSIBILITA' (catene comprese): sono le
-       coppie che la regola avvicina;
      - somiglianza della coppia rispetto alla soglia SENSIBILITA': w = 0,5 + ((1 - d) - soglia) / 0,3, fra 0 e 1;
-       sopra la soglia (w > 0,5) la coppia e' nello stesso gruppo;
+       sopra la soglia (w > 0,5) la coppia si avvicina (con l'accordo), sotto si allontana;
      - TENUTA minima: uno stato dura almeno TENUTA ms; i cambiamenti piu' vicini si rimandano alla fine
        della tenuta (vale lo stato piu' recente);
      - distanza obiettivo = distanza della base x (1 - REGOLA x (2w - 1)): con l'accordo (regola > 0) i simili
        si avvicinano e i diversi si allontanano, con la contraddizione il contrario; vale da 2 sorgenti in su;
      - la regola sposta il meno possibile: partendo dalla base, si minimizza lo scarto fra distanze
-       ottenute e distanze obiettivo, con un'ancora debole verso la base (piano orizzontale X/Y);
+       ottenute e distanze obiettivo, con un'ancora debole verso la base (piano orizzontale X/Y; Z resta
+       quello della base);
      - posizione finale = base + FORZA x (soluzione - base); con --solo-angolo si tiene la distanza
        dall'ascoltatore della base; lo scarto entra e esce in RAMPA secondi ai bordi della selezione;
      - accordo: media sulle coppie di (2w - 1) x (1 - distanza nello spazio): +1 i simili vicini e i diversi
        lontani, -1 il contrario (base e finale).
+     I gruppi (coppie sopra la soglia, catene comprese) restano nel file degli stati, non nel pannello.
      python timbro_spazio.py applica EVENTI.csv BASE.csv USCITA.csv STATI.csv --regola 0.8 --forza 0.6
-            [--transizione 300] [--sensibilita 0.8] [--ax 1] [--ay 2] [--az 0] [--solo-angolo] [--rampa 0.1] [--tenuta 0]
-   Assi: 0 attacco, 1 brillantezza, 2 rumorosita', 3 forma, 4 altezza; per --az, 5 = nessuno.
+            [--transizione 300] [--sensibilita 0.8] [--ax 1] [--ay 2] [--az 3] [--categorie] [--solo-angolo]
+            [--rampa 0.1] [--tenuta 0]
+   Assi: 0 attacco, 1 brillantezza, 2 rumorosita', 3 densita', 4 altezza, 5 dinamica; per --az, 6 = nessuno.
    BASE.csv: t, x1, y1, z1, x2, y2, z2, ... (coordinate della scena fra -1 e 1; X destra, Y fronte, Z alto).
 """
 import argparse
@@ -63,13 +76,18 @@ import sys
 import numpy as np
 import soundfile as sf
 import librosa
+from scipy.signal import lfilter
 
-QUALITA = ["attacco", "brillantezza", "rumorosita", "forma", "altezza"]
+QUALITA = ["attacco", "brillantezza", "rumorosita", "densita", "altezza", "dinamica"]
 NQ = len(QUALITA)
 BARK_BORDI = [20, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700,
               3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500]
 BRILL_MIN, BRILL_MAX = 4.0, 16.0          # baricentro in Bark che vale 0 e 1
-ATT_LENTO, ATT_SECCO = 0.5, 0.003          # tempo d'attacco (s) che vale 0 e 1
+ATT_LENTO, ATT_SECCO = 0.5, 0.003          # tempo d'attacco (s): solo come valore grezzo nel file
+ATC_LENTO, ATC_SECCO = 0.27, 0.0016        # baricentro temporale dell'attacco (s) che vale 0 e 1
+DENS_MIN, DENS_MAX = 1 / 3.0, 8.0          # attacchi al secondo che valgono 0 e 1 (scala logaritmica)
+FINESTRA_DENS = 3.0                        # finestra (s) della densita', centrata sull'evento
+DIN_MIN, DIN_MAX = -54.0, -6.0             # loudness (LUFS, pesatura K) che vale 0 e 1
 HNR_ARMONICO, HNR_RUMORE = 30.0, -5.0       # rapporto armonico/rumore (dB) che vale 0 e 1
 PARI_SEGA = 0.637                          # quota delle pari in un dente di sega (vale 1)
 GATE_DB = 45.0                             # eventi piu' deboli di cosi' rispetto al picco della traccia: scartati
@@ -136,6 +154,14 @@ def eventi(x, sr):
         else:
             k += 1
     buoni = [int(s) for s in on]
+    # ENTRATE (v1.2): un suono che supera la soglia senza un attacco netto (dal niente, in crescendo) e resta
+    # sopra per almeno 100 ms; non conta se un attacco e' gia' stato trovato entro 300 ms prima
+    attivo = db > soglia
+    entrate = set()
+    for k in np.nonzero(attivo[1:] & ~attivo[:-1])[0] + 1:
+        if attivo[k:k + 20].all() and not any(0 <= k * h - b < int(0.3 * sr) or 0 <= b - k * h < int(0.05 * sr) for b in buoni):
+            entrate.add(int(k * h))
+    buoni = sorted(set(buoni) | entrate)
     # suono gia' in corso all'inizio della selezione: evento d'inizio (il suo attacco non si conosce)
     inizio = bool(db_c[:L].max() > soglia) and (not buoni or buoni[0] > int(0.05 * sr))
     if inizio:
@@ -153,7 +179,7 @@ def eventi(x, sr):
             if len(dopo):
                 fine = min(fine, (k0 + dopo[0]) * h)
         if fine - s >= int(0.03 * sr):                    # eventi piu' corti di 30 ms: scartati
-            out.append((s, fine, "inizio" if (inizio and i == 0) else "attacco"))
+            out.append((s, fine, "inizio" if (inizio and i == 0) else "entrata" if s in entrate else "attacco"))
     return out
 
 
@@ -172,6 +198,68 @@ def tempo_attacco(x, sr, s, fine):
     if k90 < k10:
         k90 = k10
     return max((k90 - k10) * h / sr, 0.001), s + max(kp, k90) * h
+
+
+def baricentro_attacco(x, sr, s, fine):
+    """Baricentro temporale dell'attacco (s): media dei tempi pesata dall'inviluppo, fra il primo punto al 10 %
+    e il primo punto al 95 % del picco, contata dal punto al 10 %. Un attacco lineare di T secondi da' circa
+    0,54 T; un attacco che sale subito e poi rallenta da' meno, uno che parte piano e poi esplode da' di piu'."""
+    env, h = inviluppo_rms(x[s:min(fine, s + sr)], sr, 0.001, 0.002)
+    if len(env) < 2 or env.max() <= 0:
+        return float("nan")
+    k = max(1, int(round(0.02 * sr / h)))
+    P = np.convolve(env, np.ones(k) / k, mode="same").max()
+    k10 = int(np.argmax(env >= 0.1 * P))
+    k95 = int(np.argmax(env >= 0.95 * P)) if (env >= 0.95 * P).any() else int(np.argmax(env))
+    k95 = max(k95, k10)
+    seg = env[k10:k95 + 1]
+    tt = np.arange(len(seg)) * h / sr
+    return max(float((tt * seg).sum() / seg.sum()), 0.0005) if seg.sum() > 0 else 0.0005
+
+
+def densita(attacchi, t, durata):
+    """Attacchi al secondo nella finestra di FINESTRA_DENS s centrata in t (tagliata ai bordi della traccia,
+    ma lunga almeno 1 s); conta almeno il suono in corso. Restituisce (attacchi/s, qualita' 0..1)."""
+    a, b = max(0.0, t - FINESTRA_DENS / 2), min(durata, t + FINESTRA_DENS / 2)
+    L = max(b - a, 1.0)
+    n = sum(1 for x in attacchi if a <= x < b)
+    v = max(n, 1) / L
+    return v, scala(math.log2(v), math.log2(DENS_MIN), math.log2(DENS_MAX))
+
+
+def pesatura_k(x, sr):
+    """Filtro di pesatura K della ITU-R BS.1770 (mensola acuta + passa-alto), coefficienti per qualsiasi sr."""
+    def mensola(G, Q, fc):
+        A = 10 ** (G / 40.0)
+        w0 = 2 * math.pi * fc / sr
+        al = math.sin(w0) / (2 * Q)
+        c, rA = math.cos(w0), math.sqrt(A)
+        b = [A * ((A + 1) + (A - 1) * c + 2 * rA * al), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - 2 * rA * al)]
+        a = [(A + 1) - (A - 1) * c + 2 * rA * al, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - 2 * rA * al]
+        return b, a
+
+    def passa_alto(Q, fc):
+        w0 = 2 * math.pi * fc / sr
+        al = math.sin(w0) / (2 * Q)
+        c = math.cos(w0)
+        return [(1 + c) / 2, -(1 + c), (1 + c) / 2], [1 + al, -2 * c, 1 - al]
+    b, a = mensola(3.99984385397, 0.7071752369554193, 1681.9744509555319)
+    y = lfilter(b, a, x)
+    b, a = passa_alto(0.5003270373253953, 38.13547087613982)
+    return lfilter(b, a, y)
+
+
+def loudness(yk, sr):
+    """Loudness (LUFS) di un tratto gia' pesato K: il massimo della loudness su 400 ms (passo 100 ms);
+    un tratto piu' corto di 400 ms si misura tutto insieme."""
+    w, h = int(0.4 * sr), int(0.1 * sr)
+    if len(yk) <= w:
+        ms = [float(np.mean(yk * yk))] if len(yk) else [0.0]
+    else:
+        c = np.concatenate([[0.0], np.cumsum(yk * yk)])
+        idx = np.arange(0, len(yk) - w + 1, h)
+        ms = list((c[idx + w] - c[idx]) / w)
+    return -0.691 + 10 * math.log10(max(max(ms), 1e-12))
 
 
 def banda_tenuta(x, sr, s, picco, fine):
@@ -297,8 +385,9 @@ def scala(v, a, b):
     return float(np.clip((v - a) / (b - a), 0, 1)) if np.isfinite(v) else float("nan")
 
 
-def misura(y, sr, modo_brill):
-    """Brillantezza, rumorosita' e forma fine di un tratto di suono (valori grezzi e 0..1)."""
+def misura(y, yk, sr, modo_brill):
+    """Brillantezza, rumorosita', altezza (dal tratto y) e dinamica (dal tratto yk, gia' pesato K):
+    valori grezzi e qualita' 0..1."""
     br = brillantezza(y, sr)
     ap, f0, rmed = aperiodicita(y, sr)
     armonico = np.isfinite(rmed) and rmed >= 0.7 and np.isfinite(f0)
@@ -310,40 +399,44 @@ def misura(y, sr, modo_brill):
     hnr = float(np.clip(10 * np.log10(max(rmed, 1e-6) / max(1 - rmed, 1e-6)), -20, 60)) if np.isfinite(rmed) else float("nan")
     liv = 20 * np.log10(np.sqrt(np.mean(y * y)) + 1e-12)
     alt = scala(math.log2(f0), math.log2(ALT_MIN), math.log2(ALT_MAX)) if armonico else float("nan")
-    q = [scala(br_q, BRILL_MIN, BRILL_MAX), scala(hnr, HNR_ARMONICO, HNR_RUMORE), scala(pq, 0.0, PARI_SEGA), alt]
-    grezzi = [br, br_rif, hnr, pq, f0 if armonico else float("nan"), liv]
+    lufs = loudness(yk, sr)
+    q = [scala(br_q, BRILL_MIN, BRILL_MAX), scala(hnr, HNR_ARMONICO, HNR_RUMORE), alt, scala(lufs, DIN_MIN, DIN_MAX)]
+    grezzi = [br, br_rif, hnr, pq, f0 if armonico else float("nan"), liv, lufs]
     return grezzi, q
 
 
-def scarto_q(q1, q2):
-    """Differenza massima fra due misure (brillantezza, rumorosita', forma, altezza). L'altezza e' pesata
+def scarto_q(q1, q2, salita=False):
+    """Differenza massima fra due misure (brillantezza, rumorosita', altezza, dinamica). L'altezza e' pesata
     in modo che SOGLIA_ALT semitoni valgano SOGLIA_CAMBIO. Una qualita' che c'e' in una e manca nell'altra
-    (armonico <-> non armonico) conta come cambio pieno."""
+    (armonico <-> non armonico) conta come cambio pieno. Con salita=True (q1 = misura nuova, q2 = stato
+    corrente) la dinamica conta solo se sale: il decadimento naturale di una nota non apre uno stato,
+    un crescendo si'."""
     d = 0.0
     for i, (a, b) in enumerate(zip(q1, q2)):
         if np.isfinite(a) and np.isfinite(b):
-            peso = SOGLIA_CAMBIO * SEMITONI_SCALA / SOGLIA_ALT if i == 3 else 1.0
-            d = max(d, abs(a - b) * peso)
+            peso = SOGLIA_CAMBIO * SEMITONI_SCALA / SOGLIA_ALT if i == 2 else 1.0
+            d = max(d, ((a - b) if (salita and i == 3) else abs(a - b)) * peso)
         elif np.isfinite(a) != np.isfinite(b):
             d = max(d, 1.0)
     return d
 
 
-def cambi_di_timbro(x, sr, da, fine, q0, modo_brill):
+def cambi_di_timbro(x, xk, sr, da, fine, q0, modo_brill):
     """Dentro un suono lungo: finestre di PASSO_CAMBIO s; uno stato nuovo quando le qualita' si spostano
     di almeno SOGLIA_CAMBIO dallo stato corrente e restano spostate anche nella finestra dopo."""
     w = int(PASSO_CAMBIO * sr)
     misure = []
     a = da
     while a + w <= fine:
-        misure.append((a, misura(x[a:a + w], sr, modo_brill)))
+        misure.append((a, misura(x[a:a + w], xk[a:a + w], sr, modo_brill)))
         a += w
     out, qc, i = [], q0, 0
     while i + 1 < len(misure):
         a, (g1, q1) = misure[i]
         _, (g2, q2) = misure[i + 1]
-        if scarto_q(q1, qc) >= SOGLIA_CAMBIO and scarto_q(q2, qc) >= SOGLIA_CAMBIO and scarto_q(q1, q2) < SOGLIA_CAMBIO:
-            g, q = misura(x[a:a + 2 * w], sr, modo_brill)       # misura sulle due finestre insieme
+        if (scarto_q(q1, qc, True) >= SOGLIA_CAMBIO and scarto_q(q2, qc, True) >= SOGLIA_CAMBIO
+                and scarto_q(q1, q2) < SOGLIA_CAMBIO):
+            g, q = misura(x[a:a + 2 * w], xk[a:a + 2 * w], sr, modo_brill)   # misura sulle due finestre insieme
             out.append((a, g, q))
             qc = q
             i += 2
@@ -359,33 +452,43 @@ def cmd_analizza(a):
         if np.max(np.abs(x)) == 0:
             print(f"traccia {k}: silenziosa", file=sys.stderr)
             continue
+        xk = pesatura_k(x, sr)
         ev = eventi(x, sr)
+        durata = len(x) / sr
+        attacchi = [s / sr for s, _, _ in ev]
         n_att = n_cambi = 0
         for s, fine, tipo in ev:
-            if tipo == "inizio":
-                at, picco = float("nan"), s                    # attacco avvenuto prima della selezione
+            if tipo in ("inizio", "entrata"):
+                at, atc, picco = float("nan"), float("nan"), s     # attacco prima della selezione, o dal niente
             else:
                 at, picco = tempo_attacco(x, sr, s, fine)
+                atc = baricentro_attacco(x, sr, s, fine)
             y = banda_tenuta(x, sr, s, picco, fine)
-            g, q4 = misura(y, sr, a.brillantezza)
-            q_att = scala(math.log10(at) if np.isfinite(at) else float("nan"), math.log10(ATT_LENTO), math.log10(ATT_SECCO))
-            righe.append([k, a.t0 + s / sr, a.t0 + fine / sr, at * 1000] + g + [q_att] + q4 + [tipo])
+            g, q4 = misura(y, xk[s:min(fine, s + 2 * sr)], sr, a.brillantezza)
+            q_att = scala(math.log10(atc) if np.isfinite(atc) else float("nan"), math.log10(ATC_LENTO), math.log10(ATC_SECCO))
+            dv, q_den = densita(attacchi, s / sr, durata)
+            righe.append([k, a.t0 + s / sr, a.t0 + fine / sr, at * 1000, atc * 1000] + g + [dv]
+                         + [q_att, q4[0], q4[1], q_den, q4[2], q4[3], tipo])
             n_att += 1
             da = max(picco, s + int(0.01 * sr)) + int(0.6 * sr)    # dopo il tratto gia' misurato
-            for c, gc, qc in cambi_di_timbro(x, sr, da, fine, q4, a.brillantezza):
-                righe.append([k, a.t0 + c / sr, a.t0 + fine / sr, at * 1000] + gc + [q_att] + qc + ["cambio"])
+            for c, gc, qc in cambi_di_timbro(x, xk, sr, da, fine, q4, a.brillantezza):
+                dv, q_den = densita(attacchi, c / sr, durata)
+                righe.append([k, a.t0 + c / sr, a.t0 + fine / sr, at * 1000, atc * 1000] + gc + [dv]
+                             + [q_att, qc[0], qc[1], q_den, qc[2], qc[3], "cambio"])
                 n_cambi += 1
         print(f"traccia {k}: {n_att} eventi, {n_cambi} cambi di timbro")
     righe.sort(key=lambda r: (r[0], r[1]))
     with open(a.uscita, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["# brill_bark=%g..%g att_s=%g..%g hnr_db=%g..%g pari_sega=%g gate_db=%g brillantezza=%s "
+        w.writerow(["# versione=1.2 brill_bark=%g..%g baricentro_attacco_s=%g..%g hnr_db=%g..%g densita_ev_s=%g..%g "
+                    "finestra_densita_s=%g dinamica_lufs=%g..%g pari_sega=%g gate_db=%g brillantezza=%s "
                     "passo_cambio_s=%g soglia_cambio=%g altezza_hz=%g..%g soglia_altezza_semitoni=%g"
-                    % (BRILL_MIN, BRILL_MAX, ATT_LENTO, ATT_SECCO, HNR_ARMONICO, HNR_RUMORE, PARI_SEGA, GATE_DB,
+                    % (BRILL_MIN, BRILL_MAX, ATC_LENTO, ATC_SECCO, HNR_ARMONICO, HNR_RUMORE, DENS_MIN, DENS_MAX,
+                       FINESTRA_DENS, DIN_MIN, DIN_MAX, PARI_SEGA, GATE_DB,
                        a.brillantezza, PASSO_CAMBIO, SOGLIA_CAMBIO, ALT_MIN, ALT_MAX, SOGLIA_ALT)])
-        w.writerow(["traccia", "inizio_s", "fine_s", "attacco_ms", "baricentro_bark", "baricentro_riferito_bark",
-                    "hnr_db", "quota_pari", "f0_hz", "livello_db",
-                    "q_attacco", "q_brillantezza", "q_rumorosita", "q_forma", "q_altezza", "tipo"])
+        w.writerow(["traccia", "inizio_s", "fine_s", "attacco_ms", "baricentro_attacco_ms", "baricentro_bark",
+                    "baricentro_riferito_bark", "hnr_db", "quota_pari", "f0_hz", "livello_db", "loudness_lufs",
+                    "densita_ev_s"] + ["q_" + nome for nome in QUALITA] + ["tipo"])
         for r in righe:
             w.writerow([r[0]] + [("" if not np.isfinite(v) else f"{v:.4f}") for v in r[1:-1]] + [r[-1]])
 
@@ -400,7 +503,7 @@ def leggi_eventi(percorso, n_sorgenti):
     for r in csv.DictReader(righe):
         k = int(r["traccia"])
         if k in ev:
-            q = [float(r.get("q_" + nome) or "nan") for nome in QUALITA]   # eventi v1: altezza vuota
+            q = [float(r.get("q_" + nome) or "nan") for nome in QUALITA]   # eventi di versioni vecchie: vuote
             ev[k].append((float(r["inizio_s"]), q))
     for k in ev:
         ev[k].sort(key=lambda e: e[0])
@@ -466,6 +569,11 @@ def forma_gruppo(G, N):
 AMPIEZZA = 0.15      # intorno alla soglia (Sensibilita') la somiglianza passa da "si allontanano" a "si avvicinano"
 S_RIF = 1.0          # distanza nello spazio (unita' della scena) che conta come neutra per l'accordo
 S_MIN = 0.25         # distanza minima da cui partire quando la regola deve separare due suoni sovrapposti
+
+
+def categorie(Q):
+    """Tre livelli per qualita': 0-1/3 -> 1/6, 1/3-2/3 -> 1/2, 2/3-1 -> 5/6 (vuote restano vuote)."""
+    return np.where(np.isfinite(Q), (np.floor(np.clip(np.nan_to_num(Q), 0, 0.9999) * 3) + 0.5) / 3, np.nan)
 
 
 def somiglianza(Dt, sens):
@@ -574,7 +682,7 @@ def cmd_applica(a):
     for q in (a.ax, a.ay, a.az):
         if 0 <= q < NQ and q not in assi:
             assi.append(q)
-    DS = [distanze_timbro(Q, assi) for Q in QS]
+    DS = [distanze_timbro(categorie(Q) if a.categorie else Q, assi) for Q in QS]
     GS = [gruppi(D, a.sensibilita) for D in DS]
 
     # distanze di timbro per ogni punto della griglia, con la transizione
@@ -608,7 +716,7 @@ def cmd_applica(a):
         w = csv.writer(fh)
         w.writerow([f"# regola={a.regola:g} forza={a.forza:g} transizione_ms={a.transizione:g} "
                     f"sensibilita={a.sensibilita:g} ax={a.ax} ay={a.ay} az={a.az} solo_angolo={int(a.solo_angolo)} rampa_s={a.rampa:g} "
-                    f"tenuta_ms={a.tenuta:g}"])
+                    f"tenuta_ms={a.tenuta:g} categorie={int(a.categorie)}"])
         intest = ["t", "stato", "accordo_base", "accordo_finale"]
         for k in range(1, N + 1):
             intest += [f"x{k}", f"y{k}", f"z{k}", f"scarto{k}"]
@@ -662,7 +770,8 @@ def main():
     p.add_argument("--sensibilita", type=float, default=0.8)
     p.add_argument("--ax", type=int, default=1)
     p.add_argument("--ay", type=int, default=2)
-    p.add_argument("--az", type=int, default=0, help="terzo asse della mappa (5 = nessuno)")
+    p.add_argument("--az", type=int, default=3, help="terzo asse della mappa (6 = nessuno)")
+    p.add_argument("--categorie", action="store_true", help="tre livelli per qualita' invece dei valori continui")
     p.add_argument("--solo-angolo", action="store_true")
     p.add_argument("--rampa", type=float, default=0.1)
     p.add_argument("--tenuta", type=float, default=0.0, help="durata minima di uno stato (ms)")

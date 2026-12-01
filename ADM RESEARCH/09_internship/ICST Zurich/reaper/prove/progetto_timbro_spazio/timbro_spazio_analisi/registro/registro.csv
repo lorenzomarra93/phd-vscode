@@ -1,2 +1,6 @@
-quando,t0,t1,modo,regola,forza,transizione_ms,sensibilita,asse_oriz,asse_vert,solo_angolo,brillantezza,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,asse_z,tenuta_ms
-2026-12-01_163029,2.000,26.000,applica,0.80,0.60,300,0.80,altezza,brillantezza,0,riferita,1-8,0.126,0.394,0.322,0.589,2026-12-01_163029_risultato.csv,nessuno,500
+quando,t0,t1,modo,regola,forza,transizione_ms,sensibilita,asse_oriz,asse_vert,solo_angolo,brillantezza,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,asse_z,tenuta_ms,categorie,versione
+2026-12-01_180102,2.000,26.000,mostra,0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.054,0.054,0.000,0.000,2026-12-01_180102_risultato.csv,densita',2000,1,2026-12-01-v1.2
+2026-12-01_180104,2.000,26.000,applica,0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.054,0.225,0.209,0.509,2026-12-01_180104_risultato.csv,densita',2000,1,2026-12-01-v1.2
+2026-12-01_180106,2.000,26.000,applica,-0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.054,-0.112,0.253,0.475,2026-12-01_180106_risultato.csv,densita',2000,1,2026-12-01-v1.2
+2026-12-01_180107,2.000,26.000,applica,0.00,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.054,0.054,0.000,0.000,2026-12-01_180107_risultato.csv,densita',2000,1,2026-12-01-v1.2
+2026-12-01_180109,2.000,26.000,applica,0.80,0.60,300,0.80,brillantezza,rumorosita',0,riferita,1-8,0.027,0.202,0.207,0.500,2026-12-01_180109_risultato.csv,densita',2000,1,2026-12-01-v1.2
