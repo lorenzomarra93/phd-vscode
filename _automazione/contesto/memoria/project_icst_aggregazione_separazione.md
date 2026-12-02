@@ -1,6 +1,6 @@
 ---
 name: project-icst-aggregazione-separazione
-description: "2 dic 2026: prova timbri simili si aggregano/separano; proposta un descrittore alla volta (4 × 3 condizioni) poi una combinazione; NON ancora fatta"
+description: "2 dic 2026: prova aggregazione/separazione, disegno dinamico regola±/caso SUPERATO lo stesso giorno dalla prova P1; storia delle decisioni e fonti"
 metadata:
   type: project
 ---
@@ -22,3 +22,5 @@ metadata:
 **2 dic, si parte dalla brillantezza (§103).** Obiettivo per il paper: controllo della misura (D2), controllo della manipolazione regola vs caso (D1), taratura per gli schizzi; va in §4.5, non è il risultato. Web: nessuno incrocia somiglianza di timbro e separazione in altoparlanti; fonti nuove Fischer 2021, Sandell 1995, Hartmann e Johnson 1991, Bregman e Woszczyk 2004 (da verificare, note nel cap. 5 della tesi). Scheda con scala 1–7. Attenzione: una modifica con replace annidato aveva duplicato Tesi_Lorenzo_Marra.md; riparata subito confrontando con HEAD.
 
 **2 dic, fonti lette (§104):** Fischer 2021, Sandell 1995, Lembke e McAdams 2015, Hartmann e Johnson 1991 entrate nel paper §2.2. Attese: coppia scura più raggruppabile della brillante; centroide globale debole rispetto a piattezza/rumorosità; attacco da solo separa poco. In Zotero ci sono duplicati senza PDF (JC8BSTFD, 6BKCI8X9) delle voci con PDF di Lorenzo (LZS5QP6N, PPQSKDPN): eliminarli solo con conferma. LaTeX references.bib non aggiornato.
+
+**2 dic sera, SUPERATA dalla prova P1** ([[project-icst-prova-p1]], ICST_Zurich §105): disposizioni fisse C0/A/X al posto di regola± e caso. Duplicati Zotero eliminati su richiesta di Lorenzo.

@@ -1,5 +1,7 @@
 # Prova aggregazione / separazione (2 dicembre 2026)
 
+> **Superata il 2 dicembre 2026 dalla prova P1** (`../prova_P1_2026-12-02/`, ICST_Zurich §105): disposizioni fisse C0 / A / X al posto di regola ± e caso. Questa cartella resta come archivio del primo disegno.
+
 Domanda: con una qualità alla volta, la regola fa sentire i suoni simili insieme (regola +0,8) o separati (regola −0,8), più del caso? Proposta in ICST_Zurich §97, preparazione in §100.
 
 ## Disegno

@@ -2122,3 +2122,24 @@ PDF in Zotero (Zurich - space-timbre, tag aggregazione-separazione). Entrate in 
 - **Hartmann e Johnson 1991:** nelle sequenze alternate separano le differenze di banda e di lato (orecchio, ITD di 500 µs); la forma dell'inviluppo da sola no.
 
 **Attese per la prova sulla brillantezza:** la coppia scura si raggruppa più facilmente di quella brillante; la brillantezza globale può pesare meno della rumorosità; nella prova sull'attacco ci si aspetta poca separazione dal solo inviluppo. Da annotare nella scheda d'ascolto: la coppia raggruppata è quella scura o quella brillante?
+
+## 105. Prova P1: brillantezza e rumorosità in tre disposizioni (2 dicembre 2026)
+
+Richiesta di Lorenzo: stimoli generati da Claude, stanza con 8 altoparlanti in cerchio, oggi 2 descrittori, documento Word con obiettivo, metodo e istruzioni di valutazione, istruzioni esatte per REAPER e l'encoder ICST. Duplicati di Zotero eliminati.
+
+**Cambio di disegno rispetto a §100.** Niente regola ± e caso in movimento: con le disposizioni che cambiano nel tempo e dipendono dai controlli, un esito negativo non direbbe se manca il rapporto o la taratura. Al loro posto tre disposizioni fisse, scritte a mano agli estremi:
+- **C0** tutti nello stesso punto (solo timbro);
+- **A accordo** i simili su altoparlanti vicini (45°), le due coppie opposte;
+- **X contraddizione** le stesse quattro direzioni di A, con i simili a 180° e ogni coppia di vicini mista. X è una permutazione di A: controlla l'effetto delle direzioni. Vicini in X: s1+s4 e s2+s3 (né coppie di timbro né di registro).
+
+**Stimoli** (`pipeline/genera_prova_P1.py`, seme 20261202): altezze fisse La3, Do4, Mi♭4, Fa♯4 (settima diminuita), coppie di timbro a incastro s1+s3 e s2+s4 (tritono); brillantezza: scura 1/k con passa-basso 500 Hz contro brillante 1/k^0,3 con 12 kHz; rumorosità: tonica contro 90 % di rumore con lo stesso inviluppo spettrale. Note ripetute da 0,30 s, ritmi indipendenti con attacchi mai a meno di 40 ms, ogni stem a −30 LUFS; per qualità e ruolo lo stesso audio in tutte le disposizioni. Verifica con lo strumento v1.2: la qualità in gioco va da categoria 0 a 2, l'altra resta 0, attacco/densità/dinamica uguali. Indice di accordo: A +0,63, X −0,15, C0 −0,27 (l'indice mette C0 sotto X: da controllare all'ascolto, D2).
+
+**Disegno:** 2 qualità × 3 disposizioni × 2 rotazioni (R2 = +90°) × 2 ruoli (classi scambiate sulle altezze) = 24, in due blocchi = 48 prove; 4 di pratica; ogni prova 2 s di silenzio + 12 s di suono + 20 s per rispondere; sessione di 30 minuti. Scheda: qualità sentita, coppia 1 e coppia 2 (0/1/2), gruppi 1–4, separazione 1–7, con/contro/senza/?, note.
+
+**Criteri preregistrati** (`analisi/analizza_risposte.py`, provato su risposte simulate): C1 G(A) − G(X) ≥ 0,25 con p < 0,05 (permutazione esatta appaiata, 8 coppie); C2 rapporto giusto in ≥ 12/16 prove A e X (contro 1/2); C3 kappa pesata fra i blocchi ≥ 0,40. H3 (rumorosità contro brillantezza) esplorativa, H4 coppia scura più legata (Sandell).
+
+**In REAPER:** template `ICST_AmbiPlugins_MultiEncoder.RPP`; decoder "Regular 2D - Octagon (8)" (coppia davanti, altoparlante 1 a −22,5°) o "Centered Octagon (8)" (altoparlante 1 davanti), ordine 3, Max-rE; encoder ordine 3, senza gruppi, codifica della distanza/aria/Doppler/Blauert spenti; `sessione/sorgente_1…4.wav` sulle sorgenti 1–4 a 0:00; `reaper/prova_P1_posizioni.lua` (chiede 1 o 2) scrive 61 cambi a gradino e 61 regioni. Controllo: CAL-1…8 gira in senso orario dall'altoparlante 2 (Octagon) o 1 (Centered). Livello: rumore rosa ~60 dB(A). Nascondere radar, curve e console; la console non mostra mai una prova T. Script provato in `reaper/prove/finto_reaper_prova_P1.py`: 0 errori con entrambi i preset.
+
+**File:** `studio_dati/prova_P1_2026-12-02/` (stimoli, sessione, chiave segreta, scheda, verifica, analisi, `documento/` con figura e generatore del Word) e il protocollo `Prova_P1_brillantezza_rumorosita.docx` (14 pagine: 11 di protocollo, 3 di scheda da stampare). `prova_aggregazione_2026-12-02/` resta come archivio del disegno superato.
+
+**Prossimo passo:** ascolto pilota (Lorenzo) in sala; poi due-quattro colleghi ICST senza conoscere le ipotesi. Se una qualità passa C1, entra negli schizzi come asse della regola.
