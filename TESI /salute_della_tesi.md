@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-01)
+## Controlli automatici (2026-12-02)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,13 +17,20 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 120 voci; citata 78, da-leggere 41, letta 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 142 voci; citata 78, da-leggere 60, letta 3, scartata 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 3: Cook 2021
 - cap. 3: Idrovo 2019
 - cap. 3: Mason 2026
+- cap. 5: Caclin 2005
+- cap. 5: Cheveigné 2007
+- cap. 5: Ghisi 2017
+- cap. 5: McAdams 2021
+- cap. 5: Schubert 2006
+- cap. 5: Schütz 2024
+- cap. 5: Zacharakis 2014
 - cap. 6: Fraisse 2022
 
 **Segni di stile da rivedere** (KISS, niente anticipazioni, niente trattini lunghi):

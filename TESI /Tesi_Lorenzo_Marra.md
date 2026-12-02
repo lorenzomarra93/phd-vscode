@@ -2,7 +2,7 @@
 title: "Spazio e suono come processo compositivo integrato nelle musiche applicate"
 subtitle: "Metodologie e tecnologie per l'archiviazione e l'analisi"
 author: "Lorenzo Marra"
-date: "Impianto, versione del 1 dicembre 2026 (aggiornata 2026-12-01)"
+date: "Impianto, versione del 1 dicembre 2026 (aggiornata 2026-12-02)"
 ---
 
 # Dati della tesi
@@ -92,12 +92,18 @@ D. regole indipendenti dall'impianto contro ascolto che dipende dall'impianto.
 - Protocollo ICST: `ADM RESEARCH/09_internship/ICST Zurich/protocollo/protocollo_studio_IT.md`
 - Prior art timbro→spazio (Kim-Boyle 2008, Normandeau 2009) e precedenti sul fronte (dominance, ATK)
 - Fonti verificate su suono, spazio e forma (Barrett 2002/2010, Smalley 1997/2007, Hirst 2011)
+- Bozza di lavoro per §2.4 (non è testo della tesi): `TESI /bozze/2026-12-02_cap2_§2.4.md`
 
 **Manca.** La *practice review* scritta; i 16 stub bibliografici ancora vuoti; la nota legale sul corpus (parere dell'ufficio legale del Conservatorio).
 
 **Note di lavoro**
 
+- 2026-12-02 (§2.4): bozza di lavoro su ricerca per e nelle arti, da riscrivere: `TESI /bozze/2026-12-02_cap2_§2.4.md`. Usa le note `literature_notes/borgdorff2012.md` e `nelson2022.md`. Nella bozza manca la practice review e il bilancio pratica/scrittura con i supervisori (non deciso).
+- 2026-12-02 (§2.1, §2.2): nota dalle sottolineature di Lorenzo su Normandeau 2009 (p. 277: spazio interno composto, spazio esterno della sala; il cinema come spazio standard): `ADM RESEARCH/06_bibliography/literature_notes/normandeau2009_annotazioni.md`. → §3.6, §3.7, §5.8.
+
 **Fonti da vedere**
+
+- Skains 2018 e Ross 2022, per §2.4 (`skains2018creative`, `ross2022practice`). Borgdorff 2012 e Nelson 2022 sono ora in `tesi.bib` (`borgdorff2012conflict`, `nelson2022practice`).
 
 ---
 
@@ -132,7 +138,7 @@ D. regole indipendenti dall'impianto contro ascolto che dipende dall'impianto.
 
 **Fonti da vedere**
 
-- Kniaź 2019, per §3.4 (pilota *Sicario*). Kulezic-Wilson 2019 e Audissino 2022, per §3.5 (D5) e §3.7. Smith 2009 e Heldt 2013, per §3.1 e §3.5 (D4). Dienstfrey 2016 e Horton 2017, per §3.2–3.5. Chattopadhyay 2017 e Barbosa e Dizon 2020, per §3.1 e §3.5. Summers, Cook e Famer 2021, per D4. Rada, Mason e Sena 2026, per §3.7. Tutte in `bibliografia/tesi.bib`. Idrovo e Pauletto 2019 non ancora trovato.
+- Kniaź 2019, per §3.4 (pilota *Sicario*). Kulezic-Wilson 2019 e Audissino 2022, per §3.5 (D5) e §3.7. Smith 2009 e Heldt 2013, per §3.1 e §3.5 (D4). Dienstfrey 2016 e Horton 2017, per §3.2–3.5. Chattopadhyay 2017 e Barbosa e Dizon 2020, per §3.1 e §3.5. Summers, Cook e Famer 2021, per D4. Rada, Mason e Sena 2026, per §3.7. Tutte in `bibliografia/tesi.bib`. Lee e Stringer 2018 (mappe sonore del film), per §3.3 e §3.6; Madupu e Coëgnarts 2025 e Bresler 2023, per §3.5 (D4). Idrovo e Pauletto 2019 non ancora trovato.
 
 ---
 
@@ -405,8 +411,12 @@ Baalman 2010; Blauert 1997; Catena e Frisk 2024; Cuthbert e Ariza 2010; Dobos 20
 
 - 2026-12-01 (tutto il cap.): proposta di struttura in 12 paragrafi sul modello Ghisi, con il paper ICST come base per §5.1–5.6: `TESI /proposte/cap5_spazio_morfologia_2026-12-01.md`. NON decisa.
 - 2026-12-01 (§5.2, §5.4): quali descrittori funzionano musicalmente. Le dimensioni più solide sono attacco e brillantezza, poi la struttura fine dello spettro (Caclin 2005); il flusso spettrale cade quando variano le altre. Per l'attacco, il baricentro temporale dell'attacco spiega più del tempo 10–90 % (Kazazis, Depalle, McAdams 2021). Altezza e brillantezza interferiscono in modo simmetrico (Allen e Oxenham 2014): centroide corretto per la f0 se l'ascoltatore astrae dalla nota (Marozeau e de Cheveigné 2007), assoluto altrimenti (Schubert e Wolfe 2006). Lessico condiviso: luminosità, tessitura, massa (Zacharakis et al. 2014). Ghisi 2017: un solo parametro percettivo per concatenazione, "traiettoria in uno spazio" (pp. 39–40); basso livello affidabile, medio livello musicale ma dipendente dall'implementazione (pp. 25–26); mancano ruvidità, inarmonicità, baricentro temporale (p. 107); MFCC per abbinare (*Mon corps parle tout seul*), scartati per la risintesi (p. 138). Lo strumento *timbro e spazio* ricalca già il trio di Caclin + armonicità; modifiche possibili NON decise: baricentro dell'attacco, ruvidità, controllo di correlazione brillantezza/forma. Nel paper ICST §2.3 e §4.3.
+- 2026-12-02 (§5.1, §5.4): nota dalle sottolineature di Lorenzo su Carpentier et al. 2016 (p. 30: nei sistemi di resa timbro e forma spaziale restano separati; domanda su come rappresentare il loro rapporto): `ADM RESEARCH/06_bibliography/literature_notes/carpentier2016_annotazioni.md`.
+- 2026-12-02 (§5.2): nuove fonti sui descrittori, tutte in `tesi.bib`: interferenza altezza-timbro (Allen e Oxenham 2014; Cousineau et al. 2014), dipendenza del timbro dalla f0 (Marozeau et al. 2003), centroide temporale dell'attacco (Kazazis et al. 2021), cinque dimensioni (Elliott et al. 2013). Domanda aperta per Lorenzo: centroide corretto per la f0 o assoluto. Caclin 2005, Marozeau e de Cheveigné 2007, Schubert e Wolfe 2006, Zacharakis et al. 2014 e Ghisi 2017 citati sopra non sono ancora in `tesi.bib` (non trovati, vedi `aggiornamenti/2026-12-02.md`).
 
 **Fonti da vedere**
+
+- Allen e Oxenham 2014, Marozeau et al. 2003, Kazazis et al. 2021, Elliott et al. 2013, Almeida et al. 2017, per §5.2. Sköld 2022, per §5.1 e §5.4. Garcia, Carpentier e Bresson 2016, per §5.4. Rossetti e Manzolli 2020 e Simon et al. 2016, per §5.8. Fraisse, Schütz e Wanderley 2024, per §5.8. Tutte in `bibliografia/tesi.bib`.
 
 ---
 
@@ -505,6 +515,7 @@ Booth, Colomb, Williams, Bizup e FitzGerald, *The Craft of Research*, 4ª ed. (c
 
 # Registro degli aggiornamenti
 
+- 2026-12-02: digest del cap. 5 (`aggiornamenti/2026-12-02.md`); 22 voci nuove in `tesi.bib`; due note dalle sottolineature di Lorenzo (Carpentier 2016, Normandeau 2009); bozza §2.4 in `bozze/`; riporto nelle Note di lavoro dei cap. 2, 3 e 5.
 - 2026-12-01: capitolo 4 in prima stesura dal paper I3DA (§4.1–4.9, con il §4.7 inedito su R1 relazionale); copia della versione precedente in `versioni/2026-12-01_prima-del-cap4_…`.
 - 2026-12-01: proposta di struttura del cap. 5 (modello Ghisi) in `proposte/`.
 - 2026-12-01: impianto creato dalla ricapitolazione del 1 dicembre; titoli dei capitoli 3–6 scelti da Lorenzo.

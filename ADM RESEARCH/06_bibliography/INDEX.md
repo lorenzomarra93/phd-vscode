@@ -40,6 +40,8 @@ La pratica immersiva corrente è **descrittiva ed element-driven**: gli ingegner
 | [[smalley1997]] | Spectromorphology | compositivo, percettivo | letto |
 | [[smalley2007]] | Space-form and the acousmatic image | compositivo, percettivo | letto |
 | [[normandeau2009]] (timbre_spatialisation) | Timbre Spatialisation: medium is the space | compositivo, film | letto |
+| [[normandeau2009_annotazioni]] | Normandeau 2009: le sottolineature di Lorenzo | compositivo, film | letto |
+| [[carpentier2016_annotazioni]] | Carpentier et al. 2016: le sottolineature di Lorenzo | compositivo, percettivo | letto |
 | [[otondo2008]] | Contemporary trends in use of space | compositivo, analitico | letto |
 | [[vandegorne2024]] | Space, Sound, and Acousmatic Music | compositivo, percettivo, film | letto |
 | [[bruemmer_compperc]] (bruemmer2017) | Composition and Perception in Spatial Audio | compositivo, percettivo, standard | letto |
