@@ -1,5 +1,7 @@
 # Prova P1: brillantezza e rumorosità (2 dicembre 2026)
 
+> **Superata il 2 dicembre 2026 dalla versione 1.1 con attacchi sincroni** (`../prova_P1b_sincroni_2026-12-02/`, ICST_Zurich §106). Le risposte di pratica di questa versione sono in §105.
+
 Protocollo completo: `Prova_P1_brillantezza_rumorosita.docx` (obiettivo, ipotesi, criteri, metodo, istruzioni per chi ascolta, passi in REAPER, scheda da stampare). Sintesi in `ICST_Zurich.md` §105.
 
 - `stimoli/` 16 stem + 8 di pratica; `sessione/` le quattro sorgenti per tutta la sessione e `sessione_posizioni.csv`

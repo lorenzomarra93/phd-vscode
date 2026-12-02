@@ -1,0 +1,17 @@
+file,qualita,ruolo,sorgente,f0_hz,classe,nome_classe,pendenza,taglio_hz,quota_rumore,note,lufs,picco_dbfs
+brillantezza_a_s1.wav,brillantezza,a,1,220.0,A,scura,1.0,500.0,0.0,23,-30.00,-15.34
+brillantezza_a_s3.wav,brillantezza,a,3,311.13,A,scura,1.0,500.0,0.0,23,-30.00,-15.95
+brillantezza_a_s2.wav,brillantezza,a,2,261.63,B,brillante,0.3,12000.0,0.0,23,-30.00,-13.29
+brillantezza_a_s4.wav,brillantezza,a,4,369.99,B,brillante,0.3,12000.0,0.0,23,-30.00,-13.23
+brillantezza_b_s2.wav,brillantezza,b,2,261.63,A,scura,1.0,500.0,0.0,23,-30.00,-15.53
+brillantezza_b_s4.wav,brillantezza,b,4,369.99,A,scura,1.0,500.0,0.0,23,-30.00,-16.44
+brillantezza_b_s1.wav,brillantezza,b,1,220.0,B,brillante,0.3,12000.0,0.0,23,-30.00,-12.98
+brillantezza_b_s3.wav,brillantezza,b,3,311.13,B,brillante,0.3,12000.0,0.0,23,-30.00,-13.83
+rumorosita_a_s1.wav,rumorosita,a,1,220.0,A,tonica,1.0,1200.0,0.0,23,-30.00,-14.21
+rumorosita_a_s3.wav,rumorosita,a,3,311.13,A,tonica,1.0,1200.0,0.0,23,-30.00,-14.51
+rumorosita_a_s2.wav,rumorosita,a,2,261.63,B,rumorosa,1.0,1200.0,0.9,23,-30.00,-10.79
+rumorosita_a_s4.wav,rumorosita,a,4,369.99,B,rumorosa,1.0,1200.0,0.9,23,-30.00,-10.85
+rumorosita_b_s2.wav,rumorosita,b,2,261.63,A,tonica,1.0,1200.0,0.0,23,-30.00,-14.10
+rumorosita_b_s4.wav,rumorosita,b,4,369.99,A,tonica,1.0,1200.0,0.0,23,-30.00,-14.36
+rumorosita_b_s1.wav,rumorosita,b,1,220.0,B,rumorosa,1.0,1200.0,0.9,23,-30.00,-11.13
+rumorosita_b_s3.wav,rumorosita,b,3,311.13,B,rumorosa,1.0,1200.0,0.9,23,-30.00,-11.17

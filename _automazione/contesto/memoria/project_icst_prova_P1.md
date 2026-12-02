@@ -1,6 +1,6 @@
 ---
 name: project-icst-prova-p1
-description: "2 dic 2026: prova P1 PRONTA (brillantezza e rumorosità, disposizioni fisse C0/A/X su 8 altoparlanti, 48 prove, criteri preregistrati, Word + script REAPER); da ascoltare"
+description: "2 dic 2026: prova P1 v1.1 PRONTA (attacchi sincroni, C0/A/X su 8 altoparlanti, divisione M/S/V/3a/3b/4, criteri C1/C1b/C2/C3); la v1.0 aveva le coppie al tetto"
 metadata:
   type: project
 ---
@@ -16,3 +16,8 @@ metadata:
 **Why:** con regola e caso un esito negativo non distingue il rapporto dalla taratura; le disposizioni fisse agli estremi isolano il rapporto.
 
 **How to apply:** alla ripresa chiedere se l'ascolto pilota è stato fatto; poi far lanciare l'analisi sulla scheda compilata, riportare i risultati nel paper §4.5 (segnaposto [Risultati.]), nel registro, nel protocollo blocco 10 e nella tesi ([[feedback-update-icst-paper]], [[feedback-ricerche-nella-tesi]]). Non aprire la chiave prima del report. Per il Word: verifica visiva con Microsoft Word via AppleScript nel container `~/Library/Containers/com.microsoft.Word/Data/` (LibreOffice non installato).
+
+**2 dic, pratica in sala con la v1.0 e versione 1.1** (ICST_Zurich §105–106). Tre prove di pratica: rapporto giusto 3 su 3, coppie sempre a 2, separazione 5/4/5 indipendente dallo spazio, scuri più uniti dei brillanti; Lorenzo: "essendo musicista percepisco sempre le note e le voci separate"; in contraddizione i gruppi "si muovono tra le casse". Diagnosi: con ritmi indipendenti si parte da "molti", la scala delle coppie satura. Lorenzo ha scelto gli attacchi sincroni; altezze diverse mantenute (non forme d'onda diverse: dentro una coppia il timbro deve restare uguale; segnali identici farebbero immagini fantasma). v1.1 in `studio_dati/prova_P1b_sincroni_2026-12-02/` (Word 13 pp., analisi nuova); posizioni/ordine/chiave identici alla v1.0, in REAPER si sostituiscono solo i quattro file. C3 = accordo esatto ≥ 8/12 fra i blocchi (la kappa crolla con una risposta dominante). Lorenzo ha imparato le prove di pratica ascoltandole: è un ascoltatore esperto che sente le note analiticamente.
+
+**2 dic, pratica v1.1** (ICST_Zurich §106): PROVA 1 (A, coppie a 180°) = B · M · 2 · ? → la sincronia fonde tutto, il contrario della v1.0. Proposta di Claude, da decidere dopo PROVE 2–4: se PROVA 3 (C0) è più chiusa della 1, prove T così come sono (C1b, "aprire un suono"); se uguale, niente prove T e sonda breve con asincronie per voce 0/~30/~80 ms. Timbri complessi dopo (§101), con il rapporto di tempo scelto apposta. Nelle note ora anche "dove sta la massa e quanto è larga". La scheda accetta CSV con , o ; (Excel/Numbers italiani).
+**Decisione 2 dic:** Lorenzo fa oggi la v1.1 sincrona con le prove T; la sonda con asincronie (quasi sincroni = condizione per C1) dopo i risultati.

@@ -1,6 +1,12 @@
 """Prova P1 (2 dicembre 2026): somiglianza di timbro e vicinanza nello spazio, brillantezza e rumorosita'.
 
-Uso: python genera_prova_P1.py CARTELLA_PROVA [--seme 20261202]
+Uso: python genera_prova_P1.py CARTELLA_PROVA [--seme 20261202] [--sincroni]
+
+--sincroni (versione 1.1, 2 dic 2026, dopo le prove di pratica): i quattro suoni attaccano insieme, con un solo
+ritmo comune; tutto il resto (altezze, timbri, livelli, posizioni, ordine, chiave) resta uguale a parita' di seme.
+Motivo: con ritmi indipendenti le quattro voci restano sempre distinte per altezza e attacco, il punto di partenza
+e' gia' "molti" e lo spazio cambia solo la forma dei gruppi (ICST_Zurich.md par. 105). La scheda cambia: una sola
+domanda su come si dividono i quattro suoni (M / S / V / 3a / 3b / 4 / ?).
 
 Scrive in CARTELLA_PROVA:
   stimoli/<qualita>_<ruolo>_s<n>.wav      16 stem mono da 12 s (2 qualita' x 2 ruoli x 4 sorgenti)
@@ -104,8 +110,15 @@ def nota(f0, c, rng, durata=NOTA):
     return y * inviluppo(n)
 
 
-def ritmi(rng, n_sorg=4, durata=DUR):
-    """Attacchi per sorgente: intervalli casuali, mai due attacchi di sorgenti diverse a meno di SEP_MIN."""
+def ritmi(rng, n_sorg=4, durata=DUR, sincroni=False):
+    """Attacchi per sorgente: intervalli casuali, mai due attacchi di sorgenti diverse a meno di SEP_MIN.
+    Con sincroni=True un solo ritmo, uguale per tutte le sorgenti."""
+    if sincroni:
+        L, t = [], 0.15 + rng.uniform(0, 0.45)
+        while t < durata - NOTA - 0.1:
+            L.append(t)
+            t += rng.uniform(*IOI)
+        return [list(L) for _ in range(n_sorg)]
     tutti, R = [], []
     for s in range(n_sorg):
         L = []
@@ -196,6 +209,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cartella")
     ap.add_argument("--seme", type=int, default=20261202)
+    ap.add_argument("--sincroni", action="store_true")
     a = ap.parse_args()
     radice = Path(a.cartella)
     (radice / "stimoli").mkdir(parents=True, exist_ok=True)
@@ -203,7 +217,7 @@ def main():
     rng = np.random.default_rng(a.seme)
 
     # stimoli sperimentali: stessi ritmi per tutti
-    R = ritmi(np.random.default_rng(a.seme + 1))
+    R = ritmi(np.random.default_rng(a.seme + 1), sincroni=a.sincroni)
     stems, righe_par = {}, []
     for q, cl in CLASSI.items():
         for ruolo, mappa in RUOLI.items():
@@ -217,7 +231,7 @@ def main():
                                       cl[classe]["pendenza"], cl[classe]["taglio"], cl[classe]["rumore"],
                                       len(R[i]), f"{lufs(x):.2f}", f"{20 * np.log10(np.abs(x).max()):.2f}"])
     # pratica: una quarta sopra, altro ritmo
-    Rp = ritmi(np.random.default_rng(a.seme + 2))
+    Rp = ritmi(np.random.default_rng(a.seme + 2), sincroni=a.sincroni)
     pratica = {}
     for q, cl in CLASSI.items():
         for classe, idx in RUOLI["a"].items():
@@ -298,13 +312,18 @@ def main():
         w.writerows(chiave)
     with open(radice / "scheda_risposte.csv", "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["prova", "qualita_sentita(B/R)", "coppia_1_scuri_o_tonici(0/1/2)",
-                    "coppia_2_brillanti_o_rumorosi(0/1/2)", "gruppi(1-4)", "separazione(1-7)",
-                    "rapporto(con/contro/senza/?)", "note"])
+        if a.sincroni:
+            testa = ["prova", "qualita_sentita(B/R)", "divisione(M/S/V/3a/3b/4/?)", "separazione(1-7)",
+                     "rapporto(con/contro/senza/?)", "note"]
+        else:
+            testa = ["prova", "qualita_sentita(B/R)", "coppia_1_scuri_o_tonici(0/1/2)",
+                     "coppia_2_brillanti_o_rumorosi(0/1/2)", "gruppi(1-4)", "separazione(1-7)",
+                     "rapporto(con/contro/senza/?)", "note"]
+        w.writerow(testa)
         for j in range(1, 5):
-            w.writerow([f"PROVA {j}"] + [""] * 7)
+            w.writerow([f"PROVA {j}"] + [""] * (len(testa) - 1))
         for c in chiave:
-            w.writerow([c[0]] + [""] * 7)
+            w.writerow([c[0]] + [""] * (len(testa) - 1))
     print(f"sessione: {durata / 60:.1f} min, picco {20 * np.log10(picco):.1f} dBFS, seme {a.seme}")
     print(f"stimoli: {len(stems)} stem + {len(pratica)} di pratica; prove {len(chiave)}")
 
