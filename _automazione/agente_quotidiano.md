@@ -115,6 +115,8 @@ La copia Word (`Tesi_Lorenzo_Marra.docx`) la rigenera GitHub da sola dopo il tuo
 
 ## 7. La domenica: versione settimanale e valutatore esterno
 
+**Fino al 31 dicembre 2026 il §7 si fa OGNI GIORNO**, dopo i moduli del giorno (richiesta di Lorenzo del 2 dicembre). Backup, pulizia, controlli e valutatore esterno a ogni giro; il registro IA resta settimanale (una riga la domenica). Valutatore quotidiano: se il capitolo con testo è uno solo, ogni giorno leggi una parte diversa (un paragrafo o due), senza ripetere le obiezioni del giorno prima, e segnala quali obiezioni precedenti sono state risolte. Dal 1° gennaio 2027 torna alla sola domenica.
+
 1. **Backup.** Copia `TESI /Tesi_Lorenzo_Marra.md` in `TESI /versioni/AAAA-MM-GG_Tesi_Lorenzo_Marra.md`. Non modificare né cancellare mai le versioni già presenti (se il nome esiste già, aggiungi un suffisso).
 2. **Pulizia della settimana.** Rileggi le *Note di lavoro* e le *Fonti da vedere* di tutti i capitoli: unisci le righe doppie, togli ciò che è superato, senza perdere i percorsi.
 3. **Controlli.** `controlli.py`, come ogni giorno.
@@ -124,7 +126,7 @@ La copia Word (`Tesi_Lorenzo_Marra.docx`) la rigenera GitHub da sola dopo il tuo
 ## 8. Consegna (tutti i giorni)
 
 1. `git checkout main && git pull` prima di scrivere.
-2. Modifica solo i file previsti: digest, `tesi.bib`, note di lettura e `INDEX.md`, bozze, `Tesi_Lorenzo_Marra.md` (solo le parti del §6), `salute_della_tesi.md`, e la domenica `versioni/` e `dichiarazione_IA.md`.
+2. Modifica solo i file previsti: digest, `tesi.bib`, note di lettura e `INDEX.md`, bozze, `Tesi_Lorenzo_Marra.md` (solo le parti del §6), `salute_della_tesi.md`, `versioni/` (ogni giorno fino al 31 dicembre 2026, poi la domenica) e, la domenica, `dichiarazione_IA.md`.
 3. `git commit -m "Agente AAAA-MM-GG: digest cap. N, X voci, note Y e Z"` e `git push origin main`. Se il push è rifiutato: `git pull --rebase origin main` e riprova; se ancora rifiutato, ramo `aggiornamenti/AAAA-MM-GG`, pull request e `gh pr merge --merge --delete-branch`; se fallisce anche questo, lascia la pull request e scrivilo nella notifica.
 4. Notifica finale breve: capitolo del giorno, quante voci nuove, quali note di lettura, che cosa è entrato nella tesi, la domanda.
 
