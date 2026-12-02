@@ -2021,3 +2021,14 @@ Richiesta di Lorenzo: lavorare sul centroide, che credeva non implementato, e us
 - **Compatibilità**: Z "nessuno" passa da 4 a 5; un progetto salvato con Z = nessuno mostra *altezza* finché non si riclicca Z. Pannello copiato in `REAPER/Effects/ICST_regole/`.
 - Protocollo, blocco 10: riga del 1 dicembre (IT + EN). Dettagli in `reaper/timbro_spazio_LEGGIMI.md`, sezione v1.1. Paper §4.3 aggiornato.
 
+
+## 96. *Timbro e spazio* v1.2: qualità scelte per la forma (1 dicembre 2026, sera)
+
+Richiesta di Lorenzo: descrittori più vicini al risultato musicale e soprattutto alla forma, al massimo quattro; spazio in 3D come il timbro; niente gruppi; via la barra grigia dei cursori di REAPER; tenere altezza e dinamica.
+
+- **Nucleo: brillantezza, rumorosità, attacco, densità di eventi.** Criterio di McAdams (1989): una dimensione porta forma se si divide in poche categorie riconoscibili. Le quattro sono quasi indipendenti (colore, materia, articolazione, tempo) e corrispondono ai comandi del materiale (filtro, rumore, inviluppo, clock). La densità è l'unica alla scala della sezione.
+- **Misure nuove:** attacco come baricentro temporale fra il 10 e il 95 % del picco (270 ms → 0, 1,6 ms → 1; Kazazis 2021); densità = attacchi al secondo della traccia in 3 s centrati sull'evento (1 in 3 s → 0, 8/s → 1); dinamica = loudness pesata K (BS.1770), massimo su 400 ms nei primi 2 s (−54 → 0, −6 LUFS → 1). Evento d'*entrata* per i suoni che entrano dal niente; la dinamica apre uno stato solo se sale (il decadimento no, il crescendo sì). Forma fine tolta dalle qualità (resta come valore grezzo).
+- **Categorie** a tre livelli per qualità (`--categorie`, acceso di default nel pannello): stessa combinazione = distanza zero, il materiale che torna riporta la stessa disposizione.
+- **Pannello:** spazio in 3D con quota, gruppi tolti (disegno, tabella, riassunto), tutti i cursori nascosti (13 controlli nel pannello disegnato), Tenuta di default 2000 ms (max 5000), Z di default densità. gmem: 6 qualità, `cat` = 17, quota della base da 400000. VERSIONE Lua "2026-12-01-v1.2".
+- **Prove:** otto tracce di prova, eventi tutti trovati (errore 11 ms); prova apposta: densità 0 → 0,56 → 0,91 su un'accelerazione, dinamica 0,08/0,33/0,58/0,78 su note a −50/−38/−26/−16 LUFS, crescendo dal niente visto come entrata + 4 cambi. Regola +0,8 sulle otto tracce: accordo +0,12 → +0,44 (continuo), +0,10 → +0,38 (categorie). REAPER simulato, sei scenari ok (rilanciato dopo la chiusura di VS Code): accordo +0,05 → +0,22, fuori selezione intatto, Regola 0 = base, Ripristina ok. Pannello: controlli statici ok, copiato in `REAPER/Effects/ICST_regole/`, **non ancora aperto in REAPER**.
+- Copia della v1.1 in `strumento_v1.1_2026-12-01/` (SHA256). Protocollo IT + EN: riga 1 dic (2) e valori di partenza aggiornati. Paper: abstract, §4.3 (paragrafo "Qualità scelte per la forma"), §4.5, registro. Dettagli in `reaper/timbro_spazio_LEGGIMI.md`, sezione v1.2.

@@ -1,6 +1,6 @@
 ---
 name: research-descrittori-musicali
-description: "1 dic 2026: quali descrittori funzionano musicalmente (Ghisi 2017 + letteratura percettiva); lo strumento ricalca già il trio di Caclin; 3 modifiche NON decise"
+description: "1 dic 2026: quali descrittori funzionano musicalmente (Ghisi 2017 + letteratura percettiva); lo strumento ricalca già il trio di Caclin; v1.2 ADOTTA baricentro dell'attacco + densità (vedi strumento)"
 metadata:
   type: project
 ---
@@ -15,7 +15,7 @@ metadata:
 
 **1 dic, proposta di Lorenzo (NON decisa):** usare brillantezza (assoluta/riferita), sovrapposizione spettrale e dinamica RMS. Risposta data: sono tre misure di natura diversa. La brillantezza è una qualità del suono. La dinamica è anch'essa una qualità del suono, ma non timbrica, e il livello_db è già calcolato nel CSV. La sovrapposizione è un rapporto di coppia: esiste già come colore in comune (somiglianza.py colore()), dipende dall'altezza e non può essere un asse della mappa. Sovrapposizione + differenza di livello = mascheramento orientato, che è la misura più adatta a "uno o molti". Proposta: X brillantezza, Y dinamica come assi; il mascheramento come termine di coppia solo fra suoni simultanei. Lo strumento v1 è congelato: serve il via di Lorenzo e una voce nel registro del protocollo.
 
-**1 dic, domanda "se decidessi tu, max 4, vicini alla forma" (raccomandazione di Claude, NON decisa):**
+**1 dic, domanda "se decidessi tu, max 4, vicini alla forma" (raccomandazione di Claude, ADOTTATA da Lorenzo e costruita come v1.2 la sera stessa, vedi [[project-icst-timbre-space-tool]]):**
 1. brillantezza riferita;
 2. rumorosità (massa: tonico/misto/rumoroso);
 3. attacco come baricentro temporale (impulsivo/tenuto);
