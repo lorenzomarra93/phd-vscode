@@ -2067,3 +2067,58 @@ Letti l'indice e 15 articoli. Nessuno fa tutta la catena modulare dal vivo → a
 - Gli altri (Bradbury, Moore, Roma, Hart, Devine, Pasquet, Raw Green Rust, Burton, Constanzo, Hayes) lavorano fuori tempo reale o non analizzano l'ingresso; spazio solo in Pasquet, Hayes, Tutschku. Devine usa il modulare dal vivo, ma FluCoMa solo fuori tempo reale.
 
 **Combinazione proposta (NON decisa):** corpus costruito alla Tremblay (FH-2 scorre i comandi, Max registra e analizza) → riconoscimento con soglia alla Harker (§98) → stati e pedale alla Tutschku → la regola decide la disposizione. Patch d'esempio scaricabili per ogni articolo (f003.backblazeb2.com/file/learnassets/explore/<nome>/).
+
+## 100. Prova aggregazione / separazione: preparazione (2 dicembre 2026, pomeriggio)
+
+Cartella `ICST Zurich/studio_dati/prova_aggregazione_2026-12-02/` (LEGGIMI_prova.md, chiave.py, chiave_SEGRETA.csv, ordine_ascolto.csv, ascolto/scheda_ascolto.csv, render/).
+
+- **Disegno:** 4 qualità × 4 versioni (regola+, regola−, caso+, caso−) = 16 versioni da 30 s; 4 tracce in tre fasi di 10 s con le coppie che si scambiano (A 1+2/3+4, B 1+3/2+4, C 1+4/2+3); base ferma ai vertici di un quadrato; valori del protocollo, Z = attacco per la prova sull'attacco.
+- **Versione caso, scritta** (protocollo, blocco 6): `pipeline/caso.py` + `reaper/timbro_spazio_caso.lua` (copia dello script con un passo in più; lo strumento non cambia). Stessa ampiezza dello scarto per sorgente e punto, stessi istanti di cambio, direzione a caso per stato e sorgente, seme nella colonna versione del registro. Verificato: scarto medio identico alla regola, accordo del caso uguale alla base.
+- **Materiale sintetico di riserva:** `pipeline/genera_prova_aggregazione.py` → `suoni_prova/prova_aggregazione/`.
+- **Risultati della simulazione (dati per D2):**
+  - con Categorie e Sensibilità 0,75, alto e basso devono stare nelle categorie **estreme**: un livello di scarto dà w ≈ 0,7 e la regola avvicina anche le coppie diverse;
+  - un dente di sega col filtro aperto misura solo ~0,5 di brillantezza riferita (categoria media): per l'alto serve uno spettro più piatto (impulso stretto, risonanza);
+  - con le correzioni tutte e quattro le qualità danno i gruppi attesi; accordo base ~+0,06, regola+ ~+0,35, regola− ~−0,15, caso ~+0,06;
+  - la Tenuta 2000 ms porta i cambi su una griglia di 2 s (ritardo fino a 2 s); la densità, misurata su 3 s, mescola i gruppi per 2–4 s ai cambi di fase.
+
+## 101. Suoni complessi al posto dei sintetici? (2 dicembre 2026, proposta)
+
+Domanda di Lorenzo: fare la prova direttamente su suoni complessi, per esempio un violoncello trattato elettronicamente e un altro strumento?
+
+- **Proposta: non al posto, dopo.** Su un suono complesso le qualità si muovono insieme (il trattamento cambia brillantezza, rumorosità e attacco nello stesso momento): se si sente un gruppo, non si sa quale qualità l'ha fatto. E i suoni reali tendono a stare nelle categorie medie, dove la regola non separa (§100).
+- **Passo 1, breve:** due sole qualità sul sintetico (rumorosità e brillantezza), 8 versioni, per tarare Sensibilità e categorie sull'ascolto.
+- **Passo 2, la prova vera su suoni complessi:** 4 strati, violoncello asciutto, violoncello trattato, altro strumento asciutto, altro strumento trattato. Il trattamento avvicina il violoncello all'altro strumento: la regola raggruppa per timbro o resta il raggruppamento per strumento? È la domanda "uno o molti" (identità della sorgente contro somiglianza di timbro), più forte della prova per qualità. Stesse 4 versioni (regola ±, caso ±).
+- Con due sole sorgenti la regola fa solo avvicinare o allontanare: servono almeno 3–4 strati.
+- Il materiale del blocco 2 del protocollo è la sintesi modulare: strumenti veri vanno annotati nel blocco 10.
+- Nota: `chiave_SEGRETA.csv` è stata aperta; prima dei render rigenerare la chiave con `chiave.py`.
+
+## 102. Uno per uno o a coppie? (2 dicembre 2026, proposta)
+
+- **Prima uno per uno** (§100): dice se ogni qualità da sola produce gruppi udibili.
+- **Le coppie servono solo in forma di conflitto:** due suoni uguali in una qualità e opposti nell'altra. Con le categorie e la media quadratica su tre assi, un solo scarto di due livelli dà d ≈ 0,38 e w ≈ 0,05: per la regola basta una qualità diversa per separare, e tutte le qualità pesano uguale. L'ascolto dice se è vero o se la qualità in comune tiene insieme i suoni (Caclin 2005: attacco e brillantezza pesano di più).
+- Tutte le coppie sono 6: troppe. Due mirate: **brillantezza × attacco** (le due più salienti) e **brillantezza × rumorosità** (nel modulare il rumore schiarisce).
+- Disegno: tracce 1–2 uguali in A e opposte in B, 3–4 il contrario; stesse 4 versioni (regola ±, caso ±).
+- Se l'ascolto contraddice il peso uguale, è un dato per D2: la distanza di timbro va pesata.
+
+## 103. Prova sulla brillantezza: obiettivo per il paper e come fanno gli altri (2 dicembre 2026)
+
+**Obiettivo per il paper.** La prova è preliminare: non è il risultato del paper (che nasce dagli schizzi e dallo studio), ma ne regge tre parti.
+1. **Controllo della misura (D2, §4.3):** i valori del filtro sono noti; la brillantezza riferita mette i suoni nelle categorie attese? La simulazione dice già di no per il dente di sega aperto (§100).
+2. **Controllo della manipolazione (D1):** con differenze di brillantezza massime, regola e caso si distinguono all'ascolto? Se no, la regola non vale la pena di essere composta su questa qualità, e lo si scrive.
+3. **Taratura:** Sensibilità, Forza e Tenuta che poi restano fisse negli schizzi, con un motivo scritto.
+Attese dalla letteratura: con la regola+ timbro e spazio dicono la stessa cosa e i gruppi si sentono di più (lo spazio separa soprattutto insieme ad altri indizi, Bregman e Woszczyk 2004); con la regola− il timbro vince sullo spazio e la coppia brillante resta un gruppo, ma sparso, quindi "contro" (A4). Attenzione ad A1: suoni molto diversi si sentono distinti anche vicini, quindi con differenze estreme la regola può pesare poco; la fascia di mezzo va provata dopo.
+Nel paper: un paragrafo in §4.5 (taratura) e una riga in §5; i numeri tarati entrano nel protocollo.
+
+**Come fanno gli altri (ricerca web).** Nessuno studio incrocia in modo sistematico somiglianza di timbro e separazione in altoparlanti (conferma la lacuna di §2.2). Più vicini: Fischer et al. 2021 (segregazione su scala in estratti orchestrali), Singh e Bregman 1997 (soglia di segregazione), Hartmann e Johnson 1991, Sandell 1995 (differenza di centroide e fusione), Bregman e Woszczyk 2004, Best et al. 2004 ("una o due?", già nel paper), Lynch e Sazdov 2017 (stimoli composti, esperti). Note di lavoro nel cap. 5 della tesi.
+
+**Modifica alla scheda d'ascolto:** aggiunta la scala di separazione 1–7 (come Fischer 2021), accanto al conteggio e a con/contro/senza.
+
+## 104. Quattro fonti lette ed entrate nel paper (2 dicembre 2026)
+
+PDF in Zotero (Zurich - space-timbre, tag aggregazione-separazione). Entrate in §2.2 del paper e nelle conseguenze per il metodo.
+- **Fischer et al. 2021:** separazione su scala continua in estratti orchestrali; famiglie diverse si separano di più, riorchestrare per archi riduce la separazione. La differenza di centroide esce per prima dal modello; restano piattezza, asimmetria, cresta, variazione dello spettro e sincronia degli attacchi. Strumenti al loro posto sul palco: spazio non variabile.
+- **Sandell 1995:** la fusione peggiora con il centroide complessivo della coppia e, fuori dall'unisono, con la differenza di centroide; il solo centroide cambia la fusione. Due suoni scuri si fondono più di due brillanti.
+- **Lembke e McAdams 2015:** le formanti spiegano la fusione meglio del centroide globale (87 % della varianza con descrittori locali).
+- **Hartmann e Johnson 1991:** nelle sequenze alternate separano le differenze di banda e di lato (orecchio, ITD di 500 µs); la forma dell'inviluppo da sola no.
+
+**Attese per la prova sulla brillantezza:** la coppia scura si raggruppa più facilmente di quella brillante; la brillantezza globale può pesare meno della rumorosità; nella prova sull'attacco ci si aspetta poca separazione dal solo inviluppo. Da annotare nella scheda d'ascolto: la coppia raggruppata è quella scura o quella brillante?

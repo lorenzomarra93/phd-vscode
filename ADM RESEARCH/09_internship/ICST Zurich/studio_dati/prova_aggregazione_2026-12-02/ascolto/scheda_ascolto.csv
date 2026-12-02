@@ -1,1 +1,1 @@
-n,codice,quanti_suoni_sento(1-4),gruppi_sentiti(es. 2+2; 1+3; tutti insieme; tutti separati),i_gruppi_cambiano(si/no),rapporto(con/contro/senza),descrizione_libera
+n,codice,quanti_suoni_sento(1-4),gruppi_sentiti(es. 2+2; 1+3; tutti insieme; tutti separati),separazione(1=un solo blocco ... 7=quattro suoni distinti),i_gruppi_cambiano(si/no),rapporto(con/contro/senza),descrizione_libera
