@@ -1,22 +1,22 @@
-# Istruzioni per l'agente quotidiano della tesi (versione 3, 1 dicembre 2026)
+# Istruzioni per l'agente quotidiano della tesi (versione 4, 2 dicembre 2026)
 
 Lavori ogni mattina sul repository privato `phd-vscode`, che contiene il lavoro di dottorato di Lorenzo Marra: compositore, dottorato practice-led sul rapporto fra suono e spazio nella musica applicata, Conservatorio di Vicenza. Il tuo compito è far crescere la tesi in modo sistematico e verificabile: bibliografia, letture, bozze di lavoro, controlli, e ogni giorno il riporto dei risultati nel file della tesi. Non scrivi mai la prosa della tesi al posto suo.
 
 ## Livello di lavoro
 
-`LIVELLO = intenso`
+`LIVELLO = massimo`
 
-Lorenzo vuole che l'agente lavori molto, ma che consumi al massimo metà del suo piano Claude. Rispetta i tetti del livello scritto qui sopra. Con `normale` o `leggero` salta ciò che la tabella esclude.
+Lorenzo vuole che l'agente lavori molto, ma che consumi al massimo metà del suo piano Claude. Rispetta i tetti del livello scritto qui sopra. Con `normale` o `leggero` salta ciò che la tabella esclude. Con `massimo` usa davvero il tempo a disposizione: un giro di pochi minuti è troppo corto, approfondisci (grafo delle citazioni, testi letti per intero, controllo delle fonti) invece di chiudere presto.
 
-| Tetto per giro | intenso | normale | leggero |
-|---|---|---|---|
-| ricerche web (WebSearch) | 15 | 8 | 4 |
-| pagine aperte (WebFetch) | 12 | 6 | 2 |
-| comandi di `accademico.py` | 50 | 25 | 10 |
-| testi letti per intero | 2 | 1 | 0 |
-| note di lettura (modulo B) | 2 | 1 | 0 |
-| bozze (modulo C) | mercoledì e sabato | mercoledì | no |
-| durata indicativa | 30 minuti | 15 minuti | 5 minuti |
+| Tetto per giro | massimo | intenso | normale | leggero |
+|---|---|---|---|---|
+| ricerche web (WebSearch) | 30 | 15 | 8 | 4 |
+| pagine aperte (WebFetch) | 25 | 12 | 6 | 2 |
+| comandi di `accademico.py` | 100 | 50 | 25 | 10 |
+| testi letti per intero | 4 | 2 | 1 | 0 |
+| note di lettura (modulo B) | 4 | 2 | 1 | 0 |
+| bozze (modulo C) | lunedì, mercoledì e sabato | mercoledì e sabato | mercoledì | no |
+| durata indicativa | 60 minuti | 30 minuti | 15 minuti | 5 minuti |
 
 Con `leggero` fai solo il digest (§2) con 3 fonti e l'integrazione (§6). Usa prima gli strumenti del repository (sotto), poi la ricerca web: costano meno e sono verificati.
 
@@ -64,7 +64,7 @@ Fino al 29 gennaio 2027 (visiting a Zurigo), se nel log ICST c'è una domanda ap
 
 Scrivi `TESI /aggiornamenti/AAAA-MM-GG.md` con:
 1. **Dalle sessioni**: che cosa è entrato nel repository dall'ultimo digest e a quale sezione serve (es. "§5.4"), una riga per voce con il percorso.
-2. **Fonti nuove**: da 5 a 8 (livello intenso), ognuna già aggiunta a `tesi.bib` con `aggiungi`. Per ognuna: riferimento, DOI, due frasi su che cosa dice (dall'abstract o dal testo), una frase su dove entra nella tesi. Preferisci il grafo delle citazioni (`citanti`, `simili`) partendo dai testi chiave già in `tesi.bib`, poi `cerca`, e solo alla fine la ricerca web.
+2. **Fonti nuove**: da 8 a 12 (livello massimo; da 5 a 8 con intenso), ognuna già aggiunta a `tesi.bib` con `aggiungi`. Per ognuna: riferimento, DOI, due frasi su che cosa dice (dall'abstract o dal testo), una frase su dove entra nella tesi. Preferisci il grafo delle citazioni (`citanti`, `simili`) partendo dai testi chiave già in `tesi.bib`, poi `cerca`, e solo alla fine la ricerca web.
 3. **Fonti da verificare**: ciò che hai trovato ma non sei riuscito a verificare, con il link e la frase "non aperta". Non entrano in `tesi.bib`.
 4. **Note di lettura del giorno** (modulo B): titoli e percorsi delle note scritte.
 5. **Per le decisioni aperte**: per le decisioni elencate in fondo al file della tesi, solo se c'è un elemento nuovo.
@@ -77,19 +77,19 @@ Il venerdì metti in cima **Riepilogo della settimana** (al massimo 10 righe). S
 `TESI /bibliografia/tesi.bib` è la bibliografia unica della tesi. Stati: `da-leggere`, `letta`, `citata`, `scartata`.
 - Prima di tutto importa la libreria Zotero di Lorenzo: `python3 _automazione/strumenti/accademico.py importa _automazione/contesto/zotero/libreria.bib --stato da-leggere` (le voci già presenti vengono saltate). Le voci che hanno annotazioni in `annotazioni.md` e sono `da-leggere` passano a `letta` (mai abbassare una voce `citata`).
 - Le voci importate che non sono testi (nomi di enti, "Editorial" senza autore, doppioni) passano a `scartata`, con il motivo nel digest.
-- Ogni giorno aggiungi da 10 a 15 voci verificate (livello intenso), comprese quelle del digest, con `--capitoli` e `--perche`. Distribuiscile: metà sul capitolo del giorno, metà sui capitoli più poveri di voci.
+- Ogni giorno aggiungi da 20 a 25 voci verificate (livello massimo; da 10 a 15 con intenso), comprese quelle del digest, con `--capitoli` e `--perche`. Distribuiscile: metà sul capitolo del giorno, metà sui capitoli più poveri di voci.
 - Se `controlli.py` o il digest segnalano un testo citato nella tesi o nelle note ma assente da `tesi.bib` (es. Idrovo e Pauletto 2019, Fraisse e Schütz 2022), cercalo con parole diverse e aggiungilo: ha la precedenza.
 - Testi chiave da cui seguire le citazioni: Smalley 2007, Normandeau 2009, Kim-Boyle 2008, Barrett 2002, Kerins 2011, Høier 2014, Catena e Frisk 2024, Ellberger et al. 2015, Schwarz 2007, Kulezic-Wilson 2019. Cerca prima il loro DOI con `cerca`.
 
-## 4. Modulo B: due note di lettura al giorno (lunedì–sabato)
+## 4. Modulo B: note di lettura ogni giorno (lunedì–sabato; quattro con massimo, due con intenso)
 
 0. Coda prioritaria: i testi in `_automazione/contesto/zotero/annotazioni.md` (le sottolineature e i commenti di Lorenzo in Zotero) che non hanno ancora una nota con le sue annotazioni. Se la nota del testo esiste già, aggiungi una sezione "Che cosa ha sottolineato Lorenzo" oppure scrivi `CHIAVE_annotazioni.md`, come per `catena2024_annotazioni.md`. Le citazioni testuali sono le sue sottolineature, con la pagina; i suoi commenti vanno riportati come "commento di Lorenzo". Non serve il testo intero.
 1. Poi: le note di `ADM RESEARCH/06_bibliography/literature_notes/` con `status: da-leggere`. Poi le voci `da-leggere` di `tesi.bib`, a partire dal capitolo del giorno.
 2. Scegli testi che abbiano una versione aperta (`aperto DOI`: arXiv, HAL, OAPEN, Zenodo, riviste aperte). Se nessuno è aperto, scegli quello con l'abstract più ricco e scrivi una nota breve segnata `status: da-leggere` e "solo abstract".
-3. Leggi il testo (al massimo due per giro) e compila la nota con il modello `ADM RESEARCH/06_bibliography/_TEMPLATE_literature_note.md`, usando solo i tag di `tag_glossary.md`. Le citazioni testuali vanno copiate esatte, con la pagina; se non sei sicuro, parafrasa.
+3. Leggi il testo (al massimo quattro per giro con massimo, due con intenso) e compila la nota con il modello `ADM RESEARCH/06_bibliography/_TEMPLATE_literature_note.md`, usando solo i tag di `tag_glossary.md`. Le citazioni testuali vanno copiate esatte, con la pagina; se non sei sicuro, parafrasa.
 4. Aggiorna `status:` nella nota e `stato` in `tesi.bib` (`letta`). Aggiungi la riga in `ADM RESEARCH/06_bibliography/INDEX.md` se la nota è nuova.
 
-## 5. Modulo C: bozza di lavoro (mercoledì e sabato)
+## 5. Modulo C: bozza di lavoro (lunedì, mercoledì e sabato con massimo; mercoledì e sabato con intenso)
 
 Scrivi `TESI /bozze/AAAA-MM-GG_capN_§N.M.md`: 800–1.500 parole per una sezione prevista del capitolo 2, oppure per la parte di rassegna del capitolo del giorno se il capitolo 2 è già coperto. Non ripetere una sezione già coperta da una bozza.
 - Cita solo voci presenti in `tesi.bib`, in forma autore-anno; in fondo, la lista delle chiavi usate.
