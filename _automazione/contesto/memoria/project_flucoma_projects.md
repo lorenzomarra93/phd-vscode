@@ -36,3 +36,5 @@ Prossimo passo: due strati con transients~.
 
 ## Dettaglio spostato dall'indice MEMORY.md (11 nov 2026)
 17 ott: tre proposte dal vivo (distinzione, novità→stati di scena, codice per esempi); ordine 1→2→3, non decise
+
+**2 dic 2026, Harker *Drift Shadow* e modulare dal vivo a fine gennaio (NON deciso, ICST_Zurich §98):** tecnica utile = mlpregressor su one-hot con soglia di confidenza (stati riconosciuti, "sconosciuto" sotto soglia), versione dal vivo delle Categorie v1.2 e del progetto 2. Valutazione data: sì solo se il live SOSTITUISCE lo studio di gennaio ([[project-icst-plan-dec-jan]]); costo = portare la regola da REAPER a Max (basi: colore in comune, flauto_spazio). Domanda aperta: esiste un concerto a fine gennaio? Prima la prova aggregazione/separazione ([[project-icst-aggregazione-separazione]]).

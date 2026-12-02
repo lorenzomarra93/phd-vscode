@@ -2032,3 +2032,38 @@ Richiesta di Lorenzo: descrittori più vicini al risultato musicale e soprattutt
 - **Pannello:** spazio in 3D con quota, gruppi tolti (disegno, tabella, riassunto), tutti i cursori nascosti (13 controlli nel pannello disegnato), Tenuta di default 2000 ms (max 5000), Z di default densità. gmem: 6 qualità, `cat` = 17, quota della base da 400000. VERSIONE Lua "2026-12-01-v1.2".
 - **Prove:** otto tracce di prova, eventi tutti trovati (errore 11 ms); prova apposta: densità 0 → 0,56 → 0,91 su un'accelerazione, dinamica 0,08/0,33/0,58/0,78 su note a −50/−38/−26/−16 LUFS, crescendo dal niente visto come entrata + 4 cambi. Regola +0,8 sulle otto tracce: accordo +0,12 → +0,44 (continuo), +0,10 → +0,38 (categorie). REAPER simulato, sei scenari ok (rilanciato dopo la chiusura di VS Code): accordo +0,05 → +0,22, fuori selezione intatto, Regola 0 = base, Ripristina ok. Pannello: controlli statici ok, copiato in `REAPER/Effects/ICST_regole/`, **non ancora aperto in REAPER**.
 - Copia della v1.1 in `strumento_v1.1_2026-12-01/` (SHA256). Protocollo IT + EN: riga 1 dic (2) e valori di partenza aggiornati. Paper: abstract, §4.3 (paragrafo "Qualità scelte per la forma"), §4.5, registro. Dettagli in `reaper/timbro_spazio_LEGGIMI.md`, sezione v1.2.
+
+## 97. Prova aggregazione contro separazione: un descrittore alla volta o combinazioni? (2 dicembre 2026, proposta)
+
+Domanda di Lorenzo: per la prova "timbri simili si aggregano" contro "timbri simili si separano", conviene provare ogni descrittore o le combinazioni?
+
+- **Proposta: prima uno alla volta, poi una sola combinazione.** Con le combinazioni da subito non si sa quale qualità ha deciso il raggruppamento: nella distanza combinata una qualità può dominare le altre. Tutte le combinazioni sono 15 sottoinsiemi × 3 condizioni = 45 versioni, troppe.
+- **Fase 1, oggi.** Per ogni qualità (brillantezza, rumorosità, attacco, densità) quattro suoni del modulare che cambiano solo su quel comando (filtro, rumore, inviluppo, clock), in due coppie: due bassi e due alti. Così funziona anche con *Categorie* acceso. Tre condizioni: Regola +0,8 (aggregano), −0,8 (separano), caso (controllo del protocollo). 4 × 3 = 12 versioni di ~30 s, stessa base spaziale. L'isolamento lo dà il materiale, non il pannello: gli assi X/Y/Z restano tre.
+- **Controllo:** nel riquadro *Sorgente selezionata* le altre qualità devono restare ferme (il filtro sul rumore sposta anche la rumorosità). Se si muovono, è un dato per D2.
+- **Ascolto alla cieca**, ordine mescolato: quanti suoni sento (uno o molti), sento il rapporto (con, contro, senza).
+- **Fase 2.** I quattro insieme, stesse tre condizioni. Se il risultato si spiega con le singole, basta; se no, coppie mirate (brillantezza + attacco, le due più solide secondo Caclin 2005).
+- Prima cosa: aprire il pannello v1.2 nel REAPER vero. Le versioni vanno in `studio_dati/registro_decisioni.csv`; la prova va nel blocco 10 del protocollo come prova preliminare agli schizzi (7–20 dic).
+
+## 98. Harker, *Drift Shadow*, e il modulare dal vivo a fine gennaio (2 dicembre 2026, valutazione, NON deciso)
+
+Pagina letta: learn.flucoma.org/explore/harker (articolo di Jacob Hart). *Drift Shadow* per oboe ed elettronica (Niamh Dell, Edimburgo 2021). Corpus di oltre 400 multifonici registrati; spettro mediano in FrameLib (2049 dimensioni) → standardize → UMAP 2D per esplorare. Dal vivo: `fluid.mlpclassifier~` riconosce il multifonico ogni ~40 ms; Harker ha modificato il core per avere la confidenza e chiamare "sconosciuto" ciò che sta sotto soglia; senza ricompilare, `fluid.mlpregressor~` su obiettivi one-hot con soglia (patch 03). Il riconoscimento fa avanzare una partitura non lineare (pedale per bloccare la sezione) e comanda congelamenti spettrali, parziali e granulari. Nessuna spazializzazione. Patch d'esempio 01–04 scaricabili.
+
+**Valutazione per il modulare:**
+- Cosa serve: il riconoscimento di stati con soglia di confidenza. È la versione dal vivo delle *Categorie* della v1.2 (stessa combinazione → stessa disposizione, i ritorni) e del progetto FluCoMa 2 (novità → stati di scena, §38).
+- Cosa manca a Harker e c'è nella ricerca: lo stato riconosciuto decide la disposizione nello spazio secondo la regola (aggregare/separare).
+- Vantaggi del modulare: suoni ripetibili, si addestra meglio dell'oboe; nessun suono acustico in sala, quindi niente effetto di precedenza (il problema del flauto, §33.2). Rischio: deriva dell'accordatura col calore, come l'ancia per Dell.
+- Costo vero: la regola oggi vive in REAPER, fuori tempo reale; dal vivo va portata in Max. Base già esistente: la patch *colore in comune* (4 ingressi, fluid.melbands~ + js, OSC) e `flauto_spazio/` (OSC verso AmbiEncoder).
+- Calendario: gennaio è già pieno (studio 6–8 min 4–24 gen, ascolto, presentazione 25–29 gen). Ha senso solo se la versione dal vivo **è** lo studio, non un'aggiunta. Versione minima: 4–6 stati del modulare, mlpregressor con soglia, uno stato → una disposizione, regola ± in Max.
+- Prima di decidere: c'è un'occasione concreta di concerto a fine gennaio? La prova aggregazione/separazione di oggi (§97) resta il passo prima: dice quali qualità vale la pena riconoscere.
+
+## 99. Gli altri articoli di learn.flucoma.org/explore per il modulare dal vivo (2 dicembre 2026)
+
+Letti l'indice e 15 articoli. Nessuno fa tutta la catena modulare dal vivo → analisi → stati → disposizione nello spazio: la lacuna resta (nessuno usa regole fra suoni per lo spazio). I più vicini:
+
+- **Eldridge e Kiefer** (*FeedbackFeedforward*, violoncello + modulare + SuperCollider): MFCC a 20 bande → `mlpregressor` (40/20) → 3 parametri del modulare via MIDI (molla, ring mod, phaser), dal vivo in retroazione. Continuo, senza stati, senza spazio. Modello per il circuito chiuso: il modulare ascoltato comanda sé stesso o lo spazio.
+- **Tremblay**, flusso di lavoro col modulare (in *Fleeting Networks*): Max manda MIDI-CV al modulare (VCV o hardware), l'uscita si analizza e si raccolgono gli stati per addestrare i regressori. Con l'FH-2 del sistema personale Max può scorrere i parametri e costruire da solo il corpus d'addestramento, con parametri noti.
+- **Tutschku** (*Sparks*, pianoforte, Mark Knoop): NMF dal vivo (~80 % di riconoscimento) + attacchi e altezza comandano gli effetti; pedale per cambiare evento; 8 canali attorno al pubblico. Modello per la forma a stati e per il multicanale.
+- **Pluta** (*Neural Duo*, modulare in SuperCollider): fino a 64 `mlpregressor` da un controllo 2D a 16 parametri, addestrati su 4–10 esempi. Nessuna analisi audio, ma è il "codice per esempi" (progetto FluCoMa 3).
+- Gli altri (Bradbury, Moore, Roma, Hart, Devine, Pasquet, Raw Green Rust, Burton, Constanzo, Hayes) lavorano fuori tempo reale o non analizzano l'ingresso; spazio solo in Pasquet, Hayes, Tutschku. Devine usa il modulare dal vivo, ma FluCoMa solo fuori tempo reale.
+
+**Combinazione proposta (NON decisa):** corpus costruito alla Tremblay (FH-2 scorre i comandi, Max registra e analizza) → riconoscimento con soglia alla Harker (§98) → stati e pedale alla Tutschku → la regola decide la disposizione. Patch d'esempio scaricabili per ogni articolo (f003.backblazeb2.com/file/learnassets/explore/<nome>/).

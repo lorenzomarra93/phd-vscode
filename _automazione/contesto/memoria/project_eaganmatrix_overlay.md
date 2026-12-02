@@ -57,3 +57,5 @@ Non ancora deciso: cosa deve fare il suo overlay, su quale hardware, e se Max o 
 
 ## Dettaglio spostato dall'indice MEMORY.md (11 nov 2026)
 overlay Max per Haken (protocollo, Motif, Ratio, prova FM ok); idea ContinuuMini come strumento ICST con strati L/R → AmbiEncoder, da decidere; 18 ott preset Archita enarmonico (.scl → griglie 80/81, rounding)
+
+**2 dic 2026, uscite separate?** ContinuuMini: solo uscita stereo TRS (audio/cuffia), quindi al massimo 2 sorgenti (strati su L e R). Uscite per voce: (a) CVC Haken via i2c, 16 CV (4 voci × gate/X/Y/Z; Dual CVC 8 voci) verso il modulare, ogni voce del modulare ha la sua uscita; (b) MIDI per canale (una nota per canale) → sintesi in Max con un'uscita per voce. Nessuna fonte trovata su jack CV propri del Mini.

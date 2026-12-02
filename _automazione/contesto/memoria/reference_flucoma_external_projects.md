@@ -31,3 +31,5 @@ Punti chiave:
 
 ## Dettaglio spostato dall'indice MEMORY.md (11 nov 2026)
 17 ott: Tutschku, Harker, Constanzo/Data Knot, Pluta, Moore…; python-flucoma/ReaCoMa per allineare; Einbond Cosmologies prior art; nessuno usa regole fra suoni per lo spazio; CLI, python-flucoma e ReaCoMa installati 17 ott
+
+**2 dic 2026, letti tutti gli articoli di learn.flucoma.org/explore (ICST_Zurich §99):** per modulare dal vivo i più vicini sono Eldridge/Kiefer (MFCC→mlpregressor→parametri del modulare, retroazione), Tremblay (Max→MIDI-CV→modulare, stati analizzati per addestrare: con l'FH-2 il corpus si costruisce da solo), Tutschku Sparks (stati a pedale, 8 canali), Pluta (mlpregressor da 4–10 esempi). Nessuno porta gli stati a una disposizione spaziale. Combinazione proposta Tremblay→Harker→Tutschku→regola, NON decisa.

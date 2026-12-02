@@ -1,0 +1,17 @@
+qualita,versione,codice,file_render
+brillantezza,regola+,CCP,render/CCP.wav
+brillantezza,regola-,JPB,render/JPB.wav
+brillantezza,caso+,RUJ,render/RUJ.wav
+brillantezza,caso-,LCF,render/LCF.wav
+rumorosita,regola+,GMC,render/GMC.wav
+rumorosita,regola-,PYK,render/PYK.wav
+rumorosita,caso+,YXS,render/YXS.wav
+rumorosita,caso-,FDL,render/FDL.wav
+attacco,regola+,AXI,render/AXI.wav
+attacco,regola-,SBF,render/SBF.wav
+attacco,caso+,UXK,render/UXK.wav
+attacco,caso-,DNO,render/DNO.wav
+densita,regola+,NDR,render/NDR.wav
+densita,regola-,MIO,render/MIO.wav
+densita,caso+,OKU,render/OKU.wav
+densita,caso-,VDT,render/VDT.wav
