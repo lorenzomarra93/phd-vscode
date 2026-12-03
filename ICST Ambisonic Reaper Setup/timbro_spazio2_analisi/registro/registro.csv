@@ -1,0 +1,2 @@
+quando,t0,t1,modo,regola_dist,regola_segui,forza,transizione_ms,sensibilita,ritardo_ms,pesi_dist,pesi_segui,carrier_dist,carrier_segui,carrier_usati,brillantezza,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,tenuta_ms,categorie,versione
+2026-12-03_145559,0.000,148.000,applica,0.80,1.00,0.60,300,0.80,1500,0.00/0.00/0.00/0.00/0.00/0.00,0.00/0.00/0.00/0.00/0.00/0.00,0,1,0,riferita,1-2,0.000,0.000,0.000,0.000,2026-12-03_145559_risultato.csv,2000,0,2026-12-03-v2.0

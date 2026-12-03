@@ -2353,3 +2353,42 @@ Un'analisi sola (lo stesso CSV), quattro stadi; solo L2 è ricerca. Ordine di la
 - Punti piccoli = corpus (tutti gli eventi e i cambi di ogni traccia, valori veri, colore della traccia): il territorio di ogni suono. Punti grandi numerati = stato attuale di ogni sorgente sotto il cursore; con Categorie al centro della sua casella (tre livelli per asse, 27 caselle): due sorgenti nella stessa casella hanno distanza 0. Linee al pavimento per leggere l'altezza; trascinare ruota la vista; clic su un punto seleziona la sorgente.
 - Scale: rumorosità da HNR 30 dB (armonico, 0) a −5 dB (rumoroso, 1); densità in scala logaritmica da 1 attacco in 3 s (rado, 0) a 8 attacchi/s (denso, 1), finestra di 3 s.
 - Assi consigliati per L2: X brillantezza, Y rumorosità, Z attacco (le tre dimensioni più solide); densità al posto dell'attacco quando le tracce differiscono per ritmo. Usare la mappa come sala sarebbe il livello 1 (§110), che lo strumento oggi non fa.
+
+## 112. Plugin L2 v2: descrittori collegati alle regole e carrier, tre proposte (3 dicembre 2026)
+
+**Richiesta di Lorenzo** (bozza nel frame 8 su Miro, id 3458764692356988921): a sinistra la mappa 3D del timbro solo come vista; al centro i descrittori collegati alle regole come moduli (un descrittore agisce solo se è collegato); a destra lo spazio; sotto come ora. Funzione nuova: scegliere una traccia del gruppo come **carrier**, le altre ne seguono il percorso (o no) secondo i descrittori. Tre proposte, dubbi, domande.
+
+**Tela con le tre proposte** (privata, dati d'esempio): https://claude.ai/artifact/NoiQ9udLUM2qy4nLmLMUpq
+- **A · Cavi e guinzaglio:** cavi da uscite (descrittori) a ingressi (regole), peso su ogni cavo; Regola 1 Distanza misurata rispetto al carrier, Regola 2 Segui; i seguaci restano a una distanza dal carrier data dal timbro e ne seguono la direzione.
+- **B · Matrice e moto condiviso:** matrice a spine come il VCS3 (righe descrittori, colonne regole, spina = collegamento, rotella = peso); ognuno tiene il proprio percorso e copia L × lo spostamento del carrier (legame variabile, modello c).
+- **C · Moduli e scia:** moduli liberi con un modulo Carrier; regola nuova Ritardo: i seguaci ripercorrono il percorso del carrier in ritardo, simili subito, diversi dopo (canone nello spazio, F1/F2 di §108–109).
+In tutte: mappa del timbro che mostra i descrittori collegati alla regola scelta, tabella con colonna ◉ carrier, carrier automatizzabile nel tempo, Forza/Transizione/Sensibilità/Tenuta/Categorie.
+
+**Raccomandazione di Claude:** interfaccia B (in JSFX una matrice si costruisce e si salva bene: ogni spina è un cursore nascosto, quindi resta nel progetto e si automatizza; i cavi trascinabili sono fragili in @gfx), con il comportamento di A o B scelto da un selettore "modo di seguire" (guinzaglio / moto condiviso / scia); scia come terzo modo in un secondo tempo.
+
+**Dubbi e proposte:** la sovrapposizione è una misura di coppia, non un asse della mappa (da calcolare fra ogni sorgente e il carrier, torna da somiglianza.py); con il carrier la regola 1 si misura rispetto al carrier, non fra tutte le coppie; percorso del carrier = la sua automazione X/Y/Z in REAPER; seguire anche in Z; carrier che cambia nel tempo con una transizione; strumento congelato dal 30 nov: la v2 come plugin nuovo accanto alla v1, voce nel blocco 10 del registro.
+
+**Domande aperte a Lorenzo:** quale proposta; modo di seguire; più descrittori sulla stessa regola (media pesata?); asse della vista quando i collegati sono più di tre; il carrier stesso si muove solo con la sua automazione o anche con le regole; quante regole (2 o 3); seguaci senza automazione propria.
+
+## 113. Plugin L2 v2 costruito: moduli, cavi e carrier con guinzaglio ritardato (3 dicembre 2026)
+
+**Scelte di Lorenzo sulle domande di §112:** interfaccia C (moduli liberi con cavi e un modulo Carrier); comportamento "guinzaglio ritardato"; la mappa mostra i primi 3 descrittori collegati; il carrier si muove solo con la sua automazione; una sorgente senza automazione parte dal suo punto fisso; si segue anche in Z; per ora due regole, Distanza e Segui. Domanda sua: per combinare più descrittori sulla stessa regola ci sono soluzioni migliori della media pesata? (risposta sotto).
+
+**File** (accanto alla v1.2, che resta lo strumento dello studio; riga nel blocco 10 del protocollo IT/EN):
+- `pipeline/timbro_spazio2.py`: `analizza` passa alla v1; `applica` nuovo (pesi per regola, CSV del carrier per punto, cavi carrier→Distanza e carrier→Segui).
+- `reaper/timbro_spazio2.lua`: copia adattata della v1; legge 27 cursori, campiona l'automazione del cursore Carrier (valori veri o normalizzati, riconosciuti confrontando con il valore attuale), scrive X/Y/Z, passa a gmem `ICST_timbro_spazio2` anche legame, ritardo, distanza dal carrier e carrier per punto; registro in `timbro_spazio2_analisi/registro/`.
+- `reaper/timbro_spazio2_pannello.jsfx` (installato in `REAPER/Effects/ICST_regole/`): mappa del timbro solo vista (pulsanti Distanza/Segui per scegliere di quale regola mostrare gli assi), patch al centro (6 moduli descrittore + Carrier, 2 moduli regola con regola, ritardo e stato; trascina dal ● per collegare, trascina il peso su/giù, tasto destro per scollegare; posizioni dei moduli salvate nel progetto), spazio con anello viola sul carrier, percorso, scia degli ultimi RITARDO ms e guinzagli tratteggiati verso il punto inseguito; tabella con colonna ◉ (clic = carrier), segue, ritardo, distanza di timbro.
+- `reaper/timbro_spazio2_LEGGIMI.md`, `reaper/prove/finto_reaper_timbro_spazio2.py`.
+
+**Modello** per ogni sorgente i diversa dal carrier c: V = B + L·(C(t − τ) − C(inizio del tratto)); L = |S|·w e τ = RITARDO·(1 − w) in accordo, L = |S|·(1 − w) e τ = RITARDO·w in contraddizione (w = somiglianza al carrier sui descrittori di Segui). Poi la Distanza (dal carrier se il cavo c'è, altrimenti fra tutte le coppie come la v1), Forza, rampa, limiti. Al cambio di carrier i due tratti si incrociano in Transizione ms; chi seguiva torna alla sua automazione e da lì segue il nuovo carrier.
+
+**Verifiche:** motore su dati sintetici, il guinzaglio coincide con la formula (errore massimo 3·10⁻⁵); corretto un difetto per cui, nell'incrocio, il tratto precedente sovrascriveva legame e ritardo. Script Lua in un REAPER simulato (lupa) con l'audio di prova: Mostra, Applica con carrier fisso (quadra secca segue 0,93 con 0,10 s; rumore secco 0,36 con 0,96 s; dente scuro non segue), carrier automatizzato 1 → 3 con Distanza e Segui. Il pannello JSFX non si può provare fuori da REAPER: parentesi e nomi controllati, il resto va visto in REAPER.
+
+**Come combinare più descrittori sulla stessa regola** (domanda 3), proposta di Claude, NON decisa:
+- *Media quadratica pesata* (quella di adesso): una grande differenza su un descrittore conta più di molte piccole; buona come predefinita.
+- *Basta una differenza* (il massimo pesato): due suoni sono diversi se lo sono su almeno un descrittore collegato. Vicina all'ascolto quando una qualità separa da sola (rumore contro suono armonico); è la regola che segue meglio i risultati di P1 se una sola qualità supera i criteri.
+- *Tutte devono somigliare* (prodotto delle somiglianze, come affinità = colore × sincronia in `somiglianza.py`): versione morbida della precedente.
+- *Correlazioni:* brillantezza e rumorosità spesso salgono insieme (un rumore è anche più brillante); con la media pesata la stessa differenza conta due volte. Una correzione con le covarianze del corpus (distanza di Mahalanobis) la toglie, ma rende i pesi meno leggibili.
+- Proposta: un selettore per regola "come si combinano" con due voci, *media* e *basta una differenza*; il resto dopo P1.
+
+**Da fare:** provare il pannello in REAPER (errori EEL2 visibili solo lì); ascolto di un primo esempio con carrier; decidere il selettore di combinazione.
