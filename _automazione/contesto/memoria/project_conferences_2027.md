@@ -37,3 +37,10 @@ Tabella aggiornata in `ADM RESEARCH/convegni_2026_2027.md` (sezione 30 nov). Nov
 - **NIME 2027:** abstract 24 gen, paper 31 gen 2027 (tema Sensorial Symbiosis).
 - **ARE 2027:** mostra di ricerca artistica audiovisiva a Bratislava accanto a SAR, scadenza 13 dic 2026, solo opere già fatte.
 - MaMI (14 dic) e Innovation in Music (4 gen) confermate aperte. TENOR chiusa il 21 nov.
+
+## Ricontrollo del 3 dic 2026: sedi per il progetto ICST
+Tabella in `ADM RESEARCH/convegni_2026_2027.md` (sezione 3 dic), dettagli in `ICST_Zurich.md` §107. Innovation in Music: scadenza **4 gen 2027** confermata. NIME: CMT aperto dal 4 dic, scadenze 24/31 gen. AES Spatial 2027: call non ancora uscita il 3 dic. ICMPC-ESCOM 2027 (Helsinki): **chiusa il 30 nov**, avrebbe preso P1. ICMC 2027: forse 2 mar, da verificare. BEAST FEaST e SEAMUS chiuse. MAXIS (21 dic) e NYCEMF (31 dic) non adatte.
+Proposta per ICST (NON decisa): abstract a InMusic (regola 1 + P1) → AES Spatial 2027 come sede principale (paper, demo, concerto) → Organised Sound 33/1 (15 mag). NIME solo per lo strumento, ICMC solo per l'étude. Vedi [[project-icst-plan-dec-jan]], [[project-icst-prova-P1]].
+- 3 dic, aggiunta: *Critical Immersion Studies* (Sound Studies Lab Copenaghen, Schulze, con Sharma/spæs), simposio previsto per l'estate 2027 a Copenaghen; call non trovata sul web, Lorenzo ce l'ha. Adatta al lato estetico del lavoro ICST. ICST_Zurich §107.
+- 3 dic, call letta: Critical Immersion Studies, Copenaghen 14–16 set 2027; 200 parole + bio 100 a info@spaes.org entro **14 dic 2026, ore 12 CET**; contributi anche artistici (listening session, audio paper); gratuita. Aggancio al filone *Broken Promises* (P1: lo spazio non raggruppa) e al filone *AI and Immersion*. NON decisa. ICST_Zurich §107.
+- 3 dic: DECISO di scrivere l'abstract per Critical Immersion **sabato 5 dic sul Flixbus** (promemoria nel calendario PHD, tutto il giorno).
