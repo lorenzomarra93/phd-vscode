@@ -1,0 +1,6 @@
+quando,t0,t1,modo,regola,forza,transizione_ms,sensibilita,tenuta_ms,ritardo_ms,pesi,centro,segui,carrier_usati,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,versione
+2026-12-03_160025,0.000,24.000,applica,0.80,0.60,300,0.80,2000,1500,0.45/0.00/0.00/0.00,centroide,0,0,1-2,0.055,0.239,0.127,0.212,2026-12-03_160025_risultato.csv,2026-12-03-v2.1-semplice
+2026-12-03_160107,0.000,24.000,applica,0.80,0.60,300,0.80,2000,1500,1.00/0.00/0.00/0.00,centroide,0,0,1-2,0.055,0.239,0.127,0.212,2026-12-03_160107_risultato.csv,2026-12-03-v2.1-semplice
+2026-12-03_160329,0.000,24.000,applica,0.80,0.60,300,0.80,2000,2990,1.00/0.00/0.00/0.00,centroide,1,1,1-2,0.075,0.273,0.143,0.728,2026-12-03_160329_risultato.csv,2026-12-03-v2.1-semplice
+2026-12-03_160559,0.000,24.000,applica,0.80,0.60,300,0.80,2000,2990,0.00/1.00/0.00/0.00,centroide,0,0,1-2,0.096,0.483,0.201,0.212,2026-12-03_160559_risultato.csv,2026-12-03-v2.1-semplice
+2026-12-03_160652,0.000,24.000,applica,0.80,0.60,300,0.80,2000,2990,0.00/0.00/0.00/1.00,centroide,0,0,1-2,0.000,0.000,0.000,0.000,2026-12-03_160652_risultato.csv,2026-12-03-v2.1-semplice
