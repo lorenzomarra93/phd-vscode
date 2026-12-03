@@ -14,3 +14,5 @@ Per leggere i PDF della bibliografia (il tool Read fallisce: manca poppler/pdfto
 - ⚠️ **Trappola sandbox**: i file scritti in `/tmp` (o in una cartella) **non persistono tra comandi Bash separati**. Render PNG e `tesseract` vanno eseguiti **nello stesso comando Bash**, oppure scrivere in una cartella locale del progetto e fare tutto in un'unica invocazione.
 
 PDF scansionati noti in `06.1`: Truax, Xenakis(Santana), Wishart On Sonic Art, Sciarrino. Collegato a [[project_bibliography_compilation]].
+
+**Aggiornamento 3 dic 2026:** tesseract NON è installato; pymupdf (fitz) e pypdf ci sono solo in `/usr/local/bin/python3` (non nel python3 di sistema né nei .venv); pdftotext in `/opt/homebrew/bin`. Per le pagine in immagine funziona l'OCR di macOS Vision via JXA (`VNRecognizeTextRequest`, recognitionLevel 0, lanciato con `osascript -l JavaScript ocr.js png/*.png`), provato sulle 72 pagine in immagine della tesi di Ghisi.

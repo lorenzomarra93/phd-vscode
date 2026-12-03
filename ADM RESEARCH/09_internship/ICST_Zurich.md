@@ -2199,3 +2199,78 @@ Ricerca sul web del 3 dic, partita dalla tabella del 30 nov in `../convegni_2026
 **Call letta (3 dic), [Research Catalogue](https://www.researchcatalogue.net/view/4188143/5042158):** *Critical Immersion Studies: Broken Promises, Dewesternizing Hope, and the Polycrisis*. Convegno internazionale all'Università di Copenaghen, **14–16 set 2027**, organizzato da spæs (Sharma, Berlino) e dal Sound Studies Lab (Schulze). Si propone una relazione di 15–20', un panel di 3–4 persone oppure un contributo artistico (listening session, performance lecture, sound lecture, audio paper). Si mandano **200 parole + bio di 100** a info@spaes.org entro **lunedì 14 dic 2026, ore 12 CET**. Notifica il 14 gen 2027. Ingresso gratuito, rimborsi di viaggio non garantiti. Sui volumi o gli atti la call non dice nulla. Domanda centrale: a quali condizioni l'immersione mantiene la promessa di legame e comprensione, e quando invece produce esclusione o fuga. Cinque filoni: 1 *Broken Promises* (frattura, glitch, soglia); 2 *AI and Immersion* (Ambisonics, WFS e Atmos da criticare, "who is modelling whom"); 3 *Unsettling Immersion* (quadri non occidentali); 4 *Mundane and Material*; 5 *Polycrisis*.
 Giudizio di Claude: adatta, costa poco. Aggancio forte al filone 1: P1 dice che lo spazio si sente come rapporto ma non raggruppa i suoni, quindi la promessa della separazione spaziale non si mantiene, e "uno o molti" fa della contraddizione fra timbro e spazio un materiale. Aggancio secondario al filone 2: lo strumento ricava lo spazio da un modello del suono ma tiene la mano del compositore (registro delle correzioni), contro la spazializzazione automatica (SPATAI). Il filone 5 andrebbe per Salento, ma l'opera non c'è ancora. Scade lo stesso giorno di MaMI. Il convegno cade dopo Greenwich e due settimane dopo AES Spatial (1–3 set). NON decisa.
 **Deciso (3 dic):** Lorenzo scriverà l'abstract **sabato 5 dic sul Flixbus**, con Claude. Promemoria di tutto il giorno nel calendario PHD.
+
+## 108. Funzioni spaziali per il mio brano, dalla tesi di Ghisi (3 dicembre 2026)
+
+**Richiesta di Lorenzo.** Il vero obiettivo sono i rapporti fra i suoni in relazione allo spazio. Oggi la sola funzione spaziale è avvicinare o allontanare due suoni secondo il loro rapporto morfologico. Servono poche altre funzioni legate ai descrittori, efficaci per comporre e pensate per il suo brano, non uno strumento per tutti. Chiede anche spunti compositivi: immagini, parole, quali materiali. Letti per intero il paper LaTeX (`ICST Zurich/paper_latex/timbre_space_outline.tex`) e la tesi di Ghisi (`06_bibliography/tesi_ircam/ghisi.pdf`, 201 pp., testo più OCR delle 72 pagine in immagine). Nota di lettura: `06_bibliography/literature_notes/ghisi2017.md`. Pagine citate secondo la numerazione stampata.
+
+**Punto di partenza.** P1 (§106): fra suoni simultanei la distanza si sente come rapporto, ma non cambia quanti suoni si sentono. È ciò che prevede Bregman: la posizione separa bene i suoni in successione e male quelli simultanei. Le idee spaziali più forti di Ghisi lavorano tutte nel tempo: la concatenazione come percorso, il tunnel di *I mille fuochi dell'universo*, la partita a Pong di *Any Road*, la bocca di *Mon corps parle tout seul*. Proposta: tenere la regola 1 per i suoni simultanei e aggiungere funzioni che portano lo spazio nel tempo. Ghisi scrive che i suoi strumenti servono a "my own, very personal, purposes" e non cercano l'universalità (p. 12): è la posizione di Lorenzo.
+
+### 108.1 Le funzioni proposte (NON decise)
+
+**F1. Il percorso: la regola 1 fra suoni successivi.**
+- La distanza di timbro fra un evento e il successivo decide il passo nello spazio. Eventi simili si succedono vicini e disegnano una linea; un evento diverso salta lontano e apre un secondo flusso.
+- Accordo: timbro continuo, spazio continuo (una voce che si sposta). Contraddizione: timbro continuo e spazio a salti (una voce spezzata), oppure timbro a salti e spazio fermo.
+- Descrittore: brillantezza per prima, poi attacco (le due dimensioni più solide).
+- Fonte: per Ghisi ogni concatenazione è "a path on a map", che l'ascoltatore segue "with a finger"; le transizioni "reveal and hide at the same time" (p. 40). Percezione: segregazione dei flussi (van Noorden 1975; Bregman 1990).
+- Per il brano: è la stessa regola, sull'asse del tempo; riprende l'idea del 21 ottobre sulle regole lungo il tempo. Serve dove il materiale è fatto di eventi (famiglia percussiva, densità alta).
+- Costo: nessuna modifica allo strumento. Le posizioni si scrivono a mano dai valori del CSV (versione "mano" del protocollo) e vanno nel registro.
+
+**F2. La scia: l'attacco resta, la coda viaggia.**
+- Ogni suono si divide in attacco e coda. L'attacco sta dove lo mette la regola 1; la coda parte da lì e viaggia verso il suono più simile presente (accordo) o se ne allontana (contraddizione). La coda lega i suoni affini: la transizione diventa un passaggio nello spazio.
+- Descrittori: attacco → quanto viaggia (impulsivo = scia lunga, tenuto = quasi fermo); rumorosità → larghezza della scia (punto o campo, la vecchia regola 2 dentro un solo suono); durata del decadimento → distanza percorsa.
+- Fonti: il tunnel di *I mille fuochi*, dove durante il rilascio i suoni attraversano il pubblico sempre nella stessa direzione, dal fronte al fondo (Ghisi, p. 157); il little bang di Sciarrino, evento generatore e scia che gravita nell'orbita (*Le figure della musica*, pp. 67–68); Barrett 2010, "a sounding object becomes a sounding space".
+- Per il brano: è "aprire un suono" alla lettera, uno all'attacco e molti nella coda (il taglio di Fontana). Il movimento nasce dal rilascio del suono, quindi resta dentro "stati, non traiettorie".
+- Costo: in REAPER a mano. Si divide l'item al baricentro dell'attacco, la coda va su una traccia propria con l'automazione dell'encoder. Se funziona, la si codifica dopo.
+
+**F3. Il legame: muoversi insieme invece di stare vicini.**
+- La somiglianza decide quanta parte del movimento due suoni condividono: modello (c), già costruito il 23–24 nov (`reaper/legame_v2_*`).
+- Perché ora: P1 dice che la vicinanza statica non raggruppa. Il destino comune è un altro indizio di raggruppamento, e va provato prima di concludere che lo spazio non raggruppa. Nei termini dello sciame (dada.boids, da Reynolds 1987; Ghisi p. 100): coesione = regola 1, allineamento = legame, separazione = contraddizione.
+- Costo: nessun codice. Il 30 nov però il legame è uscito dal perimetro (paper §4.9): riportarlo dentro è una decisione di Lorenzo.
+
+**Principio per tutte: un suono si muove come attacca.** Il passaggio di stato prende la forma dell'attacco: un suono impulsivo salta, uno tenuto scivola. La densità decide quanto spesso lo spazio cambia. Precedente: *Répons*, dove la circolazione segue l'energia del suono (Boulez e Gerzso 1988, già in §4.4 del paper). È la scelta più economica: un tempo di transizione per stato, dal baricentro dell'attacco.
+
+**Un descrittore, un ruolo.**
+
+| Descrittore | Ruolo nello spazio |
+|---|---|
+| brillantezza (e distanza di timbro) | dove: distanza fra simultanei (regola 1), passo fra successivi (F1) |
+| attacco | come si muove: salto o scivolata; lunghezza della scia (F2) |
+| rumorosità | quanto è largo: punto o campo, anche nella scia |
+| densità | quanto spesso lo spazio cambia |
+
+La rumorosità separa già da sola, anche fra suoni che partono insieme (P1): lo spazio non serve a dividerla, può darle una larghezza.
+
+**Lasciate da parte**, in ordine d'interesse:
+- dialogo fra due poli (*Any Road*, p. 46): ogni evento va al polo del suono a cui somiglia; utile se il brano avrà parole;
+- orbite (dada.bodies, pp. 87–89): il suono saliente come stella, gli altri a una distanza data dalla somiglianza; rischio di figure geometriche;
+- specchi e canoni (dada.kaleido, p. 90; *Bug*): suoni simili in posizioni speculari o in imitazione ritardata;
+- da regolare a caotico e ritorno (dada.bounce, evento 995 di *I mille fuochi*, p. 87).
+
+### 108.2 Spunti per il brano
+
+**Materiale.**
+1. Famiglie con un'"aura" comune e un solo parametro che varia (Ghisi pp. 39–40: l'unità del gesto tiene insieme materiale eterogeneo). Col modulare: stessa patch, un comando alla volta (filtro = brillantezza, mix di rumore = rumorosità, inviluppo = attacco, clock = densità), cioè le quattro qualità della v1.2.
+2. Altezza ferma o scelta apposta: in P1 i gruppi misti nascono dall'altezza. Nei passaggi sui rapporti, unisono o registro stretto.
+3. Attacchi quasi sincroni come cerniera: i sincroni fondono tutto (P1 v1.1), gli indipendenti partono da "molti" (P1 v1.0). La zona utile sta fra 0 e circa 80 ms. Il clock comune e i suoi ritardi diventano un comando compositivo.
+4. Per la scia servono suoni con coda: Optomix (low pass gate, pizzicato naturale), risonatori del Serge (VC Resonant EQ, Variable Q VCF), Mother-32 con inviluppo lungo.
+5. Le tre famiglie (tonale, rumorosa, percussiva) corrispondono alle tre classi fonetiche: vocale, fricativa, occlusiva.
+
+**Parole.** Ghisi lavora molto con la voce: Ablinger e la soglia d'intelligibilità (p. 42), *Any Road*, la bocca. Una parola contiene le tre famiglie: vocali tonali con formanti (brillantezza), fricative rumorose, occlusive impulsive. Aprire una parola nello spazio finché smette di essere una parola: la soglia d'intelligibilità come soglia fra uno e molti, con un criterio d'ascolto più semplice di "quanti suoni senti". Per lo studio la proposta è la parola come modello, non come materiale: un alfabeto fonetico di sintesi (formanti dai filtri del Serge, rumore filtrato, impulsi), coerente con la scelta del modulare. La voce vera resta per un lavoro successivo.
+
+**Immagini.** Non nello studio ICST. L'immagine cattura la localizzazione (effetto ventriloquo) e sporcherebbe l'ascolto dei rapporti (D2). La direzione di Zurigo va dal suono allo spazio; l'immagine come origine appartiene a Greenwich (dallo spazio al suono), a Salento e a Pinocchio 1911. Da Ghisi resta l'assioma di *Mon corps parle tout seul*: l'articolazione del suono deve sempre seguire il movimento delle labbra, e le due parti non si separano mai (p. 43). Quando arriverà l'immagine: lo spazio cambia solo quando il suono articola. Uso privato possibile: Rothko e Fontana come partitura della forma (campi dai bordi sfrangiati, un taglio).
+
+**Forma.** I lavori più riusciti di Ghisi hanno un solo processo globale: il rallentando di 40 minuti di *I mille fuochi*, la storia del do maggiore, il glissando di glissandi. Per lo studio di 6–8 minuti: un'unica lunga apertura, con una funzione per sezione:
+- chiuso: famiglia simile, attacchi sincroni, legame alto; un campo che respira;
+- bordo: attacchi quasi sincroni, comincia la scia;
+- aperto: eventi in successione, il percorso attraversa la sala;
+- eventuale richiusura in contraddizione.
+
+Dalle sette osservazioni di Ghisi sulla concatenazione (pp. 40–41): il lavoro sta nelle transizioni; ogni processo va da qualche parte ma non dichiara dove finisce, e l'ascoltatore si chiede quanto potrà durare; la durata va tenuta "as long as musically possible"; un po' d'ironia aiuta, se non diventa barzelletta. La contraddizione funziona come sorpresa (Schell, citato da Ghisi p. 96; Sciarrino: i compositori non devono mantenere ciò che promettono).
+
+### 108.3 Nel piano di dicembre
+- Lo strumento resta congelato: F1 e F2 si scrivono a mano dai valori del CSV, il legame esiste già.
+- Collocazione possibile negli schizzi del piano: (a) timbro fermo, spazio che cambia → legame e principio dell'attacco; (b) accordo e contraddizione → percorso; (c) timbro che cambia, spazio fermo → resta il controllo, con la scia come variante se c'è tempo.
+- Ciò che regge all'ascolto entra nello strumento v1.0 (25–29 gen), con una voce nel blocco 10 del registro.
+
+**Da decidere (Lorenzo):** quali funzioni provare (raccomandazione: F1 e F2; F3 solo riportando dentro il legame); la parola come modello o fuori; la forma come unica apertura.
