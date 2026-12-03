@@ -17,6 +17,8 @@ Misure derivate:
 Confronti per qualita', appaiati per rotazione, ruolo e blocco (8 coppie di prove):
   H1  T(A) > T(X): lo spazio cambia chi sta con chi. Permutazione esatta a segni scambiati, unilaterale.
   H2  in X: quante S (vince il timbro) e quante V (vince lo spazio); binomiale bilaterale fra S e V.
+  H2b (aggiunta il 2 dic dopo 20 prove T, prima della chiave) eccesso di V in X rispetto ad A e C0, appaiato:
+      V fuori da X non viene dallo spazio (per esempio dall'altezza). Esplorativa, non entra nei criteri.
   H3  separazione(A) > separazione(C0): lo spazio apre il suono (uno o molti). Permutazione unilaterale;
       X - C0 bilaterale; conteggio delle M per disposizione.
   H4  3a contro 3b: quale coppia resta unita quando l'altra si apre (Sandell 1995); test dei segni.
@@ -158,6 +160,18 @@ def main():
         chi = "il timbro" if X["S"] > X["V"] else ("lo spazio" if X["V"] > X["S"] else "nessuno dei due")
         p(f"H2 in X: S (timbro) {X['S']}, V (spazio) {X['V']}, altre {sum(X.values()) - X['S'] - X['V']}; "
           f"binomiale S contro V p = {pSV:.4f}; prevale {chi}")
+        # H2b, aggiunta il 2 dic dopo 20 prove T e PRIMA di aprire la chiave (controllo cieco: 6 V su 9 prove B,
+        # quindi almeno 2 V fuori da X). V conta gruppi misti; in A e C0 lo spazio non li puo' formare, quindi
+        # vengono da altro (per esempio dall'altezza: le coppie di timbro sono a incastro, gravi e acuti sono misti).
+        # La parte di V dovuta allo spazio e' l'eccesso di V in X rispetto ad A e a C0, a parita' di prova.
+        iV = {(d["lay"], d["rot"], d["ruolo"], d["blocco"]): float(d["div"] == "V") for d in D}
+        nV = {lay: sum(1 for d in D if d["lay"] == lay and d["div"] == "V") for lay in ("C0", "A", "X")}
+        dVA, dVC = diff(iV, "X", "A"), diff(iV, "X", "C0")
+        mVA, pVA = perm_appaiata(dVA, True) if dVA else (float("nan"), float("nan"))
+        mVC, pVC = perm_appaiata(dVC, True) if dVC else (float("nan"), float("nan"))
+        p(f"H2b (esplorativa, fissata prima della chiave) V per disposizione: C0 {nV['C0']}, A {nV['A']}, "
+          f"X {nV['X']}; eccesso di V in X: X - A {mVA:+.2f}, p = {pVA:.4f}; X - C0 {mVC:+.2f}, p = {pVC:.4f} "
+          f"(unilaterali). V fuori da X = gruppi misti non dovuti allo spazio.")
         dA = diff(iS, "A", "C0")
         mA, pA = perm_appaiata(dA, True) if dA else (float("nan"), float("nan"))
         dX = diff(iS, "X", "C0")
