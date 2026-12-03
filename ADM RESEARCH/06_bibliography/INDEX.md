@@ -42,6 +42,7 @@ La pratica immersiva corrente è **descrittiva ed element-driven**: gli ingegner
 | [[normandeau2009]] (timbre_spatialisation) | Timbre Spatialisation: medium is the space | compositivo, film | letto |
 | [[normandeau2009_annotazioni]] | Normandeau 2009: le sottolineature di Lorenzo | compositivo, film | letto |
 | [[carpentier2016_annotazioni]] | Carpentier et al. 2016: le sottolineature di Lorenzo | compositivo, percettivo | letto |
+| [[barrett2002_annotazioni]] | Barrett 2002: le sottolineature di Lorenzo (p. 314, intrinseco / estrinseco) | compositivo | letto |
 | [[otondo2008]] | Contemporary trends in use of space | compositivo, analitico | letto |
 | [[vandegorne2024]] | Space, Sound, and Acousmatic Music | compositivo, percettivo, film | letto |
 | [[bruemmer_compperc]] (bruemmer2017) | Composition and Perception in Spatial Audio | compositivo, percettivo, standard | letto |
@@ -116,3 +117,9 @@ Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura 
 ## Note dell'agente (1 dic 2026)
 - [[idrovo2022]] — *The "Gravitational Pull" of Cuarón's Gravity*: continuità immersiva, piani sequenza e suono 3D (Atmos vs 5.1), ASL come covariata. Lettura parziale (pp. 126–136).
 - [[catena2024_annotazioni]] — Catena e Frisk 2024, nota dalle sottolineature e dai commenti di Lorenzo in Zotero (approccio relativista, prospettiva del video). Coda prioritaria del 1 dic 2026.
+
+## Note dell'agente (3 dic 2026)
+- [[barrett2002_annotazioni]] — Barrett 2002, nota dalle sottolineature di Lorenzo (quattro approcci allo spazio; intrinseco ed estrinseco, p. 314). Coda prioritaria.
+- [[knighthill2020]] — *Audiovisual spaces*: lo spazio come quadro per il rapporto suono-immagine; zone personale / azione / vista; *VOID* come luogo che entra nel timbro. Per §6.2 e §6.4.
+- [[fraisse2026]] — *Composing with acoustic niches*: reattività seguita, inversa e artistica di un'installazione al suono del luogo (Niches Acoustiques, N = 37). Per §6.2.
+- [[drever2002]] — *Soundscape composition*: composizione di paesaggio sonoro, acusmatica ed etnografia; i quattro punti di Truax. Per §6.1–6.2.
