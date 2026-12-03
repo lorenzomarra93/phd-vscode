@@ -1,50 +1,33 @@
 desc: Timbro e spazio 2 · carrier (ICST 2026)
-// 3 dicembre 2026. Pannello della v2 di "timbro e spazio": non elabora audio. Accanto alla v1 (congelata), non al suo posto.
-// I controlli si leggono qui; timbro_spazio2.lua analizza, applica le regole e passa i dati al pannello nella
-// memoria condivisa "ICST_timbro_spazio2" (gmem).
+// 3 dicembre 2026, versione semplice (tavola D). Pannello di "timbro e spazio 2": non elabora audio.
+// La versione a moduli della mattina e' in archivio/v2_moduli_2026-12-03/.
 //
-// TRE ZONE, come lo schizzo del frame 8 su Miro:
-//   TIMBRO (sinistra): mappa 3D che SOLO MOSTRA. I suoi assi sono i primi tre descrittori collegati alla regola
-//     scelta sopra la mappa (Distanza o Segui), nell'ordine attacco, brillantezza, rumorosita', densita', altezza, dinamica.
-//   PATCH (centro): moduli e cavi. Sei moduli descrittore e un modulo Carrier hanno un'uscita (●); due moduli
-//     regola, Distanza e Segui, hanno gli ingressi a sinistra. Una regola usa SOLO i descrittori collegati.
-//     Trascina dall'uscita ● alla regola per collegare; trascina in su o in giu' il peso sul cavo per cambiarlo;
-//     tasto destro sul peso per scollegare. I moduli si spostano trascinando la testata; le posizioni restano nel progetto.
-//   SPAZIO (destra): cerchio vuoto = la tua automazione, punto pieno = dopo le regole; anello viola = carrier,
-//     con la sua scia (gli ultimi RITARDO ms); guinzaglio = linea dalla sorgente al punto della scia che sta inseguendo.
-// SOTTO: tabella delle sorgenti (colonna ◉: clic = questa traccia e' il carrier) e controlli generali.
-// Il carrier si sceglie col cursore "Carrier" (0 = nessuno): si puo' automatizzare, cosi' cambia nel tempo.
+// TIMBRO (sinistra): mappa 3D, solo vista. X centroide (o f0), Y rumorosita', Z dinamica (LUFS). Le linee fra le
+//   sorgenti sono la sovrapposizione spettrale della coppia: piu' spesse e scure = piu' sovrapposte.
+// MATRICE (centro): quattro descrittori, una colonna (Distanza). Spina = il descrittore decide la distanza; peso accanto.
+//   Sotto, il CARRIER: "Segui il carrier" acceso o spento, la traccia, il ritardo massimo.
+// SPAZIO (destra): cerchio vuoto = la tua automazione, punto pieno = dopo la regola, anello viola = carrier con la scia,
+//   tratteggio = guinzaglio verso il punto della scia che la sorgente sta inseguendo.
+// CALCOLA (in alto) lancia timbro_spazio2.lua se timbro_spazio2_ascolta.lua e' acceso; altrimenti lancia lo script da Actions.
 // Attenzione EEL2: niente numeri come 1e-6; i nomi non distinguono maiuscole e minuscole.
 
 options:gmem=ICST_timbro_spazio2
 
 slider1:modo=1<0,1,1{Mostra,Applica}>-Modo
-slider2:regola_dist=0.8<-1,1,0.01>-Regola Distanza (- contraddizione, + accordo)
-slider3:regola_segui=1<-1,1,0.01>-Regola Segui (- contraddizione, + accordo)
-slider4:forza=0.6<0,1,0.01>-Forza
-slider5:transizione=300<0,2000,10>-Transizione (ms)
-slider6:sensibilita=0.8<0.5,1,0.01>-Sensibilita'
-slider7:ritardo=1500<0,4000,10>-Ritardo massimo di Segui (ms)
-slider8:carrier=0<0,8,1>-Carrier (0 = nessuno)
-slider9:prima=1<1,64,1>-Prima sorgente dell'encoder
-slider10:brill=0<0,1,1{Riferita (solo timbro),Assoluta (come si sente)}>-Brillantezza
-slider11:tenuta=2000<0,5000,50>-Tenuta minima di uno stato (ms)
-slider12:categorie=0<0,1,1{No,Si'}>-Categorie (tre livelli per qualita')
-slider13:vista=0<0,1,1{Distanza,Segui}>-Mappa del timbro: assi della regola
-slider14:pd0=0<0,1,0.05>-Distanza: attacco
-slider15:pd1=1<0,1,0.05>-Distanza: brillantezza
-slider16:pd2=1<0,1,0.05>-Distanza: rumorosita'
-slider17:pd3=0<0,1,0.05>-Distanza: densita'
-slider18:pd4=0<0,1,0.05>-Distanza: altezza
-slider19:pd5=0<0,1,0.05>-Distanza: dinamica
-slider20:ps0=0<0,1,0.05>-Segui: attacco
-slider21:ps1=1<0,1,0.05>-Segui: brillantezza
-slider22:ps2=0<0,1,0.05>-Segui: rumorosita'
-slider23:ps3=0<0,1,0.05>-Segui: densita'
-slider24:ps4=0<0,1,0.05>-Segui: altezza
-slider25:ps5=0<0,1,0.05>-Segui: dinamica
-slider26:cavo_dist=0<0,1,1{No,Si'}>-Carrier collegato a Distanza
-slider27:cavo_segui=1<0,1,1{No,Si'}>-Carrier collegato a Segui
+slider2:regola=0.8<-1,1,0.01>-Regola (- contraddizione, + accordo)
+slider3:forza=0.6<0,1,0.01>-Forza
+slider4:transizione=300<0,2000,10>-Transizione (ms)
+slider5:sensibilita=0.8<0.5,1,0.01>-Sensibilita'
+slider6:tenuta=2000<0,5000,50>-Tenuta minima di uno stato (ms)
+slider7:ritardo=1500<0,4000,10>-Ritardo massimo (ms)
+slider8:carrier=1<0,8,1>-Carrier (traccia)
+slider9:segui=0<0,1,1{Spento,Acceso}>-Segui il carrier
+slider10:prima=1<1,64,1>-Prima sorgente dell'encoder
+slider11:centro=0<0,1,1{Centroide,Fondamentale f0}>-Centroide o f0
+slider12:p_ov=1<0,1,0.05>-Peso: sovrapposizione spettrale
+slider13:p_din=0<0,1,0.05>-Peso: dinamica
+slider14:p_cen=0<0,1,0.05>-Peso: centroide o f0
+slider15:p_rum=0<0,1,0.05>-Peso: rumorosita'
 
 in_pin:none
 out_pin:none
@@ -52,35 +35,27 @@ out_pin:none
 @init
 ext_noinit = 1;
 
-// --- memoria condivisa (stessa mappa in timbro_spazio2.lua) ---
+// --- memoria condivisa (stessa mappa in timbro_spazio2.lua e timbro_spazio2_ascolta.lua) ---
 G_SERIE = 0; G_N = 1; G_NP = 2; G_T0 = 3; G_DT = 4; G_NS = 5; G_MODO = 6; G_T1 = 13; G_TRANS = 14; G_TEN = 16;
-G_CAT = 17; G_SORG = 20; G_NOMI = 40; G_BASE = 1000; G_FIN = 70000; G_ACC = 140000; G_ST_T = 150000;
-G_ST_Q = 300000; G_EV = 250000; G_EVQ = 270000; G_ZB = 400000; G_ZF = 440000; G_LEG = 480000; G_RIT = 520000;
-G_DC = 560000; G_CARR = 600000;
-G_RD = 900; G_RS = 901; G_FOR = 902; G_SENS = 903; G_RITM = 904; G_CD = 905; G_CS = 906; G_BRILL = 907;
-G_PD = 910; G_PS = 920;
+G_SORG = 20; G_NOMI = 40; G_BASE = 1000; G_FIN = 70000; G_ACC = 140000; G_ST_T = 150000; G_ST_Q = 300000;
+G_EV = 250000; G_EVQ = 270000; G_ZB = 400000; G_ZF = 440000; G_LEG = 480000; G_RIT = 520000; G_DC = 560000;
+G_CARR = 600000; G_OV = 700000;
+G_REG = 900; G_FOR = 902; G_SENS = 903; G_RITM = 904; G_SEGUI = 905; G_CENTRO = 906; G_PESI = 910;
+G_CMD = 950; G_VIVO = 952; G_OCC = 953;
+NQ = 4;   // per stato e sorgente: 0 dinamica, 1 centroide, 2 f0, 3 rumorosita'
 
 // --- memoria locale ---
 TPX = 96; TPY = 104; TPZ = 112; SPX = 120; SPY = 128; SPZ = 136; BPX = 144; BPY = 152; DEL = 160;
-ORD = 168; QX = 176; QY = 184; QZ = 192; MANCA = 200; ORS = 208; FLX = 216; FLY = 224; AXQ = 240;
-MX = 1000; MY = 1010; MW = 1020; MH = 1030;                       // moduli: 0..5 descrittori, 6 carrier, 7 Distanza, 8 Segui
-CA = 1100; CX1 = 1120; CY1 = 1140; CX2 = 1160; CY2 = 1180; CMX = 1200; CMY = 1220;   // cavi: id = regola * 7 + uscita
+ORD = 168; QX = 176; QY = 184; QZ = 192; MANCA = 200; ORS = 208; FLX = 216; FLY = 224; PREV = 240;
+PREV[0] = 1; PREV[1] = 1; PREV[2] = 1; PREV[3] = 1;
 
-// posizioni di partenza (relative all'area della patch); @serialize le sostituisce con quelle salvate
-i = 0;
-loop(6, MX[i] = 12; MY[i] = 30 + i * 36; MW[i] = 118; MH[i] = 28; i += 1;);
-MX[6] = 12; MY[6] = 256; MW[6] = 118; MH[6] = 50;
-MX[7] = 250; MY[7] = 20; MW[7] = 150; MH[7] = 128;
-MX[8] = 250; MY[8] = 176; MW[8] = 150; MH[8] = 160;
-
-serie_vista = -99; sel = 0; drag = 0; last_cap = 0; stato_cur = 0;
+serie_vista = -99; sel = 0; drag = 0; last_cap = 0; stato_cur = 0; vivo_prec = -99; fermo = 999; avviso_t = 0;
 t_yaw = 0.6; t_pitch = 0.35; s_yaw = 0.35; s_pitch = 0.65; ruota = 0; mosso = 0; corpus = 1;
 
-// --- colori (0xRRGGBB), quelli degli ICST AmbiPlugins 4.0 ---
 C_FIN = 0x323E44; C_BAR = 0x434E54; C_CAMPO = 0x263238; C_BORDO = 0x8E989B; C_BLU = 0x42A2C8;
 C_TESTO = 0xFFFFFF; C_TESTO2 = 0xC9D0D3; C_RADAR = 0xD3D3D3; C_LINEA = 0xA9A9A9; C_ASSE = 0x8C8C8C;
 C_VERDE = 0x006400; C_SCURO = 0x222222; C_SEL = 0x8A2BE2; C_OK = 0x2E9E48; C_PRATO = 0xC3E3C3;
-C_MOD = 0x3B474D; C_TESTATA = 0x4E5B61; C_CARR = 0xB57BEE;
+C_CARR = 0xB57BEE; C_OV = 0x1E6E96;
 
 function setc(c) ( gfx_r = ((c >> 16) & 255) / 255; gfx_g = ((c >> 8) & 255) / 255; gfx_b = (c & 255) / 255; gfx_a = 1; );
 function setca(c, a) ( setc(c); gfx_a = a; );
@@ -106,27 +81,18 @@ function pulsante(x, y, w, h, str, acceso) (
          : (setc(C_BORDO); gfx_roundrect(x, y, w, h, 5, 1););
   setc(C_TESTO); gfx_setfont(1); testo_c(x, y, w, h, str);
 );
-function casella(x, y, acceso) (
-  setc(C_BORDO); gfx_roundrect(x, y, 16, 16, 3, 1);
-  acceso ? (setc(C_BLU); gfx_rect(x + 2, y + 2, 13, 13); setc(0xFFFFFF); gfx_line(x + 4, y + 8, x + 7, y + 12, 1); gfx_line(x + 7, y + 12, x + 13, y + 4, 1););
-);
-// cursore n (1..27): maschera per slider_automate e sliderchange
 function tocca(num) local(m) ( m = 2 ^ (num - 1); slider_automate(m); sliderchange(m); );
+function peso(d) ( slider(12 + d); );
 
-NQ = 6;
-function nome_q(q) ( q == 0 ? "attacco" : q == 1 ? "brillantezza" : q == 2 ? "rumorosità" : q == 3 ? "densità" : q == 4 ? "altezza" : q == 5 ? "dinamica" : "nessuno"; );
-function corto_q(q) ( q == 0 ? "attacco" : q == 1 ? "brill." : q == 2 ? "rumor." : q == 3 ? "densità" : q == 4 ? "altezza" : "dinam."; );
-function basso_q(q) ( q == 0 ? "morbido" : q == 1 ? "scuro" : q == 2 ? "armonico" : q == 3 ? "rado" : q == 4 ? "grave" : "piano"; );
-function alto_q(q) ( q == 0 ? "secco" : q == 1 ? "brillante" : q == 2 ? "rumoroso" : q == 3 ? "denso" : q == 4 ? "acuto" : "forte"; );
-function livello(v) ( floor(min(v, 0.9999) * 3); );
-function cat_str(dest, q, v) local(c) (
-  c = livello(v);
-  strcpy(dest, c == 0 ? basso_q(q) : c == 1 ? "medio" : alto_q(q));
-);
-function qv(v) ( v >= 0 && categorie >= 0.5 ? (livello(v) + 0.5) / 3 : v; );
-function q_di(st, k, q) ( q >= 0 && q < NQ ? gmem[G_ST_Q + (st * N + k) * NQ + q] : -1; );
-// peso del cavo descrittore q -> regola r (0 Distanza, 1 Segui); 0 = non collegato
-function peso(r, q) ( slider(14 + r * 6 + q); );
+// descrittori: 0 sovrapposizione, 1 dinamica, 2 centroide (o f0), 3 rumorosita'
+function nome_d(d) ( d == 0 ? "Sovrapposizione spettrale" : d == 1 ? "Dinamica (LUFS)" : d == 2 ? (centro >= 0.5 ? "Fondamentale f0" : "Centroide") : "Rumorosità"; );
+function corto_d(d) ( d == 0 ? "sovrapp." : d == 1 ? "dinamica" : d == 2 ? (centro >= 0.5 ? "f0" : "centroide") : "rumor."; );
+function basso_d(d) ( d == 1 ? "piano" : d == 2 ? (centro >= 0.5 ? "grave" : "scuro") : "armonico"; );
+function alto_d(d) ( d == 1 ? "forte" : d == 2 ? (centro >= 0.5 ? "acuto" : "brillante") : "rumoroso"; );
+// colonna (0..3) di gmem per un descrittore per suono
+function col_d(d) ( d == 1 ? 0 : d == 2 ? (centro >= 0.5 ? 2 : 1) : 3; );
+function q_di(st, k, d) ( gmem[G_ST_Q + (st * N + k) * NQ + col_d(d)]; );
+function ov_di(st, i, j) ( gmem[G_OV + st * 64 + i * 8 + j]; );
 
 function prepara() local(k, c, i) (
   k = 0;
@@ -142,7 +108,6 @@ function prepara() local(k, c, i) (
   );
 );
 
-// proiezione 3D (come la v1)
 function proj(x, y, z) local(xr, zr, yr) (
   xr = x * cos(vyaw) + z * sin(vyaw);
   zr = 0 - x * sin(vyaw) + z * cos(vyaw);
@@ -178,14 +143,12 @@ function arco(piano) local(i, a, lx, ly) (
     lx = pjx; ly = pjy; i += 1;
   );
 );
-function coord(q, asse) ( asse >= NQ ? 0 : (q >= 0 ? q - 0.5 : 0); );
+function cv(v) ( v >= 0 ? v - 0.5 : 0; );
 function vista_t() ( vyaw = t_yaw; vpitch = t_pitch; C3X = V3X + V3S / 2; C3Y = V3Y + V3S / 2 + 8; SC3 = 194; );
 function vista_s() ( vyaw = s_yaw; vpitch = s_pitch; C3X = SX + SS / 2; C3Y = SY + SS / 2 + 10; SC3 = 219; );
 function casella_asse(x, y, str) (
   setc(C_RADAR); gfx_rect(x - 9, y - 9, 18, 18); setc(C_VERDE); gfx_roundrect(x - 9, y - 9, 18, 18, 0, 0); testo_c(x - 9, y - 9, 18, 18, str);
 );
-
-// cursore orizzontale (colonna dei controlli in basso a destra)
 function cursore(id, y, etich, v, vmin, vmax, txt) local(x0, w, u) (
   x0 = RX + 96; w = RW - 96 - 64;
   setc(C_TESTO); gfx_setfont(1); testo(RX + 10, y + 3, etich);
@@ -198,69 +161,38 @@ function cursore(id, y, etich, v, vmin, vmax, txt) local(x0, w, u) (
   drag == id ? (u = max(0, min(1, (mouse_x - x0) / w));) : (u = -1;);
   u;
 );
-// cursore piccolo dentro un modulo regola
-function minic(id, x, y, w, etich, v, vmin, vmax, txt) local(u) (
-  setc(C_TESTO2); gfx_setfont(3); testo(x, y, etich);
-  setc(C_TESTO); testo_d(x, y - 1, w, 14, txt);
-  setc(C_CAMPO); gfx_rect(x, y + 17, w, 5); setc(0x1B2427); gfx_roundrect(x, y + 17, w, 5, 2, 1);
+// cursore piccolo (matrice e carrier)
+function minic(id, x, y, w, v, vmin, vmax, attivo) local(u) (
+  setc(C_CAMPO); gfx_rect(x, y + 7, w, 5); setc(0x1B2427); gfx_roundrect(x, y + 7, w, 5, 2, 1);
   u = (v - vmin) / (vmax - vmin);
-  setc(C_BLU); gfx_circle(x + u * w, y + 19, 5, 1, 1);
-  clic && !preso && dentro(x - 6, y + 10, w + 12, 18) ? (drag = id; preso = 1;);
+  setc(attivo ? C_BLU : 0x5C6A70); gfx_circle(x + u * w, y + 9, 6, 1, 1);
+  clic && !preso && attivo && dentro(x - 8, y, w + 16, 18) ? (drag = id; preso = 1;);
   drag == id ? (u = max(0, min(1, (mouse_x - x) / w));) : (u = -1;);
   u;
 );
-
-// cavo: curva di Bezier un po' cadente fra un'uscita e un ingresso
-function punti_cavo(xa, ya, xb, yb) ( CDX = max(30, abs(xb - xa) * 0.5); );
-function cavo(xa, ya, xb, yb, spesso) local(i, u, a, b, c, d, xp, yp, xq, yq) (
-  punti_cavo(xa, ya, xb, yb);
-  i = 0;
-  loop(25,
-    u = i / 24; a = (1 - u) ^ 3; b = 3 * u * (1 - u) ^ 2; c = 3 * u * u * (1 - u); d = u ^ 3;
-    xq = a * xa + b * (xa + CDX) + c * (xb - CDX) + d * xb;
-    yq = a * ya + b * ya + c * yb + d * yb + sin(u * $pi) * 10;
-    i > 0 ? (spesso ? linea2(xp, yp, xq, yq) : gfx_line(xp, yp, xq, yq, 1););
-    xp = xq; yp = yq; i += 1;
-  );
-);
-// ingresso di una regola per l'uscita "slot" (0..5 descrittori, 6 carrier)
-function ingresso_y(m, slot) ( PY + MY[m] + 30 + slot * 13; );
-function uscita_x(m) ( PX + MX[m] + MW[m]; );
-function uscita_y(m) ( PY + MY[m] + (m == 6 ? 34 : MH[m] / 2); );
-
-// geometria dei 14 cavi possibili: CA = collegato, estremi e punto del peso a meta' cavo
-function geometria() local(r, slot, id) (
-  r = 0;
-  loop(2,
-    slot = 0;
-    loop(7,
-      id = r * 7 + slot;
-      CA[id] = slot < 6 ? peso(r, slot) > 0 : (r == 0 ? cavo_dist >= 0.5 : cavo_segui >= 0.5);
-      CX1[id] = uscita_x(slot); CY1[id] = uscita_y(slot);
-      CX2[id] = PX + MX[7 + r]; CY2[id] = ingresso_y(7 + r, slot);
-      punti_cavo(CX1[id], CY1[id], CX2[id], CY2[id]);
-      CMX[id] = 0.125 * CX1[id] + 0.375 * (CX1[id] + CDX) + 0.375 * (CX2[id] - CDX) + 0.125 * CX2[id];
-      CMY[id] = 0.5 * CY1[id] + 0.5 * CY2[id] + 10;
-      slot += 1;
-    );
-    r += 1;
-  );
+function spina(x, y, accesa, col) (
+  setc(0x1B2427); gfx_circle(x, y, 12, 1, 1); setc(C_BORDO); gfx_circle(x, y, 12, 0, 1);
+  accesa ? (setc(col); gfx_circle(x, y, 8, 1, 1); setc(0xFFFFFF); gfx_circle(x, y, 2.5, 1, 1);)
+         : (setc(0x0E1416); gfx_circle(x, y, 4, 1, 1););
 );
 
 @serialize
-file_mem(0, MX, 9);
-file_mem(0, MY, 9);
+file_mem(0, PREV, 4);
 
 @gfx 1180 780
 gfx_setfont(1, "Helvetica Neue", 13);
 gfx_setfont(2, "Helvetica Neue", 13, 'b');
 gfx_setfont(3, "Helvetica Neue", 11);
 clic = (mouse_cap & 1) && !(last_cap & 1);
-rclic = (mouse_cap & 2) && !(last_cap & 2);
 rilascio = !(mouse_cap & 1) && (last_cap & 1);
-lasciato = rilascio ? drag : 0;
 !(mouse_cap & 1) ? drag = 0;
 preso = 0;
+
+// --- ascoltatore acceso? (il suo contatore cambia a ogni giro) ---
+vivo = gmem[G_VIVO];
+vivo != vivo_prec ? (vivo_prec = vivo; fermo = 0;) : (fermo += 1;);
+ascolta = vivo >= 0 && fermo < 45;
+occupato = gmem[G_OCC] >= 0.5;
 
 // --- dati ---
 SERIE = gmem[G_SERIE]; N = min(8, gmem[G_N]); NP = gmem[G_NP]; T0 = gmem[G_T0]; DT = gmem[G_DT]; NS = gmem[G_NS];
@@ -274,103 +206,43 @@ dati ? (
   stato_cur = max(0, min(stato_cur, NS - 1));
   while (stato_cur > 0 && gmem[G_ST_T + stato_cur] > tt + 0.000001) ( stato_cur -= 1; );
   while (stato_cur < NS - 1 && gmem[G_ST_T + stato_cur + 1] <= tt + 0.000001) ( stato_cur += 1; );
-  CC = gmem[G_CARR + g];                     // carrier usato dal calcolo in questo punto (1..N, 0 = nessuno)
+  CC = gmem[G_CARR + g];
 ) : (
   CC = 0;
 );
 NMAX = dati ? N : 8;
 
-// --- fondo e barra in alto ---
+// --- barra in alto ---
 setc(C_FIN); gfx_rect(0, 0, gfx_w, gfx_h);
 setc(C_BAR); gfx_rect(0, 0, gfx_w, 40); setc(C_CAMPO); gfx_line(0, 40, gfx_w, 40);
 pulsante(10, 6, 80, 28, "Mostra", modo < 0.5);
 pulsante(96, 6, 80, 28, "Applica", modo >= 0.5);
 clic && dentro(10, 6, 80, 28) ? (modo = 0; tocca(1); preso = 1;);
 clic && dentro(96, 6, 80, 28) ? (modo = 1; tocca(1); preso = 1;);
-setc(C_TESTO2); gfx_setfont(3);
-testo(190, 14, modo >= 0.5 ? "Applica: lo script scrive X/Y/Z dentro la selezione" : "Mostra: lo script misura e non scrive niente");
+setc(ascolta ? C_BLU : 0x5C6A70); gfx_rect(190, 6, 110, 28); setc(ascolta ? 0x2B7FA3 : C_BORDO); gfx_roundrect(190, 6, 110, 28, 5, 1);
+setc(C_TESTO); gfx_setfont(2); testo_c(190, 6, 110, 28, occupato ? "calcolo…" : "CALCOLA");
+clic && dentro(190, 6, 110, 28) ? (ascolta ? (gmem[G_CMD] = gmem[G_CMD] + 1;) : (avviso_t = 150;); preso = 1;);
+avviso_t > 0 ? avviso_t -= 1;
+gfx_setfont(3);
+avviso_t > 0 ? (setc(0xE0A040); testo(312, 14, "Ascoltatore spento: lancia una volta timbro_spazio2_ascolta.lua (Actions)."))
+             : (setc(C_TESTO2); testo(312, 14, ascolta ? (modo >= 0.5 ? "Applica: scrive X/Y/Z nella selezione" : "Mostra: misura e non scrive")
+                                                      : "ascoltatore spento · oppure lancia lo script da Actions"););
 dati ? (
-  sprintf(#info, "t %.1f s · stato %d di %d · lancio %d · %d sorgenti · %.2f–%.2f s · %s", tt, stato_cur + 1, NS,
-          SERIE, N, T0, T1, MODO_D >= 0.5 ? "applicato" : "solo mostrato");
-  testo_d(gfx_w - 560, 0, 550, 40, #info);
-) : (
-  testo_d(gfx_w - 420, 0, 410, 40, "nessun dato: lancia timbro_spazio2.lua");
+  sprintf(#info, "t %.1f s · stato %d di %d · lancio %d · %d sorgenti · %s", tt, stato_cur + 1, NS, SERIE, N,
+          MODO_D >= 0.5 ? "applicato" : "solo mostrato");
+  setc(C_TESTO2); testo_d(gfx_w - 420, 0, 410, 40, #info);
 );
 
 // =====================================================================================================
-// --- PATCH: geometria e mouse (prima di disegnare, cosi' un clic fa una cosa sola) ---
-PX = 384; PY = 72; PW = 412; PH = 360;
-geometria();
-// pesi sui cavi: trascina = cambia, tasto destro = scollega
-id = 0;
-loop(14,
-  CA[id] && dentro(CMX[id] - 21, CMY[id] - 9, 42, 18) ? (
-    clic && !preso ? (drag = 300 + id; my0 = mouse_y; w0 = id % 7 < 6 ? peso(floor(id / 7), id % 7) : 1; preso = 1;);
-    rclic ? (
-      id % 7 < 6 ? (slider(14 + floor(id / 7) * 6 + id % 7) = 0; tocca(14 + floor(id / 7) * 6 + id % 7);)
-                 : (id < 7 ? (cavo_dist = 0; tocca(26);) : (cavo_segui = 0; tocca(27);););
-    );
-  );
-  id += 1;
-);
-drag >= 300 && drag < 314 ? (
-  id = drag - 300;
-  id % 7 < 6 ? (
-    nuovo = max(0.05, min(1, floor((w0 - (mouse_y - my0) * 0.01) * 20 + 0.5) / 20));
-    nuovo != peso(floor(id / 7), id % 7) ? (slider(14 + floor(id / 7) * 6 + id % 7) = nuovo; tocca(14 + floor(id / 7) * 6 + id % 7););
-  );
-);
-// uscite: trascina un cavo nuovo
-m = 0;
-loop(7,
-  clic && !preso && sqr(mouse_x - uscita_x(m)) + sqr(mouse_y - uscita_y(m)) < 100 ? (drag = 200 + m; preso = 1;);
-  m += 1;
-);
-// cavo lasciato su una regola
-lasciato >= 200 && lasciato < 207 ? (
-  m = lasciato - 200; r = -1;
-  dentro(PX + MX[7] - 12, PY + MY[7], MW[7] + 12, MH[7]) ? r = 0;
-  dentro(PX + MX[8] - 12, PY + MY[8], MW[8] + 12, MH[8]) ? r = 1;
-  r >= 0 ? (
-    m < 6 ? (peso(r, m) <= 0 ? (slider(14 + r * 6 + m) = 1; tocca(14 + r * 6 + m););)
-          : (r == 0 ? (cavo_dist = 1; tocca(26);) : (cavo_segui = 1; tocca(27);););
-  );
-);
-// testate: sposta il modulo (i descrittori si prendono ovunque)
-m = 8;
-loop(9,
-  hh = m < 6 ? MH[m] : 20;
-  clic && !preso && dentro(PX + MX[m], PY + MY[m], MW[m], hh) ? (drag = 100 + m; ox = mouse_x - MX[m]; oy = mouse_y - MY[m]; preso = 1;);
-  m -= 1;
-);
-drag >= 100 && drag < 109 ? (
-  m = drag - 100;
-  MX[m] = max(0, min(PW - MW[m], mouse_x - ox)); MY[m] = max(0, min(PH - MH[m], mouse_y - oy));
-  geometria();
-);
-// corpo del modulo Carrier: clic = carrier successivo (0 = nessuno)
-clic && !preso && dentro(PX + MX[6], PY + MY[6] + 20, MW[6] - 12, MH[6] - 20) ? (
-  carrier = (carrier + 1) % (NMAX + 1); tocca(8); preso = 1;
-);
-
-// =====================================================================================================
-// --- TIMBRO: mappa 3D, solo vista. Assi = i primi tre descrittori collegati alla regola scelta ---
+// --- TIMBRO: mappa 3D, solo vista ---
 V3X = 12; V3Y = 72; V3S = 360;
-NA = 0; q = 0;
-loop(NQ, peso(vista, q) > 0 && NA < 3 ? (AXQ[NA] = q; NA += 1;); q += 1;);
-AX0 = NA > 0 ? AXQ[0] : NQ; AX1 = NA > 1 ? AXQ[1] : NQ; AX2 = NA > 2 ? AXQ[2] : NQ;
 vista_t();
 gfx_setfont(2); setc(C_TESTO); testo(V3X, 48, "Timbro");
-gfx_setfont(3); setc(C_TESTO2); testo(V3X + 56, 50, "assi di");
-pulsante(V3X + 104, 44, 90, 22, "Distanza", vista < 0.5); pulsante(V3X + 198, 44, 72, 22, "Segui", vista >= 0.5);
-clic && !preso && dentro(V3X + 104, 44, 90, 22) ? (vista = 0; tocca(13); preso = 1;);
-clic && !preso && dentro(V3X + 198, 44, 72, 22) ? (vista = 1; tocca(13); preso = 1;);
-setc(C_TESTO2); testo_d(V3X + 270, 44, 90, 22, "solo vista");
+gfx_setfont(3); setc(C_TESTO2); testo(V3X + 56, 50, "solo vista · linee = sovrapposizione spettrale");
 setc(C_RADAR); gfx_rect(V3X, V3Y, V3S, V3S);
 setc(0x7A7A7A); gfx_roundrect(V3X, V3Y, V3S, V3S, 0, 0);
-setc(0xC0C0C0);
-passo = categorie >= 0.5 ? 1 / 3 : 0.25; nlin = categorie >= 0.5 ? 4 : 5; i = 0;
-loop(nlin, lin3(-0.5 + i * passo, -0.5, -0.5, -0.5 + i * passo, -0.5, 0.5); lin3(-0.5, -0.5, -0.5 + i * passo, 0.5, -0.5, -0.5 + i * passo); i += 1;);
+setc(0xC0C0C0); i = 0;
+loop(5, lin3(-0.5 + i * 0.25, -0.5, -0.5, -0.5 + i * 0.25, -0.5, 0.5); lin3(-0.5, -0.5, -0.5 + i * 0.25, 0.5, -0.5, -0.5 + i * 0.25); i += 1;);
 e = 0;
 loop(12,
   e < 4 ? (b = (e & 1) ? 0.5 : -0.5; c = (e & 2) ? 0.5 : -0.5; xa = -0.5; ya = b; za = c; xb = 0.5; yb = b; zb = c;) :
@@ -381,44 +253,28 @@ loop(12,
   lin3(xa, ya, za, xb, yb, zb);
   e += 1;
 );
-gfx_setfont(3);
+// assi: X = centroide (o f0), Y = rumorosita', Z = dinamica; in grassetto se il descrittore ha la spina
 proj(-0.5, -0.5, -0.5); ox0 = pjx; oy0 = pjy;
-AX0 < NQ ? (
-  setc(C_VERDE); proj(0.5, -0.5, -0.5); linea2(ox0, oy0, pjx, pjy); casella_asse(pjx, pjy, "X");
-  setc(C_SCURO); sprintf(#t1, "%s ▶", alto_q(AX0)); testo(pjx + 12, pjy - 6, #t1);
-  proj(-0.25, -0.5, -0.5); setc(0x555555); testo(pjx - 10, pjy + 4, basso_q(AX0));
-);
-AX1 < NQ ? (
-  setc(C_VERDE); proj(-0.5, 0.5, -0.5); linea2(ox0, oy0, pjx, pjy); casella_asse(pjx, pjy, "Y");
-  setc(C_SCURO); sprintf(#t1, "▲ %s", alto_q(AX1)); testo(pjx + 12, pjy - 6, #t1);
-  proj(-0.5, -0.25, -0.5); setc(0x555555); testo(pjx + 6, pjy - 6, basso_q(AX1));
-);
-AX2 < NQ ? (
-  setc(C_VERDE); proj(-0.5, -0.5, 0.5); linea2(ox0, oy0, pjx, pjy); casella_asse(pjx, pjy, "Z");
-  setc(C_SCURO); testo(pjx + 12, pjy - 6, alto_q(AX2));
-  proj(-0.5, -0.5, -0.25); setc(0x555555); testo(pjx + 6, pjy + 2, basso_q(AX2));
-);
+setc(C_VERDE); proj(0.5, -0.5, -0.5); linea2(ox0, oy0, pjx, pjy); casella_asse(pjx, pjy, "X");
+gfx_setfont(peso(2) > 0 ? 2 : 3); setc(C_SCURO); sprintf(#t1, "%s ▶", alto_d(2)); testo(pjx + 12, pjy - 6, #t1);
+gfx_setfont(3); proj(-0.25, -0.5, -0.5); setc(0x555555); testo(pjx - 10, pjy + 4, basso_d(2));
+setc(C_VERDE); proj(-0.5, 0.5, -0.5); linea2(ox0, oy0, pjx, pjy); casella_asse(pjx, pjy, "Y");
+gfx_setfont(peso(3) > 0 ? 2 : 3); setc(C_SCURO); sprintf(#t1, "▲ %s", alto_d(3)); testo(pjx + 12, pjy - 6, #t1);
+gfx_setfont(3); proj(-0.5, -0.25, -0.5); setc(0x555555); testo(pjx + 6, pjy - 6, basso_d(3));
+setc(C_VERDE); proj(-0.5, -0.5, 0.5); linea2(ox0, oy0, pjx, pjy); casella_asse(pjx, pjy, "Z");
+gfx_setfont(peso(1) > 0 ? 2 : 3); setc(C_SCURO); testo(pjx + 12, pjy - 6, alto_d(1));
+gfx_setfont(3); proj(-0.5, -0.5, -0.25); setc(0x555555); testo(pjx + 6, pjy + 2, basso_d(1));
 setc(0x555555); gfx_setfont(3);
-NA == 0 ? (
-  sprintf(#t1, "Nessun descrittore collegato a %s:", vista < 0.5 ? "Distanza" : "Segui");
-  testo_c(V3X, V3Y + 6, V3S, 16, #t1);
-  testo_c(V3X, V3Y + 22, V3S, 16, "collegane uno nella patch al centro.");
-) : (
-  strcpy(#t1, "● stato attuale   · corpus   ");
-  NA >= 1 ? (strcat(#t1, "X "); strcat(#t1, corto_q(AX0)););
-  NA >= 2 ? (strcat(#t1, ", Y "); strcat(#t1, corto_q(AX1)););
-  NA >= 3 ? (strcat(#t1, ", Z "); strcat(#t1, corto_q(AX2)););
-  testo(V3X + 8, V3Y + 6, #t1);
-);
-dati && NA > 0 ? (
+sprintf(#t1, "X %s · Y rumorosità · Z dinamica", corto_d(2)); testo(V3X + 8, V3Y + 6, #t1);
+dati ? (
   corpus ? (
     k = 0;
     loop(N,
       ne = gmem[G_EV + k * 500]; e = 1;
-      setca(tcol(gmem[G_SORG + k]), 0.4);
+      setca(tcol(gmem[G_SORG + k]), 0.35);
       loop(ne,
         o = G_EVQ + (k * 500 + e) * NQ;
-        proj(coord(AX0 < NQ ? gmem[o + AX0] : 0.5, AX0), coord(AX1 < NQ ? gmem[o + AX1] : 0.5, AX1), coord(AX2 < NQ ? gmem[o + AX2] : 0.5, AX2));
+        proj(cv(gmem[o + col_d(2)]), cv(gmem[o + 3]), cv(gmem[o + 0]));
         gfx_circle(pjx, pjy, 2.5 * pjf, 1, 1);
         e += 1;
       );
@@ -427,12 +283,27 @@ dati && NA > 0 ? (
   );
   k = 0;
   loop(N,
-    a = AX0 < NQ ? q_di(stato_cur, k, AX0) : 0.5; b = AX1 < NQ ? q_di(stato_cur, k, AX1) : 0.5; c = AX2 < NQ ? q_di(stato_cur, k, AX2) : 0.5;
+    a = q_di(stato_cur, k, 2); b = q_di(stato_cur, k, 3); c = q_di(stato_cur, k, 1);
     MANCA[k] = a < 0 || b < 0 || c < 0;
-    QX[k] = coord(qv(a), AX0); QY[k] = coord(qv(b), AX1); QZ[k] = coord(qv(c), AX2);
+    QX[k] = cv(a); QY[k] = cv(b); QZ[k] = cv(c);
     proj(QX[k], QY[k], QZ[k]); TPX[k] = pjx; TPY[k] = pjy; TPZ[k] = pjz;
     ORD[k] = k;
     k += 1;
+  );
+  // sovrapposizione spettrale fra le coppie
+  i = 0;
+  loop(N,
+    j = i + 1;
+    loop(N - i - 1,
+      ov = ov_di(stato_cur, i, j);
+      ov >= 0 ? (
+        setca(C_OV, 0.15 + 0.8 * ov * ov);
+        ov > 0.6 ? linea2(TPX[i], TPY[i], TPX[j], TPY[j]) : gfx_line(TPX[i], TPY[i], TPX[j], TPY[j], 1);
+        ov > 0.8 ? (gfx_line(TPX[i] - 1, TPY[i], TPX[j] - 1, TPY[j], 1); gfx_line(TPX[i], TPY[i] - 1, TPX[j], TPY[j] - 1, 1););
+      );
+      j += 1;
+    );
+    i += 1;
   );
   i = 0;
   loop(N, j = i + 1; loop(N - i - 1, TPZ[ORD[j]] < TPZ[ORD[i]] ? (m = ORD[i]; ORD[i] = ORD[j]; ORD[j] = m;); j += 1;); i += 1;);
@@ -445,122 +316,84 @@ dati && NA > 0 ? (
   i = 0;
   loop(N,
     k = ORD[i];
-    proj(QX[k], QY[k], QZ[k]);
-    k == sel ? (setc(0xFFFFFF); gfx_circle(TPX[k], TPY[k], 12 * pjf, 1, 1););
-    k + 1 == CC ? (setc(C_SEL); gfx_circle(TPX[k], TPY[k], 13 * pjf, 0, 1); gfx_circle(TPX[k], TPY[k], 14 * pjf, 0, 1););
+    k == sel ? (setc(0xFFFFFF); gfx_circle(TPX[k], TPY[k], 12, 1, 1););
+    k + 1 == CC ? (setc(C_SEL); gfx_circle(TPX[k], TPY[k], 13, 0, 1); gfx_circle(TPX[k], TPY[k], 14, 0, 1););
     setc(tcol(gmem[G_SORG + k]));
-    MANCA[k] ? (gfx_circle(TPX[k], TPY[k], 7 * pjf, 0, 1); gfx_circle(TPX[k], TPY[k], 6 * pjf, 0, 1);) : gfx_circle(TPX[k], TPY[k], 7 * pjf, 1, 1);
+    MANCA[k] ? (gfx_circle(TPX[k], TPY[k], 7, 0, 1); gfx_circle(TPX[k], TPY[k], 6, 0, 1);) : gfx_circle(TPX[k], TPY[k], 7, 1, 1);
     setc(0x111111); gfx_setfont(2); sprintf(#t1, "%d", gmem[G_SORG + k]); testo(TPX[k] + 9, TPY[k] - 19, #t1);
     i += 1;
   );
 );
 
 // =====================================================================================================
-// --- PATCH: disegno ---
-gfx_setfont(2); setc(C_TESTO); testo(PX, 48, "Regole");
-gfx_setfont(3); setc(C_TESTO2); testo(PX + 56, 50, "una regola usa solo i descrittori collegati");
-setc(C_CAMPO); gfx_rect(PX, PY, PW, PH);
-setc(0x2E3B41); i = 1; loop(9, gfx_line(PX + i * PW / 10, PY, PX + i * PW / 10, PY + PH - 1); i += 1;);
-i = 1; loop(8, gfx_line(PX, PY + i * PH / 9, PX + PW - 1, PY + i * PH / 9); i += 1;);
-setc(0x7A7A7A); gfx_roundrect(PX, PY, PW, PH, 0, 0);
-// cavi (sotto i moduli)
-id = 0;
-loop(14,
-  CA[id] ? (
-    id % 7 == 6 ? setca(C_CARR, 0.95) : setca(C_BLU, 0.45 + 0.5 * peso(floor(id / 7), id % 7));
-    cavo(CX1[id], CY1[id], CX2[id], CY2[id], id % 7 == 6 || peso(floor(id / 7), id % 7) >= 0.5);
-  );
-  id += 1;
-);
-drag >= 200 && drag < 207 ? (
-  m = drag - 200; setca(m == 6 ? C_CARR : C_BLU, 0.9); cavo(uscita_x(m), uscita_y(m), mouse_x, mouse_y, 1);
-);
-// moduli descrittore
-q = 0;
-loop(6,
-  x = PX + MX[q]; y = PY + MY[q];
-  usato = peso(0, q) > 0 || peso(1, q) > 0;
-  setc(C_MOD); gfx_rect(x, y, MW[q], MH[q]); setc(usato ? C_BLU : C_BORDO); gfx_roundrect(x, y, MW[q], MH[q], 4, 1);
-  setc(C_TESTO); gfx_setfont(1); testo(x + 8, y + 3, nome_q(q));
-  dati ? (
-    v = q_di(stato_cur, sel, q);
-    setc(C_CAMPO); gfx_rect(x + 8, y + 19, MW[q] - 30, 4);
-    v >= 0 ? (setc(tcol(gmem[G_SORG + sel])); gfx_rect(x + 8, y + 19, (MW[q] - 30) * v, 4););
-  );
-  setc(usato ? C_BLU : C_BORDO); gfx_circle(uscita_x(q), uscita_y(q), 6, 1, 1); setc(C_FIN); gfx_circle(uscita_x(q), uscita_y(q), 2, 1, 1);
-  q += 1;
-);
-// modulo Carrier
-x = PX + MX[6]; y = PY + MY[6];
-setc(C_MOD); gfx_rect(x, y, MW[6], MH[6]); setc(C_TESTATA); gfx_rect(x, y, MW[6], 20);
-setc(C_CARR); gfx_roundrect(x, y, MW[6], MH[6], 4, 1);
-setc(C_TESTO); gfx_setfont(2); testo(x + 8, y + 3, "Carrier");
-gfx_setfont(1);
-carrier >= 1 ? (
-  setc(dati ? tcol(gmem[G_SORG + carrier - 1]) : C_CARR); gfx_circle(x + 14, y + 34, 6, 1, 1);
-  dati ? (strcpy(#nm, 300 + carrier - 1); sprintf(#t1, "%d · %s", gmem[G_SORG + carrier - 1], #nm);) : sprintf(#t1, "traccia %d", carrier);
-  strlen(#t1) > 12 ? (strcpy_substr(#t2, #t1, 0, 11); strcpy(#t1, #t2); strcat(#t1, "…"););
-  setc(C_TESTO); testo(x + 26, y + 27, #t1);
-) : (
-  setc(C_TESTO2); testo(x + 8, y + 27, "nessuno (clic)");
-);
-setc(C_CARR); gfx_circle(uscita_x(6), uscita_y(6), 6, 1, 1); setc(C_FIN); gfx_circle(uscita_x(6), uscita_y(6), 2, 1, 1);
-// moduli regola
-r = 0;
-loop(2,
-  m = 7 + r; x = PX + MX[m]; y = PY + MY[m];
-  setc(C_MOD); gfx_rect(x, y, MW[m], MH[m]); setc(C_TESTATA); gfx_rect(x, y, MW[m], 20);
-  setc(C_BORDO); gfx_roundrect(x, y, MW[m], MH[m], 4, 1);
-  setc(C_TESTO); gfx_setfont(2); testo(x + 8, y + 3, r == 0 ? "Distanza" : "Segui");
-  // ingressi: 6 descrittori e il carrier
-  slot = 0;
-  loop(7,
-    acceso = CA[r * 7 + slot];
-    setc(acceso ? (slot == 6 ? C_CARR : C_BLU) : 0x5C6A70); gfx_circle(x, ingresso_y(m, slot), 3.5, 1, 1);
-    slot += 1;
-  );
-  xs = x + 14; ws = MW[m] - 24;
-  r == 0 ? (
-    segno(#v1, regola_dist); u = minic(21, xs, y + 28, ws, "◀ contr.   accordo ▶", regola_dist, -1, 1, #v1);
-    u >= 0 ? (regola_dist = floor((u * 2 - 1) * 100 + 0.5) / 100; tocca(2););
-    setc(C_TESTO2); gfx_setfont(3);
-    nd = 0; q = 0; loop(6, peso(0, q) > 0 ? nd += 1; q += 1;);
-    sprintf(#t1, "%d descrittor%s", nd, nd == 1 ? "e" : "i"); testo(xs, y + 62, #t1);
-    testo(xs, y + 78, cavo_dist >= 0.5 ? "dal carrier" : "fra tutte le coppie");
-    testo(xs, y + 94, cavo_dist >= 0.5 ? "simili vicini al carrier" : "(piano orizzontale, come v1)");
-    nd == 0 ? (setc(0xE0A040); testo(xs, y + 110, "spenta: nessun descrittore"););
+// --- MATRICE ---
+PX = 384; PY = 72; PW = 412;
+gfx_setfont(2); setc(C_TESTO); testo(PX, 48, "Matrice");
+gfx_setfont(3); setc(C_TESTO2); testo(PX + 62, 50, "una spina = il descrittore decide la distanza");
+setc(C_CAMPO); gfx_rect(PX, PY, PW, 222); setc(0x4A5A62); gfx_roundrect(PX, PY, PW, 222, 4, 1);
+setc(C_TESTO2); gfx_setfont(1);
+testo(PX + 10, PY + 6, "Descrittore"); setc(C_TESTO); gfx_setfont(2); testo_c(PX + 250, PY, 60, 26, "Distanza");
+gfx_setfont(1); setc(C_TESTO2); testo(PX + 318, PY + 6, "Peso");
+setc(0x4A5A62); gfx_line(PX + 1, PY + 26, PX + PW - 2, PY + 26);
+d = 0;
+loop(4,
+  y = PY + 26 + d * 48;
+  d > 0 ? (setc(0x3B474D); gfx_line(PX + 1, y, PX + PW - 2, y););
+  d == 2 ? (
+    pulsante(PX + 10, y + 6, 84, 20, "Centroide", centro < 0.5); pulsante(PX + 98, y + 6, 50, 20, "f0", centro >= 0.5);
+    clic && !preso && dentro(PX + 10, y + 6, 84, 20) ? (centro = 0; tocca(11); preso = 1;);
+    clic && !preso && dentro(PX + 98, y + 6, 50, 20) ? (centro = 1; tocca(11); preso = 1;);
   ) : (
-    segno(#v1, regola_segui); u = minic(22, xs, y + 28, ws, "◀ contr.   accordo ▶", regola_segui, -1, 1, #v1);
-    u >= 0 ? (regola_segui = floor((u * 2 - 1) * 100 + 0.5) / 100; tocca(3););
-    sprintf(#v2, "%.1f s", ritardo / 1000); u = minic(23, xs, y + 62, ws, "ritardo massimo", ritardo, 0, 4000, #v2);
-    u >= 0 ? (ritardo = floor(u * 400 + 0.5) * 10; tocca(7););
-    setc(C_TESTO2); gfx_setfont(3);
-    nd = 0; q = 0; loop(6, peso(1, q) > 0 ? nd += 1; q += 1;);
-    sprintf(#t1, "%d descrittor%s", nd, nd == 1 ? "e" : "i"); testo(xs, y + 96, #t1);
-    testo(xs, y + 112, "simili: vicini e subito");
-    testo(xs, y + 126, "diversi: lontani e dopo");
-    cavo_segui < 0.5 || nd == 0 || carrier < 1 ? (
-      setc(0xE0A040);
-      testo(xs, y + 142, cavo_segui < 0.5 ? "spenta: collega il carrier" : nd == 0 ? "spenta: nessun descrittore" : "spenta: nessun carrier");
-    );
+    setc(C_TESTO); gfx_setfont(1); testo(PX + 10, y + 8, nome_d(d));
   );
-  r += 1;
-);
-// pesi sui cavi (sopra tutto)
-gfx_setfont(3);
-id = 0;
-loop(14,
-  CA[id] ? (
-    setc(C_FIN); gfx_rect(CMX[id] - 20, CMY[id] - 8, 40, 16);
-    setc(id % 7 == 6 ? C_CARR : C_BLU); gfx_roundrect(CMX[id] - 20, CMY[id] - 8, 40, 16, 3, 1);
-    id % 7 == 6 ? strcpy(#t1, "◉") : sprintf(#t1, "%.2f", peso(floor(id / 7), id % 7));
-    setc(C_TESTO); testo_c(CMX[id] - 20, CMY[id] - 8, 40, 16, #t1);
+  setc(0xA9B6BC); gfx_setfont(3);
+  d == 0 ? testo(PX + 10, y + 29, "coppia · stesse bande, stesse proporzioni") :
+  d == 1 ? testo(PX + 10, y + 29, "per suono · loudness dell'evento, piano … forte") :
+  d == 2 ? testo(PX + 10, y + 29, centro >= 0.5 ? "per suono · grave … acuto (non nei rumori)" : "per suono · scuro … brillante") :
+           testo(PX + 10, y + 29, "per suono · armonico … rumoroso");
+  pesod = peso(d);
+  spina(PX + 280, y + 24, pesod > 0, C_BLU);
+  clic && !preso && sqr(mouse_x - PX - 280) + sqr(mouse_y - y - 24) < 196 ? (
+    pesod > 0 ? (PREV[d] = pesod; slider(12 + d) = 0;) : (slider(12 + d) = max(0.05, PREV[d]););
+    tocca(12 + d); preso = 1;
   );
-  id += 1;
+  u = minic(10 + d, PX + 312, y + 15, 56, max(pesod, 0.05), 0.05, 1, pesod > 0);
+  u >= 0 ? (slider(12 + d) = floor((0.05 + u * 0.95) * 20 + 0.5) / 20; tocca(12 + d););
+  setc(pesod > 0 ? C_TESTO : 0x6A777C); gfx_setfont(1);
+  pesod > 0 ? sprintf(#t1, "%.2f", pesod) : strcpy(#t1, "—"); testo_d(PX + 370, y + 12, 36, 22, #t1);
+  d += 1;
 );
 
+// --- CARRIER ---
+CY = 306;
+setc(C_CAMPO); gfx_rect(PX, CY, PW, 126); setc(C_SEL); gfx_roundrect(PX, CY, PW, 126, 4, 1);
+gfx_setfont(2); setc(C_TESTO); testo(PX + 10, CY + 10, "Carrier");
+segui >= 0.5 ? (setc(C_SEL); gfx_rect(PX + 76, CY + 5, 168, 26););
+setc(C_SEL); gfx_roundrect(PX + 76, CY + 5, 168, 26, 12, 1);
+setc(C_TESTO); gfx_setfont(2); testo_c(PX + 76, CY + 5, 168, 26, segui >= 0.5 ? "● Segui il carrier" : "○ Segui il carrier");
+clic && !preso && dentro(PX + 76, CY + 5, 168, 26) ? (segui = segui >= 0.5 ? 0 : 1; tocca(9); preso = 1;);
+pulsante(PX + 254, CY + 5, 24, 26, "◀", 0); pulsante(PX + 380, CY + 5, 24, 26, "▶", 0);
+clic && !preso && dentro(PX + 254, CY + 5, 24, 26) ? (carrier = carrier <= 1 ? NMAX : carrier - 1; tocca(8); preso = 1;);
+clic && !preso && dentro(PX + 380, CY + 5, 24, 26) ? (carrier = carrier >= NMAX ? 1 : carrier + 1; tocca(8); preso = 1;);
+setc(0x1B2427); gfx_rect(PX + 282, CY + 5, 94, 26); setc(C_BORDO); gfx_roundrect(PX + 282, CY + 5, 94, 26, 3, 1);
+gfx_setfont(1);
+carrier >= 1 && carrier <= NMAX ? (
+  dati ? (strcpy(#nm, 300 + carrier - 1); sprintf(#t1, "%d · %s", gmem[G_SORG + carrier - 1], #nm);) : sprintf(#t1, "traccia %d", carrier);
+) : strcpy(#t1, "—");
+strlen(#t1) > 12 ? (strcpy_substr(#t2, #t1, 0, 11); strcpy(#t1, #t2); strcat(#t1, "…"););
+carrier >= 1 && dati ? (setc(tcol(gmem[G_SORG + carrier - 1])); gfx_circle(PX + 292, CY + 18, 4, 1, 1););
+setc(C_TESTO); testo_c(PX + 296, CY + 5, 80, 26, #t1);
+setc(segui >= 0.5 ? C_TESTO : 0x8E9AA0); gfx_setfont(1); testo(PX + 10, CY + 46, "Ritardo massimo");
+u = minic(20, PX + 130, CY + 42, 210, ritardo, 0, 4000, segui >= 0.5);
+u >= 0 ? (ritardo = floor(u * 400 + 0.5) * 10; tocca(7););
+sprintf(#t1, "%.1f s", ritardo / 1000); testo_d(PX + 346, CY + 40, 58, 22, #t1);
+setc(0xA9B6BC); gfx_setfont(3);
+testo(PX + 10, CY + 76, "Acceso: chi somiglia al carrier lo segue subito, chi è diverso dopo");
+testo(PX + 10, CY + 90, "o per niente; la distanza si misura dal carrier.");
+testo(PX + 10, CY + 104, "Spento: distanza fra tutte le coppie. Per cambiarlo nel tempo, automatizza Carrier.");
+
 // =====================================================================================================
-// --- SPAZIO in 3D ---
+// --- SPAZIO ---
 SX = 808; SY = 72; SS = 360;
 vista_s();
 gfx_setfont(2); setc(C_TESTO); testo(SX, 48, "Spazio");
@@ -588,7 +421,6 @@ projs(0, 0, 1.08); testo_c(pjx - 20, pjy - 16, 40, 16, "Alto");
 setc(C_SCURO); gfx_circle(cx0, cy0, 4, 1, 1);
 dati ? (
   applicato = MODO_D >= 0.5;
-  // percorso del carrier: tutta la selezione (tenue) e la scia degli ultimi RITARDO ms (piena)
   CC >= 1 ? (
     kc = CC - 1;
     passo_g = max(1, floor(NP / 400)); gi = 0; primo = 1;
@@ -621,7 +453,6 @@ dati ? (
     ORS[k] = k;
     k += 1;
   );
-  // guinzagli: dalla sorgente al punto della scia del carrier che sta inseguendo (t - ritardo)
   CC >= 1 ? (
     kc = CC - 1;
     k = 0;
@@ -631,7 +462,6 @@ dati ? (
         gr = max(0, min(NP - 1, floor(g - gmem[G_RIT + g * N + k] / DT + 0.5)));
         o = (gr * N + kc) * 2; projs(gmem[G_FIN + o], gmem[G_FIN + o + 1], gmem[G_ZF + gr * N + kc]);
         setca(tcol(gmem[G_SORG + k]), 0.3 + 0.6 * lg);
-        // tratteggio
         i = 0; loop(12, (i & 1) == 0 ? gfx_line(SPX[k] + (pjx - SPX[k]) * i / 12, SPY[k] + (pjy - SPY[k]) * i / 12,
                                                 SPX[k] + (pjx - SPX[k]) * (i + 1) / 12, SPY[k] + (pjy - SPY[k]) * (i + 1) / 12, 1); i += 1;);
         gfx_circle(pjx, pjy, 3, 1, 1);
@@ -656,7 +486,7 @@ dati ? (
   );
 );
 
-// --- rotazione col mouse; un clic senza trascinare seleziona il punto piu' vicino ---
+// --- rotazione col mouse; un clic senza trascinare seleziona ---
 clic && !preso && dentro(V3X, V3Y, V3S, V3S) ? (ruota = 1; mosso = 0; mx0 = mouse_x; my0 = mouse_y; yaw0 = t_yaw; pitch0 = t_pitch; preso = 1;);
 clic && !preso && dentro(SX, SY, SS, SS) ? (ruota = 2; mosso = 0; mx0 = mouse_x; my0 = mouse_y; yaw0 = s_yaw; pitch0 = s_pitch; preso = 1;);
 ruota && (mouse_cap & 1) ? (
@@ -677,8 +507,6 @@ rilascio && ruota ? (
   );
   ruota = 0;
 );
-
-// --- viste ---
 VB = V3Y + V3S + 8;
 pulsante(V3X, VB, 40, 24, "3D", 0); pulsante(V3X + 44, VB, 58, 24, "Fronte", 0);
 pulsante(V3X + 106, VB, 46, 24, "Alto", 0); pulsante(V3X + 156, VB, 46, 24, "Lato", 0);
@@ -686,12 +514,10 @@ clic && dentro(V3X, VB, 40, 24) ? (t_yaw = 0.6; t_pitch = 0.35;);
 clic && dentro(V3X + 44, VB, 58, 24) ? (t_yaw = 0; t_pitch = 0;);
 clic && dentro(V3X + 106, VB, 46, 24) ? (t_yaw = 0; t_pitch = $pi / 2;);
 clic && dentro(V3X + 156, VB, 46, 24) ? (t_yaw = $pi / 2; t_pitch = 0;);
-casella(V3X + 214, VB + 4, corpus);
+setc(C_BORDO); gfx_roundrect(V3X + 214, VB + 4, 16, 16, 3, 1);
+corpus ? (setc(C_BLU); gfx_rect(V3X + 216, VB + 6, 13, 13););
 setc(C_TESTO); gfx_setfont(1); testo(V3X + 236, VB + 4, "Corpus");
 clic && dentro(V3X + 212, VB, 84, 24) ? corpus = !corpus;
-setc(C_TESTO2); gfx_setfont(3);
-testo(PX, VB + 2, "trascina dal ● a una regola · trascina il peso su/giù");
-testo(PX, VB + 15, "tasto destro sul peso = scollega · testata = sposta il modulo");
 pulsante(SX, VB, 40, 24, "3D", 0); pulsante(SX + 44, VB, 58, 24, "Fronte", 0);
 pulsante(SX + 106, VB, 46, 24, "Alto", 0); pulsante(SX + 156, VB, 46, 24, "Lato", 0);
 clic && dentro(SX, VB, 40, 24) ? (s_yaw = 0.35; s_pitch = 0.65;);
@@ -706,104 +532,99 @@ TBX = 18; TBY = 494; TBW = 772;
 cornice(12, 480, 784, 252, "Sorgenti");
 setc(0xA9ADAF); gfx_rect(TBX, TBY, TBW, 20);
 setc(0x1A1A1A); gfx_setfont(2);
-testo(TBX + 4, TBY + 3, "CH"); testo(TBX + 28, TBY + 3, "Nome"); testo_c(TBX + 150, TBY, 24, 20, "◉");
-testo_d(TBX + 176, TBY, 40, 20, "X"); testo_d(TBX + 220, TBY, 40, 20, "Y"); testo_d(TBX + 264, TBY, 40, 20, "Z");
-testo_d(TBX + 308, TBY, 38, 20, "Δ");
+testo(TBX + 4, TBY + 3, "CH"); testo(TBX + 28, TBY + 3, "Nome"); testo_c(TBX + 160, TBY, 22, 20, "◉");
+testo_d(TBX + 184, TBY, 42, 20, "X"); testo_d(TBX + 230, TBY, 42, 20, "Y"); testo_d(TBX + 276, TBY, 42, 20, "Z");
+testo_d(TBX + 320, TBY, 40, 20, "Δ");
 gfx_setfont(3);
-testo_d(TBX + 350, TBY, 48, 20, "segue"); testo_d(TBX + 400, TBY, 52, 20, "ritardo"); testo_d(TBX + 454, TBY, 52, 20, "d. timbro");
-q = 0;
-loop(NQ,
-  strcpy(#t1, corto_q(q));
-  setc(peso(vista, q) > 0 ? 0x0B5F80 : 0x1A1A1A);
-  testo_c(TBX + 512 + q * 43, TBY, 43, 20, #t1);
-  q += 1;
+testo_d(TBX + 364, TBY, 48, 20, "segue"); testo_d(TBX + 414, TBY, 54, 20, "ritardo");
+d = 0;
+loop(4,
+  setc(peso(d) > 0 ? 0x0B5F80 : 0x1A1A1A);
+  testo_d(TBX + 472 + d * 72, TBY, 68, 20, corto_d(d));
+  d += 1;
 );
 dati ? (
   k = 0;
   loop(N,
     y = TBY + 20 + k * 18;
     setc(k == sel ? C_SEL : (k % 2 == 0 ? 0x2A3438 : 0x313C41)); gfx_rect(TBX, y, TBW, 18);
-    // colonna carrier: pieno = cursore di adesso; anello = carrier del calcolo in questo punto
-    clic && !preso && dentro(TBX + 150, y, 24, 18) ? (carrier = carrier == k + 1 ? 0 : k + 1; tocca(8); preso = 1;);
+    clic && !preso && dentro(TBX + 160, y, 22, 18) ? (carrier = k + 1; tocca(8); preso = 1;);
     clic && !preso && dentro(TBX, y, TBW, 18) ? (sel = k; preso = 1;);
     o = (g * N + k) * 2;
     setc(C_TESTO); gfx_setfont(1);
     sprintf(#t1, "%d", gmem[G_SORG + k]); testo(TBX + 4, y + 2, #t1);
-    strcpy(#nm, 300 + k); strlen(#nm) > 16 ? (strcpy_substr(#nm2, #nm, 0, 15); strcpy(#nm, #nm2); strcat(#nm, "…"););
+    strcpy(#nm, 300 + k); strlen(#nm) > 17 ? (strcpy_substr(#nm2, #nm, 0, 16); strcpy(#nm, #nm2); strcat(#nm, "…"););
     testo(TBX + 28, y + 2, #nm);
-    carrier == k + 1 ? (setc(C_CARR); gfx_circle(TBX + 162, y + 9, 5, 1, 1);) : (setc(0x6A777C); gfx_circle(TBX + 162, y + 9, 5, 0, 1););
-    CC == k + 1 && carrier != k + 1 ? (setc(C_CARR); gfx_circle(TBX + 162, y + 9, 7, 0, 1););
+    carrier == k + 1 ? (setc(segui >= 0.5 ? C_CARR : 0x8E7AA8); gfx_circle(TBX + 171, y + 9, 5, 1, 1);) : (setc(0x6A777C); gfx_circle(TBX + 171, y + 9, 5, 0, 1););
     setc(C_TESTO);
-    sprintf(#t1, "%.2f", gmem[G_FIN + o]); testo_d(TBX + 176, y, 40, 18, #t1);
-    sprintf(#t1, "%.2f", gmem[G_FIN + o + 1]); testo_d(TBX + 220, y, 40, 18, #t1);
-    sprintf(#t1, "%.2f", gmem[G_ZF + g * N + k]); testo_d(TBX + 264, y, 40, 18, #t1);
-    MODO_D >= 0.5 ? sprintf(#t1, "%.2f", DEL[k]) : strcpy(#t1, "—"); testo_d(TBX + 308, y, 38, 18, #t1);
+    sprintf(#t1, "%.2f", gmem[G_FIN + o]); testo_d(TBX + 184, y, 42, 18, #t1);
+    sprintf(#t1, "%.2f", gmem[G_FIN + o + 1]); testo_d(TBX + 230, y, 42, 18, #t1);
+    sprintf(#t1, "%.2f", gmem[G_ZF + g * N + k]); testo_d(TBX + 276, y, 42, 18, #t1);
+    MODO_D >= 0.5 ? sprintf(#t1, "%.2f", DEL[k]) : strcpy(#t1, "—"); testo_d(TBX + 320, y, 40, 18, #t1);
     gfx_setfont(3);
     CC >= 1 && k + 1 != CC ? (
       lg = gmem[G_LEG + g * N + k];
-      sprintf(#t1, "%.2f", lg); testo_d(TBX + 350, y, 48, 18, #t1);
-      lg > 0.01 ? sprintf(#t1, "%.2f s", gmem[G_RIT + g * N + k]) : strcpy(#t1, "—"); testo_d(TBX + 400, y, 52, 18, #t1);
-      dc = gmem[G_DC + g * N + k];
-      dc >= 0 ? sprintf(#t1, "%.2f", dc) : strcpy(#t1, "—"); testo_d(TBX + 454, y, 52, 18, #t1);
+      sprintf(#t1, "%.2f", lg); testo_d(TBX + 364, y, 48, 18, #t1);
+      lg > 0.01 ? sprintf(#t1, "%.2f s", gmem[G_RIT + g * N + k]) : strcpy(#t1, "—"); testo_d(TBX + 414, y, 54, 18, #t1);
     ) : (
-      setc(C_CARR); testo_d(TBX + 350, y, 48, 18, k + 1 == CC ? "carrier" : "—"); setc(C_TESTO);
+      setc(C_CARR); testo_d(TBX + 364, y, 48, 18, k + 1 == CC ? "carrier" : "—"); setc(C_TESTO);
     );
-    q = 0;
-    loop(NQ,
-      v = q_di(stato_cur, k, q);
-      v < 0 ? strcpy(#t1, "—") : categorie >= 0.5 ? cat_str(#t1, q, v) : sprintf(#t1, "%.2f", v);
-      setc(peso(vista, q) > 0 ? C_TESTO : C_TESTO2);
-      testo_c(TBX + 512 + q * 43, y, 43, 18, #t1);
-      q += 1;
+    // sovrapposizione: con il carrier, o con la sorgente selezionata se il carrier e' spento
+    rif = CC >= 1 ? CC - 1 : sel;
+    v = k == rif ? -2 : ov_di(stato_cur, k, rif);
+    v == -2 ? strcpy(#t1, "·") : v < 0 ? strcpy(#t1, "—") : sprintf(#t1, "%.2f", v);
+    setc(peso(0) > 0 ? C_TESTO : C_TESTO2); testo_d(TBX + 472, y, 68, 18, #t1);
+    d = 1;
+    loop(3,
+      v = q_di(stato_cur, k, d);
+      v < 0 ? strcpy(#t1, "—") : sprintf(#t1, "%.2f", v);
+      setc(peso(d) > 0 ? C_TESTO : C_TESTO2);
+      testo_d(TBX + 472 + d * 72, y, 68, 18, #t1);
+      d += 1;
     );
     setc(tcol(gmem[G_SORG + k])); gfx_rect(TBX + TBW - 6, y, 6, 18);
     k += 1;
   );
 ) : (
-  setc(C_TESTO2); gfx_setfont(1); testo(TBX + 4, TBY + 28, "Nessun dato: seleziona le tracce e una zona di tempo, poi lancia timbro_spazio2.lua.");
+  setc(C_TESTO2); gfx_setfont(1); testo(TBX + 4, TBY + 28, "Nessun dato: seleziona le tracce e una zona di tempo, poi CALCOLA.");
 );
 setc(C_TESTO2); gfx_setfont(3);
-testo(TBX + 4, 682, "◉ clic = carrier (pieno = cursore di adesso, anello = carrier del calcolo). Per cambiarlo nel tempo, automatizza il cursore Carrier.");
-testo(TBX + 4, 698, "segue = legame (0 non segue, 1 lo tallona) · ritardo = quanto dopo arriva · d. timbro = distanza di timbro dal carrier (Distanza).");
-testo(TBX + 4, 714, "Colonne evidenziate = descrittori collegati alla regola mostrata nella mappa.");
+testo(TBX + 4, 682, "◉ clic = questa traccia è il carrier. segue = legame (0 non segue, 1 lo tallona); ritardo = quanto dopo arriva.");
+testo(TBX + 4, 698, "sovrapp. = con il carrier (con la sorgente selezionata se il carrier è spento). Colonne chiare = descrittori senza spina.");
+testo(TBX + 4, 714, "Senza selezione di tempo o di tracce, CALCOLA usa quelle dell'ultimo calcolo.");
 
 // =====================================================================================================
-// --- Controlli generali ---
+// --- Controlli ---
 RX = 808; RW = 360;
 cornice(RX, 480, RW, 252, "Controlli");
-sprintf(#v2, "%d %%", floor(forza * 100 + 0.5)); u = cursore(2, 494, "Forza", forza, 0, 1, #v2);
-u >= 0 ? (forza = floor(u * 100 + 0.5) / 100; tocca(4););
-sprintf(#v3, "%d ms", transizione); u = cursore(3, 522, "Transizione", transizione, 0, 2000, #v3);
-u >= 0 ? (transizione = floor(u * 200 + 0.5) * 10; tocca(5););
-sprintf(#v4, "%.2f", sensibilita); u = cursore(4, 550, "Sensibilità", sensibilita, 0.5, 1, #v4);
-u >= 0 ? (sensibilita = floor((0.5 + u * 0.5) * 100 + 0.5) / 100; tocca(6););
-sprintf(#v5, "%.1f s", tenuta / 1000); u = cursore(5, 578, "Tenuta min.", tenuta, 0, 5000, #v5);
-u >= 0 ? (tenuta = floor(u * 100 + 0.5) * 50; tocca(11););
-casella(RX + 10, 608, categorie >= 0.5);
-setc(C_TESTO); gfx_setfont(1); testo(RX + 34, 608, "Categorie (tre livelli per qualità)");
-clic && !preso && dentro(RX + 8, 604, RW - 16, 22) ? (categorie = categorie >= 0.5 ? 0 : 1; tocca(12); preso = 1;);
-setc(C_TESTO); testo(RX + 10, 636, "Brillantezza");
-pulsante(RX + 100, 632, 84, 22, "riferita", brill < 0.5); pulsante(RX + 190, 632, 82, 22, "assoluta", brill >= 0.5);
-clic && !preso && dentro(RX + 100, 632, 84, 22) ? (brill = 0; tocca(10); preso = 1;);
-clic && !preso && dentro(RX + 190, 632, 82, 22) ? (brill = 1; tocca(10); preso = 1;);
-setc(C_TESTO); testo(RX + 10, 664, "Prima sorgente dell'encoder");
-pulsante(RX + RW - 100, 660, 26, 22, "–", 0);
-setc(C_CAMPO); gfx_rect(RX + RW - 70, 660, 36, 22); setc(C_BORDO); gfx_roundrect(RX + RW - 70, 660, 36, 22, 3, 1);
-sprintf(#t1, "%d", prima); setc(C_TESTO); testo_c(RX + RW - 70, 660, 36, 22, #t1);
-pulsante(RX + RW - 30, 660, 22, 22, "+", 0);
-clic && !preso && dentro(RX + RW - 100, 660, 26, 22) ? (prima = max(1, prima - 1); tocca(9); preso = 1;);
-clic && !preso && dentro(RX + RW - 30, 660, 22, 22) ? (prima = min(64, prima + 1); tocca(9); preso = 1;);
-// accordo della regola Distanza
+segno(#v1, regola); u = cursore(1, 494, "Regola", regola, -1, 1, #v1);
+u >= 0 ? (regola = floor((u * 2 - 1) * 100 + 0.5) / 100; tocca(2););
+setc(0xA9B3B6); gfx_setfont(3); testo(RX + 96, 517, "◀ contraddizione"); testo_d(RX + 96, 514, RW - 96 - 64, 14, "accordo ▶");
+sprintf(#v2, "%d %%", floor(forza * 100 + 0.5)); u = cursore(2, 534, "Forza", forza, 0, 1, #v2);
+u >= 0 ? (forza = floor(u * 100 + 0.5) / 100; tocca(3););
+sprintf(#v4, "%.2f", sensibilita); u = cursore(4, 562, "Sensibilità", sensibilita, 0.5, 1, #v4);
+u >= 0 ? (sensibilita = floor((0.5 + u * 0.5) * 100 + 0.5) / 100; tocca(5););
+sprintf(#v5, "%.1f s", tenuta / 1000); u = cursore(5, 590, "Tenuta min.", tenuta, 0, 5000, #v5);
+u >= 0 ? (tenuta = floor(u * 100 + 0.5) * 50; tocca(6););
+sprintf(#v3, "%d ms", transizione); u = cursore(3, 618, "Transizione", transizione, 0, 2000, #v3);
+u >= 0 ? (transizione = floor(u * 200 + 0.5) * 10; tocca(4););
+setc(C_TESTO); gfx_setfont(1); testo(RX + 10, 654, "Prima sorgente dell'encoder");
+pulsante(RX + RW - 100, 650, 26, 22, "–", 0);
+setc(C_CAMPO); gfx_rect(RX + RW - 70, 650, 36, 22); setc(C_BORDO); gfx_roundrect(RX + RW - 70, 650, 36, 22, 3, 1);
+sprintf(#t1, "%d", prima); setc(C_TESTO); testo_c(RX + RW - 70, 650, 36, 22, #t1);
+pulsante(RX + RW - 30, 650, 22, 22, "+", 0);
+clic && !preso && dentro(RX + RW - 100, 650, 26, 22) ? (prima = max(1, prima - 1); tocca(10); preso = 1;);
+clic && !preso && dentro(RX + RW - 30, 650, 22, 22) ? (prima = min(64, prima + 1); tocca(10); preso = 1;);
 dati ? (ab = gmem[G_ACC + g * 2]; af = gmem[G_ACC + g * 2 + 1];) : (ab = 0; af = 0;);
-setc(C_TESTO); testo(RX + 10, 694, "Accordo");
+setc(C_TESTO); gfx_setfont(1); testo(RX + 10, 694, "Accordo");
 i = 0;
 loop(2,
   bx = RX + 100 + i * 128; bw = 92; v = i == 0 ? ab : af;
-  setc(C_TESTO2); gfx_setfont(3); testo(bx, 688, i == 0 ? "automazione" : "dopo le regole");
-  setc(C_CAMPO); gfx_rect(bx, 704, bw, 6); setc(C_BORDO); gfx_line(bx + bw / 2, 701, bx + bw / 2, 713);
+  setc(C_TESTO2); gfx_setfont(3); testo(bx, 686, i == 0 ? "automazione" : "dopo la regola");
+  setc(C_CAMPO); gfx_rect(bx, 702, bw, 6); setc(C_BORDO); gfx_line(bx + bw / 2, 699, bx + bw / 2, 711);
   dati && (i == 0 || MODO_D >= 0.5) ? (
-    setc(C_BLU); gfx_rect(bx + (v + 1) / 2 * bw - 3, 701, 6, 12);
-    segno(#t1, v); setc(C_TESTO); testo(bx + bw + 4, 700, #t1);
+    setc(C_BLU); gfx_rect(bx + (v + 1) / 2 * bw - 3, 699, 6, 12);
+    segno(#t1, v); setc(C_TESTO); testo(bx + bw + 4, 698, #t1);
   );
   i += 1;
 );
@@ -813,18 +634,16 @@ setc(C_FIN); gfx_rect(0, gfx_h - 40, gfx_w, 40); setc(C_CAMPO); gfx_line(0, gfx_
 setc(C_OK); gfx_circle(20, gfx_h - 20, 8, 1, 1); setc(0xFFFFFF); gfx_line(16, gfx_h - 20, 19, gfx_h - 17, 1); gfx_line(19, gfx_h - 17, 25, gfx_h - 24, 1);
 gfx_setfont(1); setc(C_TESTO);
 dati ? (
-  cambiati = abs(regola_dist - gmem[G_RD]) > 0.005 || abs(regola_segui - gmem[G_RS]) > 0.005 ||
-             abs(forza - gmem[G_FOR]) > 0.005 || abs(sensibilita - gmem[G_SENS]) > 0.005 || abs(ritardo - gmem[G_RITM]) > 1 ||
-             abs(transizione - gmem[G_TRANS]) > 1 || abs(tenuta - gmem[G_TEN]) > 1 || (modo >= 0.5) != (MODO_D >= 0.5) ||
-             (categorie >= 0.5) != (gmem[G_CAT] >= 0.5) || (brill >= 0.5) != (gmem[G_BRILL] >= 0.5) ||
-             (cavo_dist >= 0.5) != (gmem[G_CD] >= 0.5) || (cavo_segui >= 0.5) != (gmem[G_CS] >= 0.5);
-  q = 0; loop(NQ, abs(peso(0, q) - gmem[G_PD + q]) > 0.01 || abs(peso(1, q) - gmem[G_PS + q]) > 0.01 ? cambiati = 1; q += 1;);
-  strcpy(#perche, cambiati ? "Controlli o cavi cambiati: rilancia lo script. " : "");
-  carrier != CC ? (sprintf(#t1, "Carrier di adesso %d, del calcolo %d: rilancia. ", carrier, CC); strcat(#perche, #t1););
+  cambiati = abs(regola - gmem[G_REG]) > 0.005 || abs(forza - gmem[G_FOR]) > 0.005 || abs(sensibilita - gmem[G_SENS]) > 0.005 ||
+             abs(ritardo - gmem[G_RITM]) > 1 || abs(transizione - gmem[G_TRANS]) > 1 || abs(tenuta - gmem[G_TEN]) > 1 ||
+             (modo >= 0.5) != (MODO_D >= 0.5) || (segui >= 0.5) != (gmem[G_SEGUI] >= 0.5) || (centro >= 0.5) != (gmem[G_CENTRO] >= 0.5);
+  d = 0; loop(4, abs(peso(d) - gmem[G_PESI + d]) > 0.01 ? cambiati = 1; d += 1;);
+  segui >= 0.5 && carrier != CC ? cambiati = 1;
+  strcpy(#perche, cambiati ? "Controlli cambiati: premi CALCOLA. " : "");
   CC >= 1 ? (
     nseg = 0; k = 0; loop(N, k + 1 != CC && gmem[G_LEG + g * N + k] > 0.01 ? nseg += 1; k += 1;);
     sprintf(#t1, "Carrier %d: lo seguono %d sorgent%s. ", gmem[G_SORG + CC - 1], nseg, nseg == 1 ? "e" : "i"); strcat(#perche, #t1);
-  ) : strcat(#perche, "Nessun carrier: Distanza fra tutte le coppie. ");
+  ) : strcat(#perche, "Carrier spento: distanza fra tutte le coppie. ");
   segno(#t2, ab); sprintf(#t1, "Accordo %s", #t2); strcat(#perche, #t1);
   MODO_D >= 0.5 ? (segno(#t2, af); sprintf(#t1, " → %s.", #t2); strcat(#perche, #t1);) : strcat(#perche, ". Mostra: niente scritto.");
   testo(36, gfx_h - 28, #perche);
@@ -833,7 +652,7 @@ dati ? (
           gmem[G_ZF + g * N + sel], MODO_D >= 0.5 ? DEL[sel] : 0);
   setc(C_TESTO2); testo_d(gfx_w - 330, gfx_h - 40, 320, 40, #t1);
 ) : (
-  testo(36, gfx_h - 28, "Pronto. Collega i descrittori alle regole, scegli il carrier, lancia timbro_spazio2.lua.");
+  testo(36, gfx_h - 28, "Pronto. Metti le spine, scegli il carrier, premi CALCOLA.");
 );
 
 last_cap = mouse_cap;

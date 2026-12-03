@@ -1,29 +1,21 @@
--- Timbro e spazio 2: descrittori collegati alle regole (come moduli) e carrier. 3 dicembre 2026.
--- Copia adattata di timbro_spazio.lua (v1.2, congelata il 30 novembre): l'analisi e' la stessa, la regola e' nuova.
+-- Timbro e spazio 2, versione semplice (3 dicembre 2026, pomeriggio): matrice a spine, quattro descrittori,
+-- una regola (Distanza), carrier acceso/spento. La versione a moduli della mattina e' in archivio/v2_moduli_2026-12-03/.
 --
--- Uso: pannello "Timbro e spazio 2" (timbro_spazio2_pannello.jsfx) su una traccia qualsiasi;
---      selezione temporale; seleziona le tracce dei suoni (da 1 a 8, nell'ordine del progetto);
---      la prima traccia selezionata va sulla sorgente "Prima sorgente" dell'encoder ICST, le altre di seguito;
---      lancia questo script.
---      NON tenere nello stesso progetto il pannello della v1: lo script v1 cerca "timbro e spazio" e
---      troverebbe anche questo.
+-- Uso: pannello "Timbro e spazio 2" (timbro_spazio2_pannello.jsfx) su una traccia qualsiasi; selezione temporale;
+--      tracce dei suoni selezionate (2..8, nell'ordine del progetto); poi il pulsante CALCOLA del pannello
+--      (serve timbro_spazio2_ascolta.lua in esecuzione) oppure questo script da Actions.
+--      Senza selezione temporale o senza tracce selezionate usa quelle dell'ultimo calcolo.
+--      NON tenere nello stesso progetto il pannello della v1: lo script v1 troverebbe anche questo.
 --
--- Che cosa fa:
---   1. AUTOMAZIONE DI BASE. Come la v1, ma copia X, Y e Z (la v2 sposta anche Z) in
---      timbro_spazio2_analisi/base_automazione.txt. Per tornare alla tua automazione basta cancellare la
---      cartella timbro_spazio2_analisi dopo aver tolto il risultato con Annulla, oppure rifare la base (vedi LEGGIMI).
---   2. ANALISI. Identica alla v1 (pipeline/timbro_spazio2.py analizza la passa a timbro_spazio.py).
---   3. CARRIER. Legge il cursore "Carrier" del pannello: se ha un'automazione la campiona punto per punto
---      (il carrier puo' cambiare nel tempo), altrimenti usa il valore attuale. 0 = nessun carrier.
---   4. REGOLE. Lancia pipeline/timbro_spazio2.py applica con i pesi dei cavi (descrittori -> Distanza,
---      descrittori -> Segui) e i cavi del carrier. Il carrier non si sposta mai: si muove con la sua automazione.
---   5. SCRITTURA. In modo Applica scrive X, Y e Z delle sorgenti nell'encoder, solo dentro la selezione.
---   6. PANNELLO. Passa al pannello (gmem "ICST_timbro_spazio2") base, risultato, legame, ritardo, carrier.
---   7. REGISTRO. timbro_spazio2_analisi/registro/registro.csv, una riga per lancio.
+-- Che cosa fa: copia della base X/Y/Z (timbro_spazio2_analisi/base_automazione.txt), analisi degli eventi come la
+-- v1.2 (riusata se audio e selezione non cambiano), regola con i pesi della matrice
+-- (sovrapposizione spettrale, dinamica, centroide o f0, rumorosita'), carrier dal cursore Carrier (automatizzabile)
+-- se "Segui il carrier" e' acceso; in modo Applica scrive X/Y/Z dentro la selezione; passa i dati al pannello
+-- (gmem "ICST_timbro_spazio2"); una riga nel registro.
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-12-03-v2.0"
+local VERSIONE     = "2026-12-03-v2.1-semplice"
 local VERSIONE_AN  = "2026-12-01-v1.2"   -- l'analisi e' quella della v1.2
 local PANEL_NAME   = "timbro e spazio 2"
 local ENCODER_NAME = "ambiencoder"
@@ -38,18 +30,16 @@ local TOLL_POS     = 0.002
 local BLOCCO       = 4096
 local TITOLO       = "Timbro e spazio 2"
 -- cursori del pannello (indice del parametro = numero del cursore - 1)
-local P = { modo = 0, regola_dist = 1, regola_segui = 2, forza = 3, transizione = 4, sensibilita = 5,
-            ritardo = 6, carrier = 7, prima = 8, brill = 9, tenuta = 10, categorie = 11, vista = 12,
-            pesi_dist = 13, pesi_segui = 19, cavo_dist = 25, cavo_segui = 26 }
+local P = { modo = 0, regola = 1, forza = 2, transizione = 3, sensibilita = 4, tenuta = 5, ritardo = 6,
+            carrier = 7, segui = 8, prima = 9, centro = 10, pesi = 11 }
 -- memoria condivisa (stessa mappa nel pannello)
 local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, nstati = 5, modo = 6, t1 = 13, trans = 14,
-            tenuta = 16, cat = 17, sorg = 20, nomi = 40, base = 1000, fin = 70000, acc = 140000,
+            tenuta = 16, sorg = 20, nomi = 40, base = 1000, fin = 70000, acc = 140000,
             st_t = 150000, st_q = 300000, ev = 250000, evq = 270000, zb = 400000, zf = 440000,
-            leg = 480000, rit = 520000, dc = 560000, carr = 600000,
-            rd = 900, rs = 901, forza = 902, sens = 903, ritardo = 904, cd = 905, cs = 906, brill = 907,
-            pd = 910, ps = 920 }
-local QNOMI = { "attacco", "brillantezza", "rumorosita'", "densita'", "altezza", "dinamica" }
-local NQ = 6
+            leg = 480000, rit = 520000, dc = 560000, carr = 600000, ov = 700000,
+            regola = 900, forza = 902, sens = 903, ritardo = 904, segui = 905, centro = 906, pesi = 910 }
+local DNOMI = { "sovrapposizione spettrale", "dinamica", "centroide", "rumorosita'" }
+local NQ = 4     -- per stato e per sorgente: dinamica, centroide, f0, rumorosita'
 
 local function avviso(s) reaper.MB(s, TITOLO, 0) end
 local function clamp(v, a, b) return math.max(a, math.min(b, v)) end
@@ -58,7 +48,12 @@ local SCRIPT_PY = qui .. "../pipeline/timbro_spazio2.py"
 
 -- 1. controlli -----------------------------------------------------------------------------------
 local t0, t1 = reaper.GetSet_LoopTimeRange(false, false, 0, 0, false)
-if t1 - t0 < 0.5 then avviso("Fai una selezione temporale di almeno mezzo secondo.") return end
+if t1 - t0 < 0.5 then
+  local _, s0 = reaper.GetProjExtState(0, EXT, "sel_t0")
+  local _, s1 = reaper.GetProjExtState(0, EXT, "sel_t1")
+  t0, t1 = tonumber(s0) or 0, tonumber(s1) or 0
+  if t1 - t0 < 0.5 then avviso("Fai una selezione temporale di almeno mezzo secondo.") return end
+end
 
 local pan_tr, pan_fx
 local enc_tr, enc_fx, enc_np, enc_nome = nil, nil, -1, ""
@@ -85,34 +80,41 @@ for i = 0, reaper.CountSelectedTracks(0) - 1 do
   local tr = reaper.GetSelectedTrack(0, i)
   if tr ~= enc_tr and tr ~= pan_tr then tracce[#tracce + 1] = tr end
 end
+if #tracce < 2 then
+  -- nessuna selezione: le tracce dell'ultimo calcolo
+  tracce = {}
+  local _, lista_g = reaper.GetProjExtState(0, EXT, "tracce")
+  for guid in lista_g:gmatch("[^;]+") do
+    for t = 0, reaper.CountTracks(0) - 1 do
+      local tr = reaper.GetTrack(0, t)
+      if reaper.GetTrackGUID(tr) == guid then tracce[#tracce + 1] = tr end
+    end
+  end
+end
 if #tracce < 2 then avviso("Seleziona le tracce dei suoni: almeno 2, al massimo " .. MAX_SORGENTI .. ".") return end
 local troppe = #tracce > MAX_SORGENTI
 while #tracce > MAX_SORGENTI do table.remove(tracce) end
 local N = #tracce
 
 local function par(p) return reaper.TrackFX_GetParam(pan_tr, pan_fx, p) end
-local modo         = (par(P.modo) >= 0.5) and 1 or 0
-local regola_dist  = clamp(par(P.regola_dist), -1, 1)
-local regola_segui = clamp(par(P.regola_segui), -1, 1)
-local forza        = clamp(par(P.forza), 0, 1)
-local transizione  = clamp(par(P.transizione), 0, 2000)
-local sensibilita  = clamp(par(P.sensibilita), 0, 1)
-local ritardo      = clamp(par(P.ritardo), 0, 4000)
-local tenuta       = clamp(par(P.tenuta), 0, 5000)
-local categorie    = (par(P.categorie) >= 0.5)
-local prima        = clamp(math.floor(par(P.prima) + 0.5), 1, 64)
-local brill        = (par(P.brill) >= 0.5) and "assoluta" or "riferita"
-local cavo_dist    = (par(P.cavo_dist) >= 0.5)
-local cavo_segui   = (par(P.cavo_segui) >= 0.5)
-local PD, PS = {}, {}
-for q = 1, NQ do
-  PD[q] = clamp(par(P.pesi_dist + q - 1), 0, 1)
-  PS[q] = clamp(par(P.pesi_segui + q - 1), 0, 1)
-end
-local function lista(V) local s = {} for q = 1, NQ do s[q] = string.format("%.2f", V[q]) end return table.concat(s, ",") end
+local modo        = (par(P.modo) >= 0.5) and 1 or 0
+local regola      = clamp(par(P.regola), -1, 1)
+local forza       = clamp(par(P.forza), 0, 1)
+local transizione = clamp(par(P.transizione), 0, 2000)
+local sensibilita = clamp(par(P.sensibilita), 0, 1)
+local tenuta      = clamp(par(P.tenuta), 0, 5000)
+local ritardo     = clamp(par(P.ritardo), 0, 4000)
+local segui       = (par(P.segui) >= 0.5)
+local prima       = clamp(math.floor(par(P.prima) + 0.5), 1, 64)
+local centro      = (par(P.centro) >= 0.5) and "f0" or "centroide"
+local brill       = "riferita"      -- l'analisi v1.2 resta quella; il centroide si legge dal baricentro assoluto
+local PD = {}
+for q = 1, 4 do PD[q] = clamp(par(P.pesi + q - 1), 0, 1) end
+DNOMI[3] = centro == "f0" and "fondamentale f0" or "centroide"
+local function lista(V) local s = {} for q = 1, 4 do s[q] = string.format("%.2f", V[q]) end return table.concat(s, ",") end
 local function collegati(V)
   local s = {}
-  for q = 1, NQ do if V[q] > 0 then s[#s + 1] = string.format("%s %.2f", QNOMI[q], V[q]) end end
+  for q = 1, 4 do if V[q] > 0 then s[#s + 1] = string.format("%s %.2f", DNOMI[q], V[q]) end end
   return #s > 0 and table.concat(s, ", ") or "nessuno"
 end
 
@@ -343,12 +345,18 @@ local _, k_salvata = reaper.GetProjExtState(0, EXT, "chiave_analisi")
 local fe = io.open(EVENTI, "r")
 local riuso = (fe ~= nil) and (k_ora == k_salvata)
 if fe then fe:close() end
+local WAV = {}
+for k = 1, N do
+  WAV[k] = string.format("%s/traccia_%d.wav", cartella, k)
+  local fw = io.open(WAV[k], "rb")
+  if fw then fw:close() else riuso = false end
+end
 local nomi = {}
 for k, tr in ipairs(tracce) do local _, n = reaper.GetTrackName(tr) nomi[k] = n end
 if not riuso then
   local wav = {}
   for k, tr in ipairs(tracce) do
-    wav[k] = string.format("%s/traccia_%d.wav", cartella, k)
+    wav[k] = WAV[k]
     local pk = esporta(tr, wav[k])
     if not pk then avviso("Non riesco a scrivere i file in:\n" .. cartella) return end
     if pk == 0 then reaper.ShowConsoleMsg("Timbro e spazio 2: la traccia '" .. nomi[k] .. "' e' silenziosa nella selezione.\n") end
@@ -414,7 +422,9 @@ if carrier_auto then
 end
 for g = 1, npunti do
   local c
-  if carrier_auto then
+  if not segui then
+    c = 0
+  elseif carrier_auto then
     local _, v = reaper.Envelope_Evaluate(env_c, TS[g], 0, 0)
     c = normalizzato and (cmin + (cmax - cmin) * v) or v
   else
@@ -436,13 +446,14 @@ for c = 0, N do if valori_c[c] then usati[#usati + 1] = tostring(c) end end
 
 local RIS, STATI = cartella .. "/risultato.csv", cartella .. "/stati.csv"
 os.remove(RIS); os.remove(STATI)
-local cmd = string.format('"%s" "%s" applica "%s" "%s" "%s" "%s" --carrier-csv "%s" --pesi-dist %s --pesi-segui %s'
-  .. ' --regola-dist %.4f --regola-segui %.4f --ritardo %.1f --forza %.4f --transizione %.1f --sensibilita %.4f'
-  .. ' --tenuta %.1f%s%s%s', PYTHON, SCRIPT_PY, EVENTI, FILE_B, RIS, STATI, FILE_C, lista(PD), lista(PS),
-  regola_dist, regola_segui, ritardo, forza, transizione, sensibilita, tenuta,
-  cavo_dist and " --carrier-dist" or "", cavo_segui and " --carrier-segui" or "", categorie and " --categorie" or "")
+local qwav = {}
+for k = 1, N do qwav[k] = '"' .. WAV[k] .. '"' end
+local cmd = string.format('"%s" "%s" applica "%s" "%s" "%s" "%s" --wav %s --t0 %.6f --carrier-csv "%s" --pesi %s'
+  .. ' --centro %s --regola %.4f --ritardo %.1f --forza %.4f --transizione %.1f --sensibilita %.4f --tenuta %.1f%s',
+  PYTHON, SCRIPT_PY, EVENTI, FILE_B, RIS, STATI, table.concat(qwav, " "), t0, FILE_C, lista(PD), centro,
+  regola, ritardo, forza, transizione, sensibilita, tenuta, segui and " --segui" or "")
 local uscita = esegui(cmd)
-if not uscita then avviso("Python si e' fermato durante le regole: il messaggio e' nella console.") return end
+if not uscita then avviso("Python si e' fermato durante la regola: il messaggio e' nella console.") return end
 
 local function leggi_csv(percorso)
   local f = io.open(percorso, "r")
@@ -460,10 +471,12 @@ local function leggi_csv(percorso)
 end
 
 local R = leggi_csv(RIS)
-local S = leggi_csv(STATI)
+local S, testa_s = leggi_csv(STATI)
+local COL = {}
+for i, nome in ipairs(testa_s or {}) do COL[nome] = i end
 local E, testa_e = leggi_csv(EVENTI)
-local QCOL = 11
-for i, nome in ipairs(testa_e or {}) do if nome == "q_attacco" then QCOL = i end end
+local EC = {}
+for i, nome in ipairs(testa_e or {}) do EC[nome] = i end
 if not R or #R ~= npunti or not S then avviso("I file del risultato mancano o sono incompleti:\n" .. RIS) return end
 
 -- colonne: t, stato, carrier, accordo_base, accordo_finale, poi per sorgente x, y, z, scarto, legame, ritardo, dist_carrier
@@ -535,7 +548,7 @@ if modo == 1 then
     end
   end
   reaper.PreventUIRefresh(-1)
-  reaper.Undo_EndBlock("Timbro e spazio 2: applica le regole", -1)
+  reaper.Undo_EndBlock("Timbro e spazio 2: applica la regola", -1)
   reaper.UpdateArrange()
   reaper.SetProjExtState(0, EXT, "stato", "finale")
   reaper.SetProjExtState(0, EXT, "firma", firma())
@@ -547,10 +560,10 @@ reaper.gmem_attach(GMEM)
 local W = reaper.gmem_write
 W(G.serie, -1)
 W(G.n, N); W(G.npunti, npunti); W(G.t0, t0); W(G.dt, dt); W(G.nstati, nstati); W(G.modo, modo)
-W(G.t1, t1); W(G.trans, transizione); W(G.tenuta, tenuta); W(G.cat, categorie and 1 or 0)
-W(G.rd, regola_dist); W(G.rs, regola_segui); W(G.forza, forza); W(G.sens, sensibilita); W(G.ritardo, ritardo)
-W(G.cd, cavo_dist and 1 or 0); W(G.cs, cavo_segui and 1 or 0); W(G.brill, brill == "assoluta" and 1 or 0)
-for q = 1, NQ do W(G.pd + q - 1, PD[q]); W(G.ps + q - 1, PS[q]) end
+W(G.t1, t1); W(G.trans, transizione); W(G.tenuta, tenuta)
+W(G.regola, regola); W(G.forza, forza); W(G.sens, sensibilita); W(G.ritardo, ritardo)
+W(G.segui, segui and 1 or 0); W(G.centro, centro == "f0" and 1 or 0)
+for q = 1, 4 do W(G.pesi + q - 1, PD[q]) end
 for k = 1, N do
   W(G.sorg + k - 1, sorg[k].num)
   local nm = nomi[k] or ""
@@ -572,17 +585,27 @@ for g = 1, npunti do
   W(G.acc + (g - 1) * 2, ACC_B[g] or 0); W(G.acc + (g - 1) * 2 + 1, ACC_F[g] or 0)
   W(G.carr + g - 1, CARR[g])
 end
+local QN = { "din", "cen", "f0", "rum" }
 for s = 1, nstati do
   local r = S[s]
   W(G.st_t + s - 1, tonumber(r[2]) or t0)
   for k = 1, N do
-    local c = 4 + (k - 1) * (NQ + 1)
     for q = 1, NQ do
-      local v = tonumber(r[c + 1 + q])
-      W(G.st_q + ((s - 1) * N + (k - 1)) * NQ + q - 1, v or -1)
+      local c = COL[QN[q] .. k]
+      W(G.st_q + ((s - 1) * N + (k - 1)) * NQ + q - 1, (c and tonumber(r[c])) or -1)
+    end
+    for j = 1, N do
+      local v = -1
+      if j == k then v = 1 else
+        local c = COL[string.format("ov%d_%d", math.min(k, j), math.max(k, j))]
+        v = (c and tonumber(r[c])) or -1
+      end
+      W(G.ov + (s - 1) * 64 + (k - 1) * 8 + (j - 1), v)
     end
   end
 end
+-- eventi (il corpus della mappa): dinamica, centroide (dal baricentro in Bark, 4..16), f0, rumorosita'
+local function num(r, nome) local c = EC[nome] return c and tonumber(r[c]) or nil end
 local conta, n_ev, n_cambi = {}, {}, {}
 for k = 1, N do conta[k], n_ev[k], n_cambi[k] = 0, 0, 0 end
 for _, r in ipairs(E or {}) do
@@ -592,11 +615,18 @@ for _, r in ipairs(E or {}) do
     if conta[k] < MAX_EVENTI then
       conta[k] = conta[k] + 1
       W(G.ev + (k - 1) * 500 + conta[k], t)
-      for q = 1, NQ do W(G.evq + ((k - 1) * 500 + conta[k]) * NQ + q - 1, tonumber(r[QCOL + q - 1]) or -1) end
+      local bk = num(r, "baricentro_bark")
+      local vals = { num(r, "q_dinamica"), bk and clamp((bk - 4) / 12, 0, 1) or nil, num(r, "q_altezza"), num(r, "q_rumorosita") }
+      for q = 1, NQ do W(G.evq + ((k - 1) * 500 + conta[k]) * NQ + q - 1, vals[q] or -1) end
     end
   end
 end
 for k = 1, N do W(G.ev + (k - 1) * 500, conta[k]) end
+local guids = {}
+for k, tr in ipairs(tracce) do guids[k] = reaper.GetTrackGUID(tr) end
+reaper.SetProjExtState(0, EXT, "tracce", table.concat(guids, ";"))
+reaper.SetProjExtState(0, EXT, "sel_t0", string.format("%.6f", t0))
+reaper.SetProjExtState(0, EXT, "sel_t1", string.format("%.6f", t1))
 local _, serie_prec = reaper.GetProjExtState(0, EXT, "serie")
 local serie = (tonumber(serie_prec) or 0) + 1
 reaper.SetProjExtState(0, EXT, "serie", tostring(serie))
@@ -608,22 +638,20 @@ local acc_b, acc_f = media(ACC_B), media(ACC_F)
 local sc_med, sc_max = media(SC), 0
 for _, v in ipairs(SC) do sc_max = math.max(sc_max, v) end
 local quando = os.date("%Y-%m-%d_%H%M%S")
-local reg = cartella .. "/registro/registro.csv"
-local INTESTA = "quando,t0,t1,modo,regola_dist,regola_segui,forza,transizione_ms,sensibilita,ritardo_ms,"
-  .. "pesi_dist,pesi_segui,carrier_dist,carrier_segui,carrier_usati,brillantezza,sorgenti,accordo_base,"
-  .. "accordo_dopo,scarto_medio,scarto_massimo,file,tenuta_ms,categorie,versione\n"
+local reg = cartella .. "/registro/registro_semplice.csv"
+local INTESTA = "quando,t0,t1,modo,regola,forza,transizione_ms,sensibilita,tenuta_ms,ritardo_ms,pesi,centro,"
+  .. "segui,carrier_usati,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,versione\n"
 local fv = io.open(reg, "r")
 local nuovo = (fv == nil)
 if fv then fv:close() end
 local fr = io.open(reg, "a")
 if fr then
   if nuovo then fr:write(INTESTA) end
-  fr:write(string.format("%s,%.3f,%.3f,%s,%.2f,%.2f,%.2f,%.0f,%.2f,%.0f,%s,%s,%d,%d,%s,%s,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%.0f,%d,%s\n",
-    quando, t0, t1, modo == 1 and "applica" or "mostra", regola_dist, regola_segui, forza, transizione, sensibilita,
-    ritardo, lista(PD):gsub(",", "/"), lista(PS):gsub(",", "/"), cavo_dist and 1 or 0, cavo_segui and 1 or 0,
-    table.concat(usati, "/"), brill, prima, prima + N - 1, acc_b, modo == 1 and acc_f or acc_b,
-    modo == 1 and sc_med or 0, modo == 1 and sc_max or 0, quando .. "_risultato.csv", tenuta,
-    categorie and 1 or 0, VERSIONE))
+  fr:write(string.format("%s,%.3f,%.3f,%s,%.2f,%.2f,%.0f,%.2f,%.0f,%.0f,%s,%s,%d,%s,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s\n",
+    quando, t0, t1, modo == 1 and "applica" or "mostra", regola, forza, transizione, sensibilita, tenuta, ritardo,
+    (lista(PD):gsub(",", "/")), centro, segui and 1 or 0, table.concat(usati, "/"), prima, prima + N - 1,
+    acc_b, modo == 1 and acc_f or acc_b, modo == 1 and sc_med or 0, modo == 1 and sc_max or 0,
+    quando .. "_risultato.csv", VERSIONE))
   fr:close()
   local a, b = io.open(RIS, "r"), io.open(cartella .. "/registro/" .. quando .. "_risultato.csv", "w")
   if a and b then b:write(a:read("a")) end
@@ -654,14 +682,12 @@ local msg = {
   table.concat(righe_s, "\n"),
   string.format("Analisi: %s; %d eventi, %d cambi di timbro, %d stati. Brillantezza %s.",
     riuso and "riusata (audio e selezione invariati)" or "nuova", nev, ncambi, #S, brill),
-  string.format("Carrier: %s (valori usati: %s; 0 = nessuno).",
-    carrier_auto and "dall'automazione del cursore" or "valore fisso del cursore", table.concat(usati, ", ")),
-  string.format("Distanza %+.2f, descrittori: %s; carrier collegato: %s.", regola_dist, collegati(PD), cavo_dist and "si'" or "no"),
-  string.format("Segui %+.2f, ritardo massimo %.0f ms, descrittori: %s; carrier collegato: %s.", regola_segui, ritardo,
-    collegati(PS), cavo_segui and "si'" or "no (Segui spenta)"),
-  string.format("Forza %.0f %%, transizione %.0f ms, tenuta minima %.0f ms, sensibilita' %.2f%s.", forza * 100, transizione,
-    tenuta, sensibilita, categorie and ", categorie" or ""),
-  string.format("Accordo (regola Distanza): automazione %+.2f%s.", acc_b, modo == 1 and string.format(", dopo le regole %+.2f", acc_f) or ""),
+  string.format("Carrier: %s.", segui and ((carrier_auto and "acceso, dall'automazione del cursore" or "acceso, traccia fissa")
+    .. " (valori usati: " .. table.concat(usati, ", ") .. ")") or "spento (distanza fra tutte le coppie)"),
+  string.format("Matrice: %s.", collegati(PD)),
+  string.format("Regola %+.2f, forza %.0f %%, transizione %.0f ms, tenuta minima %.0f ms, sensibilita' %.2f, ritardo massimo %.0f ms.",
+    regola, forza * 100, transizione, tenuta, sensibilita, ritardo),
+  string.format("Accordo: automazione %+.2f%s.", acc_b, modo == 1 and string.format(", dopo la regola %+.2f", acc_f) or ""),
 }
 if modo == 1 then
   msg[#msg + 1] = string.format("Scarto: medio %.3f, massimo %.3f (unita' della scena). Punti scritti: %d.", sc_med, sc_max, scritti)

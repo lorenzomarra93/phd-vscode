@@ -2392,3 +2392,45 @@ In tutte: mappa del timbro che mostra i descrittori collegati alla regola scelta
 - Proposta: un selettore per regola "come si combinano" con due voci, *media* e *basta una differenza*; il resto dopo P1.
 
 **Da fare:** provare il pannello in REAPER (errori EEL2 visibili solo lì); ascolto di un primo esempio con carrier; decidere il selettore di combinazione.
+
+## 114. Plugin v2 in REAPER: perché i descrittori cambiano a gradini (3 dicembre 2026)
+
+Il pannello v2 si apre e funziona in REAPER (video di Lorenzo, 15:06; due sorgenti, carrier 1, sei descrittori su Distanza, Segui senza cavo del carrier). Domanda: perché i valori dei descrittori non cambiano in modo continuo ma a scatti?
+
+**Misura sul video:** tabella, mappa del timbro e barre dei moduli cambiano tutte insieme, ogni 2,0 s esatti (7,07 · 9,1 · 11,1 · 13,07 … s), cioè la Tenuta minima impostata (2,0 s). Nel brano ci sono 31 stati in 60 s: con materiale fitto ogni stato dura proprio la tenuta.
+
+**Perché:** è il disegno dell'analisi dalla v1. Le qualità si misurano per evento (un attacco o un cambio di timbro dentro un suono lungo), non fotogramma per fotogramma. Fra un evento e l'altro il valore resta fermo; la Tenuta minima rimanda gli eventi troppo vicini alla fine della tenuta e prende il più recente. La Transizione (680 ms nel video) addolcisce il movimento nello spazio, ma la tabella e la mappa mostrano i valori dello stato, quindi saltano.
+
+**Possibilità, NON decise:**
+- Tenuta più corta (0–500 ms): un gradino per evento, più frequenti ma sempre gradini.
+- Mostrare nel pannello anche il passaggio (valori interpolati durante la Transizione), per vedere quello che la regola usa davvero: piccola modifica del solo pannello.
+- Un modo *continuo*: qualità misurate su una finestra mobile (300–500 ms) a ogni punto della griglia, con un livellamento. È un cambio dell'analisi, non solo della vista: le posizioni seguirebbero il suono dentro una nota (inviluppo, filtro che si apre), ma tremerebbero con le misure e i ritorni di un materiale non porterebbero più la stessa disposizione (le ragioni di eventi, categorie e tenuta nella v1.2, McAdams 1989). Va nella v2, non nella v1.2 dello studio.
+
+## 115. Plugin v2 semplificato: matrice a spine, quattro descrittori, solo Distanza (3 dicembre 2026)
+
+**Richiesta di Lorenzo:** gli piace di più la matrice a spine (proposta B di §112); partire da poche cose, perché la v2 a moduli è poco intuitiva. Descrittori: sovrapposizione spettrale, dinamica (andamento d'ampiezza), centroide *oppure* stima della fondamentale, rumorosità. Una sola regola, Distanza. Carrier: un pulsante che accende o spegne l'inseguimento, la scelta della traccia e il ritardo massimo.
+
+**Tre possibilità grafiche** sulla tela (seconda fila, tavole D, E, F): https://claude.ai/artifact/NoiQ9udLUM2qy4nLmLMUpq
+- **D · Striscia a spine + mappa 2D:** matrice 4 righe × 1 colonna (Distanza), spina = collegato, peso a fianco; nella riga del centroide un selettore Centroide | f0. La mappa diventa 2D (centroide × rumorosità, le due qualità per suono); le due misure di coppia sono linee fra i punti (spessore = sovrapposizione spettrale, tratteggio = inviluppi insieme). Blocco Carrier sotto la matrice: "● Segui il carrier", traccia, ritardo massimo.
+- **E · Matrice accordo / contraddizione:** due colonne; la spina dice se quel descrittore avvicina i simili o li allontana (per esempio spettro in accordo, rumorosità in contraddizione). Toglie il cursore Regola.
+- **F · Striscia a spine + matrice delle coppie:** come D, ma al posto della mappa una matrice sorgente × sorgente colorata dalla somiglianza della coppia, con la riga del carrier evidenziata: la vista naturale per due descrittori che sono rapporti di coppia.
+In tutte: Regola (tranne E), Forza, Sensibilità e **Liscio** al posto di Tenuta e Transizione (descrittori misurati di continuo e levigati; risponde a §114).
+
+**Punti tecnici:** sovrapposizione spettrale e "inviluppi insieme" esistono già, continui, in `pipeline/somiglianza.py` (colore in comune su bande Bark, sincronia degli inviluppi); centroide (brillantezza assoluta), f0 e rumorosità (HNR) nell'analisi v1. Le prime due sono misure di coppia, non qualità di un suono: per questo la mappa 3D non le può mostrare come assi.
+
+**Domande aperte a Lorenzo:** quale tavola; "dinamica" come inviluppi che vanno insieme (coppia, proposta) o come livello o andamento di un suono solo; analisi continua con Liscio (proposta) o per eventi come la v1.2; con il carrier acceso, distanza misurata dal carrier (proposta) o ancora fra tutte le coppie. La v2 a moduli di §113 resta nei file finché non si sceglie.
+
+## 116. Plugin v2 semplice costruito, e il pulsante CALCOLA nel pannello (3 dicembre 2026)
+
+**Risposte di Lorenzo alle domande di §115:** (1) dinamica = andamento dell'ampiezza di un suono, in LUFS; (2) Tenuta minima e Transizione restano (niente Liscio); (3) con il carrier acceso la distanza si misura dal carrier. Tavola non indicata: costruita la **D**, quella che avevo proposto, con una modifica: la mappa torna **3D**, perché la dinamica ora è una qualità di un suono solo (X centroide o f0, Y rumorosità, Z dinamica). La sovrapposizione spettrale resta l'unica misura di coppia ed è disegnata come linee fra i punti (più scure e spesse = più sovrapposte).
+
+**Che cosa c'è:**
+- `pipeline/timbro_spazio2.py` riscritto: quattro descrittori (sovrapposizione spettrale = colore in comune di `somiglianza.py` mediato sull'evento in corso di ogni traccia, 24 bande Bark a 20 fps; dinamica = loudness K dell'evento da −54 a −6 LUFS; centroide = baricentro Bark assoluto, oppure f0; rumorosità = HNR); distanza = media quadratica pesata sui descrittori con la spina (per la sovrapposizione, 1 − sovrapposizione); regola Distanza; carrier on/off con guinzaglio ritardato e ritardo massimo; stati con Tenuta e Transizione come la v1.2.
+- `reaper/timbro_spazio2.lua` adattato (15 cursori). Senza selezione di tempo o di tracce usa quelle dell'ultimo calcolo, così si può cambiare una spina e ricalcolare.
+- `reaper/timbro_spazio2_pannello.jsfx` riscritto: matrice 4 × 1 con spine e pesi (il peso si ricorda togliendo la spina), selettore Centroide | f0, blocco Carrier (Segui acceso/spento, ◀ ▶, Ritardo massimo), mappa 3D, spazio 3D con scia e guinzagli, tabella, Regola, Forza, Sensibilità, Tenuta, Transizione.
+- Versione a moduli di §113 archiviata in `reaper/archivio/v2_moduli_2026-12-03/`.
+
+**Il comando da Actions si può dare dal pannello?** Non direttamente: un JSFX non può lanciare script. Soluzione: `reaper/timbro_spazio2_ascolta.lua`, uno script che resta acceso in sottofondo (`reaper.defer`). Il pulsante **CALCOLA** del pannello incrementa un contatore nella memoria condivisa `ICST_timbro_spazio2` (gmem 950); l'ascoltatore lo vede e lancia `timbro_spazio2.lua`. Il pannello sa se l'ascoltatore è acceso (contatore 952 che cambia a ogni giro; pulsante blu o grigio) e quando calcola (953). Si lancia una volta per sessione, oppure da `Scripts/__startup.lua` a ogni avvio di REAPER (riga nel LEGGIMI).
+
+**Verificato:** motore e script con il REAPER simulato, cinque lanci (Mostra; Applica con sovrapposizione + dinamica, scarto medio 0,24; carrier 1 acceso: legame medio 0,34 / 0,07 / 0,41 e ritardo 0,87 / 1,37 / 0,73 s, carrier intatto; carrier automatizzato 1 → 3 con f0; ripiego sull'ultima selezione). Ascoltatore provato con uno script finto (un lancio per clic, stato "occupato", spegnimento). Pannello: parentesi, numeri e nomi controllati; **da aprire in REAPER**, dove compaiono gli errori di EEL2. Nel simulatore corretta la lettura delle curve a punti quadri, che prima dava un carrier 2 inesistente.
+

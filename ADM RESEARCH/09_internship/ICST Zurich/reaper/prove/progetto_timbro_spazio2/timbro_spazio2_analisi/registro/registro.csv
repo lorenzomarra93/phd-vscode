@@ -1,4 +1,0 @@
-quando,t0,t1,modo,regola_dist,regola_segui,forza,transizione_ms,sensibilita,ritardo_ms,pesi_dist,pesi_segui,carrier_dist,carrier_segui,carrier_usati,brillantezza,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,tenuta_ms,categorie,versione
-2026-12-03_144326,2.000,26.000,mostra,0.80,1.00,1.00,300,0.80,1500,0.00/1.00/1.00/0.00/0.00/0.00,1.00/1.00/0.00/0.00/0.00/0.00,0,1,1,riferita,1-4,0.020,0.020,0.000,0.000,2026-12-03_144326_risultato.csv,2000,0,2026-12-03-v2.0
-2026-12-03_144327,2.000,26.000,applica,0.80,1.00,1.00,300,0.80,1500,0.00/1.00/1.00/0.00/0.00/0.00,1.00/1.00/0.00/0.00/0.00/0.00,0,1,1,riferita,1-4,0.020,-0.000,0.215,1.101,2026-12-03_144327_risultato.csv,2000,0,2026-12-03-v2.0
-2026-12-03_144327,2.000,26.000,applica,0.80,1.00,1.00,300,0.80,1500,0.00/1.00/1.00/0.00/0.00/0.00,1.00/1.00/0.00/0.00/0.00/0.00,1,1,1/2/3,riferita,1-4,-0.057,0.201,0.225,0.654,2026-12-03_144327_risultato.csv,2000,0,2026-12-03-v2.0
