@@ -2274,3 +2274,82 @@ Dalle sette osservazioni di Ghisi sulla concatenazione (pp. 40–41): il lavoro 
 - Ciò che regge all'ascolto entra nello strumento v1.0 (25–29 gen), con una voce nel blocco 10 del registro.
 
 **Da decidere (Lorenzo):** quali funzioni provare (raccomandazione: F1 e F2; F3 solo riportando dentro il legame); la parola come modello o fuori; la forma come unica apertura.
+
+## 109. F1 con due voci simultanee: glitch acuto e violoncello grave (3 dicembre 2026)
+
+**Domanda di Lorenzo.** Due suoni in contemporanea, un glitch elettronico acuto e un violoncello grave, che si articolano nel tempo: come si comporta F1 (§108.1), o quale soluzione adottare?
+
+**1. F1 com'è scritta mescola le voci.** F1 mette in fila tutti gli eventi e colloca ciascuno a una distanza dal precedente proporzionale alla differenza di timbro. Con due voci la fila le alterna (g1 → C1 → g2 → g3 → C2 → g4): ogni attacco del violoncello fa saltare il glitch successivo, e la posizione del glitch dipende da quando suona il violoncello. Prima correzione: F1 vale dentro ogni voce; fra le voci decide la regola 1.
+
+**2. F1 dentro ogni voce.** Il glitch (eventi brevi, densi, tutti diversi) salta di continuo. Il violoncello legato resta quasi fermo e salta solo ai cambi di tecnica (arco, pizzicato, ponticello, col legno). Le due voci non si leggono allo stesso modo nello spazio:
+- conta soprattutto la velocità: in una sequenza veloce bastano pochi gradi per dividere un flusso in due (circa 8° per la banda larga, un po' di più per gli acuti) [Middlebrooks e Onsan 2012, già nel paper]; con 8 altoparlanti ogni salto fra due casse supera la soglia. Con note lente lo stesso salto si sente come un suono che si sposta, mai come due suoni;
+- sotto i 200 Hz circa la posizione quasi non si sente: il violoncello grave si localizza dagli armonici e dal rumore d'arco, e meglio sugli attacchi che sui tenuti.
+Quindi la densità decide come si legge F1: sul glitch un salto può aprire un suono in più flussi (uno o molti nel tempo, effetto più robusto di quello statico di P1); sul violoncello produce al massimo uno spostamento. La soglia di velocità va trovata all'ascolto.
+
+**3. Due difetti del passo relativo.** Sommando passi la voce deriva nella sala; lo stesso timbro che torna finisce in un posto qualsiasi.
+
+**4. Proposta: dal passo al luogo.** Una mappa comune alle due voci con pochi luoghi (3–5), uno per categoria di timbro (le categorie a tre livelli dello strumento, su una o due qualità). Stesso timbro = stesso luogo, timbri vicini = luoghi vicini. Il passo fra eventi successivi resta proporzionale alla differenza di timbro, senza deriva, e il materiale che torna ritrova il suo luogo (come già fanno le categorie per i simultanei, paper §4.3). È l'idea di dada.distances di Ghisi (grani disposti in modo che le distanze seguano quelle dei descrittori). Dove stanno i luoghi lo decide il compositore: la mappa è la partitura dei luoghi.
+- glitch che alterna veloce due timbri → due luoghi → si divide in due glitch (accordo);
+- violoncello arco ordinario → luogo scuro, fermo; cambio di tecnica → scivola verso un altro luogo;
+- violoncello col legno battuto o sul ponticello (rumoroso, impulsivo, brillante) → entra nella regione del glitch: lo spazio rende udibile l'imitazione. È il momento compositivo più forte della coppia.
+- contraddizione (mappa rovesciata): per il glitch, più resta uguale più salta (ping-pong): lo spazio apre da solo un suono che il timbro tiene unito; il violoncello che imita il glitch va dalla parte opposta, come un'eco lontana.
+
+**5. La funzione la sceglie il suono.** Materiale acuto, impulsivo, denso → luoghi e salti (F1). Materiale grave, tenuto, rado → scivolata lenta, scia (F2) o legame. Variante fra le voci: l'attacco del violoncello genera il glitch (little bang), i glitch subito dopo partono dal luogo del violoncello e se ne allontanano.
+
+**6. Precedenti da dichiarare.** Collocare grani secondo i descrittori esiste già (CataRT con Spat, *Tamonontamo* di Cacciatore 2013; Schumacher e Giménez-Comas). Differenza qui: pochi luoghi scelti dal compositore, segno ± (accordo/contraddizione), lettura in termini di flussi (uno o molti nel tempo).
+
+**7. Prova veloce proposta, prima di comporre.** Glitch solo, due timbri alternati, tre velocità (circa 2, 6 e 12 eventi/s), tre versioni: stesso punto, luoghi in accordo, timbro costante con luoghi alternati (contraddizione). Domanda: un glitch o due? Nove clip, dieci minuti. Se a velocità alta la contraddizione divide il glitch, F1 vale la pena. Per un glitch a molti eventi al secondo la scrittura a mano non basta: servirebbe un piccolo script separato che legge il CSV dello strumento e scrive l'automazione dell'encoder (strumento intatto, voce nel blocco 10 del registro). NON scritto.
+
+**Da decidere (Lorenzo):** adottare i luoghi al posto del passo relativo; fare la prova veloce; scrivere lo script.
+
+## 110. I quattro livelli del frame 7 su Miro: feedback (3 dicembre 2026)
+
+**Proposta di Lorenzo** (board ICST Zurich, "Frame 7 – Timbre spatialization", id 3458764692349328638). Quattro strumenti per un flusso di lavoro di composizione immersiva:
+1. *Single instrument*: un descrittore su un asse X, Y o Z (come la mappa 3D del plugin *timbro e spazio*), per esempio brillanti in alto, scuri in basso;
+2. *Groups (relations of the single instruments)*: il lavoro attuale; descrittori (sovrapposizione spettrale/MFCC, brillantezza, stima della f0, descrittori temporali) verso una o più regole (regola 1 distanza, regola 2 "?"), ognuno con accordo/contraddizione; "tracking source", "choose reference track to follow";
+3. *Global form*: gruppi o traccia intera mossi insieme, vicino/medio/lontano, più lontano più riverbero;
+4. *Calibration*: operazioni globali come favorire il davanti, oppure scuri dietro e brillanti davanti ("può andare in conflitto con i single instruments").
+
+**Giudizio di Claude.** Il quadro va bene come mappa del flusso di lavoro e della tesi, non come quattro strumenti da costruire adesso. Alcune caselle stanno al livello sbagliato.
+
+**Che cosa funziona.**
+- Quattro scale in ordine: suono → rapporti → scena → sala. È il modello di settembre (regole locali/relazionali/globali più stanze, deck del 28 set) maturato, con il livello relazionale al centro: continuità, non cambio di rotta.
+- Coincide con il calcolo dell'encoder ICST: posizione assoluta = rotazione(relativa) × stretch + punto del gruppo + jitter (§48). Il livello 2 scrive le posizioni relative delle sorgenti, il livello 3 punto, stretch e rotazione del gruppo; l'Animator lavora solo sui gruppi. Johannes ha detto che il lavoro "potrebbe esistere dentro l'Animator": il frame dice dove.
+- Unisce la tesi: I3DA (partitura, regole per voce più calibrazione = livelli 1 e 4) e ICST (audio, livello 2) diventano due ingressi della stessa architettura.
+- Mostra dove sta il contributo: i livelli 1, 3 e 4 hanno precedenti (descrittore → posizione: Normandeau, Kim-Boyle, CataRT con Spat; distanza con riverbero: Chowning 1971; calibrazione verso il fronte: dominanza ambisonica e I3DA). Il livello 2 è la lacuna (Catena e Frisk: le spaziomorfologie descrivono un suono alla volta). Nel paper: i quattro livelli in una figura di contesto, lo studio sul livello 2.
+
+**Che cosa sposterei.**
+1. "Scuri dietro, brillanti davanti" non è calibrazione: è un descrittore su un asse (Y), quindi livello 1. La calibrazione non deve conoscere i suoni, deve conoscere la sala. Livello 4 = ciò che cambia da sala a sala (studio 17 canali, cupola, WFS): favorire il fronte, altezza disponibile (un anello di 8 non ha Z), scala delle distanze che aprono una coppia. È D3, la domanda di agosto ("Can the same rule set compose for different rooms?"): il livello 4 non è un'appendice.
+2. Regola 2 "?": la vecchia regola 2 (rumorosità → estensione) è una qualità di un suono solo, quindi livello 1; la vecchia regola 3 (salienza → vicinanza) va al livello 3. Al livello 2 servono rapporti: regola 2 = legame (movimento condiviso, destino comune); i luoghi nel tempo (§109) eventualmente come terza. Livello 1: brillantezza → altezza, rumorosità → larghezza, attacco → modo di muoversi.
+3. MFCC e sovrapposizione spettrale sono due cose: la distanza fra MFCC dice "colore simile" (quasi indipendente dall'altezza), la sovrapposizione (colore in comune) dice quanto si coprono e dipende dall'altezza. Per "uno o molti" serve la seconda, per il rapporto sentito la prima. La f0 come ingresso di una regola è la R1 di I3DA nel dominio audio; in P1 l'altezza decide i gruppi: va scelto il suo ruolo.
+4. "Global form" per il livello 3: la forma nasce da tutti i livelli. Meglio "piani" o "scena": primo piano e sfondo, il lavoro di chi missa un film (dialogo vicino e asciutto, musica lontana e bagnata). Ponte diretto con la musica per film.
+
+**Conflitti fra livelli.** Tutti e quattro scrivono X/Y/Z dello stesso encoder. Due regole:
+- ogni livello possiede i suoi parametri: L1 → Z e larghezza; L2 → posizioni relative dentro il gruppo; L3 → punto del gruppo, stretch, distanza, riverbero; L4 → deformazione finale all'uscita, un preset per sala;
+- L4 per ultimo, monotono (conserva l'ordine delle direzioni) e con invarianti dichiarati: in I3DA le calibrazioni a posteriori hanno sempre sacrificato una regola (4 nov). L'attrazione verso il fronte comprime le distanze davanti e indebolisce le contraddizioni della regola 1 proprio lì.
+- La distanza cambia il timbro: lontano e riverberato vuol dire più scuro e con attacchi sbavati, quindi suoni più simili e meno sincroni, cioè più "uno". Il livello 3 agisce su ciò che il livello 2 misura (se l'analisi è sugli stem asciutti) e su ciò che si sente. Può essere un vantaggio: la profondità con il riverbero potrebbe fondere dove la distanza laterale non ha fuso (P1). In letteratura il riverbero indebolisce proprio l'indizio spaziale di separazione più di quello di f0 (Culling, Summerfield e Hodgson 1994, da verificare). Da provare: forse lo strumento spaziale più efficace per "uno o molti" è la profondità, non l'azimut.
+- L'encoder ICST ha già un filtro Blauert per l'altezza: brillanti in alto conferma un indizio naturale (bande direzionali); scuri in alto lo contraddice.
+
+**Uno strumento a quattro stadi, quasi tutto già pronto.**
+- L1: la mappa 3D c'è; usarla per generare le posizioni di casa è un passo piccolo, o si fa a mano. Così il valore assoluto (L1) dà la casa e il rapporto (L2) sposta da lì.
+- L2: strumento *timbro e spazio* (regola 1) e legame v2.
+- L3: Animator ICST (MoveTo, Stretch, Rotation per gruppo) più mandata al riverbero (OSC dell'encoder o a mano); l'encoder ha modi di distanza, assorbimento dell'aria, Doppler. Nessun codice.
+- L4: `attract_to_front` di I3DA in Python; un preset per sala.
+Un'analisi sola (lo stesso CSV), quattro stadi; solo L2 è ricerca. Ordine di lavoro del compositore: L3 a mano (la partitura dei piani), L1–L2 ricavati, L4 per sala: è la metafora della scultura (regole che sbozzano, mano che rifinisce).
+
+**Nel piano di dicembre.** Nessuno strumento nuovo: L1 e L3 a mano negli schizzi, figura dei quattro livelli nel paper (§4.4) e nella tesi (§5.1).
+
+**Da decidere (Lorenzo):** nomi dei livelli (suono, rapporti, piani, sala); "scuri dietro" al livello 1 e calibrazione cieca ai suoni; regola 2 = legame; prova della profondità con riverbero come strumento di fusione; aggiornare il frame su Miro.
+
+## 111. La mappa 3D del timbro nel pannello: che cosa mostra (3 dicembre 2026)
+
+**Domanda di Lorenzo.** Si riparte da L2 (rapporti). Non capisce la mappa 3D del pannello *timbro e spazio* (screenshot: X rumorosità, Y densità, Z densità, nessun punto).
+
+**Spiegazione data (verificata sul codice, `reaper/timbro_spazio_pannello.jsfx` e `pipeline/timbro_spazio.py`):**
+- È uno spazio del timbro, non la sala. Ogni asse è una qualità fra 0 e 1 (attacco, brillantezza, rumorosità, densità, altezza, dinamica); X, Y e Z della mappa non sono X, Y e Z dell'encoder. La sala sta nella vista "Spazio" a destra.
+- Gli assi scelti sono anche le qualità con cui la regola 1 misura la distanza di timbro: d = media quadratica delle differenze sugli assi, fra 0 e 1; w = 0,5 + ((1 − d) − soglia)/0,3; sopra la soglia la coppia si avvicina (accordo), sotto si allontana. Cambiare gli assi cambia che cosa significa "simili".
+- Assi doppi (Y e Z densità): il Python toglie le ripetizioni, quindi la regola usa solo rumorosità e densità; la vista mostra i punti su un piano diagonale. Da evitare.
+- Mappa vuota: mancano i dati (la scritta "nessun dato: lancia timbro_spazio.lua" sta nella barra in alto). I dati passano per gmem e si perdono quando REAPER si chiude: rilanciare lo script con le tracce selezionate (modo Mostra non scrive niente).
+- Punti piccoli = corpus (tutti gli eventi e i cambi di ogni traccia, valori veri, colore della traccia): il territorio di ogni suono. Punti grandi numerati = stato attuale di ogni sorgente sotto il cursore; con Categorie al centro della sua casella (tre livelli per asse, 27 caselle): due sorgenti nella stessa casella hanno distanza 0. Linee al pavimento per leggere l'altezza; trascinare ruota la vista; clic su un punto seleziona la sorgente.
+- Scale: rumorosità da HNR 30 dB (armonico, 0) a −5 dB (rumoroso, 1); densità in scala logaritmica da 1 attacco in 3 s (rado, 0) a 8 attacchi/s (denso, 1), finestra di 3 s.
+- Assi consigliati per L2: X brillantezza, Y rumorosità, Z attacco (le tre dimensioni più solide); densità al posto dell'attacco quando le tracce differiscono per ritmo. Usare la mappa come sala sarebbe il livello 1 (§110), che lo strumento oggi non fa.
