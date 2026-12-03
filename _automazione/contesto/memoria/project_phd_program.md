@@ -27,3 +27,5 @@ Lorenzo è iscritto al PhD **"Arte e Patrimonio Culturale come Strumenti di Rice
 
 ## Dettaglio spostato dall'indice MEMORY.md (11 nov 2026)
 XL Ciclo DOT24AFKLM, curriculum B, supervisori Biscarini/Pellegrin, titolo ricerca; rassegna obbligatoria Prospettive contemporanee 2026/27 (4 date, 3 durante i visiting)
+
+**CUP della borsa (confermato da Lorenzo il 3 dic 2026):** E33C24000450006, M4C1 Inv. 4.1, dottorati di ricerca generici (DM 629). Vedi [[project_i3da_rimborso]].

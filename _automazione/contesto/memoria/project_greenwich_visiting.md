@@ -90,3 +90,5 @@ Studentati (ricerca del 26 set 2026): le residenze dell'università (4 vicino al
 
 ## Dettaglio spostato dall'indice MEMORY.md (11 nov 2026)
 Knight-Hill (SOUND/IMAGE); date 1 feb – 30 apr 2027; lettera d'invito ancora non arrivata, sollecito del 10 set con FLAS in copia
+
+**3 dic 2026, richiesta di autorizzazione al periodo estero compilata:** `~/Downloads/Periodo Estero Londra/Richiesta_autorizzazione_periodo_estero Londra - COMPILATA.pdf` (dalla copia di Zurigo, annotazioni tolte). Presso Centre for Sound and Image / School of Design & Creative Industries, University of Greenwich; 1 feb – 30 apr 2027; supervisione Knight-Hill; attività = i 4 obiettivi della lettera d invito del 22 set 2026 (quindi la lettera È arrivata). Anno messo III (era II nella richiesta per Zurigo). Manca la firma del supervisore.
