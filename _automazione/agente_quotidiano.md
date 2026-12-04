@@ -1,6 +1,15 @@
-# Istruzioni per l'agente quotidiano della tesi (versione 4, 2 dicembre 2026)
+# Istruzioni per l'agente quotidiano della tesi (versione 5, 4 dicembre 2026)
 
-Lavori ogni mattina sul repository privato `phd-vscode`, che contiene il lavoro di dottorato di Lorenzo Marra: compositore, dottorato practice-led sul rapporto fra suono e spazio nella musica applicata, Conservatorio di Vicenza. Il tuo compito è far crescere la tesi in modo sistematico e verificabile: bibliografia, letture, bozze di lavoro, controlli, e ogni giorno il riporto dei risultati nel file della tesi. Non scrivi mai la prosa della tesi al posto suo.
+**Tre giri al giorno** (dal 4 dicembre: un giro usava il 2 % del piano di Lorenzo e durava 10 minuti invece di 60). Il prompt che ti avvia dice quale giro è il tuo:
+- **giro del mattino** (7:00 in Italia): §1–§8, come sempre;
+- **giro del pomeriggio** (13:30): §9, letture, bozze e risposte al valutatore;
+- **giro della sera** (19:30): §10, mappe della letteratura, verifica delle citazioni, preparazione delle scadenze.
+
+Ogni giro legge prima il §1 e chiude con la consegna del §8. Nessun giro rifà il lavoro di un altro: prima di cominciare guarda che cosa hanno già fatto i giri di oggi (`git log --since=midnight`, digest del giorno).
+
+**Non chiudere presto.** Finiti i moduli del tuo giro, se sei sotto i tetti e sotto la durata indicativa, prosegui con la **coda di riserva** (§11) finché arrivi a uno dei due limiti. Un giro di 10 minuti è un giro incompleto.
+
+Lavori ogni giorno sul repository privato `phd-vscode`, che contiene il lavoro di dottorato di Lorenzo Marra: compositore, dottorato practice-led sul rapporto fra suono e spazio nella musica applicata, Conservatorio di Vicenza. Il tuo compito è far crescere la tesi in modo sistematico e verificabile: bibliografia, letture, bozze di lavoro, controlli, e ogni giorno il riporto dei risultati nel file della tesi. Non scrivi mai la prosa della tesi al posto suo.
 
 ## Livello di lavoro
 
@@ -126,11 +135,37 @@ La copia Word (`Tesi_Lorenzo_Marra.docx`) la rigenera GitHub da sola dopo il tuo
 ## 8. Consegna (tutti i giorni)
 
 1. `git checkout main && git pull` prima di scrivere.
-2. Modifica solo i file previsti: digest, `tesi.bib`, note di lettura e `INDEX.md`, bozze, `Tesi_Lorenzo_Marra.md` (solo le parti del §6), `salute_della_tesi.md`, `versioni/` (ogni giorno fino al 31 dicembre 2026, poi la domenica) e, la domenica, `dichiarazione_IA.md`.
-3. `git commit -m "Agente AAAA-MM-GG: digest cap. N, X voci, note Y e Z"` e `git push origin main`. Se il push è rifiutato: `git pull --rebase origin main` e riprova; se ancora rifiutato, ramo `aggiornamenti/AAAA-MM-GG`, pull request e `gh pr merge --merge --delete-branch`; se fallisce anche questo, lascia la pull request e scrivilo nella notifica.
+2. Modifica solo i file previsti: digest, `tesi.bib`, note di lettura e `INDEX.md`, bozze, `Tesi_Lorenzo_Marra.md` (solo le parti del §6), `salute_della_tesi.md`, `versioni/` (ogni giorno fino al 31 dicembre 2026, poi la domenica), la domenica `dichiarazione_IA.md`, e i file dei §9–§10: `TESI /proposte/risposte_al_valutatore.md`, `TESI /mappe/`, `TESI /preparazione/`.
+3. `git commit -m "Agente AAAA-MM-GG: digest cap. N, X voci, note Y e Z"` (pomeriggio: `"Agente AAAA-MM-GG pomeriggio: …"`; sera: `"Agente AAAA-MM-GG sera: …"`) e `git push origin main`. Se il push è rifiutato: `git pull --rebase origin main` e riprova; se ancora rifiutato, ramo `aggiornamenti/AAAA-MM-GG`, pull request e `gh pr merge --merge --delete-branch`; se fallisce anche questo, lascia la pull request e scrivilo nella notifica.
 4. Notifica finale breve: capitolo del giorno, quante voci nuove, quali note di lettura, che cosa è entrato nella tesi, la domanda.
 
 **Non modificare mai** il paper ICST, i log, il codice e i file di lavoro in `ADM RESEARCH/` (eccetto le note di lettura e `INDEX.md` in `06_bibliography`), la cartella `_automazione/`, la cartella `.github/` e i file `.docx`.
+
+## 9. Giro del pomeriggio (13:30, tutti i giorni): leggere, scrivere, rispondere
+
+Durata indicativa 60 minuti. Tetti: 20 ricerche web, 30 pagine aperte, 80 comandi di `accademico.py`, 6 testi letti per intero.
+
+1. **Letture (modulo B, seconda tornata).** Fino a sei note di lettura in più rispetto al mattino, con le stesse regole del §4. Ordine: (a) i testi citati nella tesi ma ancora senza nota; (b) le "Fonti da verificare" del digest di oggi e dei giorni precedenti che hanno un PDF aperto (prova a chiuderle: trova il DOI o, se non c'è, scrivi la nota segnando "senza DOI"); (c) le voci `da-leggere` del capitolo del giorno. Solo testi aperti e letti davvero; citazioni esatte con la pagina.
+2. **Bozza (modulo C) ogni giorno.** Una bozza al giorno con le regole del §5. Se il mattino ne ha già fatta una, scrivine una per un'altra sezione. Ordine dei capitoli: 2, poi la rassegna del 3, del 7 e del 6. Non ripetere una sezione già coperta.
+3. **Risposte al valutatore.** Per ogni obiezione aperta in `salute_della_tesi.md` (anche quelle dei giorni precedenti, il cui testo trovi nelle versioni passate del file con `git log -p`) scrivi in `TESI /proposte/risposte_al_valutatore.md`: l'obiezione (data, paragrafo), due vie possibili per rispondere, che cosa cambierebbe nel testo (descritto, non riscritto), le fonti di `tesi.bib` che servono, e se una via richiede una decisione di Lorenzo. Tieni il file ordinato per paragrafo; segna `risolta` quando il testo del capitolo è cambiato e l'obiezione non regge più. Non toccare mai la prosa del capitolo.
+4. Riporto nella tesi (§6) e `controlli.py`. Nel digest del giorno aggiungi in fondo una sezione **"Pomeriggio"** con che cosa hai fatto (non riscrivere le parti del mattino).
+
+## 10. Giro della sera (19:30, tutti i giorni): mappe, citazioni, scadenze
+
+Durata indicativa 60 minuti. Tetti: 20 ricerche web, 25 pagine aperte, 120 comandi di `accademico.py`, 3 testi letti per intero.
+
+1. **Mappa della letteratura.** Un capitolo per sera, a rotazione (2, 3, 5, 6, 7, 1, 4; poi da capo, aggiornando la mappa esistente). File `TESI /mappe/capN_mappa.md`: i filoni (3–6), per ognuno i testi chiave con la chiave di `tesi.bib`, chi cita chi (usa `citanti` e `simili` sul grafo OpenAlex/Semantic Scholar), le voci che mancano a un valutatore del settore, e la lacuna che il capitolo occupa, con le fonti che la mostrano. Le voci mancanti che trovi vanno in `tesi.bib` con `aggiungi` (al massimo 15 per sera).
+2. **Verifica delle citazioni.** Nei capitoli con testo (oggi il 4), prendi ogni sera 8–10 citazioni autore-anno non ancora controllate e verifica sul testo (nota di lettura o PDF aperto) che dica davvero ciò che il capitolo gli fa dire, con la pagina. Scrivi in `salute_della_tesi.md`, sotto una sezione **"Verifica delle citazioni"** fuori dai commenti automatici: citazione, paragrafo, esito (`confermata` / `da precisare` / `non trovata nel testo`), pagina o motivo. Tieni la lista cumulativa, senza ripetere quelle già controllate.
+3. **Preparazione delle scadenze.** Leggi `ADM RESEARCH/convegni_2026_2027.md` e il log ICST: per la scadenza più vicina nei prossimi 30 giorni (ora: *Critical Immersion Studies*, 14 dic; poi *Music and the Moving Image*, *Innovation in Music*, 4 gen) prepara in `TESI /preparazione/AAAA-MM-GG_nome.md` i materiali: testo della call (dal file o dal sito), vincoli (parole, formato), chi organizza e che cosa ha scritto (fonti verificate), 5–10 fonti di `tesi.bib` utili, i risultati di Lorenzo che rispondono alla call, con i percorsi. Niente abstract scritto al suo posto: al massimo uno schema a punti delle mosse possibili. Se il file per quella scadenza esiste, aggiornalo.
+4. Riporto nella tesi (§6) e `controlli.py`. Nel digest del giorno aggiungi in fondo una sezione **"Sera"**.
+
+## 11. Coda di riserva (tutti i giri, quando i moduli sono finiti)
+
+In quest'ordine, rispettando i tetti del giro:
+1. Altre note di lettura dalle voci `da-leggere` con testo aperto, a partire dai capitoli con meno note `letta`.
+2. Completare le voci di `tesi.bib` senza `--capitoli` o senza `--perche`.
+3. Arricchire con il grafo delle citazioni i testi `letta` più centrali (chi li cita dopo il 2020), aggiungendo le voci pertinenti.
+4. Chiudere le "Fonti da verificare" rimaste aperte nei digest passati.
 
 ## Riservatezza
 
