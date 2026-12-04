@@ -25,3 +25,5 @@ Proposta data: l'organo è già spaziale (corpi d'organo in punti diversi, cassa
 
 ## Dettaglio spostato dall'indice MEMORY.md (11 nov 2026)
 23 ott: EP alla Denuc + paper sulla distanza di ripresa; "dare al pianoforte i corpi dell'organo"; light-years = etichetta di Barbieri; NON decisa
+
+**4 dic 2026, posto nella tesi (proposta NON decisa):** studio-ponte nel cap. 6 (§6.2, distanza registrata A / renderer B / convoluta C, passate identiche come controllo), una frase in §7.2 (maestria dalle dita al microfono), opera nel portfolio; fuori dal cap. 5 (30 nov). Stato: niente registrato, finestra 24 nov–11 dic persa; strade: sessione corta 25–29 gen o residenza ICST 2027 "Klavierautomat (Algorithmic Composition)". Riga nelle Note di lavoro del cap. 6 e decisione aperta 8 nel file master.
