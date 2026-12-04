@@ -554,7 +554,7 @@ E. Pubblicazioni
 5. Monografia o tesi per articoli.
 6. Incontro congiunto con Biscarini e Pellegrin su questo impianto.
 7. Regolamento di Vicenza: chiederlo a Lorenzetti.
-8. Klavierautomat: studio-ponte nel cap. 6 (distanza registrata contro simulata) e opera del portfolio, oppure fuori dalla tesi. Registrazione non ancora fissata.
+8. Klavierautomat: studio-ponte nel cap. 6 (distanza registrata contro simulata) e opera del portfolio, oppure fuori dalla tesi. Registrazione non ancora fissata. Rimandata a gennaio 2027, insieme al caso Disklavier di Vicenza.
 
 # Riferimenti per la scrittura
 
