@@ -13,3 +13,5 @@ Nei file di primavera 2026 c'è il progetto da cui viene: "Perspective-Based cas
 **How to apply:** proposta del 4 dic (NON decisa): Vicenza = caso pilota già registrato, Klavierautomat = secondo caso in un'altra sala; insieme in §6.2; il corso anche come contesto in cap. 2 (metodo, insegnamento come luogo della ricerca). Da sapere da Lorenzo: data, tecniche e numero di microfoni, se le tecniche erano riprese insieme sulla stessa esecuzione o in passate successive, se c'è il file MIDI, se ci sono risposte all'impulso, dove sono i file, consenso e crediti degli studenti.
 
 **4 dic, dettagli da Lorenzo:** 3 brevi brani per pianoforte × 3 tecniche immersive (disegno 3×3), poi confronto delle registrazioni con gli studenti. Ancora da sapere: quali tecniche, se riprese simultanee o passate separate, come si è svolto il confronto (ascolto libero o con domande, appunti?), quali brani (suoi? diversi per scrittura?), file, MIDI, data, consenso.
+
+**4 dic 2026: RIMANDATO a gennaio 2027** su richiesta di Lorenzo ("ne riparleremo a gennaio"). Non riproporlo prima; le domande aperte restano quelle sopra.
