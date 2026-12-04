@@ -123,3 +123,9 @@ Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura 
 - [[knighthill2020]] — *Audiovisual spaces*: lo spazio come quadro per il rapporto suono-immagine; zone personale / azione / vista; *VOID* come luogo che entra nel timbro. Per §6.2 e §6.4.
 - [[fraisse2026]] — *Composing with acoustic niches*: reattività seguita, inversa e artistica di un'installazione al suono del luogo (Niches Acoustiques, N = 37). Per §6.2.
 - [[drever2002]] — *Soundscape composition*: composizione di paesaggio sonoro, acusmatica ed etnografia; i quattro punti di Truax. Per §6.1–6.2.
+
+## Note dell'agente (4 dic 2026)
+- [[kendall2010]] — Kendall 2010, *Spatial Perception and Cognition in Multichannel Audio*: dispersione dell'immagine ai lati, precedenza che cambia con la sala, attacco e brillantezza decidono dove sta il suono. Per §7.3, §5.8, §4.8. (Era uno stub da leggere.)
+- [[lemouton2020]] — *The electroacoustic repertoire: Is there a librarian?*: chi conserva la parte elettronica; *metapreservation*. Per §7.4.
+- [[lewis2025]] — editoriale di *Organised Sound* 30 sulla musica spaziale: lo spazio come atto relazionale e politico, critica dell'autorità del compositore. Per §7.5, §7.3, §2.1.
+- [[cross2023]] — *Reframing Sound Shapes*: notare spettro e spazio su pentagrammi paralleli in coordinate cartesiane. Per §2.1, §4.1, §7.4.
