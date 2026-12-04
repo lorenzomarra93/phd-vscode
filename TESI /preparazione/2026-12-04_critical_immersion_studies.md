@@ -1,0 +1,67 @@
+# Preparazione: *Critical Immersion Studies* (scadenza 14 dicembre 2026, ore 12 CET)
+
+*Giro della sera, 4 dicembre 2026. Materiali per l'abstract che Lorenzo scrive sabato 5 dicembre (ICST_Zurich §107, deciso il 3 dic). Lavoro dell'agente: niente abstract scritto al posto di Lorenzo, solo i materiali e uno schema delle mosse possibili.*
+
+## 1. La call
+
+Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.net/view/4188143/5042158), riletta stasera; riassunto anche in `ADM RESEARCH/09_internship/ICST_Zurich.md` §107 e `ADM RESEARCH/convegni_2026_2027.md`.
+
+- **Titolo:** *Critical Immersion Studies: Broken Promises, Dewesternizing Hope, and the Polycrisis*.
+- **Quando e dove:** 14–16 settembre 2027, Università di Copenaghen. Gratuito e aperto al pubblico. Segue il workshop di maggio 2026 alla TU Berlin.
+- **Organizzatori:** Holger Schulze (Sound Studies Lab, Università di Copenaghen) e Gerriet Krishna Sharma (spæs, Lab for Spatial Aesthetics in Sound, Berlino).
+- **Formati:** relazione di 15–20 minuti; panel di 3–4 persone; contributo artistico (listening session, performance lecture, sound lecture, audio paper). La call accoglie in modo esplicito lavori practice-based e di ricerca artistica.
+- **Rimborsi:** non garantiti; gli organizzatori cercano fondi.
+- **Filoni e contributori confermati** (sintesi della pagina):
+  1. *Broken Promises of Immersion*: l'immersione non è buona di per sé; non-immersione produttiva (frattura, glitch, soglia). Will Schrimshaw, Angela McArthur.
+  2. *AI and Immersion*: ambienti immersivi modellati sui dati e sull'acustica, fra cui Ambisonics, WFS e Dolby Atmos; chi modella chi, e con quale costo ecologico. Gerriet Krishna Sharma, Boris Eldagsen.
+  3. *Unsettling Immersion*: concetti non occidentali (ma, yūgen, rasa, whakapapa). Dugal McKinnon.
+  4. *Mundane and Material Immersion*: immersione come abitudine e infrastruttura quotidiana, le "bolle" di audio 3D personali. Stephan Günzel.
+  5. *Immersion in Polycrisis*: senso e orientamento nella crisi, oppure fuga. Jacqueline Waldock, Holger Schulze.
+- Sulla pubblicazione di atti o volumi la pagina non dice nulla.
+
+## 2. Vincoli
+
+- **Abstract:** 200 parole. **Bio:** al massimo 100 parole.
+- **Invio:** per email a info (at) spaes.org.
+- **Scadenza:** lunedì 14 dicembre 2026, ore 12 CET (lo stesso giorno di *Music and the Moving Image*). **Notifica:** 14 gennaio 2027.
+- Il convegno cade dopo Greenwich (fine aprile 2027) e due settimane dopo AES Spatial (1–3 settembre).
+
+## 3. Chi organizza e che cosa ha scritto (fonti verificate)
+
+- **Holger Schulze**: *The Sonic Persona: An Anthropology of Sound* (Bloomsbury 2018, DOI 10.5040/9781501306839, trovato con `cerca`, non in `tesi.bib`). Antropologia del suono: il corpo che ascolta e il suo dispositivo, non il segnale. Utile per sapere il registro del lettore: estetico e culturale, non tecnico.
+- **Gerriet Krishna Sharma**: ha co-fondato spæs; lavora sulla scultura sonora con l'altoparlante icosaedrico (IKO), il ponte fra ICST e Greenwich già annotato in §107. Stasera `cerca` non ha trovato suoi testi con DOI: da cercare in Zotero o sul sito di spæs.
+- **Will Schrimshaw** (filone 1): *Exit immersion*, *Sound Studies* 1(1), 2015 (`schrimshaw2015exit`, in `tesi.bib`): l'immersione come "nuova ortodossia" dell'arte sonora, con effetti omogeneizzanti. E *Immanence and Immersion: On the Acoustic Condition in Contemporary Art* (Bloomsbury 2017, DOI 10.5040/9781501315886, trovato con `cerca`, non aggiunto: tetto della sera raggiunto con la mappa).
+- **Angela McArthur** (filone 1): McArthur, Sandler e Stewart 2017, *Distance in audio for VR: constraints and opportunities* (DOI 10.1145/3123514.3123530, trovato con `cerca`, non aggiunto). Tocca la distanza, cioè la regola più fragile del cap. 4 (§4.8).
+
+## 4. Fonti di `tesi.bib` utili
+
+1. `schrimshaw2015exit`: la critica dell'immersione da cui parte il filone 1.
+2. `velotti2023immersivity`: immersività come an-immersività; siamo immersi ma sappiamo di esserlo.
+3. `lewis2025editorial`: lo spazio come atto "embodied, relational and even political" (p. 88); la critica del controllo del compositore e dell'ideologia delle sale immersive.
+4. `kendallSpatialPerceptionCognition2010`: le immagini fantasma sono "extremely fragile on the sides" (p. 233); la promessa dell'impianto non arriva all'ascolto.
+5. `bregman1990`: la posizione separa bene i suoni in successione e male quelli simultanei; è la previsione che P1 conferma.
+6. `catena2024`: speaker agnosticism; spazio percettivo contro spazio euclideo.
+7. `dewey2024practitioners`: nel mix Atmos e binaurale le abitudini dello stereo restano; gli elementi centrali ricevono meno trattamento.
+8. `francombe2017evaluation`: che cosa cambia davvero fra impianti, detto dagli ascoltatori.
+9. `beugnet2020absorbed`: i media immersivi visti dagli studi sul cinema (*Screen*).
+10. `ratti2021perceptual`: quanto di una traiettoria composta si riconosce all'ascolto.
+
+## 5. I risultati di Lorenzo che rispondono alla call
+
+- **P1, attacchi sincroni** (filone 1). `ADM RESEARCH/09_internship/ICST Zurich/studio_dati/prova_P1b_sincroni_2026-12-02/analisi/report_intermedio_20_prove.md`; log ICST §106. Fra suoni simultanei la distanza si sente come rapporto, ma non cambia quanti suoni si sentono. **Attenzione:** sono 20 prove su 48, nessun test è significativo, e il report stesso chiede di ripetere i blocchi della brillantezza ("divisioni poco stabili fra i blocchi"). Nell'abstract va detto come risultato preliminare, o come domanda.
+- **"Uno o molti"** (tema C della tesi; log ICST §108–110): la contraddizione fra timbro e spazio usata come materiale; aprire un suono, uno all'attacco e molti nella coda (F2, §108.1).
+- **La regola esplicita e il registro delle correzioni** (filone 2). Lo strumento *timbro e spazio* v2 (`ICST Zurich/pipeline/timbro_spazio2.py`, log §113 e §116) ricava lo spazio da un modello del suono, ma ogni correzione a mano resta nel registro: la risposta a "who is modelling whom".
+- **Il cap. 4** (`TESI /Tesi_Lorenzo_Marra.md`, §4.5 e §4.8): la calibrazione frontale come regola che dichiara che cosa sacrifica; la geometria scritta non è l'ascolto. Paper I3DA 2026 (Marra 2026).
+- **Kendall contro Cross** (digest del 4 dic, §4): i suoni brillanti si sentono più in alto (Kendall 2010, p. 231) contro "la frequenza non dice nulla della posizione" (Cross 2023, p. 232). Un piccolo esempio di promessa spaziale che il suono stesso smentisce.
+
+## 6. Mosse possibili (schema, non abstract)
+
+- **A. Filone 1, la promessa della separazione.** Si promette che lo spazio separi i suoni; P1 mostra che fra suoni simultanei lo spazio si sente come rapporto ma non li divide. Mossa: fare della promessa mancata un materiale compositivo ("uno o molti"). Rischio: i numeri di P1 sono preliminari.
+- **B. Filone 2, chi modella chi.** Lo spazio ricavato da un modello del suono, con la mano del compositore registrata: né spazializzazione automatica né mix a mano. Risponde a Lewis e Stavropoulos 2025 sulla autorità del compositore. Rischio: poco "critico" per un pubblico di sound studies, se resta tecnico.
+- **C. Formato.** Una performance lecture o una listening session con le versioni regola / mano / caso del protocollo darebbe al pubblico l'ascolto della promessa mancata; costa la diffusione in sala, che a Copenaghen non è garantita.
+- È la stessa domanda del digest di stamattina: Lorenzo sceglie fra A e B.
+
+## 7. Prossime scadenze (per i giri successivi)
+
+- *Music and the Moving Image* (14 dic, lo stesso giorno): nessun file di preparazione ancora.
+- *Innovation in Music 2027* (4 gen 2027, abstract di 300–500 parole): da preparare dopo il 14 dic.

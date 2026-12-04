@@ -93,6 +93,7 @@ D. regole indipendenti dall'impianto contro ascolto che dipende dall'impianto.
 - Prior art timbro→spazio (Kim-Boyle 2008, Normandeau 2009) e precedenti sul fronte (dominance, ATK)
 - Fonti verificate su suono, spazio e forma (Barrett 2002/2010, Smalley 1997/2007, Hirst 2011)
 - Bozza di lavoro per §2.4 (non è testo della tesi): `TESI /bozze/2026-12-02_cap2_§2.4.md`
+- Mappa della letteratura del cap. 2 (cinque filoni, chi cita chi, lacuna; lavoro dell'agente): `TESI /mappe/cap2_mappa.md`
 
 **Manca.** La *practice review* scritta; i 16 stub bibliografici ancora vuoti; la nota legale sul corpus (parere dell'ufficio legale del Conservatorio).
 
@@ -105,9 +106,12 @@ D. regole indipendenti dall'impianto contro ascolto che dipende dall'impianto.
 - 2026-12-04 (§2.1, §7.5): l'editoriale di *Organised Sound* 30 (Lewis e Stavropoulos 2025) chiude dicendo che lo spazio non basta più trattarlo come parametro o tecnica: è un atto "embodied, relational and even political" (p. 88). È l'obiezione più diretta all'impianto della tesi; la rassegna del §2.1 deve nominarla. Nota: `ADM RESEARCH/06_bibliography/literature_notes/lewis2025.md`.
 - 2026-12-02 (§2.1, §2.2): nota dalle sottolineature di Lorenzo su Normandeau 2009 (p. 277: spazio interno composto, spazio esterno della sala; il cinema come spazio standard): `ADM RESEARCH/06_bibliography/literature_notes/normandeau2009_annotazioni.md`. → §3.6, §3.7, §5.8.
 
+- 2026-12-04 sera (§2.1, §2.2): mappa della letteratura del cap. 2. Il grafo delle citazioni mostra due comunità che non si citano: la composizione spaziale (Smalley, Barrett, Catena 2025, Lynch e Sazdov 2017) e l'audio a oggetti e il suono del film (Coleman et al. 2018, MPEG-H, Dewey et al. 2024). Fanno da ponte solo Michael 2024, Dobos 2024 e Catena e Frisk 2024. Nessuna voce ricava lo spazio dalla partitura o dal suono con regole dentro la musica per film: è la lacuna del capitolo. `TESI /mappe/cap2_mappa.md`.
+- 2026-12-04 sera (§2.1, §2.4): Tuite 2025 cita insieme Borgdorff, Nelson, Candy e Edmonds, Skains e Barrett 2002: è l'unico testo del grafo che unisce ricerca artistica e composizione spaziale, un modello per il §2.4 (non ancora letto: il sito MDPI rifiuta il download). Trochimczyk e Harley sono la stessa autrice (tesi del 1994, articoli del 1997 e 2001).
+
 **Fonti da vedere**
 
-- Skains 2018 e Ross 2022, per §2.4 (`skains2018creative`, `ross2022practice`). Doğantan-Dack 2016, per §2.4 (`dogantandack2016artistic`). Green e Williams 2018, per §2.5, la componente riflessiva (`green2018reflection`). Herre et al. 2015 (MPEG-H), per §2.2 e §2.6 (`herre2015mpeg`). Otondo 2007 (intervista a Barrett), per §2.1 (`otondo2007creating`; vedi anche cap. 6, dove c'è la nota su Drever 2002). Harley 2010 (Xenakis su musica, spazio e spazializzazione), per §2.1 (`harley2010musique`). Abay 2026 (spazializzazione in *Terretektorh*), per §2.1 e §4.1 (`abay2026compositional`). Sousa 2024 (che cosa si chiama spazio in musica), per §2.1 (`sousa2024space`). Solomos 2018 (dal suono allo spazio sonoro, al milieu), per §2.1 (`solomos2018from`). Tuite 2025 (composizione corale spaziale practice-based), per §2.4 (`tuite2025antiphonal`). Woodcock et al. 2016 (categorie degli oggetti audio nel broadcast), per §2.2 (`woodcock2016categorization`).
+- Skains 2018 e Ross 2022, per §2.4 (`skains2018creative`, `ross2022practice`). Doğantan-Dack 2016, per §2.4 (`dogantandack2016artistic`). Green e Williams 2018, per §2.5, la componente riflessiva (`green2018reflection`). Herre et al. 2015 (MPEG-H), per §2.2 e §2.6 (`herre2015mpeg`). Otondo 2007 (intervista a Barrett), per §2.1 (`otondo2007creating`; vedi anche cap. 6, dove c'è la nota su Drever 2002). Harley 2010 (Xenakis su musica, spazio e spazializzazione), per §2.1 (`harley2010musique`). Abay 2026 (spazializzazione in *Terretektorh*), per §2.1 e §4.1 (`abay2026compositional`). Sousa 2024 (che cosa si chiama spazio in musica), per §2.1 (`sousa2024space`). Solomos 2018 (dal suono allo spazio sonoro, al milieu), per §2.1 (`solomos2018from`). Tuite 2025 (composizione corale spaziale practice-based), per §2.4 (`tuite2025antiphonal`). Woodcock et al. 2016 (categorie degli oggetti audio nel broadcast), per §2.2 (`woodcock2016categorization`). Fonti dalla mappa del 4 dic sera: Trochimczyk 1994 e 2001 (storia dello spazio nella musica nuova), per §2.1 (`trochimczyk1994space`, `trochimczyk2001from`). Harley 1997 (Brant), per §2.1 (`harley1997american`). Chowning 1977 (sorgenti in movimento, *Turenas*), per §2.1 (`chowning1977simulation`). Delaere 2025 (lo spazio in Boulez), per §2.1 (`delaere2025articulatory`). Wilson e Harrison 2010 (BEAST), per §2.1 (`wilson2010rethinking`). Balighi 2024 (rassegna sull'audio multicanale), per §2.1 (`balighi2024science`). Pérez 2018 (prassi esecutiva elettroacustica), per §2.1 (`perez2018performance`). Ratti et al. 2021 (riconoscimento delle traiettorie), per §2.1 (`ratti2021perceptual`). Giannini 2023 (composizione spazializzata dal vivo), per §2.1 (`giannini2023immersive`). Schacher 2018 (spazializzazione algoritmica), per §2.1 e §4.1 (`schacher2018algorithmic`). Garcia, Bresson e Carpentier 2015 (strumenti per comporre la spazializzazione), per §2.6 (`garcia2015towards`). Coleman et al. 2018 (catena dell'audio a oggetti), per §2.2 e §2.6 (`coleman2018audio`). Candy e Edmonds 2017, per §2.4 (`candy2017practice`). Manning 2006 (la techné), per §2.4 e §2.5 (`manning2006significance`).
 
 ---
 
@@ -382,6 +386,8 @@ Baalman 2010; Blauert 1997; Catena e Frisk 2024; Cuthbert e Ariza 2010; Dobos 20
 
 - 2026-12-04 (§4.4, §4.8): Kendall 2010, p. 231: i suoni acuti e brillanti si sentono più in alto. R3 (registro → altezza) lavora nella stessa direzione dell'udito; Cross 2023, p. 232, sostiene invece che la frequenza non dice nulla della posizione (parla della posizione scritta, Kendall di quella sentita). Kendall, p. 233: le immagini fantasma sono "extremely fragile on the sides", appoggio per la calibrazione frontale del §4.5. Note: `ADM RESEARCH/06_bibliography/literature_notes/kendall2010.md`, `cross2023.md`. Obiezioni del valutatore su §4.4–4.5 in `TESI /salute_della_tesi.md`.
 
+- 2026-12-04 sera (§4.1, §4.4, §4.5, §4.8): prima verifica delle citazioni, 9 controlli in `TESI /salute_della_tesi.md` (sezione *Verifica delle citazioni*). Confermate Dobos 2024, Ellberger et al. 2014 e 2015, Forte 1973, Xenakis 1992, Zbyszyński et al. 2023. Da precisare: Catena e Frisk 2024 realizzano l'agnosticismo con Ambisonics senza decoder (pp. 5–6), non con metadati ADM (§4.1); Ratliff 1974 (p. 18) misura un quadrato a ±45°, non il ±30° del §4.5, e per il 7.1.4 del §4.8 è un'estensione. ADM-OSC prevede messaggi *touch* e *release*, che potrebbero sostituire la posizione ripetuta per Nuendo (§4.4).
+
 **Fonti da vedere**
 
 - Jot, Audfray e Hertensteiner 2021 (resa spaziale interoperabile, I3DA), per §4.4 e §4.8 (`jot2021rendering`). Abay 2026 (*Terretektorh*) e Harley 2010 (Xenakis), per §4.1 (`abay2026compositional`, `harley2010musique`).
@@ -494,6 +500,7 @@ Baalman 2010; Blauert 1997; Catena e Frisk 2024; Cuthbert e Ariza 2010; Dobos 20
 - Idea del paper *Organised Sound* (7 ago 2026): regole locali, forma spaziale emergente
 - Caveat psicoacustico; Margetson, IKO e IRCAM; metafora della scultura
 - Note di lettura per §7.3–7.5: `ADM RESEARCH/06_bibliography/literature_notes/kendall2010.md`, `lewis2025.md`, `lemouton2020.md`
+- Materiali per l'abstract a *Critical Immersion Studies* (§7.3; call, vincoli, fonti, risultati utili, mosse possibili): `TESI /preparazione/2026-12-04_critical_immersion_studies.md`
 
 **Manca.** Tutto il confronto, che dipende dai capitoli 3–6.
 
@@ -562,6 +569,7 @@ Booth, Colomb, Williams, Bizup e FitzGerald, *The Craft of Research*, 4ª ed. (c
 
 # Registro degli aggiornamenti
 
+- 2026-12-04 sera: mappa della letteratura del cap. 2 (`mappe/cap2_mappa.md`); 15 voci nuove in `tesi.bib` (da 200 a 215) e 33 voci completate con capitoli e motivo; prima verifica delle citazioni del cap. 4 (9 controlli in `salute_della_tesi.md`); materiali per *Critical Immersion Studies* in `preparazione/`; riporto nei cap. 2, 4 e 7.
 - 2026-12-04: digest del cap. 7 con riepilogo della settimana (`aggiornamenti/2026-12-04.md`); 28 voci nuove in `tesi.bib` (da 172 a 200), 16 sul cap. 7; trovati Darwin e Hukin 1999, Culling e Summerfield 1995, Marozeau e de Cheveigné 2007; quattro note di lettura (Kendall 2010, Lewis e Stavropoulos 2025, Lemouton 2020, Cross 2023); riporto nei cap. 2–7 e nella decisione aperta 4; Catena 2025 spostata dalle Fonti alle Note del cap. 7; backup in `versioni/2026-12-04_…`; valutatore esterno su §4.4–4.5.
 - 2026-12-03: digest del cap. 6 (`aggiornamenti/2026-12-03.md`); 30 voci nuove in `tesi.bib` (24 verificate, 6 dalla libreria Zotero); quattro note di lettura (Barrett 2002 dalle sottolineature, Knight-Hill 2020, Fraisse et al. 2026, Drever 2002); riporto nei cap. 2, 3, 5, 6 e 7; pulizia delle Note di lavoro del cap. 5; backup in `versioni/2026-12-03_…`; valutatore esterno su §4.2–4.3.
 - 2026-12-02: digest del cap. 5 (`aggiornamenti/2026-12-02.md`); 22 voci nuove in `tesi.bib`; due note dalle sottolineature di Lorenzo (Carpentier 2016, Normandeau 2009); bozza §2.4 in `bozze/`; riporto nelle Note di lavoro dei cap. 2, 3 e 5.
