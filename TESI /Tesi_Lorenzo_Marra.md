@@ -470,6 +470,7 @@ Baalman 2010; Blauert 1997; Catena e Frisk 2024; Cuthbert e Ariza 2010; Dobos 20
 - 2026-12-03 (§6.2): Fraisse et al. 2026, *Niches Acoustiques*: la musica reagisce al suono del luogo seguendolo o occupando le nicchie libere; la reazione inversa è più oppositiva, quella regolata dall'artista funziona meglio di una regola uniforme. È la coppia accordo / contraddizione del cap. 5 spostata fra musica e luogo. Nota: `ADM RESEARCH/06_bibliography/literature_notes/fraisse2026.md`. Il "Fraisse e Schütz 2022" citato al §6.2 è ora in `tesi.bib` come `fraisse2023informing` (atti Inter-Noise, nota `fraisse2022.md`).
 - 2026-12-03 (§6.1, §6.2): Drever 2002, la composizione di paesaggio sonoro come etnografia; i quattro punti di Truax e l'accusa di "turismo sonoro". Due vie per il luogo: riconoscibile e dichiarato (Drever, Truax) o impresso nello spettro senza che lo si riconosca (Barrett, intrinseco; Blumberg). Nota: `ADM RESEARCH/06_bibliography/literature_notes/drever2002.md`.
 - 2026-12-03 (§6.2, §6.4): dalle sottolineature di Lorenzo su Barrett 2002 (p. 314), intrinseco ed estrinseco: il luogo impresso per convoluzione entra nello spettro, ma se si riconosce torna come allusione; con l'immagine conta "the space in which we think the object should sound". Nota: `ADM RESEARCH/06_bibliography/literature_notes/barrett2002_annotazioni.md`.
+- 2026-12-04 (§6.2, §7.2; proposta NON decisa): il Klavierautomat come ponte fra cap. 5 e cap. 6. Le passate identiche della macchina, riprese near/mid/far con le risposte all'impulso della sala, permettono il confronto distanza registrata (A) / near allontanata dal renderer (B) / near convoluta con la sala (C). È la freccia spazio → suono su uno strumento acustico vero, con un controllo che lo studio ICST non ha (stessa esecuzione, solo lo spazio cambia). Fuori dal cap. 5 (deciso il 30 nov: materiale di sintesi modulare). Per §7.2: "quando suona la macchina, la maestria passa dalle dita al microfono". Fonti: `ADM RESEARCH/09_internship/ICST_Zurich.md` §34.2, §41, §43; note `kocher2018.md`, `giannoutakis2026.md`, `ritsch2011.md`.
 
 **Fonti da vedere**
 
@@ -552,6 +553,7 @@ E. Pubblicazioni
 5. Monografia o tesi per articoli.
 6. Incontro congiunto con Biscarini e Pellegrin su questo impianto.
 7. Regolamento di Vicenza: chiederlo a Lorenzetti.
+8. Klavierautomat: studio-ponte nel cap. 6 (distanza registrata contro simulata) e opera del portfolio, oppure fuori dalla tesi. Registrazione non ancora fissata.
 
 # Riferimenti per la scrittura
 
