@@ -1,0 +1,195 @@
+# Risposte al valutatore esterno
+
+*Lavoro dell'agente (giro del pomeriggio, dal 5 dicembre 2026). Per ogni obiezione aperta in `TESI /salute_della_tesi.md`, anche dei giorni passati (testo nelle versioni precedenti del file, `git log -p`): due vie per rispondere, che cosa cambierebbe nel testo (descritto, non riscritto), le fonti di `tesi.bib` che servono, se serve una decisione di Lorenzo. Ordinato per paragrafo. Quando il capitolo cambia e un'obiezione non regge più, va segnata `risolta`. Nessuna di queste righe è testo della tesi.*
+
+**Stato al 5 dicembre 2026.** 23 obiezioni aperte (1 dic: 6; 3 dic: 6; 4 dic: 6; 5 dic: 5), tutte sul cap. 4. Nessuna risolta: il testo del cap. 4 non è cambiato dal 1 dicembre. Le obiezioni sono numerate per data (es. "1/12-3" = lettura del 1 dicembre, obiezione 3).
+
+**Le cinque da fare prima**, perché costano poco e chiudono un errore verificabile: 5/12-4 (la formula $\psi_i$ supera π), 5/12-2 (risultati detti per la geometria prima del taglio), 4/12-1 (calibrazione: percezione o impianto), 4/12-2 (due "davanti"), 3/12-4 (procedura di verifica delle tabelle). Tre richiedono un calcolo, non una scelta: rilanciare la pipeline (5/12-3, 5/12-5, 4/12-6).
+
+---
+
+## §4.1 Lo spazio arriva tardi
+
+### 1/12-1 · La risposta alla domanda vale per costruzione (§4.1, §4.9)
+*Obiezione.* La domanda "i caratteri musicali possono guidare la posizione?" ha risposta sì perché la regola li collega: nessun risultato poteva andare diversamente.
+- **Via A, riformulare la domanda.** Spostarla da "possono?" a "che cosa succede quando lo fanno": quali proprietà della scena restano (contrasto consonanza/dissonanza, ritorno della stessa figura in un'altra ottava), quali si perdono (taglio di $z$, trasposizione), quali scelte di L1 le decidono. Il risultato diventa la mappa dei costi, che poteva andare diversamente (e in parte è andata male: §4.7).
+- **Via B, aggiungere un criterio di fallimento.** Dichiarare prima che cosa conterebbe come insuccesso: per esempio, che il cluster non si distingua dagli altri accordi tesi, o che due trasposizioni della stessa partitura diano scene opposte (è successo: §4.8). Così §4.7 e §4.8 diventano risultati, non solo limiti.
+- *Cosa cambierebbe.* La frase della domanda in §4.1 e il primo capoverso del §4.9.
+- *Fonti.* `borgdorff2012conflict`, `nelson2022practice` (ricerca nella pratica: il risultato come conoscenza della pratica), `candy2017practice`.
+- *Decisione di Lorenzo.* Sì: quale domanda vuole difendere. Tocca anche la frase-tesi (decisione aperta 1).
+
+### 1/12-6 · Il confronto con le tre vie è per contrasto, senza prove (§4.1)
+*Obiezione.* "Nel lavoro manuale lo spazio tende a staccarsi dal resto del materiale" è un'ipotesi presentata come fatto; il rinvio al cap. 3 punta a un capitolo senza testo.
+- **Via A, appoggiarla alle fonti che ci sono.** Dobos 2024 (verificato: le decisioni spaziali nel mix "often in absence of a spatial-musical concept", p. 1) e Dewey, Moore e Lee 2024 (140 professionisti: l'abitudine stereo resiste nel mix Atmos). Togliere "tende a staccarsi" e dire che cosa dicono loro.
+- **Via B, abbassare il tono.** Presentare le tre vie come una tipologia di lavoro, non come un confronto di qualità; rinviare al cap. 3 solo quando ci saranno i dati del pilota.
+- *Cosa cambierebbe.* Il capoverso delle tre vie in §4.1 (una frase) e il rinvio al cap. 3.
+- *Fonti.* `dobos_spatial`, `dewey2024practitioners`, `schacher2018algorithmic` (via generativa), `garcia2015towards`.
+- *Decisione.* No.
+
+## §4.2 Progettare le regole, scrivere la partitura, eseguire
+
+### 3/12-5 · La rifinitura a mano è "legittima", ma non è misurata (§4.2)
+*Obiezione.* Se il compositore può correggere il risultato nella DAW, quanto della scena viene dalle regole?
+- **Via A, dichiararlo.** Una frase: nel caso di studio non c'è stata rifinitura; la scena resa è l'uscita del motore, con i soli tagli di $z$ del §4.4. Se è vero, basta.
+- **Via B, misurarlo.** Riprendere dal cap. 5 le versioni regola / mano / caso: una versione corretta a mano sugli stessi dodici accordi e la differenza, accordo per accordo, rispetto all'uscita delle regole.
+- *Cosa cambierebbe.* Una frase in §4.2 (via A) oppure una riga in tabella e un capoverso in §4.6 (via B).
+- *Fonti.* `green2018reflection` (componente riflessiva), il protocollo ICST (`ADM RESEARCH/09_internship/ICST Zurich/protocollo/`).
+- *Decisione.* Sì: Lorenzo sa se ha toccato l'automazione in Nuendo.
+
+### 3/12-6 · L2 è stato scritto conoscendo L1 (§4.2, §4.6)
+*Obiezione.* La partitura è stata composta per mettere alla prova le regole: va dichiarato, con le date.
+- **Via A, dichiararlo come metodo.** Le date dal log (regole, partitura, prime uscite: maggio e novembre 2026, §4.3 lo dice già per le tabelle) e una frase sul perché: un banco di prova scritto per attraversare la tensione è un esperimento, non un'opera.
+- **Via B, aggiungere un caso cieco.** Applicare le regole a una partitura scritta prima di L1 o da un altro (un corale di Bach dal corpus di music21, un quartetto già esistente): non serve un'opera, serve vedere che la regola regge su materiale che non la conosce.
+- *Cosa cambierebbe.* Una frase in §4.6 sul metodo (A) o un breve paragrafo con il secondo caso (B).
+- *Fonti.* `cuthbert_music21` (il corpus di music21 contiene corali di Bach e quartetti di Beethoven, p. 639; nota `literature_notes/cuthbert2010.md`).
+- *Decisione.* Sì per B (lavoro in più); A no.
+
+## §4.3 Dalla partitura ai descrittori
+
+### 3/12-1 · "Tensione" è una parola percettiva per una misura che non lo è (§4.3, tabella 4.1)
+- **Via A, cambiare nome.** Chiamare $t$ con un nome che non prometta una percezione ("indice di dissonanza intervallare", "asprezza scritta"), lasciando "tensione" per la discussione.
+- **Via B, tenere il nome e confrontarsi.** Una tabella che mette accanto ai pesi della tabella 4.1 l'ordine delle classi d'intervallo in una misura percettiva (Plomp e Levelt 1965, curva della banda critica; Sethares, consonanza locale) e dire dove la scelta di L1 se ne allontana (il tritono a 0,85; la quarta giusta a 0,05). Lerdahl e Krumhansl 2007 e Farbood 2012 mostrano che la tensione percepita dipende anche da registro, contesto e tempo: dirlo come limite.
+- *Cosa cambierebbe.* Il nome di $t$ in tutto il capitolo (A), oppure un capoverso e una colonna nella tabella 4.1 (B).
+- *Fonti.* `plomp1965tonal`, `sethares_consonance`, `lerdahl2007modeling`, `farbood2012parametric` (le ultime tre voci aggiunte il 5 dic per questa obiezione), `forte_atonal`.
+- *Decisione.* Sì: nome della grandezza centrale del capitolo.
+
+### 3/12-2 · La classe d'intervallo cancella il registro (§4.3)
+- **Via A, difenderla come scelta.** Dire che l'invarianza all'ottava è voluta: la tensione descrive l'armonia scritta, il registro entra da R1 (termine d'ottava) e R3. Citare il limite percettivo (Plomp e Levelt: l'asprezza dipende dalla distanza in frequenza, quindi dal registro).
+- **Via B, pesare la distanza reale.** Un peso che scende con l'intervallo reale in semitoni (una seconda minore stretta pesa più di una nona minore). È una modifica di L1, quindi va solo proposta.
+- *Cosa cambierebbe.* Una frase nel capoverso degli esempi (A); una riga nei limiti (§4.8) che la propone come lavoro futuro (B).
+- *Fonti.* `plomp1965tonal`, `sethares_consonance`.
+- *Decisione.* Sì solo per B.
+
+### 3/12-3 · I raddoppi abbassano $t$ per un effetto di calcolo (§4.3)
+- **Via A, dichiararlo voluto o no.** Se è voluto (un raddoppio rende l'accordo più "pieno" e meno aspro), una frase lo dice. Se no, la via B.
+- **Via B, togliere i raddoppi dal calcolo.** Media sulle coppie di classi di altezza distinte invece che sulle coppie di voci: il cluster raddoppiato resta un cluster. Cambia i numeri solo negli accordi con raddoppi (nel caso di studio almeno la b. 1, con tre Re, e la b. 9, con violino I e violoncello a due ottave).
+- *Cosa cambierebbe.* Una frase (A) o la definizione di $t$ e gli esempi numerici (B).
+- *Fonti.* Nessuna nuova.
+- *Decisione.* Sì.
+
+### 3/12-4 · Che cosa garantisce oggi che le tabelle siano giuste? (§4.3)
+- **Via A, un insieme di prova.** Accordi con valori attesi calcolati a mano (triade di Do 0,13; cluster Do–Do♯–Re 0,90; quinta vuota 0,05; settima di dominante), eseguiti a ogni modifica del codice; risultato in appendice B. Una frase in §4.3 rinvia lì.
+- **Via B, controllo incrociato con una seconda lettura.** Ricalcolare $t$, $\bar v$, $\bar p$ dei dodici accordi con un secondo script indipendente (o a mano, sono dodici) e pubblicare la tabella in appendice.
+- *Cosa cambierebbe.* Una frase alla fine del capoverso su `chordify` e una tabella in appendice B.
+- *Fonti.* `cuthbert_music21`. Nota per la verifica delle citazioni: `chordify` non compare nell'articolo del 2010 (nota `cuthbert2010.md`); se il capitolo vuole una fonte per quella funzione, serve la documentazione.
+- *Decisione.* No (è lavoro di codice; va solo fatto).
+
+## §4.4 Tre regole in serie
+
+### 1/12-5 · Le costanti sono tutte scelte di L1, quindi nulla si può smentire (§4.4, §4.5)
+- **Via A, una ragione musicale per ciascuna.** In una tabella: κ = 0,3 (la distanza non deve cambiare la scena più del 15 %, perché il renderer non ha un modello di distanza: §4.8), $k$ = 1,5 (raddoppio delle posizioni frontali senza muovere gli estremi), φ, λ, glissando 250 ms.
+- **Via B, una prova di sensibilità.** Rilanciare la pipeline con due valori per costante e mostrare che cosa cambia nella drammaturgia (quante voci dietro, quanto si muove il cluster). Risponde anche a 5/12-3.
+- *Cosa cambierebbe.* La tabella 4.2 con una colonna "perché" (A), oppure una figura o tabella in §4.6 (B).
+- *Fonti.* `kendallSpatialPerceptionCognition2010` (fragilità ai lati, p. 233), `ratliff_quadraphonic`.
+- *Decisione.* No per A; B è lavoro di calcolo.
+
+### 4/12-3 · "Ogni regola cambia una sola proprietà" non è vero nelle formule (§4.4)
+- **Via A, correggere la frase.** Il registro entra due volte (termine d'ottava di R1 e R3); R2 scala anche l'altezza prodotta da R1; l'ordine R2 → R3 conta. Dirlo in una frase.
+- **Via B, mostrare che l'ordine conta poco.** Rilanciare con R3 prima di R2 e dare la differenza massima in $z$ fra i due ordini.
+- *Cosa cambierebbe.* La frase "Ogni regola cambia una sola proprietà" e forse una nota.
+- *Fonti.* Nessuna.
+- *Decisione.* No.
+
+### 4/12-4 · L'altezza degli accordi tesi non ha un motivo musicale (§4.4)
+- **Via A, darlo.** Spiegare perché il seno del doppio dell'angolo (due ondulazioni sul cerchio: voci vicine salgono e scendono in modo alterno) e perché la fase dipende dall'ordine in partitura, oppure ammettere che è una scelta estetica.
+- **Via B, legarlo all'udito.** Kendall 2010 (p. 231: i suoni brillanti si sentono più in alto) e Zeljko et al. 2019 (altezza ed elevazione come effetti sensoriali di basso livello): R3 va nella stessa direzione dell'udito; il termine $t\,\sin(\cdot)$ no. Dire che il taglio di $z$ ne cancella metà (§4.6).
+- *Cosa cambierebbe.* Una o due frasi dopo la formula di $z_i$.
+- *Fonti.* `kendallSpatialPerceptionCognition2010`, `zeljko2019lightness`, `cross2023reframing` (p. 232, la posizione contraria).
+- *Decisione.* Sì per A (solo Lorenzo sa perché ha scelto quel termine).
+
+### 4/12-5 · Le code viaggiano fra due accordi, ma restano ferme nelle pause (§4.4)
+- **Via A, motivare la differenza con l'attacco.** Nel quartetto omoritmico la coda e l'attacco successivo coincidono: è l'attacco a fissare il luogo (Kendall 2010, p. 237: "first impressions tend to persist"). Einbond 2017 (p. 73) osserva lo stesso nella spazializzazione per corpus: grani spostati mentre suonano non si sentono, per la coda breve e la precedenza.
+- **Via B, cambiare il glissando.** Far partire il glissando sull'attacco nuovo, non prima (il vecchio suono resta dov'è), e dire che è una scelta di L1.
+- *Cosa cambierebbe.* Una frase nel capoverso "Le pause" o "L'uscita".
+- *Fonti.* `kendallSpatialPerceptionCognition2010`, `einbond2017mapping` (nuova, letta il 5 dic; nota `literature_notes/einbond2017.md`).
+- *Decisione.* No per A, sì per B.
+
+### 4/12-2 · "Davanti" vuol dire due cose (§4.4, §4.5, §4.6)
+- **Via A, due parole.** "Metà anteriore" per il semicerchio $y \ge 0$ di R1, "palcoscenico frontale" per il ±30° del §4.5. Correggere le frasi del §4.4 ("tutte le voci stanno davanti") e del §4.6.
+- **Via B, una definizione e un dato.** Tenere "davanti" solo per ±30° e dire quante posizioni della metà anteriore cadono fuori (il 19 % entro 30° prima della calibrazione dice già che sono la maggioranza).
+- *Cosa cambierebbe.* Quattro o cinque occorrenze nel capitolo.
+- *Fonti.* Nessuna.
+- *Decisione.* No.
+
+### 1/12-2 · R1 è arbitraria e resta per una ragione di calendario (§4.4, §4.7)
+- **Via A, dare una ragione compositiva.** Il §4.7 dice già che "il Do a destra può essere una scelta compositiva": svilupparla (un brano in Re ha la tonica in un posto preciso; R1 lega la scena alle classi di altezza assolute come un pianoforte lega i tasti) e togliere "il paper era già accettato".
+- **Via B, fare della R1 il primo passo di un percorso.** Presentare R1 come la regola del paper, la diagnosi come risultato e la R1 relazionale come seconda versione, con la decisione rinviata al cap. 7. Ciò che regge del capitolo è il metodo (L1/L2/L3, regole esplicite, calibrazione), non R1.
+- *Cosa cambierebbe.* L'ultimo capoverso del §4.7 e una frase nel §4.9.
+- *Fonti.* `hillier_part` (la libertà sta nella regola); il paper I3DA (Marra 2026) non è ancora in `tesi.bib`.
+- *Decisione.* Sì.
+
+## §4.5 La calibrazione
+
+### 4/12-1 · La calibrazione si giustifica con la percezione e poi dice di non adattarsi alla percezione (§4.5)
+- **Via A, ragione di impianto.** Togliere Mills 1958 dall'apertura, tenere ITU-R BS.2051 e citare Kronlachner 2014: le trasformazioni della scena servono "for correcting the spatial image in different playback venues without having to physically move loudspeakers" (p. 2). Così la frase finale ("le adatta all'impianto e al tipo di sala") regge.
+- **Via B, ragione percettiva.** Tenere le fonti percettive, aggiungere Kendall 2010 (p. 233: "Phantom images are extremely fragile on the sides") e cambiare la frase finale: la calibrazione adatta le regole all'ascolto possibile in quell'impianto.
+- *Cosa cambierebbe.* Il primo capoverso o l'ultima frase del §4.5 (una delle due).
+- *Fonti.* `kronlachner_warping` (letto il 5 dic; nota `literature_notes/kronlachner2014.md`), `kendallSpatialPerceptionCognition2010`, `ratliff_quadraphonic` (attenzione: ±45°, non ±30°; vedi verifica delle citazioni).
+- *Decisione.* Sì: quale delle due ragioni è quella vera.
+
+### 4/12-6 · L'eccezione su $k$ è scritta per salvare il risultato (§4.5)
+- **Via A, dire se è scattata.** Una frase: nel caso di studio l'eccezione è (o non è) scattata, con quale $k$; e se è stata scritta prima o dopo le dodici battute.
+- **Via B, toglierla.** Se non è scattata, toglierla dal capitolo e lasciarla nel codice come opzione documentata in appendice B.
+- *Cosa cambierebbe.* Una frase nel §4.5.
+- *Fonti.* Il log della pipeline (`ADM RESEARCH/03_parameter_space_mapping_pipeline/`).
+- *Decisione.* Sì (A richiede un controllo nel codice; B una scelta).
+
+## §4.6 Banco di prova
+
+### 5/12-1 · La nota tenuta che viaggia è un pregio nel §4.6 e un prezzo nel §4.7
+- **Via A, un criterio unico.** Per esempio: una nota tenuta può muoversi solo quando la sua funzione nell'accordo cambia. Con questo criterio il La del violino II delle bb. 1–3 si muove a ragione (l'armonia attorno diventa più tesa) e la R1 relazionale paga lo stesso prezzo solo quando la tensione della voce cambia senza cambiare funzione.
+- **Via B, togliere il giudizio da uno dei due posti.** Descrivere il fatto senza valutarlo nel §4.6 e lasciare la valutazione al §4.7, dove le due regole stanno accanto.
+- *Cosa cambierebbe.* Una frase nel §4.6 (fine del capoverso sulla tensione) e una nel §4.7 (elenco dei prezzi).
+- *Fonti.* Nessuna.
+- *Decisione.* Sì: il criterio è compositivo.
+
+### 5/12-2 · "Il registro sposta la figura senza deformarla" vale prima del taglio di $z$ (§4.6)
+- **Via A, dire i risultati per la scena resa.** La b. 1 nella scena resa sta a $z = 0$ e i tre Re sono un punto: cambiare l'esempio (scegliere un ritorno d'ottava che resti sopra il piano) o dire il numero dopo il taglio.
+- **Via B, chiamarli risultati della geometria e proporre il warping.** Scrivere "prima del taglio" nelle didascalie e nel capoverso, e indicare nel §4.8 l'alternativa al taglio: un *warping* in elevazione che porta la semisfera inferiore in quella superiore conservando l'ordine delle altezze (Kronlachner 2014, p. 34: "pull the surround image from the lower hemisphere towards the zenith"). Risponde anche all'obiezione del 4 dic sul taglio come perdita della dispersione di R1.
+- *Cosa cambierebbe.* Il capoverso "Il registro sposta la figura" e le didascalie delle figure 4.2–4.4; una frase nel §4.8.
+- *Fonti.* `kronlachner_warping`, `zotter_frank_ambisonics`.
+- *Decisione.* No per A; sì per B se diventa una proposta di L1.
+
+### 5/12-3 · La classifica degli effetti non ha una misura comune (§4.6)
+- **Via A, misurarla.** Rilanciare la pipeline con una regola alla volta spenta e dare lo spostamento medio di ogni voce, in unità della scena, attribuibile a ciascuna regola.
+- **Via B, togliere la classifica.** Dire che le escursioni di R2 e R3 le fissano le costanti (κ limita R2 al 15 % per costruzione) e descrivere le tre regole senza "più forte" e "più debole".
+- *Cosa cambierebbe.* I titoletti in grassetto del §4.6 ("La tensione ha l'effetto più forte", "La dinamica lascia la traccia più debole").
+- *Fonti.* Nessuna.
+- *Decisione.* No (A è calcolo, B è riscrittura).
+
+### 1/12-3 · Dov'è la pratica artistica? (§4.6, §4.8)
+- **Via A, collegare un'opera.** Decidere se *Book of Waters* entra nel cap. 4 (portfolio: "da decidere se entra") o se il secondo banco di prova è il Klavierautomat (proposta NON decisa del 5 dic, decisione aperta 8, rimandata a gennaio).
+- **Via B, rivendicare il banco di prova come pratica.** Nella ricerca artistica anche la costruzione dello strumento è pratica (Borgdorff; Nelson: il *know-how* dentro il fare); dire che il cap. 4 porta lo strumento e il cap. 5 l'opera.
+- *Cosa cambierebbe.* Il riquadro "Opera e materiali collegati" e il §4.8 (ultimo capoverso).
+- *Fonti.* `borgdorff2012conflict`, `nelson2022practice`, `candy2017practice`.
+- *Decisione.* Sì (portfolio, decisione aperta 3 e 8). Non riproporre il Klavierautomat prima di gennaio.
+
+## §4.7 Dalla posizione al rapporto
+
+### 5/12-4 · La formula della R1 relazionale fa passare le voci dall'altro lato
+*Obiezione.* $\psi_i = \lvert a_i\rvert + \pi \sin^2(\pi d_i/2)$ supera π per $d_i \gtrsim 0{,}93$ (voci esterne) e $\gtrsim 0{,}96$ (interne).
+- **Via A, limitarla.** Scrivere $\psi_i = \lvert a_i\rvert + (\pi - \lvert a_i\rvert)\sin^2(\pi d_i/2)$: la voce più tesa arriva esattamente dietro, sul suo lato, senza passare. Cambia di poco i numeri della tabella 4.3 (l'estratto è quasi tutto consonante).
+- **Via B, tagliarla.** $\psi_i \le \pi$, detto nel testo: più semplice, ma le voci più tese finirebbero tutte nello stesso punto dietro.
+- *Cosa cambierebbe.* La formula del §4.7 e, se cambia, la riga "Distanza media, semitono o settima" della tabella 4.3.
+- *Fonti.* Nessuna.
+- *Decisione.* Sì per la scelta fra A e B (A sembra più vicina all'intenzione); poi va ricalcolata la tabella.
+
+### 5/12-5 · La tabella 4.3 confronta le regole sul materiale sbagliato
+- **Via A, ricalcolare sui dodici accordi.** Rifare la tabella 4.3 sui dodici accordi del §4.6, che attraversano la tensione e hanno il cluster della b. 10. Risponde anche alla domanda del valutatore del 5 dic (il cluster resta la figura più aperta?).
+- **Via B, tenere l'estratto e motivarlo.** Dire perché l'estratto delle prime prove (è il materiale su cui la regola è nata) e dichiarare che due righe misurano il difetto per cui la regola è stata costruita.
+- *Cosa cambierebbe.* La tabella 4.3 e la frase "per giudicare la regola serve un caso di studio che attraversi la tensione".
+- *Fonti.* Nessuna.
+- *Decisione.* No per A (calcolo; da fare dopo 5/12-4).
+
+## §4.8 Limiti
+
+### 1/12-4 · Nessun ascolto (§4.8)
+- **Via A, un ascolto del compositore scritto e datato.** Come per la P1: criteri fissati prima, il cluster della b. 10 e le bb. 9–10 in cuffia e su altoparlanti (ICST), con il registro. Entra come taratura, non come affermazione sulla percezione (Smith e Little 2018 per il disegno a pochi soggetti).
+- **Via B, cambiare le parole.** Togliere dal §4.6 il lessico percettivo ("scena", "contrasto", "si sente") e parlare di posizioni e geometria, rimandando l'ascolto al cap. 5.
+- *Cosa cambierebbe.* Un capoverso in §4.8 (A) o una revisione lessicale del §4.6 (B).
+- *Fonti.* `smith2018small` (aggiunta il 5 dic), `kendallSpatialPerceptionCognition2010`, `lynchPerceptualInvestigationSpatialization2017`.
+- *Decisione.* Sì per A (serve tempo in sala all'ICST).
+
+---
+
+**Fonti da verificare emerse lavorando a questo file** (non in `tesi.bib`): Zotter e Pomberger 2011, *warping* per gli ordini alti di Ambisonics (citato da Kronlachner 2014, p. 35): `cerca` non lo trova.

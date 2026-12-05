@@ -135,3 +135,9 @@ Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura 
 - [[mcadams2022]] — McAdams, Goodchild e Soden 2022, tassonomia degli effetti di raggruppamento orchestrale (TOGE): fusione, flussi e strati, contrasti; la posizione è un attributo che viene dopo la fusione. Per §5.3, §7.1, §2.3.
 - [[siedenburg2026]] — Siedenburg et al. 2026, rassegna sull'analisi della scena musicale: lo spazio aiuta poco a riconoscere gli strumenti in scene realistiche, la sala cambia la fusione. Per §5.3, §5.8, §7.3.
 - [[pilaszanovich2026]] — Pilaszanovich et al. 2026: quante sorgenti si sentono non dipende dalla precisione spaziale ma dalla copertura spettro-temporale. Per §5.3 ("uno o molti"), §5.8.
+
+## Note dell'agente (5 dic 2026, pomeriggio)
+- [[topper2002]] — Topper, Burtner e Serafin 2002, *S.O.S. synthesis* (DAFx-02, senza DOI): le parziali di un suono su otto altoparlanti, fra unità e molteplicità; da ferme si fondono, il moto non coerente le separa. Per §5.3, §5.6, §2.3.
+- [[einbond2017]] — Einbond 2017, *Mapping the Klangdom Live: Cartographies*: spazializzazione per corpus (altezza e brillantezza → posizione) sulla cupola dello ZKM; timbro e spazio che cambiano insieme si rinforzano. Per §2.1, §2.3, §5.4, §5.6.
+- [[kronlachner2014]] — Kronlachner 2014, trasformazioni spaziali in Ambisonics (tesi IEM): *warping* e dominanza per adattare la scena alla sala; il *warping* in elevazione come alternativa al taglio di $z$. Per §4.5, §4.6, §4.8.
+- [[cuthbert2010]] — Cuthbert e Ariza 2010, *music21*: la libreria che legge la partitura; `chordify` non compare nell'articolo. Per §4.3, §2.6.

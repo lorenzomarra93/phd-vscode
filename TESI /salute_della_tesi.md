@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 242 voci; citata 78, da-leggere 137, letta 25, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 254 voci; citata 78, da-leggere 148, letta 26, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -27,16 +27,27 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Cook 2021
 - cap. 3: Mason 2026
 - cap. 3: Moore 2024
+- cap. 5: Barrett 2016
+- cap. 5: Bernard 1987
 - cap. 5: Bregman 2004
+- cap. 5: Burtner 2002
 - cap. 5: Cheveigné 2007
 - cap. 5: Chowning 1971
+- cap. 5: Eno 1976
 - cap. 5: Goodchild 2022
+- cap. 5: Hagan 2017
+- cap. 5: James 2015
 - cap. 5: Lavandier 2014
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
+- cap. 5: Nyström 2017
 - cap. 5: Pastiadis 2014
+- cap. 5: Romero 2025
 - cap. 5: Schubert 2006
 - cap. 5: Schütz 2024
+- cap. 5: Swain 1991
+- cap. 5: Truax 1998
+- cap. 5: Valkenburg 2001
 - cap. 6: Fraisse 2022
 - cap. 6: Lavandier 2014
 - cap. 6: Waterschoot 2025
@@ -47,6 +58,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Moore 2024
 - cap. 7: Sandler 2017
 - cap. 7: Touizrar 2026
+- cap. 7: Witek 2021
 
 **Segni di stile da rivedere** (KISS, niente anticipazioni, niente trattini lunghi):
 
