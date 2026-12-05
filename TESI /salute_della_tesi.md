@@ -17,12 +17,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 239 voci; citata 78, da-leggere 138, letta 21, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 242 voci; citata 78, da-leggere 137, letta 25, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 2: Bresson 2015
-- cap. 2: Diba 2024
 - cap. 2: Goodchild 2022
 - cap. 2: Skains 2002
 - cap. 3: Cook 2021
@@ -46,6 +45,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Goodchild 2022
 - cap. 7: Lartillot 2017
 - cap. 7: Moore 2024
+- cap. 7: Sandler 2017
 - cap. 7: Touizrar 2026
 
 **Segni di stile da rivedere** (KISS, niente anticipazioni, niente trattini lunghi):
