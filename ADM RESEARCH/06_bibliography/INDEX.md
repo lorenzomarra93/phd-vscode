@@ -129,3 +129,9 @@ Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura 
 - [[lemouton2020]] — *The electroacoustic repertoire: Is there a librarian?*: chi conserva la parte elettronica; *metapreservation*. Per §7.4.
 - [[lewis2025]] — editoriale di *Organised Sound* 30 sulla musica spaziale: lo spazio come atto relazionale e politico, critica dell'autorità del compositore. Per §7.5, §7.3, §2.1.
 - [[cross2023]] — *Reframing Sound Shapes*: notare spettro e spazio su pentagrammi paralleli in coordinate cartesiane. Per §2.1, §4.1, §7.4.
+
+## Note dell'agente (5 dic 2026)
+- [[bremen2013]] — Bremen e Middlebrooks 2013, *Weighting of Spatial and Spectro-Temporal Cues*: lo spazio pesa più degli attacchi sincroni solo sotto 1,5 kHz (ITD) e con suoni in bande diverse. Per §5.3, §5.8.
+- [[mcadams2022]] — McAdams, Goodchild e Soden 2022, tassonomia degli effetti di raggruppamento orchestrale (TOGE): fusione, flussi e strati, contrasti; la posizione è un attributo che viene dopo la fusione. Per §5.3, §7.1, §2.3.
+- [[siedenburg2026]] — Siedenburg et al. 2026, rassegna sull'analisi della scena musicale: lo spazio aiuta poco a riconoscere gli strumenti in scene realistiche, la sala cambia la fusione. Per §5.3, §5.8, §7.3.
+- [[pilaszanovich2026]] — Pilaszanovich et al. 2026: quante sorgenti si sentono non dipende dalla precisione spaziale ma dalla copertura spettro-temporale. Per §5.3 ("uno o molti"), §5.8.
