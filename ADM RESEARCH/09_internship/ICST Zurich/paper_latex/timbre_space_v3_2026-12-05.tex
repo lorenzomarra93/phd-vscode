@@ -1,0 +1,344 @@
+% Timbre Analysis as a Tool for Composing Immersive Space
+% Version 3, ICST Zurich, 5 December 2026: version 2 revised with the writing guide (Academic English/guida_scrittura_accademica.md).
+% Version 2 (timbre_space_v2_2026-12-05.tex) and the outline of 24 November are kept.
+% Source: paper_spazio_timbro.md (Italian working draft, update of 5 December 2026).
+% Compile: tectonic timbre_space_v3_2026-12-05.tex
+% Clean version without the study boxes: tectonic timbre_space_v3_2026-12-05_clean.tex
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[round]{natbib}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+% Study version (default): grey boxes quote related papers word for word.
+% Clean version: compile timbre_space_v3_2026-12-05_clean.tex, which defines \cleanversion.
+\newif\ifstudy
+\ifdefined\cleanversion \studyfalse \else \studytrue \fi
+\newcommand{\studyquote}[2]{\ifstudy
+\begin{tcolorbox}[enhanced, breakable, colback=soft!55!white, colframe=mid, boxrule=0.4pt, arc=2pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, fontupper=\small, before skip=8pt, after skip=8pt]
+{\footnotesize\textsc{From the literature}\quad\textbf{#1}}\par\smallskip
+#2
+\end{tcolorbox}\fi}
+
+\definecolor{ink}{HTML}{1F2A44}
+\definecolor{accent}{HTML}{B03A2E}
+\definecolor{soft}{HTML}{EEF1F6}
+\definecolor{mid}{HTML}{8A94A6}
+\definecolor{dark}{HTML}{2E5A88}
+\definecolor{bright}{HTML}{E08A2C}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\renewcommand{\bibsection}{\section*{References}}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{2pt}
+
+\title{\textbf{Timbre Analysis as a Tool for Composing Immersive Space}\\[4pt]
+\large Method, tool and first trials of a practice-led study}
+\author{Lorenzo Marra\\[2pt]
+\small Conservatorio di Musica ``Arrigo Pedrollo'', Vicenza\\
+\small Visiting researcher, Institute for Computer Music and Sound Technology (ICST),\\
+\small Zurich University of the Arts}
+\date{\small Draft, version 3, 5 December 2026}
+
+\begin{document}
+\maketitle
+
+\ifstudy
+\begin{center}\small\itshape Study version: the grey boxes quote related papers word for word (reference numbers inside the quotes are those of the original papers).\\
+Compile \texttt{timbre\_space\_v3\_2026-12-05\_clean.tex} for the version without them.\end{center}
+\fi
+
+\begin{abstract}
+\noindent Composers who write for many loudspeakers usually place each sound by hand, with tools that ignore the sound they move. Existing systems turn the features of one sound into its position, or split one sound into parts that fuse or separate; relatively little work derives space from the relation between distinct sounds. This practice-led study examines to what extent such relations can guide spatial composition. Four qualities that can carry form (brightness, noisiness, attack and density of events) give a timbral distance for every pair of sounds, and one rule turns it into a distance in space with a sign chosen by the composer: similar sounds move together (agreement) or apart (contradiction). The composer keeps, corrects, reverses or discards each proposal, and a Reaper tool logs every choice. In an interim listening test (one expert listener, 20 of 48 trials), four sounds that attacked together divided in the same way whatever their arrangement, yet the listener recognised the relation between space and timbre in six of seven brightness trials and in three of seven noisiness trials. For simultaneous sounds, space may therefore express a relation to timbre without changing how the sounds group, and the study now turns to sounds in succession. The rule, the tool and the log of a piece realised in three ICST rooms in January 2027 should let other composers test where analysis serves spatial composition and where it does not.
+\end{abstract}
+
+% ------------------------------------------------------------------
+\section{Introduction}
+
+In 1975 G\'erard Grisey analysed the spectrum of a low trombone note and turned it into the orchestral chords of \emph{Partiels}. Since then, sound analysis has become a way of writing harmony and orchestration. Space has stayed out of this story. A composer who writes for an immersive setup, where loudspeakers surround the listener as in Ambisonics, wave field synthesis or Dolby Atmos, still drags a point across a screen, one sound at a time, and the software cannot tell a thunderclap from a whisper.
+
+Listeners, however, do not hear coordinates. They hear relations: two sounds that merge or come apart, a sound that fills the room or stays a point, one sound that steps in front of another. Whether these relations appear depends on the timbre of the sounds: how bright or noisy they are, how they begin and end, how much they resemble each other \citep{bregman1990}. Composers have long used this knowledge, from Var\`ese's idea of timbre as an agent that delineates zones of sound to Smalley's spectromorphology \citep{varese1966,smalley1997}. They use it by ear, piece by piece, and the knowledge stays inside the works. As a result, composers can neither state nor test how space should follow the sounds, and a spatial design written as positions often has to be redone for every loudspeaker layout.
+
+This study examines to what extent measured relations between sounds can guide where a composer places them in immersive space. My hypothesis is that spatial relations derived from the analysis of sound morphology may encourage the composer to treat space not as a parameter added at the end of the process, during mixing, but as a dimension directly linked to the sounds that inhabit it. Under these conditions, space could become an active element of musical form. I test this with one rule: the timbral distance between two sounds sets their distance in space, with a sign that lets the composer follow timbre or contradict it. A first listening test suggests that, for sounds that attack together, space can express this relation but does not change how the sounds group. The research is practice-led and runs during a PhD mobility at ICST, from November 2026 to January 2027; the piece is still to be composed.
+
+% ------------------------------------------------------------------
+\section{Related work}
+
+\subsection{Composing fusion inside one sound}
+
+The oldest line of work splits one sound and lets the room put it back together, or not. Most works split the spectrum. \citet{topper2002} break a synthesis algorithm into its spectral components and route each to a loudspeaker or a group of loudspeakers; depending on how the components are spread, they fuse into one object or separate into distinct places, and the perceptual phenomenon of objecthood becomes a musical tool. \citet{normandeau2009} composes ``timbre spatialisation'' by sending frequency bands of one sound to different loudspeakers, \citet{kimboyle2008} uses much narrower slices of the spectrum, and \citet{wolstanholme2023} extend the idea to partials, groups of frequency bins and bands of modulation, so that one can ``hear from within a sound''. Other works split the sound in time rather than in frequency. \citet{truax1998} sends unsynchronised streams of grains to separate channels without panning: the signals stay uncorrelated and the sound gains volume, as long as the listener still fuses them into one image. \citet{riera2018} spreads small units of a sound over eight loudspeakers around the listener, lets rhythms and textures arise from the arrangement alone, and reports that short notes make position more salient and affect stream segregation. A third group composes whole textures. \citet{hagan2017} writes highly mobile sounds without trajectories for high-density loudspeaker arrays, halfway between the point source and the path. \citet{james2015} links spectromorphology and spatiomorphology through wave terrain synthesis: the shape of the terrain distributes timbre over the loudspeakers, the path across it gives the spatial shape. \citet{nystrom2017} describes spatial texture as processual, relational and emergent, and so not reducible to the morphology of one object.
+
+All of these works compose fusion and separation \emph{inside} one sound or one texture. None of the works we found derives the arrangement from the relation between distinct sounds.
+
+\studyquote{Wolstanholme, Vahidi \& McPherson (2023), \S5.2}{%
+``When using additive synthesis, we noticed that the previously outlined sonic qualities which encourage tonal fusion do indeed have a demonstrative effect on a sound's holistic perception. When a sound's spectral content is inharmonic, its perception as a holistic sonic entity becomes markedly more delicate, as each partial frequency has the increased potential to aurally distinguish itself. Similarly, amplitude modulations, such as percussive envelopes, have little effect on the holistic perception of a sound when used in a unified manner, such that each partial frequency follows the same dynamic contour.''}
+
+\subsection{Descriptors that move sources}
+
+A second line uses audio descriptors to move sources. \citet{einbond2010} project the descriptor map of a sound corpus onto the concert hall, so that each unit sounds from the place that matches its features, and \citet{cacciatore2013} reshape the map into forms drawn by the composer. In \emph{Cartographies} (2014), \citet{einbond2017} analyses a live piano and uses its features to spatialise electronic sounds on the ZKM Klangdom. \citet{barrett2016} turns multidimensional data into sound and space within one interactive environment, to compose temporal-spatial material. MapSPAT, from the GRIS group in Montr\'eal, spatialises sounds in real time from FluCoMa descriptors, to link space to spectral change without writing automation \citep{mapspat}. \citet{gatti2025} add space to Somax2, a system of improvising software agents: the descriptors of each sound drive a circular trajectory through explicit perceptual metaphors, so that a sound with more attacks moves faster and a noisier sound occupies more space; when a performer leads, the other sources sit at fixed angles from the performer, to keep them apart. \citet{lee2026} treats spatialisation as composition rather than as a final mixing step, and \citet{lindgren2025} builds space into the synthesis of an electronic string instrument, where a centroid tracker modulates the synthesis and the player rotates the granular field. Much earlier, Boulez made the speed at which a sound circulates in \emph{R\'epons} depend on its amplitude \citep{boulez1988}, and adaptive audio effects let the features of a sound drive its own panning \citep{verfaille2006}.
+
+These works share one logic: something about each sound decides where that sound goes, or a fixed metaphor ties a quality to a behaviour. Gatti and Fiorini come closest to relations, yet their sources relate only by role and by a fixed angle, never by how alike they sound.
+
+\studyquote{Gatti \& Fiorini (2025), \S2.4 and \S5.3}{%
+``Instead of relying exclusively on direct numerical mapping between signal parameters and spatial coordinates, our system incorporates audio descriptors whose behavior correlates with perceptual dimensions, offering a complementary logic for spatialization. Our logic follows metaphorical mappings: (i) sustained sounds \emph{expand} spatially; (ii) percussive attacks \emph{trigger sudden directional shifts}; and (iii) frequency distribution \emph{aligns with perceived spatial height}---with higher pitches suggesting elevation and distance, and lower frequencies implying proximity and weight.''
+
+``In the default mode (Influencer Leader), the input signal is analyzed in real-time and spatialized based on its spectral characteristics. This process operates within a three-dimensional perceptual space, where each new corpus is placed at an azimuth of 180\textdegree{} relative to the influencer, and the same principle is applied for elevation. This method allows for the spatial organization of multiple sound sources, ensuring that they do not perceptually overlap, thereby maintaining clear sonic separation.''}
+
+\subsection{Relations between sounds: heard and described, rarely written}
+
+For Smalley, similar sounds that sit close to each other form a ``behavioural space'' \citep{smalley2007}. \citet{barrett2002} argues that relations between sound objects count more than their positions, and \citet{kendall2008} treat perceptual grouping as compositional material. \citet{catena2024} propose to think space in movement, location and occupation instead of coordinates, so that a piece can travel between loudspeaker layouts; they still describe one sound at a time. \citet{cross2023} notates the spatial shape of sounds on staves parallel to the frequency staff, and calls it a grouping when frequency, width and height rise together; spectrum and space sit on the same page, but neither derives from the other, and the grouping is always a reinforcement, never a contradiction. Automatic mixing does compare tracks and pans them so that they do not mask each other \citep{perezgonzalez2010}, but its rules are hidden and aim at separation; fusion is not among its goals.
+
+Perception research sets the limits of what space can do. Listeners group sounds that share timbre and start together into one object; for simultaneous sounds spatial separation is often a weak cue \citep{bregman1990}. Recent work points in this direction. When listeners estimate how many voices speak at once, their estimates hardly change whether the sources are spread in azimuth, elevation or distance, and do not depend on how well each listener localises; what counts is how much of the time-frequency plane the mixture covers \citep{pilaszanovich2026}. A recent review concludes that fusion comes before perceptual attributes, position included, and that the room changes fusion itself \citep{siedenburg2026}. The sound also decides where it is heard: a sharp attack fixes the place of an event, and bright sounds seem higher than dark ones \citep{kendall2010}.
+
+\studyquote{Kendall (2010), pp.~233 and 237}{%
+``Phantom images are extremely fragile on the sides.''\\[3pt]
+``And first impressions tend to persist.''}
+
+\studyquote{Pilaszanovich et al. (2026), abstract and Discussion}{%
+``numerosity judgements showed no systematic relationship with individual spatial hearing performance''\\[3pt]
+``the effects of spatial cues do not scale with their availability or reliability''}
+
+\studyquote{Siedenburg, Hake, Jacobsen \& B\"urgel (2026), p.~12, summarising Jacobsen et al.\ (2026)}{%
+``even collapsing all sound sources to one location on stage did not exert a strong detrimental effect on identification performance, questioning the role of spatial cues in supporting segregation and identification in realistic musical scenes''}
+
+\subsection{The view from ICST, and who controls space}
+
+ICST has developed Ambisonics tools since 2005 \citep{icst}. Its Reaper tools Ambi Motion Map and Kristall Motion Map generate trajectories from geometric shapes, independently of the sound they move \citep{icstmotionmap,icstkristall}. Swarm algorithms create movement through self-organisation, again without listening to the sound \citep{schacher2014}, and a symbolic notation lets composers write space for performers \citep{ellberger2016}. From workshops on spatial listening, \citet{frisk2025} conclude that shared spatial experience is above all relational. Other projects go from space to timbre: Gottfried's \emph{Fluoresce} uses wave field synthesis to produce timbre \citep{carpentier2016}, and in the ACTOR project \emph{Space as Timbre} an instrumental ensemble imitates the timbre of sounds rendered in different spaces \citep{actor2024}.
+
+The 2025 issue of \emph{Organised Sound} on spatial music moves the debate from how to make spatial audio to who makes it, where and for whom. It concludes that space can no longer be treated as a musical parameter, a compositional technique or an engineering problem \citep{lewis2025}, and \citet{romero2025} asks for spatial experiences that emerge from the interaction of composer, material and listener rather than from total control. This is the most direct objection to a study that writes space as a parameter. Section~\ref{sec:approach} gives my answer.
+
+\studyquote{Lewis \& Stavropoulos (2025), pp.~87--88}{%
+``It is no longer sufficient to view the spatial aspect of sonic art purely as a musical parameter, compositional technique or engineering problem; it must be understood as an embodied, relational and even political act.''}
+
+Figure~\ref{fig:map} places these works on two axes. This study sits in the upper right corner, next to automatic mixing, but with an explicit rule that the composer can contradict and that aims at fusion as well as separation.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  quad/.style={draw=mid, fill=soft, rounded corners=3pt, minimum width=7.35cm, minimum height=3.15cm},
+  lab/.style={font=\footnotesize, align=left, text width=6.85cm, anchor=north west},
+  axl/.style={font=\small\bfseries, text=ink}
+]
+\node[quad] (tl) at (0,3.35) {};
+\node[quad] (tr) at (7.6,3.35) {};
+\node[quad] (bl) at (0,0) {};
+\node[quad, fill=white] (br) at (7.6,0) {};
+\node[lab] at ($(tl.north west)+(0.2,-0.12)$) {\textbf{Each sound $\rightarrow$ its own position}\\[1pt]
+\emph{Inside one sound:} Topper et al.\ 2002; Normandeau 2009; Kim-Boyle 2008; Wolstanholme et al.\ 2023; Riera Robust\'e 2018; James 2015.\\
+\emph{Descriptors move sources:} Einbond \& Schwarz 2010; Einbond 2017; Barrett 2016; MapSPAT; Gatti \& Fiorini 2025; Boulez, \emph{R\'epons}; adaptive effects};
+\node[lab] at ($(tr.north west)+(0.2,-0.12)$) {\textbf{Relations between sounds $\rightarrow$ space}\\[1pt]
+Automatic mixing (Perez Gonzalez \& Reiss 2010): hidden rules, separation only};
+\node[draw=accent, line width=1pt, fill=white, rounded corners=3pt, font=\footnotesize, align=center, text width=6.5cm]
+  at ($(tr.south)+(0,0.8)$) {\textcolor{accent}{\textbf{This study}}: one rule on relations, agreement or contradiction, every correction logged};
+\node[lab] at ($(bl.north west)+(0.2,-0.12)$) {\textbf{One sound at a time}\\[1pt]
+Point panning in a DAW; ICST Motion Maps (geometry); Hagan 2017 (texture without trajectories); Catena \& Frisk 2024; Cross 2023 (notation); Ellberger et al.\ 2016; Lee 2026};
+\node[lab] at ($(br.north west)+(0.2,-0.12)$) {\textbf{Relations, by ear}\\[1pt]
+Smalley 2007 (behavioural space); Barrett 2002; Kendall \& Ardila 2008; Nystr\"om 2017 (spatial texture); Frisk \& Schacher 2025};
+\node[axl, below=0.12cm of bl] {Space follows the features of each sound};
+\node[axl, below=0.12cm of br] {Space follows relations between sounds};
+\node[axl, rotate=90, anchor=south, align=center] at ($(tl.west)+(-0.12,0)$) {Analysis\\decides};
+\node[axl, rotate=90, anchor=south, align=center] at ($(bl.west)+(-0.12,0)$) {Composer\\decides};
+\end{tikzpicture}
+\caption{Where spatial decisions come from in related work. ``Composer decides'' includes placing sounds by ear, drawing geometric shapes and steering space with a performer's gestures. Works that go from space to timbre (\emph{Fluoresce}, \emph{Space as Timbre}) lie outside this map.}
+\label{fig:map}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{Approach}
+\label{sec:approach}
+
+\subsection{A practice-led study}
+
+\citet{candy2006} separates practice-based research, in which a creative work is itself the contribution to knowledge, from practice-led research, which leads to new understanding about practice. This study is practice-led. The piece is the place where the evidence is gathered, not a showcase for the tool. Using analysis while composing is not yet research: a practice becomes research when it brings new insight to a community and shares it \citep{nelson2013,smith2009}. The study therefore does not prove that the rule is right. It makes observable what changes when analysis enters compositional decisions. In Nelson's terms, the log of corrections makes procedural knowledge more explicit, the comparison of versions and the listening sessions show what works, and the paper links both to what is already known.
+
+\subsection{Composing rules of interaction}
+
+I do not control each movement of the sources. I choose the rule by which sounds move together or apart, and the moments where I contradict it. The tension that results, changing and too complex to be written event by event, is the material of the piece. The stance has precedents. \citet{eno1976} describes a score as ``a set of devices for organizing behaviour toward producing sound''. \citet{discipio2003} moves composition from creating sounds through interactive means to creating interactions that leave audible traces, with form emerging from local rules, feedback and the room. Here the interactions pass through analysis rather than through the room: the composer writes rules between sounds, and the rules propose space. This is also my answer to the critique of control: the composer gives up writing positions, not answering for each choice, because the log makes every intervention on the rule visible.
+
+% ------------------------------------------------------------------
+\section{Method}
+
+\subsection{Questions}
+
+\begin{itemize}
+  \item \textbf{Q1 (the rule):} to what extent is the relation between timbral distance and spatial distance, in agreement or in contradiction, audible, and for which materials is it useful for composing?
+  \item \textbf{Q2 (practice):} what does the analysis make me hear that I had not heard, and where is it wrong? Where do I follow the rule, correct it or reverse it?
+  \item \textbf{Q3 (portability):} how well does a piece written as relations survive a change of room, compared with one written as positions?
+\end{itemize}
+
+\subsection{Four qualities chosen for form}
+
+The material is modular synthesis: the ICST Serge and my own system. Colour and timing are composed separately and the patch settings are noted for each sound, so that the analysis can be checked against what the sound really is. The tool describes each sound event by four qualities, chosen with a compositional criterion. After \citet{mcadams1989}, a dimension can carry form if its differences fall into a few recognisable categories. The four qualities are nearly independent and cover colour, matter, articulation and time:
+\begin{itemize}
+  \item \textbf{brightness}: the centroid of the spectral profile over 24 critical bands, referred to the fundamental, which corresponds to listening that abstracts from pitch \citep{marozeau2007};
+  \item \textbf{noisiness}: the harmonic-to-noise ratio, close to Schaeffer's mass and to the ``texture'' of listeners' vocabulary \citep{zacharakis2014};
+  \item \textbf{attack}: the temporal centroid of the attack, which explains timbre spaces better than attack time \citep{kazazis2021};
+  \item \textbf{density}: attacks per second over 3~s, the only quality that lives at the scale of the section rather than the note.
+\end{itemize}
+Pitch and loudness remain available as axes. The first three echo the dimensions confirmed with synthetic tones \citep{caclin2005}. On request each quality falls into three levels (for example dark, medium, bright). With categories, two states with the same combination have zero distance: a material that returns brings back the same arrangement in space, and small fluctuations of the measures do not move the sources.
+
+\subsection{One rule, with a sign}
+
+The study uses a single rule. The timbral distance between two sounds, computed on two or three of the four qualities, decides whether they move closer or apart. The rule does not replace the composer's automation; it uses it as a base. For each pair, the target distance in space is
+\begin{equation}
+d^{*}_{ij} = d^{\text{base}}_{ij}\,\bigl(1 - r\,(2w_{ij} - 1)\bigr),
+\end{equation}
+where $d^{\text{base}}_{ij}$ is the distance in the composer's own automation, $r \in [-1, 1]$ is the weight of the rule and $w_{ij}$ is the similarity of the pair relative to a threshold chosen by the composer ($w = 0.5$ at the threshold). A positive weight follows timbre: similar sounds come closer, different sounds move apart (agreement). A negative weight reverses it (contradiction). Zero switches the rule off. The tool then looks for the arrangement nearest to the base in which every pair moves towards its target, so that the composer's gesture changes as little as possible. A strength control doses the offset, and a minimum hold time limits how often states change: on material dense with attacks it decides the rhythm of the movements. A \emph{Show} mode only measures how far the existing automation already agrees with timbre, as the mean over pairs of $(2w_{ij} - 1)(1 - d^{\text{space}}_{ij})$: positive when similar sounds are close and different sounds far.
+
+The weights are drawn as automation curves on the timeline and form a \emph{score of rules}. The vocabulary contains no geometric figures, because listeners rarely follow precise trajectories \citep{catena2024}. A sound moves when its state changes: an attack, a change of colour, or a new weight. The split between positions (the composer's gesture) and relations (the rule) becomes the structure of the tool, and the log writes itself: every run saves base, proposal, settings, agreement before and after, and offset.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink, fill=soft, rounded corners=3pt, align=center, font=\footnotesize, text width=2.45cm, minimum height=1.5cm},
+  hum/.style={draw=accent, fill=white, line width=0.9pt, rounded corners=3pt, align=center, font=\footnotesize, text width=2.45cm, minimum height=1.2cm},
+  arr/.style={-{Stealth[length=5pt]}, ink, thick}
+]
+\node[box] (a) at (0,0) {\textbf{Sounds}\\ dry mono tracks, base automation by hand};
+\node[box, right=0.55cm of a] (b) {\textbf{Analysis}\\ brightness, noisiness, attack, density};
+\node[box, right=0.55cm of b] (c) {\textbf{Pairs}\\ timbral distance $\rightarrow$ similarity $w$};
+\node[box, right=0.55cm of c] (d) {\textbf{Rule}\\ weight $r$ from $-1$ to $+1$};
+\node[box, right=0.55cm of d] (e) {\textbf{Proposal}\\ base + smallest offset};
+\node[hum, below=0.75cm of e] (f) {\textbf{Listening}\\ keep, correct, reverse or discard};
+\node[hum, below=0.75cm of c] (g) {\textbf{Log}\\ what, how much, why};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+\draw[arr] (f) -- (g);
+\draw[arr, accent] (f.north west) -- node[pos=0.45, left=2pt, font=\scriptsize, text=accent] {new weights} (d.south east);
+\end{tikzpicture}
+\caption{One working cycle. Grey boxes are computed; red boxes are where the composer listens and decides. The log is the main data of the study.}
+\label{fig:cycle}
+\end{figure}
+
+\subsection{The tool}
+
+The tool runs in Reaper (Figure~\ref{fig:cycle}). A Lua script exports the tracks, a Python analysis computes qualities and pairs, and the script writes the X/Y/Z automation of ICST's Ambisonics encoder, only inside the selected time range, so that manual edits elsewhere stay intact. A panel in the graphic style of the ICST AmbiPlugins shows two maps side by side. The first is a 3D timbre map, like the maps of corpus-based synthesis \citep{schwarz2007,thibault2025}, but with three named qualities as axes instead of a projection, and the same three qualities decide the rule: what one sees is what counts. The second map is the room, with base, result and offset for each source. Version 1.2 of the tool was frozen on 1 December 2026 for the study; any later change is dated in the protocol.
+
+A second version, built on 3 December and kept outside the study, explores relations in time. A switch on the panel decides which of four qualities enter the distance, among them the spectral overlap of each pair (Figure~\ref{fig:overlap}): the share of energy that two normalised loudness profiles have in the same critical bands, which is the intersection of two histograms \citep{swain1991}. One track can act as a \emph{carrier}. The others follow it on a delayed leash,
+\begin{equation}
+V_i(t) = B_i(t) + L_i\,\bigl(C(t - \tau_i) - C(t_0)\bigr),\qquad L_i = |r|\,w_i,\qquad \tau_i = \tau_{\max}\,(1 - w_i)\ \text{in agreement},
+\end{equation}
+where $B_i$ is the base of source $i$, $C$ the carrier and $w_i$ its similarity to the carrier; in contradiction the roles of $w_i$ and $1 - w_i$ swap. A source that resembles the carrier follows it closely and at once, a different one follows little and late. Similarity thus becomes audible twice, as distance and as time, a form of imitation in space. In its first use in Reaper, with two tracks, the rule proposed nothing when noisiness was the only quality connected: the two tracks did not differ in noisiness. Which quality is connected decides whether the rule has anything to say.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figure/shared_colour_scheme/shared_colour.pdf}
+\caption{Spectral overlap (``shared colour'') between two sounds. Spectra in windows of 4096 samples are summed in 24 critical bands, bands more than 60~dB below the strongest are set to zero, each band is raised to the power 0.23 as in Zwicker's loudness, and the profile is scaled to sum to one. The overlap is the sum of the band-wise minima.}
+\label{fig:overlap}
+\end{figure}
+
+\subsection{A first listening test}
+
+Before the sketches, a listening test asked whether the relation between timbre and space can be heard with one quality at a time. Four synthetic sounds each repeat a fixed note of a diminished seventh chord; two of them differ from the other two only in brightness, or only in noisiness, at the extreme categories of the tool. The four tracks play in three hand-written arrangements on eight loudspeakers in a circle (Figure~\ref{fig:p1}): all at one point (C0); similar sounds on neighbouring loudspeakers and the two pairs opposite each other (agreement, A); the directions of A with similar sounds 180\textdegree{} apart (contradiction, X). X is a permutation of A: only who sits where changes. The design is within-subject: 2 qualities $\times$ 3 arrangements $\times$ 2 rotations $\times$ 2 pitch roles, in two blocks, 48 trials in a secret random order. For each trial the listener says how the four sounds divide (one mass; similar sounds together; neighbouring sounds together; one pair joined; four voices), how open the whole is (1--7), and whether space goes with timbre, against it or bears no relation. The criteria were fixed before listening: a grouping difference between A and X of at least 0.25 with $p < 0.05$ (exact paired permutation), the relation recognised in at least 12 of 16 A and X trials, and agreement between blocks.
+
+The test has a single listener, the author, who knows the hypotheses but not the trial order. It calibrates his ear for the choices of the sketches and does not measure perception in general. The statistics are within-subject, over many trials for one person, in the tradition of small-$N$ designs in psychophysics \citep{smith2018}. The controls are the criteria and order fixed in advance, the key kept closed until the report, and a dated log of every change.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[spk/.style={draw=mid, fill=white, minimum size=4.5pt, inner sep=0pt},
+  dk/.style={circle, fill=dark, minimum size=7pt, inner sep=0pt},
+  br/.style={circle, fill=bright, minimum size=7pt, inner sep=0pt}]
+\foreach \cx/\name in {0/C0, 4.6/A, 9.2/X}{
+  \draw[mid, densely dotted] (\cx,0) circle (1.25);
+  \foreach \k in {0,...,7}{ \node[spk] at ($(\cx,0)+({90-22.5-45*\k}:1.25)$) {}; }
+  \node[font=\small\bfseries, text=ink] at (\cx,-1.9) {\name};
+  \node[font=\scriptsize, text=mid] at (\cx,0) {listener};
+}
+% C0: all four at one loudspeaker
+\node[dk] at ($(0,0)+(67.5:1.62)$) {}; \node[dk] at ($(0,0)+(67.5:1.9)$) {};
+\node[br] at ($(0,0)+(62:1.76)$) {}; \node[br] at ($(0,0)+(73:1.76)$) {};
+% A: similar on neighbours, pairs opposite (speakers 1,2 dark; 5,6 bright)
+\node[dk] at ($(4.6,0)+(67.5:1.6)$) {}; \node[dk] at ($(4.6,0)+(22.5:1.6)$) {};
+\node[br] at ($(4.6,0)+(-112.5:1.6)$) {}; \node[br] at ($(4.6,0)+(-157.5:1.6)$) {};
+% X: same directions, similar 180 degrees apart
+\node[dk] at ($(9.2,0)+(67.5:1.6)$) {}; \node[br] at ($(9.2,0)+(22.5:1.6)$) {};
+\node[dk] at ($(9.2,0)+(-112.5:1.6)$) {}; \node[br] at ($(9.2,0)+(-157.5:1.6)$) {};
+\node[dk, label={[font=\scriptsize]right:dark (or tonal) pair}] at (2.0,-2.55) {};
+\node[br, label={[font=\scriptsize]right:bright (or noisy) pair}] at (5.6,-2.55) {};
+\end{tikzpicture}
+\caption{The three arrangements of the listening test on eight loudspeakers. X uses the directions of A with the similar sounds swapped to opposite sides. Rotations of the whole arrangement and the pitch roles vary across trials.}
+\label{fig:p1}
+\end{figure}
+
+% ------------------------------------------------------------------
+\section{First observations}
+
+\paragraph{Independent attacks.} Three practice trials with independent rhythms suggested the limit of the first design. The four voices always stayed distinct, by pitch and rhythm; the pairs formed by timbre even from one point; space only changed the shape of the groups, compact in agreement, scattered and moving between loudspeakers in contradiction. A trained musician hears the notes analytically, so the test started from ``many'' and the grouping scale saturated.
+
+\paragraph{Synchronous attacks.} In version 1.1 the four sounds attack together, so the starting point is a repeated chord. After 20 of 48 trials the key was opened for an interim check, read only as totals per arrangement and declared as such (Table~\ref{tab:p1}). The division of the four sounds did not change with the arrangement for either quality: the answers did not differ between C0, A and X, including ``neighbours together'' from a single point, which therefore reflects pitch rather than space. The relation between space and timbre was recognised more often for brightness (6 of 7 A and X trials; ``no relation'' in both C0 trials) than for noisiness (3 of 7). With so few trials no test can reach $p < 0.05$, and the grouping and stability criteria are not met. The remaining 28 trials are still to be heard.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Quality & Arrangement & One mass & Similar together & Neighbours together & Openness (1--7) & $n$ \\
+\midrule
+Brightness & C0 & 0 & 0 & 2 & 4.0 & 2 \\
+           & A  & 0 & 2 & 2 & 3.5 & 4 \\
+           & X  & 0 & 1 & 2 & 3.3 & 3 \\
+\addlinespace
+Noisiness  & C0 & 2 & 1 & 1 & 2.0 & 4 \\
+           & A  & 2 & 1 & 1 & 2.8 & 4 \\
+           & X  & 2 & 0 & 1 & 2.3 & 3 \\
+\bottomrule
+\end{tabular}
+\caption{Interim results of the listening test (version 1.1, 20 of 48 trials, one listener). Counts of how the four sounds divided; no answer fell in the other categories.}
+\label{tab:p1}
+\end{table}
+
+\paragraph{Reading.} In this interim sample, the arrangement of simultaneous sounds was heard as a relation to timbre but did not change the groups: pitch and timbre seem to decide the groups, and localisation follows them. This agrees with the literature of Section~2.3 \citep{bregman1990,pilaszanovich2026,siedenburg2026}. One listener and 20 trials cannot separate the quality from the particular sounds, but the pattern is clear enough to change the plan. The rule keeps its role for simultaneous sounds, where agreement and contradiction can be heard as relations. For grouping, the study turns to sounds in succession, where position separates streams with thresholds of about 8\textdegree{} in the horizontal plane \citep{middlebrooks2012}. Two functions bring the rule into time, both still proposals. In a \emph{path}, the timbral distance between successive events of the same voice decides the step in space, drawn from a few fixed places, one per timbre category, so that materials return to their places. In a \emph{trail}, the attack stays where the rule puts it and the tail travels towards the most similar sound. Both follow the principle that a sound moves as it attacks, consistent with Kendall's remark on attacks, and both echo Ghisi's observation that ordering fragments along one perceptual parameter makes the listener hear a trajectory in a space \citep{ghisi2017}.
+
+% ------------------------------------------------------------------
+\section{The piece and what I will document}
+
+The piece is an electroacoustic study of six to eight minutes, built on three sketches written in December: passages that hold timbre still while space changes, passages that change timbre while space stays still, and passages that change both, in agreement or in contradiction. In January I will realise it in three ICST rooms: the 17-channel Ambisonics composition studio, the Ambisonics dome and the 256-loudspeaker wave field synthesis system. The score of rules stays fixed; only the decoding, an overall calibration and the separation needed to open a sound change with each room. Because the room changes fusion itself \citep{siedenburg2026}, the timbral relations will also be measured again on a recording from the listening position. If global adjustments are enough, the relations hold; if passages must be rewritten, the room is a co-author. A piece that survives the change would be close to an \emph{allographic} work in Goodman's sense, one that a notation lets different performances realise \citep{goodman1968}.
+
+A protocol, dated 30 November 2026 before the first sketch, fixes what is recorded:
+\begin{itemize}
+  \item \textbf{The log}, the main data: for each intervention, what the rule proposed and what I did, in four categories (kept, corrected, reversed, discarded), with a reason from a closed list (not audible, too strong, the analysis is wrong, formal choice, limit of the room, other).
+  \item \textbf{A listening diary} after each studio session.
+  \item \textbf{Versions of two or three key passages}: space from the rule, space by hand without analysis, and random positions over the same area.
+  \item \textbf{Two listening sessions} with ICST colleagues, blind to the version, with three questions (how many distinct sounds; whether positions change with the sound, against it or without relation; a free description), in the manner of the listening sessions of \citet{frisk2025}.
+  \item \textbf{Notes and measurements in each room.}
+\end{itemize}
+
+\studyquote{Gatti \& Fiorini (2025), \S6}{%
+``The informal feedback collected during the workshop indicated that the users found the system intuitive to use and engaged in performance contexts. However, while the workshop served as a preliminary user experience, it did not constitute a structured evaluation.''}
+
+% ------------------------------------------------------------------
+\section{Expected contribution and limits}
+
+The study can make claims about composing, grounded in one piece and three rooms: which uses of the rule I kept, where I reversed it and with what effect, what the analysis showed and what escaped it, what survived the change of room. I expect four outcomes: one rule with a sign, defined clearly enough for other composers to use; an open Reaper tool, documented and left at ICST; the piece; and an account, based on the log, of where analysis served composition and where it did not.
+
+One piece by one composer documents a practice, not a general law. The descriptors are validated on isolated instrumental notes, not on electronic textures. The person who writes the rule also judges it, and the listening test has a single expert listener; the log records a reason for every choice, and the colleagues' listening gives an outside check. Listeners sit at the centre of the room, and relations may change elsewhere: \citet{wolstanholme2023} observed that the parts of a spatialised sound come apart more as the listener moves towards the edge. Finally, the first trials suggest that for simultaneous sounds the window in which space can open a sound may be narrow; the vocabulary may have to rely on time more than on simultaneity.
+
+\studyquote{Wolstanholme, Vahidi \& McPherson (2023), \S5.3}{%
+``In general, our additive synthesis technique was noticeably sensitive to our position and movement within a spatialised environment. With each different position, individual partial frequencies were brought forth into our perceptual awareness. [\dots] When one stands within the center of the space, this aural effect is subtle and in accordance purely with the position of the head. However, when one moves further out towards the edge of the space, partial frequencies quickly begin to showcase their individuality, becoming easily distinguishable as one approaches a particular speaker.''}
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+
+Grisey turned the analysis of one trombone note into harmony. This study asks to what extent analysis can do something similar for space: not by placing each sound at a computed point, but by proposing how sounds relate, and by leaving the last word to the ear. The first trials already suggest where the ear disagrees: two sounds that attack together seem to stay together wherever they are, and space can only say how they relate. If this holds, a rule on timbre shapes form through relations in time rather than through simultaneous positions, and these relations may also be what survives a change of room. Whatever the outcome in the rooms, the log will show what a composer hears that the analysis cannot.
+
+\bibliographystyle{plainnat}
+\bibliography{references_v2}
+
+\end{document}

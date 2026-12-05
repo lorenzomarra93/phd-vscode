@@ -35,3 +35,5 @@ Frase corretta per la bio ICST: "It investigates how the analysis of sound and s
 **24 nov, versione breve per le caselle della slide 33** (2–3 frasi per casella, con gli attacchi della scheda; il claim include la definizione di "composing immersive space" per rispondere a Martina): aggiunta nella Parte A del file della mini-lezione, prima della Parte B.
 **24 nov, versione SEMPLICE (una frase per casella, senza numeri né riferimenti)** su richiesta di Lorenzo, aggiunta prima della Parte B; claim: "analysing the colour of sounds (their timbre) can help composers decide where sounds should be and how they should move around the listener".
 **24 nov, versione di Lorenzo rifinita** (una frase per casella, integra l ipotesi del 19 nov nella conclusione; corretto "Perception studies assumes" → "suggest", è una prova, non un assunto): nel file prima della versione semplice.
+
+**5 dic 2026:** tutte le lezioni (1–7) e i tre libri sintetizzati in `Academic English/guida_scrittura_accademica.md`, vedi [[feedback-academic-english-guide]].

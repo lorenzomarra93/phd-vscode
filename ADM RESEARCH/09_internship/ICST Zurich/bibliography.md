@@ -251,3 +251,25 @@ Fonti: https://www.flucoma.org/made-with/ · https://learn.flucoma.org/explore/ 
 
 ## Aggiunte del 25 novembre (lo studio nella ricerca artistica, quaderno §83)
 - **Sharma, Zotter, Frank 2014**, *Orchestrating Wall Reflections in Space by Icosahedral Loudspeaker: Findings from First Artistic Research Exploration*, ICMC|SMC 2014, 830–835. Letto. Due brani esplorativi (*grrawe*, *firniss*), 7 ascoltatori, 8 estratti, tre domande aperte (quanti oggetti, che suono, dove), modelli geometrico e binaurale. Precedente del formato d'ascolto di §4.7 e della domanda "uno o molti". Nota: `06_bibliography/literature_notes/sharma2014.md`. Da mettere in Zotero. Seguito: OSIL (FWF AR 328) e Sharma, Frank, Zotter 2019, *Applied Sciences* (da leggere).
+
+## Aggiunte del 5 dicembre (precedenti compositivi, `letteratura_compositiva_2026-12-05.md`)
+Tutte lette solo nell'abstract o in estratti, salvo dove indicato. Dettagli, link e collocazione nel paper nel file della ricerca.
+- **Topper, Burtner, Serafin 2002**, S.O.S. Synthesis, DAFx-02. Componenti spettrali su canali diversi: fusione o separazione; l'*objecthood* come strumento. Precedente più vicino a "uno o molti" dentro un suono. §2.1. **Da leggere per primo.**
+- **Wolstanholme, Vahidi, McPherson 2023**, AES SIA. Inviluppo comune = fusione anche separati; inarmonico e bordo della sala separano. §2.1 (era solo nella versione LaTeX).
+- **Riera Robusté 2018**, OS 23(3), 296–307. Unità brevi su otto altoparlanti in cerchio: ritmi e tessiture dalla disposizione; note brevi = posizione evidente. §2.1, §4.5.
+- **Einbond 2017**, CMJ 41(1), 61–75, *Cartographies*. Descrittori del pianoforte → elettronica sul Klangdom. Accesso aperto (City). §2.1.
+- **Gatti, Fiorini 2025**, SMC. Somax2: descrittori → traiettoria con metafore fisse; ora anche nei riferimenti. §2.1.
+- **Truax 1998**, OS 3(2), 141–146. Grani decorrelati: volume finché fusi. §2.1.
+- **Hagan 2017**, CMJ 41(1), 34–45. Tessiture senza traiettorie per impianti ad alta densità. §2.1.
+- **James 2015**, tesi ECU. Terreno d'onda (timbro) e traiettoria (spazio). §2.1.
+- **Nyström 2017**, OS 22(3), 336–344. Tessitura spaziale processuale, relazionale, emergente. §2.1.
+- **Lindgren 2025**, OS 30(2). Strumento EV, centroide → sintesi, campo granulare ruotabile. §2.1.
+- **MapSPAT** (GRIS, Giannini e Jullin), software. Descrittori FluCoMa → SpatGRIS in tempo reale. §2.1, §2.7. Da provare per confronto.
+- **Barrett 2016**, CMJ 40(2), 47–69, *Cheddar*. §2.1.
+- **Lee 2026**, Timbre 2026; **Hasegawa et al. 2024**, ACTOR *Space as Timbre*. §2.1 (erano solo nella versione LaTeX).
+- **Cross 2023**, OS 29(2), letto dall'agente il 4 dic. Notazione in coordinate; contro Kendall 2010 su altezza e posizione. §2.2, §2.5.
+- **Lyon 2008**, SMC, *Spatial Orchestration*; **Brümmer 2017**, CMJ 41(1), 46–60. §2.5 (D3).
+- **Lewis, Stavropoulos 2025**, editoriale OS 30 (letto dall'agente il 4 dic); **Romero 2025**, OS. Critica del controllo del compositore. §2.5.
+- **Di Scipio 2003**, OS 8(3); **Eno 1976**, *Studio International*. Comporre interazioni, non suoni. §4.1.
+- **Bernard 1987**, *Music Analysis* 6(3) (da verificare): micropolifonia di Ligeti. §2.1. Da cercare Bernard 1994.
+- **Swain, Ballard 1991**, IJCV 7(1): intersezione di istogrammi = colore in comune. §4.4.
