@@ -61,7 +61,16 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
 - **C. Formato.** Una performance lecture o una listening session con le versioni regola / mano / caso del protocollo darebbe al pubblico l'ascolto della promessa mancata; costa la diffusione in sala, che a Copenaghen non è garantita.
 - È la stessa domanda del digest di stamattina: Lorenzo sceglie fra A e B.
 
+## Aggiornamento del 5 dicembre (giro della sera)
+
+- **Fonti dei relatori ora in `tesi.bib`** (giro del mattino, §11.4, verificate con `aggiungi`): Schrimshaw 2017, *Immanence and Immersion* (`schrimshaw2017immanence`); Schulze 2018, *The Sonic Persona* (`schulze2018sonic`); McArthur, Sandler e Stewart 2017, *Distance in audio for VR* (`mcarthur2017distance`). Le righe del §3 che le davano "non aggiunte" sono superate.
+- **Tre appoggi nuovi per la mossa A** (digest del mattino, note di lettura): sui suoni simultanei lo spazio non decide i gruppi anche in McAdams, Goodchild e Soden 2022 (`mcadamsTaxonomyOrchestralGrouping`, la TOGE), in Jacobsen et al. 2026 (`jacobsen2026investigating`: raccogliere tutte le sorgenti in un punto non peggiora molto il riconoscimento) e in Pilaszanovich et al. 2026 (`pilaszanovich2026auditory`: le stime di "quante voci" non dipendono dalla posizione). Topper, Burtner e Serafin 2002 (nota `topper2002.md`, senza DOI) è il precedente compositivo: le parziali ferme in otto altoparlanti restano un suono solo (p. 134). Con questi la mossa A non poggia più solo sui numeri preliminari di P1: la "promessa della separazione" ha contro di sé una letteratura, e P1 la ritrova in un contesto compositivo.
+- **Per il filone 2** ("chi modella chi"): Thilakan et al. 2025 (`thilakan2025exploring`) e David et al. 2014 (`david2014room`) mostrano che la sala cambia la fusione; un modello del suono che ignora la sala promette un controllo che non ha. Utile se Lorenzo sceglie la mossa B.
+- **Paper ICST** (sessione di Lorenzo, 5 dic, log §117): la v3 inglese ha un abstract con i numeri di P1 a 20 prove su 48 (`paper_latex/timbre_space_v3_2026-12-05.tex`); le formule usate lì sono già passate per la guida di scrittura e si possono riprendere, adattate al registro critico della call.
+- **Stato:** nel log ICST non c'è ancora l'abstract per Copenaghen (era previsto oggi sul Flixbus, §107). Restano otto giorni.
+- **Stessa scadenza:** il file per *Music and the Moving Image* è `2026-12-05_music_and_the_moving_image.md` (stasera). Se Lorenzo deve sceglierne uno, il materiale pronto pende verso Copenaghen: per MaMI manca il pilota del cap. 3.
+
 ## 7. Prossime scadenze (per i giri successivi)
 
-- *Music and the Moving Image* (14 dic, lo stesso giorno): nessun file di preparazione ancora.
+- *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.
 - *Innovation in Music 2027* (4 gen 2027, abstract di 300–500 parole): da preparare dopo il 14 dic.

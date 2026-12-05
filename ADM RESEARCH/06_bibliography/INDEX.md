@@ -141,3 +141,6 @@ Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura 
 - [[einbond2017]] — Einbond 2017, *Mapping the Klangdom Live: Cartographies*: spazializzazione per corpus (altezza e brillantezza → posizione) sulla cupola dello ZKM; timbro e spazio che cambiano insieme si rinforzano. Per §2.1, §2.3, §5.4, §5.6.
 - [[kronlachner2014]] — Kronlachner 2014, trasformazioni spaziali in Ambisonics (tesi IEM): *warping* e dominanza per adattare la scena alla sala; il *warping* in elevazione come alternativa al taglio di $z$. Per §4.5, §4.6, §4.8.
 - [[cuthbert2010]] — Cuthbert e Ariza 2010, *music21*: la libreria che legge la partitura; `chordify` non compare nell'articolo. Per §4.3, §2.6.
+
+## Note dell'agente (5 dic 2026, sera)
+- [[penner2017]] — Penner 2017, *Rethinking the Diegetic/Nondiegetic Distinction in the Film Musical* (*Music and the Moving Image* 10(3)): "diegetico" è diventato "realistico"; al suo posto due scale (realismo-fantasia, formalità) lungo cui un numero si muove; lo "spatial anchoring" di Metz e Neumeyer come grado di diegesi. Per §3.5 (D1, D4), §3.7.
