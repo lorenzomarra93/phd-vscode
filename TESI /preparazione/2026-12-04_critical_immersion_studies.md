@@ -70,7 +70,15 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
 - **Stato:** nel log ICST non c'è ancora l'abstract per Copenaghen (era previsto oggi sul Flixbus, §107). Restano otto giorni.
 - **Stessa scadenza:** il file per *Music and the Moving Image* è `2026-12-05_music_and_the_moving_image.md` (stasera). Se Lorenzo deve sceglierne uno, il materiale pronto pende verso Copenaghen: per MaMI manca il pilota del cap. 3.
 
+## Aggiornamento del 6 dicembre (giro della sera)
+
+- **Stato:** nel log ICST l'abstract per Copenaghen non c'è ancora. Restano otto giorni (scadenza lunedì 14 dic, ore 12 CET, 200 parole + bio di 100 a info@spaes.org).
+- **Novità di Lorenzo oggi** (log ICST §119): le regole di *timbro e spazio* restano automazioni in REAPER (decisione §119.1); lo Stretch del gruppo nell'Animator degli AmbiPlugins scala tutte le distanze insieme ed è letto come l'apertura di "uno o molti". Per la mossa A è un'immagine concreta: un solo gesto apre il suono in più suoni senza cambiare i rapporti fra loro. Per la mossa B ("who is modelling whom") il motivo della scelta conta: con le automazioni ogni decisione della regola è un punto visibile e correggibile, mentre dentro l'Animator non lo sarebbe (§119, punto 3).
+- **Due appoggi nuovi in `tesi.bib`** (mappa del cap. 5, stasera): McAdams e Cunibile 1992 (`mcadams1992perception`): gli ascoltatori sentono i *rapporti* fra timbri come vettori nello spazio del timbro (dall'abstract, testo chiuso); è la base percettiva dell'idea "rapporti, non posizioni", utile in entrambe le mosse. Harrison 1998 (`harrison1998sound`): la diffusione in sala come pratica compositiva, per il filone 4 (*Mundane and Material*) se la proposta insiste sulla sala.
+- **Una vigilanza:** la stessa mossa A ("uno o molti") è candidata anche per *Innovation in Music* (4 gen; file `2026-12-06_innovation_in_music.md`, mossa B). Se Copenaghen prende "uno o molti", Falmouth può prendere la pipeline del cap. 4.
+- **Prossimo passo, solo di Lorenzo:** scegliere A o B e scrivere le 200 parole; la bio di 100 si può riprendere da quella di I3DA (`i3da conference /`).
+
 ## 7. Prossime scadenze (per i giri successivi)
 
 - *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.
-- *Innovation in Music 2027* (4 gen 2027, abstract di 300–500 parole): da preparare dopo il 14 dic.
+- *Innovation in Music 2027* (4 gen 2027, abstract di 300–500 parole): file preparato il 6 dic sera, `2026-12-06_innovation_in_music.md`.
