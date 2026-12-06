@@ -2453,3 +2453,22 @@ In tutte: Regola (tranne E), Forza, Sensibilità e **Liscio** al posto di Tenuta
 
 ## 118. Cartella Klavierautomat (5 dicembre 2026)
 Lorenzo riapre il progetto collaterale e chiede una cartella per le idee: `ICST Zurich/Klavierautomat/idee_klavierautomat.md`. Il file contiene l'idea di ottobre riassunta (§34, §41, §43), che cosa è cambiato (P1: lo spazio da solo non divide un accordo; demo I3DA ritirata per mancanza di voci registrate; tesi in capitoli) e le proposte: A (consigliata) partitura → spazio su uno strumento acustico vero, cap. 4; B pianoforte da film con la distanza scritta, cap. 3/6, come materiale di A e raccolta D2; C regola ICST in successione, solo se serve. EP separato, FluCoMa parcheggiato. Nessuna decisione presa.
+
+## 119. Automazioni in REAPER o regole dentro l'Animator? (6 dicembre 2026)
+Domanda di Lorenzo: è più comodo continuare con il plugin che scrive automazioni in REAPER o implementare l'idea dentro l'Animator degli AmbiPlugins 4? Le regole sono di interazione dentro i gruppi, attraverso i descrittori.
+
+**Lettura di Claude (discussione, NON decisa).** Non sono alternative: lavorano su due termini della stessa formula dell'encoder, assoluta = rotazione(relativa) × stretch + punto del gruppo + jitter (§48; nel Multi la posizione di una sorgente in un gruppo è relativa al punto del gruppo, `01_analisi_plugin_v4.md` §3). Le regole scrivono la *relativa* (chi sta vicino a chi, livello 2); l'Animator scrive punto, stretch e rotazione del gruppo (livello 3, §110).
+
+Perché non dentro l'Animator, adesso:
+1. muove solo gruppi, mai la singola sorgente; le regole sono rapporti fra sorgenti. Senza toccare il codice resta solo il trucco "una sorgente = un gruppo" (massimo 8, e si perde il livello 3);
+2. lavora con figure geometriche su tempi assoluti in ms; le regole producono traiettorie dall'analisi. Servirebbe un tipo di clip nuovo nel codice C++/JUCE (GPL), cioè settimane, contro il piano dic–gen (strumento congelato, schizzi 7–20 dic, §89);
+3. i suoi valori non sono parametri host: non si vedono né si correggono nelle corsie. Il protocollo vive della correzione a mano (tenuto/corretto/rovesciato) e del confronto regola/mano/caso dalla stessa base; con le automazioni ogni decisione è un punto visibile (metafora della sbozzatura e della rifinitura);
+4. l'automazione X/Y/Z si converte verso ADM-OSC e altri renderer; l'Animator resta ICST.
+
+Che cosa dà l'Animator: lo Stretch del gruppo è l'apertura di "uno o molti", e scala tutte le distanze insieme, quindi i rapporti decisi dalle regole restano intatti (le regole danno la forma della costellazione, l'Animator grandezza e luogo). La forma come unica lunga apertura (§108) è un solo clip di Stretch. Quando l'Animator comanda un gruppo blocca l'automazione dei parametri del gruppo, non quella X/Y/Z delle sorgenti: le due cose convivono (letto dal codice, non ancora ascoltato).
+
+Integrazione onesta, più avanti: una grandezza di gruppo ricavata dalla regola (affinità media dei membri → apertura) può diventare un'azione Stretch dell'Animator, scritta come XML dallo script (la via dell'importazione è già provata, §48). Nel codice: un clip che accetta una curva esterna.
+
+Proposta: L2 resta automazione; Animator a mano al livello 3 in uno schizzo (prova di convivenza + ascolto); esportazione XML verso l'Animator come uscita della v1.0 se Johannes è interessato. Domande per Johannes (incontro 8 dic, 14:00): che cosa intendeva con "dentro l'Animator" (scena XML o codice); se è previsto il controllo della singola sorgente o un clip con curva esterna; se l'automazione X/Y/Z delle sorgenti sotto un gruppo comandato dall'Animator è un uso previsto.
+
+**119.1 Decisione (6 dic).** Lorenzo sceglie di restare con le automazioni in REAPER; lo strumento procede e si migliora per passi. Le domande per Johannes dell'8 dicembre restano valide per il livello 3.
