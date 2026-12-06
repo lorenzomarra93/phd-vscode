@@ -144,3 +144,9 @@ Gli stub erano stati generati con alcuni metadati sbagliati; durante la lettura 
 
 ## Note dell'agente (5 dic 2026, sera)
 - [[penner2017]] — Penner 2017, *Rethinking the Diegetic/Nondiegetic Distinction in the Film Musical* (*Music and the Moving Image* 10(3)): "diegetico" è diventato "realistico"; al suo posto due scale (realismo-fantasia, formalità) lungo cui un numero si muove; lo "spatial anchoring" di Metz e Neumeyer come grado di diegesi. Per §3.5 (D1, D4), §3.7.
+
+## Note dell'agente (6 dic 2026)
+- [[olsen2016]] — Olsen, Dean e Leung 2016, *What Constitutes a Phrase in Sound-Based Music?* (*PLoS ONE* 11(12)): con 20 ascoltatori e modelli di Cox, i confini di frase nella musica sound-based dipendono da intensità e timbro, non da ritmo; nessuna variabile spaziale. Per §7.1, §5.
+- [[matthews2017]] — Matthews 2017, *The architectural instrumentalist* (*Design Ecologies* 6(1), da verificare): in un brano site-specific il riverbero della sala fonde in accordo voci separate, e la partitura spazializzata si corregge nel luogo a ogni esecuzione. Per §6.2, §6.1.
+- [[nystrom2017]] — Nyström 2017, *Morphology of the Amorphous* (*Organised Sound* 22(3)): la tessitura spaziale come proprietà relazionale ed emergente; la sincronia fonde suoni distribuiti, la deviazione locale li allarga nello spazio. Per §5.1, §5.3, §2.1.
+- [[truax1998]] — Truax 1998, *Composition and Diffusion: Space in Sound in Space* (*Organised Sound* 3(2)): segnali decorrelati su canali separati aumentano il volume del suono se c'è base per la fusione; liste di altoparlanti etichettate senza presupporre il layout. Per §5.3, §2.1, §6.1.

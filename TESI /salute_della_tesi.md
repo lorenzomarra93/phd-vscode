@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 293 voci; citata 78, da-leggere 186, letta 27, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 293 voci; citata 78, da-leggere 182, letta 31, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -48,6 +48,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Waterschoot 2025
 - cap. 7: Brookes 2017
 - cap. 7: Costa 2026
+- cap. 7: Dean 2016
 - cap. 7: Frieler 2026
 - cap. 7: Goodchild 2022
 - cap. 7: Lartillot 2017
