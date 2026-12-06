@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-05)
+## Controlli automatici (2026-12-06)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,42 +17,37 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 269 voci; citata 78, da-leggere 162, letta 27, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 293 voci; citata 78, da-leggere 186, letta 27, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 2: Bresson 2015
+- cap. 2: Costa 2026
 - cap. 2: Goodchild 2022
 - cap. 2: Skains 2002
 - cap. 3: Cook 2021
 - cap. 3: Greene 2016
 - cap. 3: Mason 2026
 - cap. 3: Moore 2024
-- cap. 5: Barrett 2016
-- cap. 5: Bernard 1987
 - cap. 5: Bregman 2004
 - cap. 5: Burtner 2002
 - cap. 5: Cheveigné 2007
 - cap. 5: Chowning 1971
 - cap. 5: Eno 1976
 - cap. 5: Goodchild 2022
-- cap. 5: Hagan 2017
 - cap. 5: James 2015
 - cap. 5: Lavandier 2014
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
-- cap. 5: Nyström 2017
 - cap. 5: Pastiadis 2014
-- cap. 5: Romero 2025
 - cap. 5: Schubert 2006
 - cap. 5: Schütz 2024
-- cap. 5: Swain 1991
-- cap. 5: Truax 1998
 - cap. 5: Valkenburg 2001
 - cap. 6: Fraisse 2022
 - cap. 6: Lavandier 2014
 - cap. 6: Waterschoot 2025
 - cap. 7: Brookes 2017
+- cap. 7: Costa 2026
 - cap. 7: Frieler 2026
 - cap. 7: Goodchild 2022
 - cap. 7: Lartillot 2017
@@ -69,21 +64,21 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 5 dicembre 2026, §4.6 e §4.7 del capitolo 4 (il banco di prova e il passaggio dalla posizione al rapporto). Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5). Domani: §4.8–4.9.*
+*Lettura del 6 dicembre 2026, §4.8 e §4.9 del capitolo 4 (limiti e conclusione). Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7). Domani: §4.1 e l'apertura del capitolo, poi il giro ricomincia.*
 
-**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 non è cambiato dal 1 dicembre (le modifiche di Lorenzo del 4 dic riguardano il cap. 6 e le decisioni aperte). Restano aperte le 18 obiezioni del 1, 3 e 4 dicembre. Non le ripeto: in particolare non torno sul "davanti" con due significati, sul taglio di $z$ come perdita della dispersione di R1, sulla motivazione di calendario per tenere R1, sull'assenza di ascolto e sulla partitura scritta per le regole.
+**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 non è cambiato dal 1 dicembre (la sincronizzazione del 5 dic tocca solo le Note di lavoro). Restano aperte le 23 obiezioni del 1, 3, 4 e 5 dicembre, con le due vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non le ripeto: in particolare non torno sull'assenza di ascolto (1/12-4), sulla risposta "per costruzione" (1/12-1), sulla pratica artistica (1/12-3) e sulle fonti del primo capoverso del §4.8, già nella *Verifica delle citazioni* (Ratliff 1974, Zotter e Frank 2019, Baalman 2010).
 
 **Le obiezioni più serie**
 
-1. **La stessa proprietà è un pregio nel §4.6 e un prezzo nel §4.7.** Nel §4.6: "anche una nota tenuta può viaggiare: il La che il violino II tiene nelle battute 1–3 scivola dal lato sinistro a dietro l'ascoltatore", presentato come effetto della regola. Nel §4.7, fra i costi della R1 relazionale: "Una nota ferma si muove se cambia l'accordo attorno." Il valutatore chiederà quale dei due giudizi è quello del compositore. Se una nota tenuta che viaggia è un guadagno, la R1 relazionale non paga quel prezzo; se è un difetto, il §4.6 non può presentarlo come risultato. Serve un criterio musicale (per esempio: una nota tenuta può muoversi solo quando la sua funzione cambia) da applicare alle due regole allo stesso modo.
-2. **"Il registro sposta la figura senza deformarla" è smentito tre capoversi dopo (§4.6).** Il capoverso sul renderer dice che 24 posizioni su 48, tutte le voci delle battute 1–4, vengono sollevate sul piano orizzontale, e che "i tre Re della battuta 1 diventano un solo punto". La battuta 1 è proprio l'esempio scelto per dire che il registro conserva la figura ("la quinta vuota della battuta 1 torna alla battuta 12 tre ottave sopra e sale di 1,20"). Quel 1,20 è calcolato sulla geometria prima del taglio; nella scena che arriva al renderer la battuta 1 sta a $z = 0$ e appiattita. I risultati vanno detti per la scena resa, oppure vanno chiamati esplicitamente "risultati della geometria" (le didascalie delle figure dicono "prima della calibrazione", ma non "prima del taglio").
-3. **La classifica degli effetti non ha una misura comune (§4.6).** "La tensione ha l'effetto più forte", "la dinamica lascia la traccia più debole": ma la tensione cambia angoli, la dinamica un raggio limitato per costruzione al 15 %, il registro un'altezza. Tre grandezze diverse, e le escursioni le fissano le costanti di L1 (κ, $k$, λ). "Più debole" per R2 è quindi una scelta di progetto, non un risultato. Una misura comune basterebbe: lo spostamento medio di ogni voce, in unità della scena, attribuibile a ciascuna regola (rilanciando la pipeline con una regola alla volta spenta), o la quota della varianza delle posizioni spiegata da ciascun descrittore.
-4. **La formula della R1 relazionale fa passare le voci dall'altro lato (§4.7).** $\psi_i = \lvert a_i\rvert + \pi \sin^2(\pi d_i/2)$ supera π appena $\sin^2(\pi d_i/2) > 1 - \lvert a_i\rvert/\pi$. Per il violino I e il violoncello ($\lvert a_i\rvert$ = 30°) basta $d_i \gtrsim 0{,}93$; per le voci interne (10°) $d_i \gtrsim 0{,}96$. In un cluster cromatico a quattro voci distinte una voce interna arriva a $d_i = (1 + 1 + 0{,}85)/3 = 0{,}95$ (Do♯ fra Do e Re, con un Sol), quindi $\psi \approx 209°$ per una voce esterna con quella tensione: dietro e oltre, sul lato opposto. "Cambi di lato: 0" nella tabella 4.3 vale perché l'estratto è "quasi sempre consonante", come il testo ammette. Serve un limite ($\psi_i \le \pi$, oppure una scala $(\pi - \lvert a_i\rvert)\sin^2(\cdot)$), detto nel testo.
-5. **La tabella 4.3 confronta le regole sul materiale sbagliato (§4.7).** Il confronto usa "un estratto di quartetto usato nelle prime prove (tredici accordi)", non i dodici accordi del §4.6. Poi il testo conclude: "per giudicare la regola serve un caso di studio che attraversi la tensione". Ma il capitolo ne ha uno, scritto apposta "con un ampio arco di [...] tensione", con il cluster della battuta 10. Il lettore si chiederà perché la R1 relazionale non è stata provata lì. Inoltre due righe su otto della tabella (distanza media delle coppie a semitono e delle consonanze) misurano proprio il difetto per cui la nuova regola è stata costruita: lo dice il testo per l'invarianza, va detto anche per queste.
+1. **Il §4.9 ripete come generale un risultato che il §4.8 lega alla tonalità.** Il §4.8 dà i numeri: nelle dodici tonalità il cluster tiene tutte e quattro le voci dietro "in due tonalità e nessuna in quattro", e "la tonalità di Re si adatta bene a R1". Il §4.9 conclude: "quelli consonanti restano davanti, il cluster della battuta 10 va dietro". È vero in Re, cioè nella tonalità più favorevole fra quelle provate, e la stessa immagine apre il capitolo. Il valutatore chiederà se Re è stato scelto prima o dopo aver visto la scena. La conclusione va detta con la sua condizione ("in Re; nelle dodici tonalità il cluster va tutto dietro in due") oppure la tabella delle dodici trasposizioni va nel §4.6, dove il lettore la può pesare. (Diversa da 1/12-2, che riguarda l'arbitrarietà del cerchio, non la coerenza fra §4.8 e §4.9.)
+2. **La calibrazione globale toglie la tracciabilità che il §4.9 rivendica.** Il §4.9: "ogni posizione si può ricondurre a un descrittore, discutere e cambiare". Ma il §4.8 dice che "una sola posizione isolata fissa la scala di tutto il suo lato": la posizione finale di una voce nella battuta 1 dipende anche dall'accordo più estremo del brano, forse alla battuta 12. Cambiare un accordo alla fine sposta la scena all'inizio. Per la musica applicata il problema è concreto: un film si scrive e si consegna per cue, quindi lo stesso accordo può finire in posizioni diverse in due cue con estremi diversi. Il testo deve dire su quale unità si calcola la calibrazione (brano, cue, scena) e che cosa garantisce la coerenza fra cue; oppure ridurre la frase del §4.9 a "si può ricondurre a un descrittore e alla calibrazione del brano".
+3. **"Raggiunge qualunque renderer" non vuol dire "resta la stessa scena" (§4.9).** Il §4.9 chiude con l'argomento dell'indipendenza dall'impianto: "l'uscita è un insieme di metadati ADM, quindi la scena raggiunge qualunque renderer li legga". Ma lo stesso capitolo mostra che la scena è già adattata a un impianto: la calibrazione frontale vale "dove l'ascoltatore ha un davanti" (§4.8), e il renderer del 7.1.4 solleva sul piano metà delle posizioni (§4.6). I metadati arrivano ovunque; ciò che il capitolo deve dire è che cosa resta uguale da un impianto all'altro (gli angoli no, li cambia la calibrazione; l'ordine davanti/dietro forse; i rapporti di altezza no, dopo il taglio). È il tema D della tesi: il §4.9 è il posto dove anticiparlo con una frase, invece di chiudere sull'argomento opposto.
+4. **La dinamica conta fra le tre regole che guidano la scena, ma il §4.8 dice che non si sente come distanza.** "Tre regole legano forma, grandezza e altezza di ogni accordo alle sue note" (§4.9). Il §4.8: un renderer senza modello di distanza traduce il raggio di R2 "in un cambio di panning", e R2 è limitata per costruzione al 15 % (§4.4). Allora la conclusione dovrebbe dire che cosa produce davvero R2 nella scena resa: una voce che si sposta verso il centro della stanza, quindi distribuita su più altoparlanti, che si sente più diffusa e non più lontana. È un'altra proprietà, forse interessante, ma non è "grandezza". Da controllare prima di rispondere: l'ascolto è stato fatto in binaurale con il renderer Dolby, che per ogni oggetto ha un'impostazione di distanza binaurale (off, near, mid, far). Se è così, il §4.8 dovrebbe dire perché R2 non la usa.
+5. **La conclusione non torna alla musica applicata.** Il §4.9 apre con "Lo spazio entra ancora tardi nella maggior parte delle produzioni" e chiude con due domande che passano ai capitoli 5 e 7, entrambe interne al metodo. Non dice che cosa cambierebbe in una produzione vera: chi riceve i metadati, se il fonico di mix li tiene o li riscrive, come la scena convive con dialoghi ed effetti che occupano il fronte. La tesi si presenta come un lavoro sulle musiche applicate; il capitolo che ha il solo testo scritto non nomina mai il film fuori dalla prima frase del §4.9. Basta un capoverso: il punto in cui la decisione si sposta (dal mix a L1) ha un costo per il fonico, e il cap. 3 dovrà dire se la pratica lo accetta (Dewey, Moore e Lee 2024 sull'abitudine stereo dei professionisti sono già in `tesi.bib`).
 
-**Che cosa regge.** Il §4.7 è il passo più convincente del capitolo per un valutatore di ricerca artistica: il compositore riascolta, misura, trova un difetto nella regola già pubblicata e lo racconta con i numeri (22° contro 87°, da 0 a 17 voci dietro nelle trasposizioni). La tabella 4.3 dichiara il prezzo della proposta invece di nasconderlo (Sol minore e Re minore con la stessa forma, l'urto che spinge entrambe le voci), e distingue ciò che viene dalla costruzione da ciò che sarebbe una scoperta. Il flusso di lavoro del §4.6 è rifattibile e deterministico ("rilanciare la pipeline sulla stessa partitura dà la stessa linea del tempo"), e il dettaglio sul MIDI Time Code mostra un lavoro vero sulla catena di produzione. Il passaggio finale al capitolo 5 (dalle posizioni ai rapporti) è motivato dal difetto, non annunciato.
+**Che cosa regge.** Il §4.8 è scritto con onestà rara: i limiti hanno numeri (lo spostamento della media di $x$ fra −0,36 e +0,15, le tonalità in cui il cluster va dietro) e non sono solo dichiarati. Il capoverso sull'analisi stretta indica la via giusta: dove la notazione non basta, un'analisi dell'audio può prenderne il posto, ed è proprio il passaggio al capitolo 5. Il §4.9 sposta bene il peso: il risultato "conta meno per le singole posizioni che per il punto in cui sposta la decisione spaziale". È la frase che un valutatore di ricerca artistica vuole sentire, perché fa del metodo, e non delle posizioni, il contributo. Le due domande finali nascono da difetti trovati nel capitolo (§4.7, §4.4–4.5), non da un piano annunciato.
 
-**Una domanda per la discussione.** Se applicasse la R1 relazionale ai dodici accordi del §4.6, il cluster della battuta 10 resterebbe la figura più aperta del brano, distinta da tutti gli altri accordi tesi, o diventerebbe una delle nove forme che la regola sa produrre? E in quel caso, che cosa perderebbe il brano?
+**Una domanda per la discussione.** Se un fonico di mix ricevesse domani i metadati ADM del quartetto per metterli sotto un film, che cosa dovrebbe lasciare intatto perché la scena resti sua, e che cosa potrebbe cambiare senza tradire le regole?
 
 ## Verifica delle citazioni
 
