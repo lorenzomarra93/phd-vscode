@@ -2,9 +2,9 @@
 
 *Lavoro dell'agente (giro del pomeriggio, dal 5 dicembre 2026). Per ogni obiezione aperta in `TESI /salute_della_tesi.md`, anche dei giorni passati (testo nelle versioni precedenti del file, `git log -p`): due vie per rispondere, che cosa cambierebbe nel testo (descritto, non riscritto), le fonti di `tesi.bib` che servono, se serve una decisione di Lorenzo. Ordinato per paragrafo. Quando il capitolo cambia e un'obiezione non regge più, va segnata `risolta`. Nessuna di queste righe è testo della tesi.*
 
-**Stato al 5 dicembre 2026.** 23 obiezioni aperte (1 dic: 6; 3 dic: 6; 4 dic: 6; 5 dic: 5), tutte sul cap. 4. Nessuna risolta: il testo del cap. 4 non è cambiato dal 1 dicembre. Le obiezioni sono numerate per data (es. "1/12-3" = lettura del 1 dicembre, obiezione 3).
+**Stato al 6 dicembre 2026.** 28 obiezioni aperte (1 dic: 6; 3 dic: 6; 4 dic: 6; 5 dic: 5; 6 dic: 5), tutte sul cap. 4. Nessuna risolta: il testo del cap. 4 non è cambiato dal 1 dicembre. Le obiezioni sono numerate per data (es. "1/12-3" = lettura del 1 dicembre, obiezione 3).
 
-**Le cinque da fare prima**, perché costano poco e chiudono un errore verificabile: 5/12-4 (la formula $\psi_i$ supera π), 5/12-2 (risultati detti per la geometria prima del taglio), 4/12-1 (calibrazione: percezione o impianto), 4/12-2 (due "davanti"), 3/12-4 (procedura di verifica delle tabelle). Tre richiedono un calcolo, non una scelta: rilanciare la pipeline (5/12-3, 5/12-5, 4/12-6).
+**Le cinque da fare prima**, perché costano poco e chiudono un errore verificabile: 6/12-1 (la conclusione del §4.9 senza la condizione della tonalità, una frase), 5/12-4 (la formula $\psi_i$ supera π), 5/12-2 (risultati detti per la geometria prima del taglio), 4/12-1 (calibrazione: percezione o impianto), 4/12-2 (due "davanti"). Subito dopo: 3/12-4 (procedura di verifica delle tabelle) e 6/12-2 (su quale unità si calcola la calibrazione). Tre richiedono un calcolo, non una scelta: rilanciare la pipeline (5/12-3, 5/12-5, 4/12-6).
 
 ---
 
@@ -189,6 +189,48 @@
 - *Cosa cambierebbe.* Un capoverso in §4.8 (A) o una revisione lessicale del §4.6 (B).
 - *Fonti.* `smith2018small` (aggiunta il 5 dic), `kendallSpatialPerceptionCognition2010`, `lynchPerceptualInvestigationSpatialization2017`.
 - *Decisione.* Sì per A (serve tempo in sala all'ICST).
+
+### 6/12-4 · R2 non si sente come grandezza, ma è contata fra le regole che guidano la scena (§4.8, §4.9)
+*Obiezione.* Il §4.9 dice che tre regole legano "forma, grandezza e altezza" alle note; il §4.8 dice che un renderer senza modello di distanza traduce il raggio di R2 in un cambio di panning, e R2 è limitata al 15 % (§4.4). Che cosa produce davvero R2 nella scena resa?
+- **Via A, ascoltare e nominare l'effetto vero.** Rendere lo stesso passo con R2 e senza R2 (stessa calibrazione), in binaurale con il renderer Dolby e su altoparlanti, e dire che cosa cambia: se la voce si sente più diffusa e non più lontana, il §4.4 e il §4.9 chiamano R2 "diffusione" o "apertura", non "grandezza". Controllare anche l'impostazione di distanza binaurale del renderer Dolby (off, near, mid, far): se esiste per ogni oggetto, il §4.8 dice perché R2 non la usa, oppure R2 la può guidare.
+- **Via B, togliere R2 dalla conclusione.** Il §4.9 parla di due regole che decidono la scena (R1 e R3) e di una terza che oggi resta sotto la soglia del renderer; il §4.8 lo dice con un numero (lo spostamento massimo in gradi o in metri che il 15 % produce sul 7.1.4).
+- *Cosa cambierebbe.* La frase delle tre regole nel §4.9; il capoverso sulla distanza nel §4.8; forse il nome di R2 nel §4.4.
+- *Fonti.* `jot2021rendering` (letta il 6 dic: l'oggetto dei formati 3DoF è un altoparlante virtuale su una sfera, senza distanza né stanza, p. 1 dell'arXiv); `kendallSpatialPerceptionCognition2010`; `langkjr2010making` (letta il 6 dic: "it is notoriously difficult to judge distance by sound", p. 9).
+- *Decisione di Lorenzo.* Sì per A (serve un ascolto, e la verifica dell'impostazione binaurale nel progetto Nuendo/Dolby). B no.
+
+## §4.9 Che cosa resta
+
+### 6/12-1 · La conclusione ripete come generale un risultato che il §4.8 lega alla tonalità
+*Obiezione.* Il §4.9 dice che "il cluster della battuta 10 va dietro"; il §4.8 dice che nelle dodici tonalità il cluster tiene tutte e quattro le voci dietro in due tonalità e nessuna in quattro, e che Re è favorevole a R1. È vero in Re, la tonalità più favorevole.
+- **Via A, dire la condizione.** Una frase nel §4.9: il risultato vale in Re; nelle dodici trasposizioni il cluster va tutto dietro in due. Così la conclusione regge per il caso di studio e non promette di più.
+- **Via B, portare le dodici trasposizioni nel §4.6.** La tabella delle dodici tonalità entra nel banco di prova (accanto alla tabella 4.3), il lettore pesa da sé quanto conta la tonalità, e il §4.9 rimanda lì. Si lega a 5/12-5 (tabella 4.3 sul materiale giusto) e a 1/12-2 (arbitrarietà del cerchio di R1).
+- *Cosa cambierebbe.* Una frase del §4.9 (A); una tabella e un capoverso del §4.6 (B).
+- *Fonti.* Nessuna fonte esterna: è coerenza interna. Il calcolo delle dodici trasposizioni c'è già (§4.8).
+- *Decisione di Lorenzo.* Sì: la domanda del digest del 6 dic (Re scelto prima o dopo aver visto la scena?). Se Re è stato scelto dopo, va detto nel §4.2 come scelta di L2.
+
+### 6/12-2 · La calibrazione globale toglie la tracciabilità che il §4.9 rivendica
+*Obiezione.* "Ogni posizione si può ricondurre a un descrittore" (§4.9), ma "una sola posizione isolata fissa la scala di tutto il suo lato" (§4.8): la posizione alla battuta 1 dipende anche dall'accordo più estremo del brano. In un film, che si consegna per cue, lo stesso accordo può finire in posizioni diverse in due cue.
+- **Via A, dichiarare l'unità di calibrazione.** Il §4.5 dice su quale unità si calcola la scala (brano, cue, scena) e il §4.9 riformula: ogni posizione si riconduce a un descrittore *e alla calibrazione dell'unità*. Per la musica applicata si propone il cue come unità, con una nota sui cue che si susseguono.
+- **Via B, una calibrazione fissa.** Fissare la scala su un intervallo teorico dei descrittori (per esempio il massimo possibile di $t$ in un quartetto) invece che sugli estremi del brano. Lo stesso accordo finisce sempre nello stesso posto; si perde un po' di contrasto nei brani poco tesi. Si lega a 4/12-1 e 4/12-6 (la calibrazione e l'eccezione su $k$).
+- *Cosa cambierebbe.* Una frase del §4.9 e un capoverso del §4.5 (A); la formula della calibrazione nel §4.5 e le figure del §4.6 (B, da ricalcolare).
+- *Fonti.* `jot2021rendering` (la distinzione fra descrizione della scena e resa, p. 3 dell'arXiv); `dewey2024practitioners` (la consegna del mix e la traduzione fra sistemi).
+- *Decisione di Lorenzo.* Sì: A o B. B richiede di rilanciare la pipeline.
+
+### 6/12-3 · "Raggiunge qualunque renderer" non vuol dire "resta la stessa scena"
+*Obiezione.* Il §4.9 chiude con l'indipendenza dall'impianto (i metadati ADM arrivano a ogni renderer), ma il capitolo mostra che la scena è già adattata a un impianto: calibrazione frontale (§4.8), metà delle posizioni sollevate sul piano dal renderer del 7.1.4 (§4.6).
+- **Via A, dire che cosa resta uguale.** Una frase nel §4.9 che separa ciò che i metadati garantiscono (l'ordine davanti/dietro? i rapporti fra voci?) da ciò che dipende dal renderer (angoli, altezze dopo il taglio di $z$). È il tema D della tesi e prepara il cap. 7 (§7.3).
+- **Via B, abbassare la frase.** "I metadati ADM si possono leggere in ogni renderer che li supporta; quanto la scena resti la stessa è la domanda del cap. 7." Più breve, sposta la prova.
+- *Cosa cambierebbe.* L'ultima frase del §4.9.
+- *Fonti.* `jot2021rendering` (letta il 6 dic: i formati 3DoF non portano il riverbero con l'oggetto, p. 1 dell'arXiv; la scena descritta a parte dalla resa, p. 3); `catena2024` (indipendenza dall'impianto con Ambisonics, già nella Verifica delle citazioni: `da precisare`); `herre2015mpeg` (MPEG-H: resa su molti impianti "independently of the original encoding format", abstract).
+- *Decisione di Lorenzo.* No per B; A richiede di scegliere che cosa la tesi promette di conservare (tocca la decisione aperta sul tema D).
+
+### 6/12-5 · La conclusione non torna alla musica applicata
+*Obiezione.* Il §4.9 apre con "Lo spazio entra ancora tardi nella maggior parte delle produzioni" e chiude con due domande interne al metodo. Non dice chi riceve i metadati in una produzione, se il fonico di mix li tiene, come la scena convive con dialoghi ed effetti che occupano il fronte.
+- **Via A, un capoverso sulla catena di produzione.** Dire dove si sposta la decisione (dal mix a L1), che cosa costa al fonico, che cosa dovrebbe lasciare intatto (la domanda del valutatore del 6 dic), e rinviare al cap. 3 per la pratica reale.
+- **Via B, legare il caso di studio a una scena.** Mettere il quartetto sotto una scena di film (anche breve, anche senza dialogo) e dire che cosa succede al fronte quando arrivano dialoghi ed effetti. È più lavoro, ma dà al capitolo un caso di musica applicata.
+- *Cosa cambierebbe.* Un capoverso nuovo nel §4.9 (A); un passo nel §4.6 o nel §4.8 (B).
+- *Fonti.* `dewey2024practitioners` (140 professionisti: l'abitudine stereo resiste nel mix Atmos; attenzione alla traduzione su sistemi piccoli e cuffie, abstract); `dobos_spatial` (decisioni spaziali nel mix "often in absence of a spatial-musical concept", p. 1); `langkjr2010making` (la colonna continua come norma: la musica che si muove è marcata, p. 9); `kniaz2019sound` (musica ed effetti fusi in *Sicario*, p. 40).
+- *Decisione di Lorenzo.* Sì per B (scelta della scena e diritti, art. 70-ter); A no.
 
 ---
 

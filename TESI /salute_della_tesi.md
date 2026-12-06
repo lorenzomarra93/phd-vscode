@@ -17,14 +17,17 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 293 voci; citata 78, da-leggere 182, letta 31, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 303 voci; citata 78, da-leggere 186, letta 37, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 2: Bresson 2015
 - cap. 2: Costa 2026
+- cap. 2: Francombe 2023
 - cap. 2: Goodchild 2022
+- cap. 2: Huot 2019
 - cap. 2: Skains 2002
+- cap. 3: Altman 1992
 - cap. 3: Cook 2021
 - cap. 3: Greene 2016
 - cap. 3: Mason 2026
