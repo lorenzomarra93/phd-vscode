@@ -25,6 +25,7 @@ local gp = R.TrackFX_GetParam
 function R.TrackFX_GetParam(t, i, p)
   local v = gp(t, i, p)
   if t == TP and p == 7 then return v, 0, 8 end
+  if t == TP and p == 1 then return v, -1, 1 end
   return v, 0, 1
 end
 function R.GetCursorPosition() return CURSORE or 0 end
@@ -99,3 +100,35 @@ if __name__ == "__main__":
     P.lancia(SCRIPT, pan, sel=(0.0, 0.0), ntracce=NT, titolo="5. senza selezione: ripiego sull'ultimo calcolo")
     print("  serie", P.gmem.get(0), "N", P.gmem.get(1), "t0", P.gmem.get(3), "t1", P.gmem.get(13))
     print("  registro:", (f1.PROG / "timbro_spazio2_analisi/registro/registro_semplice.csv").read_text().splitlines()[-1][:160])
+
+    # 6.-8. (v2.2, 7 dic) Regola automatizzata da +1 a -1 fra 2 e 26 s: il risultato deve passare da accordo a contraddizione
+    def guadagno(r):
+        n = len(r)
+        d = [float(x["accordo_finale"]) - float(x["accordo_base"]) for x in r]
+        return round(float(np.mean(d[: n // 3])), 3), round(float(np.mean(d[-n // 3:])), 3)
+
+    pan[8] = 0
+    pan[1] = 0.8
+    P.envs.pop("Regole|0|1", None)
+    P.lancia(SCRIPT, pan, sel=(2.0, 26.0), ntracce=NT, titolo="6a. riferimento: Regola fissa +0,8, nessuna automazione")
+    print("  guadagno d'accordo (primo terzo, ultimo terzo):", guadagno(leggi_ris(f1.PROG)))
+
+    f1.PRELUDIO += "\nCURSORE = 20\n"
+    P.envs["Regole|0|1"] = [(2.0, 1.0, 0, 0), (26.0, 0.0, 0, 0)]      # normalizzati: +1 -> -1
+    pan[1] = -0.5                                                       # il cursore a 20 s vale -0,5
+    P.lancia(SCRIPT, pan, sel=(2.0, 26.0), ntracce=NT, titolo="6b. Regola automatizzata +1 -> -1 (valori normalizzati), carrier spento")
+    print("  guadagno d'accordo (primo terzo, ultimo terzo):", guadagno(leggi_ris(f1.PROG)))
+    print("  regola.csv:", (f1.PROG / "timbro_spazio2_analisi/regola.csv").read_text().splitlines()[1:3], "...")
+
+    P.envs["Regole|0|1"] = [(2.0, 1.0, 0, 0), (26.0, -1.0, 0, 0)]     # valori veri
+    P.lancia(SCRIPT, pan, sel=(2.0, 26.0), ntracce=NT, titolo="7. stessa curva in valori veri (-1..1)")
+    print("  guadagno d'accordo (primo terzo, ultimo terzo):", guadagno(leggi_ris(f1.PROG)))
+
+    pan[8] = 1
+    P.envs["Regole|0|7"] = [(0.0, 1 / 8, 1, 0), (30.0, 1 / 8, 1, 0)]
+    P.lancia(SCRIPT, pan, sel=(2.0, 26.0), ntracce=NT, titolo="8. curva della Regola con il carrier 1 acceso")
+    r = leggi_ris(f1.PROG)
+    print("  guadagno d'accordo (primo terzo, ultimo terzo):", guadagno(r))
+    print("  registro:", (f1.PROG / "timbro_spazio2_analisi/registro/registro_semplice.csv").read_text().splitlines()[0][-40:],
+          "|", (f1.PROG / "timbro_spazio2_analisi/registro/registro_semplice.csv").read_text().splitlines()[-1][-60:])
+

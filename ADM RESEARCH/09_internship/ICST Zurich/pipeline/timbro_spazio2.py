@@ -103,6 +103,44 @@ def tratti(c):
     return out
 
 
+def risolvi_curva(B, Dt, r, sens, iterazioni=500, passo=0.05, ancora=0.04):
+    """Come v1.risolvi (forza 1, piano X/Y), ma con la regola punto per punto: r ha forma (G,).
+    Dove r = 0 la distanza obiettivo e' quella della base e la disposizione resta la base."""
+    Gn, N, _ = B.shape
+    I, J = np.triu_indices(N, 1)
+    P = len(I)
+    M = np.zeros((N, P))
+    M[I, np.arange(P)] = 1.0
+    M[J, np.arange(P)] = -1.0
+    S = np.linalg.norm(B[:, I] - B[:, J], axis=2)                      # (G, P) distanze della base
+    w = v1.somiglianza(Dt, sens)
+    fattore = np.where(np.isfinite(w), 1 - r[:, None] * (2 * np.nan_to_num(w) - 1), 1.0)
+    T = np.where(fattore > 1, np.maximum(S, v1.S_MIN), S) * fattore
+    X = B.copy()
+    if P > 0 and np.any(np.abs(r) > 0):
+        for _ in range(iterazioni):
+            d = X[:, I] - X[:, J]
+            L = np.maximum(np.linalg.norm(d, axis=2), 1e-4)
+            e = (L - T) / L
+            g = np.einsum("np,gpc->gnc", M, e[:, :, None] * d)
+            X -= passo * (g + ancora * (X - B))
+    return X, T
+
+
+def leggi_regola(a, t):
+    """Regola per ogni punto della griglia: dalla curva (--regola-csv, t,regola) se c'e', altrimenti costante."""
+    if a.regola_csv:
+        tt, vv = [], []
+        with open(a.regola_csv) as fh:
+            for r in list(csv.reader(fh))[1:]:
+                if len(r) >= 2:
+                    tt.append(float(r[0]))
+                    vv.append(float(r[1]))
+        if tt:
+            return np.clip(np.interp(t, tt, vv), -1, 1)
+    return np.full(len(t), float(np.clip(a.regola, -1, 1)))
+
+
 def cmd_applica(a):
     t, B = v1.leggi_base(a.base)
     G, N, _ = B.shape
@@ -179,8 +217,9 @@ def cmd_applica(a):
             Dn = np.where(np.isfinite(Dp) & np.isfinite(Dn), (1 - u) * Dp + u * Dn, Dn)
         Dd[g] = Dn
 
-    R = a.regola
-    attiva = W.sum() > 0 and abs(R) > 0
+    Rg = leggi_regola(a, t)                               # regola punto per punto (-1..+1)
+    curva = bool(np.ptp(Rg) > 1e-6)
+    attiva = W.sum() > 0 and bool(np.any(np.abs(Rg) > 0))
     Lg = np.zeros((G, N))
     Tau = np.zeros((G, N))
     DdC = np.full((G, N), np.nan)
@@ -193,25 +232,27 @@ def cmd_applica(a):
         if c == 0:
             if not a.segui:
                 I, J = np.triu_indices(N, 1)
-                F2, _ = v1.risolvi(B[idx, :, :2], Dd[idx][:, I, J], R, 1.0, False, a.sensibilita)
+                F2, _ = risolvi_curva(B[idx, :, :2], Dd[idx][:, I, J], Rg[idx], a.sensibilita)
                 X[:, :, :2] = F2
             return X
         ci = c - 1
         C = B[:, ci, :]
         rif = C[g0]
+        Ri = Rg[idx]
+        pos = Ri > 0
         for i in range(N):
             if i == ci:
                 continue
             w = somiglianza(Dd[idx, i, ci], a.sensibilita)
             # guinzaglio ritardato
-            wl = np.nan_to_num(w, nan=0.0 if R > 0 else 1.0)
-            L = abs(R) * (wl if R > 0 else 1 - wl)
-            tau = (a.ritardo / 1000.0) * ((1 - wl) if R > 0 else wl)
+            wl = np.where(np.isfinite(w), np.nan_to_num(w), np.where(pos, 0.0, 1.0))
+            L = np.abs(Ri) * np.where(pos, wl, 1 - wl)
+            tau = (a.ritardo / 1000.0) * np.where(pos, 1 - wl, wl)
             tg = np.clip(t[idx] - tau, t[g0], t[-1])
             Cr = np.stack([np.interp(tg, t, C[:, k]) for k in range(3)], axis=1)
             X[:, i, :] = B[idx, i, :] + L[:, None] * (Cr - rif)
             # distanza dal carrier
-            fatt = np.where(np.isfinite(w), 1 - R * (2 * np.nan_to_num(w) - 1), 1.0)
+            fatt = np.where(np.isfinite(w), 1 - Ri * (2 * np.nan_to_num(w) - 1), 1.0)
             o = X[:, i, :] - C[idx]
             Lo = np.linalg.norm(o, axis=1)
             ang = 2 * math.pi * i / max(N, 1)
@@ -262,7 +303,8 @@ def cmd_applica(a):
     acc_f = np.array([accordo(F, g) for g in range(G)])
 
     with open(a.uscita, "w", newline="") as fh:
-        fh.write(f"# v2-semplice regola={R:g} pesi={a.pesi} centro={a.centro} segui={int(a.segui)} ritardo_ms={a.ritardo:g} "
+        reg_txt = f"curva {Rg[0]:+.2f}..{Rg[-1]:+.2f} (min {Rg.min():+.2f}, max {Rg.max():+.2f})" if curva else f"{Rg[0]:g}"
+        fh.write(f"# v2-semplice regola={reg_txt} pesi={a.pesi} centro={a.centro} segui={int(a.segui)} ritardo_ms={a.ritardo:g} "
                  f"forza={a.forza:g} transizione_ms={a.transizione:g} sensibilita={a.sensibilita:g} tenuta_ms={a.tenuta:g}\n")
         w = csv.writer(fh)
         intest = ["t", "stato", "carrier", "accordo_base", "accordo_finale"]
@@ -296,7 +338,8 @@ def cmd_applica(a):
 
     seg = [k + 1 for k in range(N) if Lg[:, k].max() > 0.01]
     print(f"sorgenti {N}, punti {G}, stati {len(cambi)}, tratti di carrier {len(tratti(carr))}")
-    print(f"pesi {a.pesi} ({a.centro}); carrier {'acceso' if a.segui else 'spento'}; regola {R:+.2f}")
+    print(f"pesi {a.pesi} ({a.centro}); carrier {'acceso' if a.segui else 'spento'}; "
+          + (f"regola dalla curva, da {Rg.min():+.2f} a {Rg.max():+.2f}" if curva else f"regola {Rg[0]:+.2f}"))
     print(f"accordo della base: media {acc_b.mean():+.2f}; dopo la regola: media {acc_f.mean():+.2f}")
     print(f"scarto: medio {scarto.mean():.3f}, massimo {scarto.max():.3f}; seguono: {seg}")
 
@@ -319,6 +362,7 @@ def main():
     p.add_argument("--pesi", default="1,0,0,0")
     p.add_argument("--centro", choices=["centroide", "f0"], default="centroide")
     p.add_argument("--regola", type=float, default=0.8)
+    p.add_argument("--regola-csv", default="", help="curva della regola nel tempo (t,regola); vince su --regola")
     p.add_argument("--ritardo", type=float, default=1500.0)
     p.add_argument("--forza", type=float, default=0.6)
     p.add_argument("--transizione", type=float, default=300.0)

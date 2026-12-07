@@ -15,7 +15,7 @@
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-12-03-v2.1-semplice"
+local VERSIONE     = "2026-12-07-v2.2-regola-curva"
 local VERSIONE_AN  = "2026-12-01-v1.2"   -- l'analisi e' quella della v1.2
 local PANEL_NAME   = "timbro e spazio 2"
 local ENCODER_NAME = "ambiencoder"
@@ -37,7 +37,7 @@ local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, nstati = 5, modo = 6, 
             tenuta = 16, sorg = 20, nomi = 40, base = 1000, fin = 70000, acc = 140000,
             st_t = 150000, st_q = 300000, ev = 250000, evq = 270000, zb = 400000, zf = 440000,
             leg = 480000, rit = 520000, dc = 560000, carr = 600000, ov = 700000,
-            regola = 900, forza = 902, sens = 903, ritardo = 904, segui = 905, centro = 906, pesi = 910 }
+            regola = 900, regola_curva = 901, forza = 902, sens = 903, ritardo = 904, segui = 905, centro = 906, pesi = 910 }
 local DNOMI = { "sovrapposizione spettrale", "dinamica", "centroide", "rumorosita'" }
 local NQ = 4     -- per stato e per sorgente: dinamica, centroide, f0, rumorosita'
 
@@ -444,6 +444,54 @@ fc:close()
 local usati = {}
 for c = 0, N do if valori_c[c] then usati[#usati + 1] = tostring(c) end end
 
+-- regola: l'inviluppo del cursore "Regola" (v2.2, 7 dic), oppure il valore di adesso per tutta la selezione.
+-- Senza questa lettura un'automazione di Regola non contava: valeva il valore sotto il cursore di modifica.
+local REG = {}
+local env_r = reaper.GetFXEnvelope(pan_tr, pan_fx, P.regola, false)
+local regola_auto = (env_r ~= nil) and reaper.CountEnvelopePoints(env_r) > 0
+local reg_min, reg_max, reg_media = regola, regola, regola
+if regola_auto then
+  local ms_r = reaper.GetEnvelopeScalingMode(env_r)
+  local function val_r(tt)
+    local _, v = reaper.Envelope_Evaluate(env_r, tt, 0, 0)
+    return reaper.ScaleFromEnvelopeMode(ms_r, v)
+  end
+  local _, rmin, rmax = reaper.TrackFX_GetParam(pan_tr, pan_fx, P.regola)
+  if not rmax or rmax <= rmin then rmin, rmax = -1, 1 end
+  -- valori veri (-1..1) o normalizzati (0..1)? Un valore sotto 0 e' per forza vero; altrimenti si confronta col
+  -- cursore, che con l'automazione in lettura vale l'inviluppo nel punto del cursore di modifica
+  local negativo = false
+  for g = 1, npunti do if val_r(TS[g]) < -0.0001 then negativo = true break end end
+  local normalizzato = false
+  if not negativo then
+    local v_ora, p_ora = val_r(reaper.GetCursorPosition()), par(P.regola)
+    local vero_ok = math.abs(v_ora - p_ora) < 0.01
+    local norm_ok = math.abs(rmin + (rmax - rmin) * v_ora - p_ora) < 0.01
+    normalizzato = norm_ok or not vero_ok
+  end
+  local somma = 0
+  reg_min, reg_max = 1, -1
+  for g = 1, npunti do
+    local v = val_r(TS[g])
+    if normalizzato then v = rmin + (rmax - rmin) * v end
+    v = clamp(v, -1, 1)
+    REG[g] = v
+    somma = somma + v
+    reg_min, reg_max = math.min(reg_min, v), math.max(reg_max, v)
+  end
+  reg_media = somma / math.max(npunti, 1)
+  if reg_max - reg_min < 0.005 then regola_auto = false; regola = REG[1] end   -- curva piatta = valore unico
+end
+local FILE_R = cartella .. "/regola.csv"
+os.remove(FILE_R)
+if regola_auto then
+  local fr_c = io.open(FILE_R, "w")
+  if not fr_c then avviso("Non riesco a scrivere:\n" .. FILE_R) return end
+  fr_c:write("t,regola\n")
+  for g = 1, npunti do fr_c:write(string.format("%.4f,%.4f\n", TS[g], REG[g])) end
+  fr_c:close()
+end
+
 local RIS, STATI = cartella .. "/risultato.csv", cartella .. "/stati.csv"
 os.remove(RIS); os.remove(STATI)
 local qwav = {}
@@ -452,6 +500,7 @@ local cmd = string.format('"%s" "%s" applica "%s" "%s" "%s" "%s" --wav %s --t0 %
   .. ' --centro %s --regola %.4f --ritardo %.1f --forza %.4f --transizione %.1f --sensibilita %.4f --tenuta %.1f%s',
   PYTHON, SCRIPT_PY, EVENTI, FILE_B, RIS, STATI, table.concat(qwav, " "), t0, FILE_C, lista(PD), centro,
   regola, ritardo, forza, transizione, sensibilita, tenuta, segui and " --segui" or "")
+if regola_auto then cmd = cmd .. string.format(' --regola-csv "%s"', FILE_R) end
 local uscita = esegui(cmd)
 if not uscita then avviso("Python si e' fermato durante la regola: il messaggio e' nella console.") return end
 
@@ -561,7 +610,7 @@ local W = reaper.gmem_write
 W(G.serie, -1)
 W(G.n, N); W(G.npunti, npunti); W(G.t0, t0); W(G.dt, dt); W(G.nstati, nstati); W(G.modo, modo)
 W(G.t1, t1); W(G.trans, transizione); W(G.tenuta, tenuta)
-W(G.regola, regola); W(G.forza, forza); W(G.sens, sensibilita); W(G.ritardo, ritardo)
+W(G.regola, regola); W(G.regola_curva, regola_auto and 1 or 0); W(G.forza, forza); W(G.sens, sensibilita); W(G.ritardo, ritardo)
 W(G.segui, segui and 1 or 0); W(G.centro, centro == "f0" and 1 or 0)
 for q = 1, 4 do W(G.pesi + q - 1, PD[q]) end
 for k = 1, N do
@@ -640,18 +689,34 @@ for _, v in ipairs(SC) do sc_max = math.max(sc_max, v) end
 local quando = os.date("%Y-%m-%d_%H%M%S")
 local reg = cartella .. "/registro/registro_semplice.csv"
 local INTESTA = "quando,t0,t1,modo,regola,forza,transizione_ms,sensibilita,tenuta_ms,ritardo_ms,pesi,centro,"
-  .. "segui,carrier_usati,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,versione\n"
+  .. "segui,carrier_usati,sorgenti,accordo_base,accordo_dopo,scarto_medio,scarto_massimo,file,versione,regola_curva\n"
 local fv = io.open(reg, "r")
 local nuovo = (fv == nil)
-if fv then fv:close() end
+if fv then
+  -- v2.2: un registro vecchio riceve la colonna nuova nell'intestazione (le righe vecchie restano come sono)
+  local tutto = fv:read("a")
+  fv:close()
+  local prima_riga = tutto:match("^[^\n]*") or ""
+  if prima_riga:find("^quando,") and not prima_riga:find("regola_curva", 1, true) then
+    local fw = io.open(reg, "w")
+    if fw then fw:write(INTESTA .. tutto:sub(#prima_riga + 2)); fw:close() end
+  end
+end
 local fr = io.open(reg, "a")
 if fr then
   if nuovo then fr:write(INTESTA) end
-  fr:write(string.format("%s,%.3f,%.3f,%s,%.2f,%.2f,%.0f,%.2f,%.0f,%.0f,%s,%s,%d,%s,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s\n",
-    quando, t0, t1, modo == 1 and "applica" or "mostra", regola, forza, transizione, sensibilita, tenuta, ritardo,
+  fr:write(string.format("%s,%.3f,%.3f,%s,%.2f,%.2f,%.0f,%.2f,%.0f,%.0f,%s,%s,%d,%s,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s,%s\n",
+    quando, t0, t1, modo == 1 and "applica" or "mostra", regola_auto and reg_media or regola, forza, transizione, sensibilita, tenuta, ritardo,
     (lista(PD):gsub(",", "/")), centro, segui and 1 or 0, table.concat(usati, "/"), prima, prima + N - 1,
     acc_b, modo == 1 and acc_f or acc_b, modo == 1 and sc_med or 0, modo == 1 and sc_max or 0,
-    quando .. "_risultato.csv", VERSIONE))
+    quando .. "_risultato.csv", VERSIONE,
+    regola_auto and string.format("%+.2f/%+.2f", REG[1], REG[npunti]) or ""))
+  if regola_auto then
+    local a2, b2 = io.open(FILE_R, "r"), io.open(cartella .. "/registro/" .. quando .. "_regola.csv", "w")
+    if a2 and b2 then b2:write(a2:read("a")) end
+    if a2 then a2:close() end
+    if b2 then b2:close() end
+  end
   fr:close()
   local a, b = io.open(RIS, "r"), io.open(cartella .. "/registro/" .. quando .. "_risultato.csv", "w")
   if a and b then b:write(a:read("a")) end
@@ -685,8 +750,10 @@ local msg = {
   string.format("Carrier: %s.", segui and ((carrier_auto and "acceso, dall'automazione del cursore" or "acceso, traccia fissa")
     .. " (valori usati: " .. table.concat(usati, ", ") .. ")") or "spento (distanza fra tutte le coppie)"),
   string.format("Matrice: %s.", collegati(PD)),
-  string.format("Regola %+.2f, forza %.0f %%, transizione %.0f ms, tenuta minima %.0f ms, sensibilita' %.2f, ritardo massimo %.0f ms.",
-    regola, forza * 100, transizione, tenuta, sensibilita, ritardo),
+  (regola_auto and string.format("Regola dall'automazione: da %+.2f a %+.2f (minimo %+.2f, massimo %+.2f, media %+.2f); ",
+    REG[1], REG[npunti], reg_min, reg_max, reg_media) or string.format("Regola %+.2f (valore unico); ", regola))
+  .. string.format("forza %.0f %%, transizione %.0f ms, tenuta minima %.0f ms, sensibilita' %.2f, ritardo massimo %.0f ms.",
+    forza * 100, transizione, tenuta, sensibilita, ritardo),
   string.format("Accordo: automazione %+.2f%s.", acc_b, modo == 1 and string.format(", dopo la regola %+.2f", acc_f) or ""),
 }
 if modo == 1 then

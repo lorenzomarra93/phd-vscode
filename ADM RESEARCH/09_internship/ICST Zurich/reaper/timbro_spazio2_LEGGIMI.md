@@ -113,11 +113,26 @@ python3 -m venv /tmp/lupa_env && /tmp/lupa_env/bin/pip install lupa soundfile nu
 cd prove && /tmp/lupa_env/bin/python finto_reaper_timbro_spazio2.py
 ```
 
-La prova fa cinque lanci:
+La prova fa nove lanci:
 1. Mostra, carrier spento, solo sovrapposizione;
 2. Applica con sovrapposizione e dinamica;
 3. Segui il carrier 1;
 4. carrier automatizzato da 1 a 3, con f0;
-5. nessuna selezione, quindi il ripiego sull'ultimo calcolo.
+5. nessuna selezione, quindi il ripiego sull'ultimo calcolo;
+6a. Regola fissa +0,8 (riferimento);
+6b. Regola automatizzata da +1 a −1 (valori normalizzati), carrier spento;
+7. la stessa curva in valori veri;
+8. la curva della Regola con il carrier acceso.
 
 Il pannello JSFX non si può provare fuori da REAPER: gli errori di EEL2 compaiono solo lì.
+
+## Regola automatizzata (v2.2, 7 dicembre 2026)
+
+Prima della v2.2 lo script leggeva Regola una volta sola, al valore sotto il cursore di modifica: un'automazione da +1 a −1 dava +1 (o −1) su tutta la selezione. Ora, se il cursore Regola del pannello ha un inviluppo, lo script lo legge in ogni punto della griglia, lo scrive in `timbro_spazio2_analisi/regola.csv` e Python applica la regola punto per punto, con e senza carrier. Senza automazione non cambia niente: con la regola costante il risultato è identico alla v2.1 (differenza 10⁻¹⁶).
+
+- Il riassunto dice "Regola dall'automazione: da … a …": controlla lì che i valori siano quelli della curva.
+- Registro: la colonna `regola` riceve la media della curva, la colonna nuova `regola_curva` il primo e l'ultimo valore; la curva intera è copiata in `registro/<quando>_regola.csv`.
+- Con la Regola automatizzata il pannello non segnala più "Controlli cambiati" quando il cursore si muove in riproduzione; se modifichi la curva, ricalcola tu.
+- Una curva piatta conta come valore unico.
+- Copia della v2.1 in `archivio/v2.1_prima_regola_curva_2026-12-07/`.
+

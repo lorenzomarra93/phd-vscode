@@ -40,7 +40,7 @@ G_SERIE = 0; G_N = 1; G_NP = 2; G_T0 = 3; G_DT = 4; G_NS = 5; G_MODO = 6; G_T1 =
 G_SORG = 20; G_NOMI = 40; G_BASE = 1000; G_FIN = 70000; G_ACC = 140000; G_ST_T = 150000; G_ST_Q = 300000;
 G_EV = 250000; G_EVQ = 270000; G_ZB = 400000; G_ZF = 440000; G_LEG = 480000; G_RIT = 520000; G_DC = 560000;
 G_CARR = 600000; G_OV = 700000;
-G_REG = 900; G_FOR = 902; G_SENS = 903; G_RITM = 904; G_SEGUI = 905; G_CENTRO = 906; G_PESI = 910;
+G_REG = 900; G_REGC = 901; G_FOR = 902; G_SENS = 903; G_RITM = 904; G_SEGUI = 905; G_CENTRO = 906; G_PESI = 910;
 G_CMD = 950; G_VIVO = 952; G_OCC = 953;
 NQ = 4;   // per stato e sorgente: 0 dinamica, 1 centroide, 2 f0, 3 rumorosita'
 
@@ -634,7 +634,8 @@ setc(C_FIN); gfx_rect(0, gfx_h - 40, gfx_w, 40); setc(C_CAMPO); gfx_line(0, gfx_
 setc(C_OK); gfx_circle(20, gfx_h - 20, 8, 1, 1); setc(0xFFFFFF); gfx_line(16, gfx_h - 20, 19, gfx_h - 17, 1); gfx_line(19, gfx_h - 17, 25, gfx_h - 24, 1);
 gfx_setfont(1); setc(C_TESTO);
 dati ? (
-  cambiati = abs(regola - gmem[G_REG]) > 0.005 || abs(forza - gmem[G_FOR]) > 0.005 || abs(sensibilita - gmem[G_SENS]) > 0.005 ||
+  // v2.2: con la Regola automatizzata il cursore si muove in riproduzione: non conta come cambiamento
+  cambiati = (gmem[G_REGC] < 0.5 && abs(regola - gmem[G_REG]) > 0.005) || abs(forza - gmem[G_FOR]) > 0.005 || abs(sensibilita - gmem[G_SENS]) > 0.005 ||
              abs(ritardo - gmem[G_RITM]) > 1 || abs(transizione - gmem[G_TRANS]) > 1 || abs(tenuta - gmem[G_TEN]) > 1 ||
              (modo >= 0.5) != (MODO_D >= 0.5) || (segui >= 0.5) != (gmem[G_SEGUI] >= 0.5) || (centro >= 0.5) != (gmem[G_CENTRO] >= 0.5);
   d = 0; loop(4, abs(peso(d) - gmem[G_PESI + d]) > 0.01 ? cambiati = 1; d += 1;);

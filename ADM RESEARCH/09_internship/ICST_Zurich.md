@@ -2472,3 +2472,21 @@ Integrazione onesta, più avanti: una grandezza di gruppo ricavata dalla regola 
 Proposta: L2 resta automazione; Animator a mano al livello 3 in uno schizzo (prova di convivenza + ascolto); esportazione XML verso l'Animator come uscita della v1.0 se Johannes è interessato. Domande per Johannes (incontro 8 dic, 14:00): che cosa intendeva con "dentro l'Animator" (scena XML o codice); se è previsto il controllo della singola sorgente o un clip con curva esterna; se l'automazione X/Y/Z delle sorgenti sotto un gruppo comandato dall'Animator è un uso previsto.
 
 **119.1 Decisione (6 dic).** Lorenzo sceglie di restare con le automazioni in REAPER; lo strumento procede e si migliora per passi. Le domande per Johannes dell'8 dicembre restano valide per il livello 3.
+
+## 120. GR-Motion per le quattro tracce dell'étude (7 dicembre 2026)
+Lorenzo usa GR-Motion 1.1 (Andreas Tegnander, Max for Live, granulatore a nove flussi da un campione) per generare quattro tracce multicanale in simultanea. Analisi completa in `ICST Zurich/GR-Motion/analisi_GR-Motion_2026-12-07.md` (manuale + codice estratto dal `.amxd`; estrattore `estrai_amxd.py`; SHA-256 del file nel documento).
+
+**Fatti tecnici.** Un solo `gen~` (`granpool_d1f`) calcola tutti i flussi: 18 uscite (9 coppie stereo), pool di 60 voci condiviso (sopra ~40 voci i grani si accorciano, a 60 si scartano). Multi-CH: flusso *i* sulle uscite 2i+1/2i+2, dopo il fader del flusso e il fade della nota, prima di Out; contiene Motion, Couple, Tone, Spread/Width e Age. La panoramica è un bilanciamento su sorgente stereo (canale 1 del campione a sinistra, canale 2 a destra). Age è un solo trasporto: wow, flutter e dropout uguali su tutte le uscite. Casualità senza seme: lo stesso preset non ripete l'audio.
+
+**Ordine interno.** Centro del loop *i* = testina + Distance × ((i−1) − (n−1)/2); periodi del Motion in ordine di indice (con 4 flussi, medium, Rate 1: 5, 13, 19, 31 s). Indice, posizione nel campione e velocità del respiro vanno insieme.
+
+**Per lo studio.** Tracce mono esatte: campione mono, Spread 0, Width 0, Age 0, Streams = 4. Le quattro tracce nascono già in rapporto: Distance ± regola il colore in comune, Motion/Couple/Wave la sincronia, cioè i due fattori dell'affinità; regola/mano/caso vanno fatte dagli stessi file registrati, e le corsie di Distance ± e Couple sono una verità per D2. Paper aggiornato in §4.2 e nel registro.
+
+**Domande aperte:** una istanza o quattro; da dove viene il campione (modulare?); tracce mono nella pipeline o oggetti stereo larghi.
+
+## 121. Regola automatizzata nel plugin v2 (7 dicembre 2026)
+Problema di Lorenzo in REAPER: automatizzando il controllo Regola da +1 a −1, le automazioni delle sorgenti restavano in accordo su tutta la porzione. Causa: `timbro_spazio2.lua` leggeva Regola una volta sola (`TrackFX_GetParam`, il valore sotto il cursore di modifica) e passava a Python un numero unico; l'inviluppo non veniva letto (il registro delle 16:27–16:29 mostra tre calcoli a −0,92, −1, +1).
+
+**Correzione, v2.2 (`2026-12-07-v2.2-regola-curva`).** Lo script legge l'inviluppo di Regola in ogni punto della griglia, come già faceva per il carrier (valori veri o normalizzati riconosciuti), e lo scrive in `regola.csv`; `timbro_spazio2.py --regola-csv` applica la regola punto per punto: un risolutore nuovo `risolvi_curva` (copia di `v1.risolvi` con la regola per punto, la v1.2 resta intatta) e il ramo del carrier vettorizzato (legame, ritardo e distanza dal carrier seguono il segno della regola istante per istante). Pannello: con Regola automatizzata non segnala più "Controlli cambiati" (gmem 901). Registro: colonna nuova `regola_curva`, curva copiata in `registro/<quando>_regola.csv`.
+
+**Verifiche.** Con la regola costante `risolvi_curva` coincide con `v1.risolvi` (differenza 1e-16). REAPER simulato, nove lanci: i cinque vecchi invariati; curva +1 → −1 senza carrier, guadagno d'accordo +0,25 nel primo terzo, −0,13 nell'ultimo (con Regola fissa +0,8: +0,28 e +0,21); stessi numeri con valori veri e normalizzati; con il carrier acceso +0,24 → −0,04 (in contraddizione il guinzaglio agisce meno). Pannello copiato in REAPER/Effects/ICST_regole; da riaprire in REAPER. Copia della v2.1 in `ICST Zurich/archivio/v2.1_prima_regola_curva_2026-12-07/`; riga nel blocco 10 del protocollo IT+EN; LEGGIMI aggiornato.
