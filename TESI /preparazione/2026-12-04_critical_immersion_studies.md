@@ -78,6 +78,20 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
 - **Una vigilanza:** la stessa mossa A ("uno o molti") è candidata anche per *Innovation in Music* (4 gen; file `2026-12-06_innovation_in_music.md`, mossa B). Se Copenaghen prende "uno o molti", Falmouth può prendere la pipeline del cap. 4.
 - **Prossimo passo, solo di Lorenzo:** scegliere A o B e scrivere le 200 parole; la bio di 100 si può riprendere da quella di I3DA (`i3da conference /`).
 
+## Aggiornamento del 7 dicembre (giro della sera)
+
+- **Call riletta stasera** (Research Catalogue): nessuna proroga e nessun avviso nuovo. "Submission deadline: Monday, December 14, 2026, 12pm CET"; 200 parole + bio di 100 a info (at) spaes.org; notifica il 14 gen 2027; atti o volumi non nominati.
+- **Stato:** nel log ICST l'abstract per Copenaghen non c'è ancora (ultime sezioni §120–122, tutte sul lavoro di oggi). Restano sette giorni, e il 14 dic è anche la scadenza di *Music and the Moving Image*.
+- **Novità di Lorenzo oggi che toccano la call:**
+  - *Funzioni di forma da Sciarrino* (log §122, proposta NON decisa; `ADM RESEARCH/09_internship/ICST Zurich/funzioni_di_forma_sciarrino_2026-12-07.md`). Per la mossa A è l'elemento più adatto al registro di questa call: Sciarrino dice che lo spazio della musica è "lo spazio mentale", non "lo spazio reale" (p. 60, verificata stasera sull'OCR). L'impianto immersivo promette lo spazio reale; il lavoro di Lorenzo usa lo spazio reale per costruire uno spazio di figure (accumulazione, moltiplicazione, little bang, finestra) che resta mentale. È un modo per dire "broken promise" senza ridurlo a un difetto tecnico.
+  - *Plugin v2.2, regola come curva* (§121): la regola cambia nel tempo da accordo a contraddizione, punto per punto, e ogni valore è scritto in `regola.csv`. Per la mossa B ("who is modelling whom") è la prova concreta: il modello non decide da solo, la curva è una scelta del compositore e resta leggibile.
+  - *GR-Motion* (§120): le quattro tracce dell'étude nascono già in rapporto dentro un solo granulatore. Utile solo se il contributo diventa una listening session (formato C).
+- **Fonti nuove in `tesi.bib` stasera** (mappa del cap. 6) adatte al pubblico di sound studies di Schulze: Voegelin 2010 (`voegelin2010listening`), LaBelle 2015 (`labelle2015background`), Ouzounian 2021, *Stereophonica* (`ouzounian2021stereophonica`), Blesser e Salter 2006 (`blesser2006spaces`). Tutte da leggere: per ora solo titolo e abstract.
+  - Robson et al. 2022 (`robson2022mediating`, abstract): gli artisti del suono situato trovano difficile "understanding their audience's experience". Per il filone 1 è un appoggio dall'interno della comunità: anche chi fa arte immersiva non sa che cosa arriva all'ascolto. È la stessa domanda del protocollo di ascolto ICST.
+  - Alais e Burr 2004 (`alais2004ventriloquist`, letto per intero, nota `literature_notes/alais2004.md`): la vista domina la localizzazione solo quando è precisa (p. 257). Serve solo se la proposta tocca l'immersione audiovisiva.
+- **Filone 3 (*Unsettling Immersion*, concetti come *ma*):** `cerca` trova una tesi di dottorato di Huddersfield, Akama 2015, *Exploring emptiness: an investigation of 'ma' and 'mu' in my sonic composition practice* (senza DOI, PDF aperto: https://eprints.hud.ac.uk/id/eprint/26619/). Non aperta, non in `tesi.bib`. La segnalo solo perché la call nomina *ma*: il lavoro di Lorenzo non tocca quel filone e non conviene forzarlo.
+- **Schema invariato:** A (la promessa della separazione, "uno o molti", ora con lo spazio mentale di Sciarrino) oppure B (chi modella chi, con la regola come curva). La scelta resta di Lorenzo.
+
 ## 7. Prossime scadenze (per i giri successivi)
 
 - *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.

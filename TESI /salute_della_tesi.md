@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 353 voci; citata 78, da-leggere 228, letta 45, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 368 voci; citata 78, da-leggere 240, letta 48, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -57,8 +57,10 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Sander 2022
 - cap. 5: Schubert 2006
 - cap. 5: Schütz 2024
+- cap. 5: Sciarrino 1998
 - cap. 5: Valkenburg 2001
-- cap. 6: Fraisse 2022
+- cap. 6: Bryan-Kinns 2022
+- cap. 6: Giannini 2022
 - cap. 6: Lavandier 2014
 - cap. 6: Waterschoot 2025
 - cap. 7: Brookes 2017
@@ -127,5 +129,24 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 2026-12-06 | Blauert 1997 | 4.5, 4.8 | Immagini fantasma più stabili fra i frontali; ambigue ai lati e dietro | non trovata nel testo | Il PDF del repository (`06.2_technological_sources/Blauert_Books_12.pdf`, 11 pp.) non è il libro: è un elenco illustrato dei libri di Blauert (copertine e indici). Il libro (MIT Press, 2ª ed. 1997) non è nel repository né aperto. Finché non si legge, conviene appoggiare le due frasi su Ratliff 1974 (p. 18) e Kendall 2010 (p. 233), già verificate. |
 | 2026-12-06 | Grisey 2000 | 4.1 | I compositori spettrali ricavano l'armonia dall'analisi dello spettro | non verificata | Una copia didattica della traduzione (CMR 19(3), trad. Fineberg) è in rete, ma stasera il sito non rispondeva (errore di certificato e poi HTTP 503). Da riprovare. |
 | 2026-12-06 | Murail 2005 | 4.1 | Come sopra | non verificata | *The Revolution of Complex Sounds*, CMR 24(2–3): 121–135: nessuna copia aperta trovata (ricerca web). Resta da leggere sul testo. |
+| 2026-12-07 | Mills 1958 | 4.5 | L'udito distingue meglio le direzioni davanti a sé | confermata, su fonte secondaria | Truax, *Handbook for Acoustic Ecology*, voce "Minimum Audible Angle" (SFU, in linea): in condizioni ideali si percepisce uno spostamento di un grado con la sorgente davanti, e "this accuracy drops off as the source moves to the side of the head"; la figura (angoli 0°, 30°, 60°, 75°) è attribuita a Mills, capitolo "Auditory Localization" in Tobias (a cura di), *Foundations of Modern Auditory Theory*, 1972, p. 310, non all'articolo del 1958. Il JASA del 1958 resta chiuso: o si legge, o si cita anche Mills 1972. |
+| 2026-12-07 | Grisey 2000 | 4.1 | I compositori spettrali ricavano l'armonia dall'analisi dello spettro | non verificata (terzo tentativo) | La copia didattica (UC Irvine) risponde ancora con errore di certificato e HTTP 503. Dati confermati dalla ricerca: CMR 19(3), 2000, trad. Fineberg. Serve la copia della biblioteca o di Lorenzo. |
+| 2026-12-07 | Murail 2005 | 4.1 | Come sopra | non verificata | Dati bibliografici confermati (CMR 24(2–3): 121–135, numero *Models & Artifice*, a cura di Fineberg e Michel). Nessuna copia aperta; la recensione di Ferguson in *Circuit* (2007) dice solo che l'articolo colloca lo stile di Murail accanto a Grisey, Dufourt e Lévinas. Non basta per la frase del §4.1. |
+
+**Fuori dal cap. 4: le pagine della nota di Lorenzo del 7 dic sera (cap. 5, Note di lavoro, §5.6).** Controllate stasera perché l'OCR del libro è nel repository (`ADM RESEARCH/06_bibliography/06.1_musicological_sources/sciarrino-le-figure-della-musica_OCR.txt`). Le pagine sono quelle stampate nell'OCR, che sono 2–4 più alte dei numeri dei file di scansione.
+
+| Data | Citazione | § | Che cosa le fa dire la nota | Esito | Pagina o motivo |
+|---|---|---|---|---|---|
+| 2026-12-07 | Sciarrino 1998 | 5.6 | Accumulazione e moltiplicazione separate da diversità e somiglianza degli elementi | confermata | p. 27: "Mentre i processi di accumulazione si basano sulla diversità degli elementi accumulati, i processi di moltiplicazione si basano più su una somiglianza degli elementi". Nella stessa pagina la moltiplicazione fa "galleggiare" la musica nello spazio. |
+| 2026-12-07 | Sciarrino 1998 | 5.6 | L'accumulazione viene da lontano; "uno o molti" come aggregazione o fusione | confermata | p. 29: "In principio vien da lontano, ma presto cresce abbattendosi violentemente su di noi" (Beethoven, Nona); nella stessa pagina "l'aggregazione di più suoni e la sintesi (o fusione) in un solo suono". |
+| 2026-12-07 | Sciarrino 1998 | 5.6 | Little bang: la scia gravita nell'orbita del bang e "sembra levitare" | confermata | p. 68: gli eventi deboli "sembrano gravitare nell'orbita dell'evento di peso maggiore"; "la componente più leggera sembra levitare al seguito di quella più pesante". |
+| 2026-12-07 | Sciarrino 1998 | 5.6 | Trasformazione: chi si spegne migra verso il colore affine (*Kontra-Punkte*) | confermata | pp. 79–80: "c'è chi si perpetua nel colore affine, come il clarinetto basso nel clarinetto e il violino nel violoncello". |
+| 2026-12-07 | Sciarrino 1998 | 5.6 | Spazio mentale, non fisico | confermata | p. 60: "Non intendo lo spazio reale, ma lo spazio mentale. Prima ancora che dettare le regole dell'organizzazione compositiva, lo spazio organizza la percezione musicale." La nota lo dice già: il passo allo spazio fisico è della tesi. |
+| 2026-12-07 | Sciarrino 1998 | 5.6 | Finestra: l'estraneo arriva da un altrove e si avvicina a ogni ritorno | da precisare | pp. 115–116 (dentro l'intervallo 113–116 della nota): l'elemento estraneo che torna "diviene principio di coerenza"; nella Ottava di Beethoven "il tema sentito prima come un sussurro in lontananza, con un simile colpo salta in primo piano"; al ritorno la nota fortissima "non era più estranea, si andava assimilando al contesto". Nel testo si avvicina il tema, mentre l'estraneo si assimila: "si avvicina a ogni ritorno" fonde le due cose. |
+| 2026-12-07 | Sciarrino 1998 | 5.6 | Il taglio resta della mano | confermata | pp. 140–141 (marcatori di pagina radi nell'OCR in questa zona): "la scelta del punto in cui cadrà l'interruzione diviene importantissima per il risultato estetico. Non conta che siano valutazioni istintive o meno, a guidare l'artista". |
+| 2026-12-07 | Kendall 2010 | 5.6 | Livello 1 brillante = alto | confermata, con un contrasto | p. 231: "bright events appear more elevated than dark ones" (nota `literature_notes/kendall2010.md`). Ma Cross 2023, p. 232, nega il legame (nota `cross2023.md`): se la quota entra nelle funzioni di forma, la tesi deve dire perché segue Kendall. |
+
+
+**Aggiornamento del 7 dic sera:** Mills 1958 confermata su fonte secondaria (Mills 1972 nel *Handbook* di Truax); Grisey 2000 e Murail 2005 ancora senza testo. Restano sei citazioni del cap. 4 da leggere sul testo: Maconie 2005, Merlier 2018, Grisey 2000, Murail 2005, Blauert 1997, Gerzon e Barton 1992. Per Merlier la ricerca di stasera trova solo il suo *Vocabulaire de l'espace en musique électroacoustique* e un articolo del 2023 (*Organised Sound*) che cita "Merlier 2018" fra gli studi sulla notazione cartesiana di altezza, larghezza e profondità: la sede del 2018 resta da trovare.
 
 **Ancora da verificare (aggiornato il 6 dic sera):** Maconie 2005 (libro, non aperto), Merlier 2018 (PDF degli atti TENOR non trovato, neanche stasera con la ricerca web; i testi che lo citano danno solo il tema), Grisey 2000 (copia in rete non raggiungibile stasera) e Murail 2005 (chiuso), Blauert 1997 (non nel repository: il PDF omonimo è un elenco di libri), Gerzon e Barton 1992 e Mills 1958 (controllati solo in modo indiretto). Con stasera tutte le citazioni autore-anno del cap. 4 sono state controllate almeno una volta, tranne queste sette. Marra 2026 è il paper di Lorenzo: non lo controllo. Da notare per la bibliografia: "Baalman 2010" nel cap. 4 indica il libro sulla WFS (`baalman_wfs`), ma da stasera in `tesi.bib` c'è anche l'articolo `baalman2010spatial` (*Organised Sound*, stesso anno): servono 2010a e 2010b, oppure la dissertazione 2008.
