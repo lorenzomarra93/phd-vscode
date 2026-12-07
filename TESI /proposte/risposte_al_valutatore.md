@@ -2,7 +2,7 @@
 
 *Lavoro dell'agente (giro del pomeriggio, dal 5 dicembre 2026). Per ogni obiezione aperta in `TESI /salute_della_tesi.md`, anche dei giorni passati (testo nelle versioni precedenti del file, `git log -p`): due vie per rispondere, che cosa cambierebbe nel testo (descritto, non riscritto), le fonti di `tesi.bib` che servono, se serve una decisione di Lorenzo. Ordinato per paragrafo. Quando il capitolo cambia e un'obiezione non regge più, va segnata `risolta`. Nessuna di queste righe è testo della tesi.*
 
-**Stato al 6 dicembre 2026.** 28 obiezioni aperte (1 dic: 6; 3 dic: 6; 4 dic: 6; 5 dic: 5; 6 dic: 5), tutte sul cap. 4. Nessuna risolta: il testo del cap. 4 non è cambiato dal 1 dicembre. Le obiezioni sono numerate per data (es. "1/12-3" = lettura del 1 dicembre, obiezione 3).
+**Stato al 7 dicembre 2026.** 33 obiezioni aperte (1 dic: 6; 3 dic: 6; 4 dic: 6; 5 dic: 5; 6 dic: 5; 7 dic: 5), tutte sul cap. 4. Nessuna risolta: il testo del cap. 4 non è cambiato dal 1 dicembre (controllato contro `versioni/2026-12-07_…`). Le obiezioni sono numerate per data (es. "1/12-3" = lettura del 1 dicembre, obiezione 3). Le cinque del 7 dic riguardano tutte il §4.1, che ora ha sette obiezioni: conviene riscriverlo in una volta sola, partendo dalla 7/12-2 (il capoverso gemello sui precedenti) e dalla 7/12-1 (il nome della tecnica).
 
 **Le cinque da fare prima**, perché costano poco e chiudono un errore verificabile: 6/12-1 (la conclusione del §4.9 senza la condizione della tonalità, una frase), 5/12-4 (la formula $\psi_i$ supera π), 5/12-2 (risultati detti per la geometria prima del taglio), 4/12-1 (calibrazione: percezione o impianto), 4/12-2 (due "davanti"). Subito dopo: 3/12-4 (procedura di verifica delle tabelle) e 6/12-2 (su quale unità si calcola la calibrazione). Tre richiedono un calcolo, non una scelta: rilanciare la pipeline (5/12-3, 5/12-5, 4/12-6).
 
@@ -25,6 +25,46 @@
 - *Cosa cambierebbe.* Il capoverso delle tre vie in §4.1 (una frase) e il rinvio al cap. 3.
 - *Fonti.* `dobos_spatial`, `dewey2024practitioners`, `schacher2018algorithmic` (via generativa), `garcia2015towards`.
 - *Decisione.* No.
+
+### 7/12-1 · Fux non "ricava" le voci, e "formula compositiva" si scontra con la *Formelkomposition* (§4.1, terzo capoverso)
+*Obiezione.* Il trattato di Fux limita la scelta, non la determina (verifica del 6 dic, p. 27), mentre la regola del capitolo determina (L3 deterministico, §4.2). E "formula" ha due sensi nello stesso capoverso: corrispondenza fra due dimensioni (§4.1) e nucleo melodico e ritmico proiettato su più scale (Stockhausen, Maconie 2005).
+- **Via A, fare di Fux il contrasto.** Tenere Fux, ma come esempio di regole che *vincolano* (il compositore sceglie dentro un insieme di soluzioni ammesse), e mettere accanto le tecniche che *determinano* (Pärt, Murail): la pipeline sta dalla parte di queste. Per Stockhausen, una frase che dica la differenza: lì la formula è un materiale che si proietta, qui una corrispondenza fra due dimensioni. Il capoverso resta, ma diventa una piccola tipologia (vincolo, proiezione, derivazione) invece di una genealogia.
+- **Via B, cambiare nome e accorciare.** Rinunciare a "formula compositiva" e usare "regola di derivazione" (o "regola di corrispondenza"); togliere Fux e Stockhausen dalla genealogia, tenere spettrali e Pärt, che derivano davvero una dimensione da un'altra. Il capoverso perde lunghezza e non offre più bersagli.
+- *Cosa cambierebbe.* Il secondo capoverso (il nome) e il terzo (Fux, Stockhausen, la frase "in tutte una dimensione musicale nasce da un'altra"). Con B il nome cambia anche nel §4.2 e nel §4.9, e nel portfolio se lo usa.
+- *Fonti.* `fux_gradus` (p. 27, verifica del 6 dic), `maconie_stockhausen`, `hillier_part`, `grisey_spectral`, `murail_complex`.
+- *Decisione di Lorenzo.* Sì: il nome della tecnica. "Formula compositiva" compare anche nel titolo del paper ICST? Se sì, conviene decidere una volta per tutti e due i testi.
+
+### 7/12-2 · Mancano i precedenti più vicini: chi ricava già lo spazio dal suono (§4.1, capoversi quinto e sesto)
+*Obiezione.* Il §4.1 si confronta solo con l'iscrizione. Normandeau 2009, Kim-Boyle 2008, Einbond 2017 e Vismara 2024 ricavano lo spazio da caratteri del suono. Il nuovo è più stretto: dalla partitura simbolica, con regole che il compositore scrive e legge.
+- **Via A, un capoverso gemello.** Dopo quello sull'iscrizione, un capoverso breve sulla seconda tradizione: lo spazio ricavato dall'audio (spettro diviso fra gli altoparlanti in Normandeau e Kim-Boyle; grani posti per altezza e brillantezza in Einbond 2017, p. 69; massa e densità che decidono la distribuzione in Vismara 2024, p. 57). Poi la frase "La pipeline di questo capitolo non aggiunge segni" diventa doppia: non aggiunge segni (contro l'iscrizione) e non parte dall'audio ma dalla partitura (contro la derivazione dal suono). Einbond stesso dice che la scelta del mapping è soggettiva e non va sottovalutata (p. 72): il capitolo può rispondere che la sua scelta è scritta e si legge.
+- **Via B, restringere la domanda.** Lasciare il confronto com'è ma cambiare la domanda in "i caratteri *notati* in una partitura…", e rinviare la seconda tradizione al cap. 2 (§2.1, §2.3, dove le bozze la trattano già) e al cap. 5, che lavora sull'audio. Meno lavoro, ma il valutatore che legge solo il cap. 4 resta senza risposta.
+- *Cosa cambierebbe.* Un capoverso nuovo nel §4.1 (A), oppure la frase della domanda e un rinvio (B). In tutti e due i casi la frase sul "nuovo" va ristretta a "dalla partitura simbolica".
+- *Fonti.* `normandeau_timbre`, `kimboyle_spectral` (solo abstract, da leggere), `einbond2017mapping` (pp. 69, 72), `vismara2024aesthetic` (p. 57), `catenaREALTIMEALGORITHMICTIMBRAL2021`; per il ponte al cap. 5 le bozze `bozze/2026-12-05_cap2_§2.1.md` e `§2.3.md`.
+- *Decisione di Lorenzo.* No per A; B tocca la domanda del capitolo (decisione aperta 1).
+
+### 7/12-3 · "L'iscrizione congela lo spazio" è un contrasto ingiusto (§4.1, fine del quinto capoverso)
+*Obiezione.* Anche l'uscita della pipeline, esportata come automazioni ADM, è ferma; e chi scrive in SSMN guarda la musica. La differenza vera è *chi* calcola il legame fra musica e spazio e *quando*.
+- **Via A, sostituire la frase.** Al posto di "l'iscrizione congela lo spazio", dire che nell'iscrizione il legame lo calcola il compositore simbolo per simbolo, mentre nella pipeline lo calcola la regola, e si ricalcola da sé quando cambia la partitura (cambiare una battuta in L2 sposta la scena senza ridisegnarla). È l'argomento della manutenzione: costa poco provarlo con un esempio dal caso di studio (una battuta cambiata, la scena che segue).
+- **Via B, appoggiarla ai compositori.** Citare Garcia, Bresson e Carpentier 2015: i compositori intervistati chiedono uno spazio "carefully related with the score parts" (p. 151) e indicano come problema principale "the temporal specification of spatial processes". L'iscrizione risponde a mano, la pipeline per regola. La frase sul congelamento si può togliere senza perdere nulla.
+- *Cosa cambierebbe.* L'ultima frase del quinto capoverso (A e B); con A, un esempio breve nel §4.6.
+- *Fonti.* `garcia2015towards` (p. 151), `ellberger_ssmn_2014` (SSMN vuole lo spazio "from the onset of the creation process", p. 1120: verifica del 4 dic), `mathew2019comparison`.
+- *Decisione di Lorenzo.* No.
+
+### 7/12-4 · Il confine fra via "generativa" e via "per regole" non è tracciato (§4.1, quarto capoverso)
+*Obiezione.* "Generative, algoritmiche o basate sull'apprendimento" mette insieme due criteri: se il processo è deterministico e se il compositore può leggere la regola. La pipeline è un algoritmo deterministico. Il criterio del capitolo è la leggibilità della regola.
+- **Via A, dire il criterio.** Una frase: le tre vie si distinguono per chi scrive la corrispondenza e se il compositore la può leggere e cambiare. "Generativa" resta per i sistemi la cui regola il compositore non scrive o non legge (apprendimento automatico, processi stocastici senza legame con la partitura). La spazializzazione algoritmica con regole esplicite passa dalla parte "per regole", e il capitolo lo ammette: è un precedente, non un avversario.
+- **Via B, togliere la tripartizione.** Sostituire le tre vie con un asse solo, dalla scrittura a mano alla regola che il compositore non legge, e collocare la pipeline in un punto dell'asse. Più onesto, ma toglie al capitolo un'immagine semplice che serve anche alla presentazione annuale.
+- *Cosa cambierebbe.* Due frasi del quarto capoverso; con B tutto il capoverso.
+- *Fonti.* `schacher2018algorithmic` (nota di lettura del 7 dic pomeriggio, se letta: vedi `literature_notes/schacher2018.md`), `schacher2014`, `garcia2015towards`, `einbond2017mapping` (la scelta soggettiva del mapping, p. 72).
+- *Decisione di Lorenzo.* No per A; B sì, perché cambia anche la slide delle tre vie della presentazione annuale.
+
+### 7/12-5 · Nella musica per film la "partitura" spesso non c'è quando si decide lo spazio (§4.1, domanda; §4.2, L2)
+*Obiezione.* La domanda parla di caratteri "già contenuti in una partitura" e L2 è un MusicXML; ma nella musica per film molta musica nasce in DAW, come MIDI e audio con mockup, e la partitura per l'orchestra si estrae dopo. Per quale musica applicata vale la pipeline?
+- **Via A, allargare L2 al MIDI e dirlo.** Una frase nel §4.2: L2 è una rappresentazione simbolica delle note, MusicXML nel caso di studio, ma anche MIDI, che contiene altezze, durate e dinamiche (velocity). Così la pipeline vale anche per il cue nato in DAW, prima che esista una partitura stampata. Va detto che cosa si perde: nel MIDI le dinamiche sono velocity e controller, non segni, e le voci vanno separate per traccia. Oggi `paper_rules.py` non legge file MIDI (nel codice il MIDI compare solo come MIDI Time Code per la sincronizzazione con Nuendo, `mtc_sync.py`); music21 annunciava la lettura del MIDI già nel 2010 (Cuthbert e Ariza 2010, p. 638, nota `cuthbert2010.md`). Provarla sul caso di studio è un lavoro breve.
+- **Via B, restringere e rinviare.** Dichiarare che il capitolo vale per i cue scritti in notazione e rinviare al cap. 3 la questione del flusso di lavoro reale, con le fonti sul mockup. Il paradosso dell'introduzione resta aperto per la musica nata in DAW.
+- *Cosa cambierebbe.* La definizione di L2 nel §4.2 e una frase nel primo capoverso del §4.1 (A); una frase nel §4.8 sui limiti (B).
+- *Fonti.* Entrate oggi in `tesi.bib`: `furduj2019virtual` (il mockup orchestrale come "requirement in the film industry", abstract), `bruno2025digital` (nello studio di Christopher Young i documenti della musica sono file di produzione digitali, abstract), `trubert2026creativity` (il lavoro del compositore per film come flusso dall'idea alla registrazione orchestrale, abstract). Già presenti: `cuthbert_music21` (p. 638: MIDI "forthcoming" nel 2010), `rada2026immersive` (flussi Atmos nella produzione commerciale).
+- *Decisione di Lorenzo.* No per A, se il motore legge MIDI; sì per B, perché restringe il campo della tesi.
 
 ## §4.2 Progettare le regole, scrivere la partitura, eseguire
 
