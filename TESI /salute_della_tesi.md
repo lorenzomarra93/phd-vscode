@@ -17,22 +17,26 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 344 voci; citata 78, da-leggere 220, letta 44, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 353 voci; citata 78, da-leggere 228, letta 45, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
+- cap. 2: Bech 2026
 - cap. 2: Bresson 2015
 - cap. 2: Costa 2026
 - cap. 2: Francombe 2023
 - cap. 2: Frank 2019
 - cap. 2: Goodchild 2022
 - cap. 2: Huot 2019
+- cap. 2: Lossius 2013
 - cap. 2: Roma 2021
+- cap. 2: Sazdov 2024
 - cap. 2: Schinkel-Bielefeld 2013
 - cap. 2: Skains 2002
 - cap. 2: Zotter 2014
 - cap. 3: Altman 1992
 - cap. 3: Cook 2021
+- cap. 3: Ferdeghini 2025
 - cap. 3: Greene 2016
 - cap. 3: Mason 2026
 - cap. 3: Moore 2024
@@ -40,6 +44,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Burtner 2002
 - cap. 5: Cheveigné 2007
 - cap. 5: Chowning 1971
+- cap. 5: Einbond 2023
 - cap. 5: Eno 1976
 - cap. 5: Frank 2019
 - cap. 5: Goodchild 2022
