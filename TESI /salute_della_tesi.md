@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-06)
+## Controlli automatici (2026-12-07)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,16 +17,20 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 320 voci; citata 78, da-leggere 201, letta 39, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 344 voci; citata 78, da-leggere 220, letta 44, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 2: Bresson 2015
 - cap. 2: Costa 2026
 - cap. 2: Francombe 2023
+- cap. 2: Frank 2019
 - cap. 2: Goodchild 2022
 - cap. 2: Huot 2019
+- cap. 2: Roma 2021
+- cap. 2: Schinkel-Bielefeld 2013
 - cap. 2: Skains 2002
+- cap. 2: Zotter 2014
 - cap. 3: Altman 1992
 - cap. 3: Cook 2021
 - cap. 3: Greene 2016
@@ -37,12 +41,15 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Cheveigné 2007
 - cap. 5: Chowning 1971
 - cap. 5: Eno 1976
+- cap. 5: Frank 2019
 - cap. 5: Goodchild 2022
 - cap. 5: James 2015
 - cap. 5: Lavandier 2014
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
 - cap. 5: Pastiadis 2014
+- cap. 5: Roma 2021
+- cap. 5: Sander 2022
 - cap. 5: Schubert 2006
 - cap. 5: Schütz 2024
 - cap. 5: Valkenburg 2001
@@ -56,6 +63,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Goodchild 2022
 - cap. 7: Lartillot 2017
 - cap. 7: Moore 2024
+- cap. 7: Sander 2022
 - cap. 7: Sandler 2017
 - cap. 7: Touizrar 2026
 - cap. 7: Witek 2021
@@ -68,21 +76,21 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 6 dicembre 2026, §4.8 e §4.9 del capitolo 4 (limiti e conclusione). Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7). Domani: §4.1 e l'apertura del capitolo, poi il giro ricomincia.*
+*Lettura del 7 dicembre 2026: apertura del capitolo 4 e §4.1 (Lo spazio arriva tardi). Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7; 6 dic: §4.8–4.9). Con oggi il giro è completo: domani si ricomincia dal §4.2, guardando soprattutto se le risposte proposte sono entrate nel testo.*
 
-**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 non è cambiato dal 1 dicembre (la sincronizzazione del 5 dic tocca solo le Note di lavoro). Restano aperte le 23 obiezioni del 1, 3, 4 e 5 dicembre, con le due vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non le ripeto: in particolare non torno sull'assenza di ascolto (1/12-4), sulla risposta "per costruzione" (1/12-1), sulla pratica artistica (1/12-3) e sulle fonti del primo capoverso del §4.8, già nella *Verifica delle citazioni* (Ratliff 1974, Zotter e Frank 2019, Baalman 2010).
+**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 non è cambiato dal 1 dicembre (controllato contro `versioni/2026-12-06_…`). Restano aperte le 28 obiezioni del 1, 3, 4, 5 e 6 dicembre, con le due vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non ripeto le due che toccano già il §4.1: la risposta "per costruzione" (1/12-1) e le tre vie senza prove (1/12-6). Per la 1/12-6 c'è un appoggio nuovo: Robinson e Cooper 2025 (`robinson2025towards`, entrato oggi) scrivono, dal design dell'audio, che "the spatial characteristics of sound are often determined in a later step of the design process" (abstract).
 
 **Le obiezioni più serie**
 
-1. **Il §4.9 ripete come generale un risultato che il §4.8 lega alla tonalità.** Il §4.8 dà i numeri: nelle dodici tonalità il cluster tiene tutte e quattro le voci dietro "in due tonalità e nessuna in quattro", e "la tonalità di Re si adatta bene a R1". Il §4.9 conclude: "quelli consonanti restano davanti, il cluster della battuta 10 va dietro". È vero in Re, cioè nella tonalità più favorevole fra quelle provate, e la stessa immagine apre il capitolo. Il valutatore chiederà se Re è stato scelto prima o dopo aver visto la scena. La conclusione va detta con la sua condizione ("in Re; nelle dodici tonalità il cluster va tutto dietro in due") oppure la tabella delle dodici trasposizioni va nel §4.6, dove il lettore la può pesare. (Diversa da 1/12-2, che riguarda l'arbitrarietà del cerchio, non la coerenza fra §4.8 e §4.9.)
-2. **La calibrazione globale toglie la tracciabilità che il §4.9 rivendica.** Il §4.9: "ogni posizione si può ricondurre a un descrittore, discutere e cambiare". Ma il §4.8 dice che "una sola posizione isolata fissa la scala di tutto il suo lato": la posizione finale di una voce nella battuta 1 dipende anche dall'accordo più estremo del brano, forse alla battuta 12. Cambiare un accordo alla fine sposta la scena all'inizio. Per la musica applicata il problema è concreto: un film si scrive e si consegna per cue, quindi lo stesso accordo può finire in posizioni diverse in due cue con estremi diversi. Il testo deve dire su quale unità si calcola la calibrazione (brano, cue, scena) e che cosa garantisce la coerenza fra cue; oppure ridurre la frase del §4.9 a "si può ricondurre a un descrittore e alla calibrazione del brano".
-3. **"Raggiunge qualunque renderer" non vuol dire "resta la stessa scena" (§4.9).** Il §4.9 chiude con l'argomento dell'indipendenza dall'impianto: "l'uscita è un insieme di metadati ADM, quindi la scena raggiunge qualunque renderer li legga". Ma lo stesso capitolo mostra che la scena è già adattata a un impianto: la calibrazione frontale vale "dove l'ascoltatore ha un davanti" (§4.8), e il renderer del 7.1.4 solleva sul piano metà delle posizioni (§4.6). I metadati arrivano ovunque; ciò che il capitolo deve dire è che cosa resta uguale da un impianto all'altro (gli angoli no, li cambia la calibrazione; l'ordine davanti/dietro forse; i rapporti di altezza no, dopo il taglio). È il tema D della tesi: il §4.9 è il posto dove anticiparlo con una frase, invece di chiudere sull'argomento opposto.
-4. **La dinamica conta fra le tre regole che guidano la scena, ma il §4.8 dice che non si sente come distanza.** "Tre regole legano forma, grandezza e altezza di ogni accordo alle sue note" (§4.9). Il §4.8: un renderer senza modello di distanza traduce il raggio di R2 "in un cambio di panning", e R2 è limitata per costruzione al 15 % (§4.4). Allora la conclusione dovrebbe dire che cosa produce davvero R2 nella scena resa: una voce che si sposta verso il centro della stanza, quindi distribuita su più altoparlanti, che si sente più diffusa e non più lontana. È un'altra proprietà, forse interessante, ma non è "grandezza". Da controllare prima di rispondere: l'ascolto è stato fatto in binaurale con il renderer Dolby, che per ogni oggetto ha un'impostazione di distanza binaurale (off, near, mid, far). Se è così, il §4.8 dovrebbe dire perché R2 non la usa.
-5. **La conclusione non torna alla musica applicata.** Il §4.9 apre con "Lo spazio entra ancora tardi nella maggior parte delle produzioni" e chiude con due domande che passano ai capitoli 5 e 7, entrambe interne al metodo. Non dice che cosa cambierebbe in una produzione vera: chi riceve i metadati, se il fonico di mix li tiene o li riscrive, come la scena convive con dialoghi ed effetti che occupano il fronte. La tesi si presenta come un lavoro sulle musiche applicate; il capitolo che ha il solo testo scritto non nomina mai il film fuori dalla prima frase del §4.9. Basta un capoverso: il punto in cui la decisione si sposta (dal mix a L1) ha un costo per il fonico, e il cap. 3 dovrà dire se la pratica lo accetta (Dewey, Moore e Lee 2024 sull'abitudine stereo dei professionisti sono già in `tesi.bib`).
+1. **Fux non "ricava" le voci, e "formula compositiva" si scontra con la *Formelkomposition* citata due righe dopo.** Il terzo capoverso dice che il trattato di Fux "ricavava voci intere da un *cantus firmus* con corrispondenze rigide". La verifica delle citazioni del 6 dicembre ha letto Fux sulla scansione (p. 27): le regole del contrappunto limitano la scelta, non la determinano. Il capitolo ha bisogno proprio di questa differenza, perché la sua regola determina (L3 è deterministico, §4.2). Fux è il controesempio, non l'antenato: un sistema di vincoli dentro cui il compositore sceglie. Nello stesso capoverso, poi, "formula" ha due sensi. Il §4.1 chiama *formula compositiva* "una regola che ricava una dimensione musicale da un'altra"; la *Formelkomposition* di Stockhausen, citata subito dopo, è un nucleo melodico e ritmico proiettato su più scale temporali (Maconie 2005), cioè un materiale, non una corrispondenza. Il lettore che conosce Stockhausen sentirà il nome come preso in prestito. Serve un altro nome, oppure una frase che dica in che cosa la formula del capitolo differisce da quella di Stockhausen.
+2. **Mancano i precedenti più vicini: chi ricava già lo spazio dal suono.** Il §4.1 mette la pipeline contro una sola tradizione, l'iscrizione (Xenakis, Stockhausen, Brant, Hope, SSMN, Merlier). Ma in `tesi.bib`, con note di lettura, ci sono i lavori che ricavano lo spazio da caratteri musicali: la spazializzazione timbrica di Normandeau 2009 e di Kim-Boyle 2008, i grani posizionati per altezza e brillantezza in Einbond 2017 (p. 69), massa e densità che decidono la distribuzione in Vismara 2024 (p. 57). Un valutatore che li conosce dirà che "ricavare lo spazio" non è nuovo, e avrà ragione. Ciò che è nuovo è più stretto: ricavare lo spazio dalla partitura simbolica (armonia, dinamica e registro letti nel MusicXML) invece che dall'audio, con regole che il compositore scrive e può leggere. Il capoverso dell'iscrizione dovrebbe avere un gemello su questa seconda tradizione, e la frase "La pipeline di questo capitolo non aggiunge segni" dovrebbe dire da chi si distingue anche dall'altro lato. È anche il ponte naturale al capitolo 5, che lavora sull'audio.
+3. **"L'iscrizione congela lo spazio" è un contrasto ingiusto.** Il §4.1 dice che, posato il simbolo, "il suo comportamento non dipende più dalla musica che lo circonda". Ma chi scrive una traiettoria in SSMN la scrive guardando la musica, e la musica intorno non cambia dopo la stampa. Anche l'uscita della pipeline, una volta esportata come automazioni ADM, è ferma. La differenza vera non è fra spazio congelato e spazio vivo: è *quando* e *da chi* si calcola il legame fra musica e spazio. Nell'iscrizione lo calcola il compositore a mano, simbolo per simbolo; nella pipeline lo calcola la regola, e si ricalcola da sé quando cambia la partitura. Detto così l'argomento regge, ed è anche quello che chiedono i compositori intervistati da Garcia, Bresson e Carpentier 2015: lo spazio "carefully related with the score parts" (p. 151, nota `garcia2015.md`).
+4. **Il confine fra via "generativa" e via "per regole" non è tracciato.** Il quarto capoverso dice che le vie generative, "algoritmiche o basate sull'apprendimento", nascondono il legame fra partitura e spazio. Un algoritmo deterministico con regole scritte, però, è esattamente ciò che fa la pipeline; anche la spazializzazione algoritmica (Schacher 2018, in `tesi.bib` ma non ancora letto) può lavorare con regole esplicite. Mettere insieme algoritmi e apprendimento automatico confonde due criteri: se il processo è deterministico e se il compositore può leggerne la regola. Il criterio del capitolo è il secondo (la regola si legge, si discute, si cambia: §4.9). Va detto, e allora "generativo" andrebbe riservato ai sistemi la cui regola il compositore non scrive o non può leggere.
+5. **Nella musica per film la "partitura" spesso non c'è quando si decide lo spazio.** La domanda parla di "caratteri musicali già contenuti in una partitura", e il §4.2 fissa L2 come file MusicXML. Il primo capoverso, però, giustifica il lavoro con la musica per film, dove molta musica nasce in DAW come MIDI e audio, con mockup e sintetizzatori, e la partitura per l'orchestra si estrae dopo, quando c'è. Il valutatore chiederà per quale musica applicata vale la pipeline: per i cue orchestrali scritti in notazione, o anche per quelli nati in DAW? Il MIDI contiene altezze e dinamiche, quindi la risposta può essere positiva, ma il capitolo deve dirla, perché è il punto dove il paradosso dell'introduzione incontra la pratica. (Diversa da 6/12-5, che riguarda la consegna dei metadati al mix, non il punto di partenza.)
 
-**Che cosa regge.** Il §4.8 è scritto con onestà rara: i limiti hanno numeri (lo spostamento della media di $x$ fra −0,36 e +0,15, le tonalità in cui il cluster va dietro) e non sono solo dichiarati. Il capoverso sull'analisi stretta indica la via giusta: dove la notazione non basta, un'analisi dell'audio può prenderne il posto, ed è proprio il passaggio al capitolo 5. Il §4.9 sposta bene il peso: il risultato "conta meno per le singole posizioni che per il punto in cui sposta la decisione spaziale". È la frase che un valutatore di ricerca artistica vuole sentire, perché fa del metodo, e non delle posizioni, il contributo. Le due domande finali nascono da difetti trovati nel capitolo (§4.7, §4.4–4.5), non da un piano annunciato.
+**Che cosa regge.** L'apertura funziona: un esempio d'ascolto in tre frasi, con un contrasto chiaro (Si bemolle maggiore davanti, cluster dietro) e la chiusa "Nessuno ha disegnato queste posizioni". È la sequenza che l'impianto chiede ai capitoli 3–6. La definizione di *formula compositiva* è breve e operativa. Il §4.1 non promette troppo: la domanda è una, e il rapporto con Catena e Frisk 2024 (posizioni come metadati, decodifica al renderer) è detto con precisione. La frase "quello che il compositore progetta è un insieme di rapporti, non posizioni singole" prepara bene il §4.7 e il capitolo 5.
 
-**Una domanda per la discussione.** Se un fonico di mix ricevesse domani i metadati ADM del quartetto per metterli sotto un film, che cosa dovrebbe lasciare intatto perché la scena resti sua, e che cosa potrebbe cambiare senza tradire le regole?
+**Una domanda per la discussione.** Se Einbond e Normandeau ricavano lo spazio dal suono e la sua pipeline lo ricava dalla partitura, che cosa sente l'ascoltatore di diverso? In altre parole: la differenza fra partitura e audio come punto di partenza è una differenza di metodo per il compositore, o produce scene spaziali che si riconoscono all'ascolto?
 
 ## Verifica delle citazioni
 
