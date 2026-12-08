@@ -1,26 +1,30 @@
--- Variable link v2: rule 1, model (c). One button. 24 November 2026.
+-- Variable link v2.1: rule 1, model (c). One button. 8 December 2026 (v2: 24 November).
 --
--- Each sound has its own path (hidden curves "Own path of A/B" of the panel, azimuth in degrees).
--- Spectral similarity decides how much movement they share: similar spectra -> the sounds group
--- together (agreement); with a negative Link the opposite holds (contradiction).
--- Sensitivity works as a contrast around the average link of the time selection.
+-- Each sound has a place (panel: azimuth, distance, height; automatable, so a place can move).
+-- Spectral similarity decides how far the two sounds leave their places to meet:
+-- at their places = many, one shared point = one. Negative Link = contradiction.
+-- New in v2.1 (from the 8 Dec test, ICST_Zurich.md 125-126):
+--   - window One/Many on the similarity instead of the Sensitivity around the mean of the selection;
+--   - the link follows the rule looking only at the past, with a time to join and a time to split
+--     (v2 smoothed 1 s centred: space moved about 0.7 s before the sound changed);
+--   - places with distance and height: the first run copies them from the encoder, so the rule no
+--     longer throws the sounds to the edge (v2 always wrote radius 1 on the horizontal plane);
+--   - warning when the two signals are identical (apart they would give one phantom image).
 --
 -- Use: panel "Variable link v2" (legame_v2_pannello.jsfx) on any track;
 --      time selection; select the TWO tracks of the sounds (the upper one is sound A);
 --      run this script.
 -- What it does, inside the selection:
 --   1. exports the audio of the two tracks (the items, before effects) to two mono WAV files;
---   2. runs pipeline/differenza_spettro.py (same analysis as the 18 Nov panel);
+--   2. runs pipeline/differenza_spettro.py --liscio 0 (frame by frame, same profiles as the 18 Nov panel);
 --   3. writes the two differences as hidden curves of the panel;
---   4. for each instant: similarity s = 1 - difference; rule link Lr from Link;
---      m = mean of Lr over the selection; L = clamp(m + Sensitivity * (Lr - m), 0, 1);
---      centre c = mean of the two own paths, D = distance between paths;
---      separation = (1 - L) * D           (Movement and position: with L = 1 same point)
---      separation = (1 - L) * D + L * D0  (Movement only: with L = 1 parallel motion,
---                                          at the distance D0 they had at the start of the selection)
---      A = c - separation/2, B = c + separation/2;
---   5. writes X/Y/Z of sources SOURCE_A and SOURCE_B of the ICST encoder (horizontal plane,
---      radius RADIUS) and the hidden curves: applied link, applied azimuths;
+--   4. for each instant: s = 1 - difference; g = clamp((s - Many)/(One - Many), 0, 1);
+--      Lr = Link * g (agreement) or |Link| * (1 - g) (contradiction);
+--      L follows Lr with Time to join (L grows) or Time to split (L falls), causal;
+--      centre = midpoint of the places, D = angle between them;
+--      separation = (1 - L) * D (Movement and position; distance and height go to their mean)
+--      separation = (1 - L) * D + L * D0 (Movement only);
+--   5. writes X/Y/Z of sources SOURCE_A and SOURCE_B of the ICST encoder and the hidden curves;
 --   6. saves legame_v2_last_run.csv next to the project.
 -- X/Y/Z are rewritten at every run.
 -- Convention: azimuth 0 = front, positive to the right (+X right, +Y front, +Z up).
@@ -30,16 +34,18 @@ local PANEL_NAME   = "variable link v2"
 local ENCODER_NAME = "ambiencoder"
 local SOURCE_A     = 1       -- encoder source for the upper track
 local SOURCE_B     = 2
-local RADIUS       = 1.0     -- distance of the two sounds from the centre (scene units, 1 = edge)
+local VERSION      = "2026-12-08-v2.1"
 local POINTS_PER_S = 20
 local TOL_POS      = 0.004   -- thinning of the X/Y curves (0..1 units, about half a degree)
 local TOL_DIFF     = 0.01
 local TOL_LINK     = 0.01
 local TOL_DEG      = 0.5
 local BLOCK        = 4096
-local TITLE        = "Variable link v2"
+local TITLE        = "Variable link v2.1"
 local P = { link = 0, measure = 1, share = 2, sensitivity = 3, path_a = 4, path_b = 5,
-            d_overlap = 6, d_shift = 7, link_applied = 8, az_a = 9, az_b = 10 }
+            d_overlap = 6, d_shift = 7, link_applied = 8, az_a = 9, az_b = 10,
+            many = 11, one = 12, t_join = 13, t_split = 14, dist_a = 15, dist_b = 16,
+            height_a = 17, height_b = 18, taken = 19 }
 
 local function alert(s) reaper.MB(s, TITLE, 0) end
 local function clamp(v, a, b) return math.max(a, math.min(b, v)) end
@@ -91,30 +97,37 @@ if not (pa[1] and pa[2] and pa[3] and pb[1] and pb[2] and pb[3]) then
   alert("Cannot find the X/Y/Z source parameters in the encoder: the list is in the console.") return
 end
 
--- own paths: without curves the two sounds stay still. Two test paths can be created.
-local function has_curve(p)
-  local env = reaper.GetFXEnvelope(pan_tr, pan_fx, p, false)
+-- places: the first run copies them from the encoder (only sources without X/Y/Z curves:
+-- curves are probably written by an earlier run and would bring back the old result)
+local function has_curve(tr, fx, p)
+  local env = reaper.GetFXEnvelope(tr, fx, p, false)
   return env ~= nil and reaper.CountEnvelopePoints(env) > 0
 end
-if not has_curve(P.path_a) and not has_curve(P.path_b) then
-  local r = reaper.MB(string.format(
-    "The own paths of A and B have no curves: the two sounds have no movement of their own "
-    .. "(A still at %.0f degrees, B still at %.0f).\n\n"
-    .. "Create two test paths inside the selection?\n"
-    .. "A from -30 to -150 degrees (opens to the left), B from +30 to +150 degrees (to the right).\n\n"
-    .. "Yes = create the paths. No = continue with the sounds still. Cancel = quit.",
-    reaper.TrackFX_GetParam(pan_tr, pan_fx, P.path_a), reaper.TrackFX_GetParam(pan_tr, pan_fx, P.path_b)), TITLE, 3)
-  if r == 2 then return end
-  if r == 6 then
-    reaper.Undo_BeginBlock()
-    for _, q in ipairs({ { P.path_a, -30, -150 }, { P.path_b, 30, 150 } }) do
-      local env = reaper.GetFXEnvelope(pan_tr, pan_fx, q[1], true)
-      reaper.DeleteEnvelopePointRange(env, t0 - 1e-4, t1 + 1e-4)
-      reaper.InsertEnvelopePoint(env, t0, q[2], 0, 0, false, true)
-      reaper.InsertEnvelopePoint(env, t1, q[3], 0, 0, false, true)
-      reaper.Envelope_SortPoints(env)
+if reaper.TrackFX_GetNumParams(pan_tr, pan_fx) < 20 then
+  alert("The panel is still version 2: remove it and add it again (FX browser, F5) to get v2.1.") return
+end
+local place_note
+if reaper.TrackFX_GetParam(pan_tr, pan_fx, P.taken) < 0.5 then
+  local function encoder_curves(pp) return has_curve(enc_tr, enc_fx, pp[1]) or has_curve(enc_tr, enc_fx, pp[2]) or has_curve(enc_tr, enc_fx, pp[3]) end
+  if encoder_curves(pa) or encoder_curves(pb) then
+    place_note = "Places NOT taken from the encoder: sources " .. SOURCE_A .. " and " .. SOURCE_B
+      .. " already have X/Y/Z curves (probably from an earlier run). Places used: the panel values. "
+      .. "To take them from the encoder: delete those X/Y/Z lanes, put the sources where you want them, run again."
+  else
+    local got = {}
+    for k, pp in ipairs({ pa, pb }) do
+      local x = 2 * reaper.TrackFX_GetParam(enc_tr, enc_fx, pp[1]) - 1
+      local y = 2 * reaper.TrackFX_GetParam(enc_tr, enc_fx, pp[2]) - 1
+      local z = 2 * reaper.TrackFX_GetParam(enc_tr, enc_fx, pp[3]) - 1
+      local az, r = math.deg(math.atan(x, y)), math.sqrt(x * x + y * y)
+      local q = (k == 1) and { P.path_a, P.dist_a, P.height_a } or { P.path_b, P.dist_b, P.height_b }
+      if not has_curve(pan_tr, pan_fx, q[1]) then reaper.TrackFX_SetParam(pan_tr, pan_fx, q[1], az) end
+      reaper.TrackFX_SetParam(pan_tr, pan_fx, q[2], clamp(r, 0, 1))
+      reaper.TrackFX_SetParam(pan_tr, pan_fx, q[3], clamp(z, -1, 1))
+      got[k] = string.format("%s azimuth %.0f, distance %.2f, height %.2f", k == 1 and "A" or "B", az, r, z)
     end
-    reaper.Undo_EndBlock("Variable link v2: test paths", -1)
+    reaper.TrackFX_SetParam(pan_tr, pan_fx, P.taken, 1)
+    place_note = "Places taken from the encoder (and now stored in the panel): " .. got[1] .. "; " .. got[2] .. "."
   end
 end
 
@@ -173,7 +186,7 @@ if not (pk_a and pk_b) then alert("Cannot write the files in:\n" .. folder) retu
 if pk_a == 0 or pk_b == 0 then alert("One of the two tracks is silent in the selection.") return end
 os.remove(csv)
 
-local cmd = string.format('"%s" "%s" "%s" "%s" "%s" --t0 %.6f', PYTHON, SCRIPT_PY, wav_a, wav_b, csv, t0)
+local cmd = string.format('"%s" "%s" "%s" "%s" "%s" --t0 %.6f --liscio 0', PYTHON, SCRIPT_PY, wav_a, wav_b, csv, t0)
 local result = reaper.ExecProcess(cmd, 120000) or "no answer"
 local code = result:match("^(%-?%d+)")
 if code ~= "0" then
@@ -181,6 +194,7 @@ if code ~= "0" then
   alert("Python stopped with an error: the message is in the REAPER console.") return
 end
 
+local identical_s = tonumber(result:match("identici_s ([%d%.]+)") or "0") or 0
 local T, DO, DS = {}, {}, {}
 local fh = io.open(csv, "r")
 if not fh then alert("Python did not write:\n" .. csv) return end
@@ -271,15 +285,23 @@ end
 local f_W, a_W = reader(P.link)
 local f_M, a_M = reader(P.measure)
 local f_Q, a_Q = reader(P.share)
-local f_K, a_K = reader(P.sensitivity)
 local f_A, a_A = reader(P.path_a)
 local f_B, a_B = reader(P.path_b)
+local f_lo, a_lo = reader(P.many)
+local f_hi, a_hi = reader(P.one)
+local f_tj, a_tj = reader(P.t_join)
+local f_ts, a_ts = reader(P.t_split)
+local f_rA, a_rA = reader(P.dist_a)
+local f_rB, a_rB = reader(P.dist_b)
+local f_hA, a_hA = reader(P.height_a)
+local f_hB, a_hB = reader(P.height_b)
+local places_move = a_A or a_B or a_rA or a_rB or a_hA or a_hB
 
--- "Movement only" with still paths: there is no movement to share, so nothing changes
-if not a_Q and f_Q(t0) >= 0.5 and not a_A and not a_B then
-  local r = reaper.MB("'What they share' is set to Movement only, but the own paths are still: "
+-- "Movement only" with still places: there is no movement to share, so nothing changes
+if not a_Q and f_Q(t0) >= 0.5 and not places_move then
+  local r = reaper.MB("'What they share' is set to Movement only, but the places are still: "
     .. "there is no movement to share and the two sounds will stay where they are.\n\n"
-    .. "To hear the link choose 'Movement and position' in the panel, or draw the paths.\n\n"
+    .. "To hear the link choose 'Movement and position' in the panel, or automate the places.\n\n"
     .. "OK = apply anyway. Cancel = quit.", TITLE, 1)
   if r == 2 then return end
 end
@@ -287,84 +309,94 @@ end
 local n  = math.max(2, math.floor((t1 - t0) * POINTS_PER_S + 0.5))
 local dt = (t1 - t0) / n
 
--- first pass: rule link at each instant, and its mean over the selection
-local TS, SIM, DIF, LR, KK, MEAS, SHR = {}, {}, {}, {}, {}, {}, {}
+local function window(s, lo, hi)
+  if hi <= lo + 1e-6 then return (s >= lo) and 1 or 0 end
+  return clamp((s - lo) / (hi - lo), 0, 1)
+end
+
+local AX, AY, AZ, BX, BY, BZ, LG, ZA, ZB, TS = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+local rows = { string.format("# version=%s %s many=%.2f one=%.2f t_join=%.2f t_split=%.2f (values at the start)",
+    VERSION, constants, f_lo(t0), f_hi(t0), f_tj(t0), f_ts(t0)),
+  "time_s,measure,difference,similarity,window,rule_link,link,share,place_A,place_B,place_distance,"
+  .. "applied_separation,az_A,az_B,dist_A,dist_B,height_A,height_B" }
+local l_min, l_max, s_min, s_max = math.huge, -math.huge, math.huge, -math.huge
+local sepP_min, sepP_max, sepA_min, sepA_max = math.huge, -math.huge, math.huge, -math.huge
+local rA_min, rA_max, rB_min, rB_max = math.huge, -math.huge, math.huge, -math.huge
 local meas_used, share_used = {}, {}
-local lr_sum = 0
+local thA, thB, D, D0, L
+
 for k = 0, n do
   local i, t = k + 1, t0 + dt * k
+  TS[i] = t
   local w = clamp(f_W(t), -1, 1)
   local mea = (f_M(t) >= 0.5) and 1 or 0
   local shr = (f_Q(t) >= 0.5) and 1 or 0
   meas_used[mea], share_used[shr] = true, true
   local d = clamp(mea == 0 and interp(DO, t) or interp(DS, t), 0, 1)
   local s = 1 - d
-  TS[i], DIF[i], SIM[i], MEAS[i], SHR[i] = t, d, s, mea, shr
-  LR[i] = (w >= 0) and (w * s) or (-w * (1 - s))
-  KK[i] = clamp(f_K(t), 0, 5)
-  lr_sum = lr_sum + LR[i]
-end
-local m = lr_sum / (n + 1)
+  local g = window(s, clamp(f_lo(t), 0, 1), clamp(f_hi(t), 0, 1))
+  local lr = (w >= 0) and (w * g) or (-w * (1 - g))
 
--- second pass: contrast, geometry
-local AX, AY, BX, BY, LG, ZA, ZB = {}, {}, {}, {}, {}, {}, {}
-local rows = { "# " .. constants .. string.format(" mean_rule_link=%.4f", m),
-  "time_s,measure,difference,similarity,rule_link,mean_rule_link,sensitivity,link,share,path_A,path_B,"
-  .. "path_distance,applied_separation,az_A,az_B" }
-local l_min, l_max, s_min, s_max = math.huge, -math.huge, math.huge, -math.huge
-local sepP_min, sepP_max, sepA_min, sepA_max = math.huge, -math.huge, math.huge, -math.huge
-local clipped = 0
-local thA, thB, D, D0
+  -- causal follower with two times
+  if L == nil then
+    L = lr
+  else
+    local tau = (lr > L) and math.max(0, f_tj(t)) or math.max(0, f_ts(t))
+    local a = (tau <= 1e-6) and 1 or (1 - math.exp(-dt / tau))
+    L = L + a * (lr - L)
+  end
 
-for i = 1, n + 1 do
-  local t = TS[i]
-  local raw = m + KK[i] * (LR[i] - m)
-  if raw < 0 or raw > 1 then clipped = clipped + 1 end
-  local L = clamp(raw, 0, 1)
-
-  -- own paths, made continuous; D = signed distance from A to B, continuous in time
+  -- places, azimuth made continuous; D = signed angle from A to B, continuous in time
   thA = unwrap(clamp(f_A(t), -180, 180), thA)
   thB = unwrap(clamp(f_B(t), -180, 180), thB)
   local Dg = thB - thA
   if D == nil then D = wrap(Dg) else D = unwrap(Dg, D) end
   if D0 == nil then D0 = D end
   local centre = thA + D / 2
-  local ref = (SHR[i] == 1) and D0 or 0
+  local ref = (shr == 1) and D0 or 0
   local sep = (1 - L) * D + L * ref
   local azA, azB = centre - sep / 2, centre + sep / 2
+  local rA, rB = clamp(f_rA(t), 0, 1), clamp(f_rB(t), 0, 1)
+  local hA, hB = clamp(f_hA(t), -1, 1), clamp(f_hB(t), -1, 1)
+  if shr == 0 then                               -- distance and height meet too
+    local rm, hm = (rA + rB) / 2, (hA + hB) / 2
+    rA, rB = rA + L * (rm - rA), rB + L * (rm - rB)
+    hA, hB = hA + L * (hm - hA), hB + L * (hm - hB)
+  end
 
   local ra, rb = math.rad(azA), math.rad(azB)
-  AX[i] = clamp((RADIUS * math.sin(ra) + 1) / 2, 0, 1)
-  AY[i] = clamp((RADIUS * math.cos(ra) + 1) / 2, 0, 1)
-  BX[i] = clamp((RADIUS * math.sin(rb) + 1) / 2, 0, 1)
-  BY[i] = clamp((RADIUS * math.cos(rb) + 1) / 2, 0, 1)
+  AX[i] = clamp((rA * math.sin(ra) + 1) / 2, 0, 1)
+  AY[i] = clamp((rA * math.cos(ra) + 1) / 2, 0, 1)
+  AZ[i] = clamp((hA + 1) / 2, 0, 1)
+  BX[i] = clamp((rB * math.sin(rb) + 1) / 2, 0, 1)
+  BY[i] = clamp((rB * math.cos(rb) + 1) / 2, 0, 1)
+  BZ[i] = clamp((hB + 1) / 2, 0, 1)
   LG[i], ZA[i], ZB[i] = L, wrap(azA), wrap(azB)
   l_min, l_max = math.min(l_min, L), math.max(l_max, L)
-  s_min, s_max = math.min(s_min, SIM[i]), math.max(s_max, SIM[i])
+  s_min, s_max = math.min(s_min, s), math.max(s_max, s)
   sepP_min, sepP_max = math.min(sepP_min, math.abs(D)), math.max(sepP_max, math.abs(D))
   sepA_min, sepA_max = math.min(sepA_min, math.abs(sep)), math.max(sepA_max, math.abs(sep))
-  rows[#rows + 1] = string.format("%.3f,%s,%.4f,%.4f,%.3f,%.3f,%.2f,%.3f,%s,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f", t,
-    MEAS[i] == 0 and "overlap" or "shift", DIF[i], SIM[i], LR[i], m, KK[i], L,
-    SHR[i] == 0 and "movement_and_position" or "movement_only",
-    wrap(thA), wrap(thB), D, sep, wrap(azA), wrap(azB))
+  rA_min, rA_max, rB_min, rB_max = math.min(rA_min, rA), math.max(rA_max, rA), math.min(rB_min, rB), math.max(rB_max, rB)
+  rows[#rows + 1] = string.format("%.3f,%s,%.4f,%.4f,%.3f,%.3f,%.3f,%s,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.3f,%.3f,%.3f,%.3f", t,
+    mea == 0 and "overlap" or "shift", d, s, g, lr, L,
+    shr == 0 and "movement_and_position" or "movement_only",
+    wrap(thA), wrap(thB), D, sep, wrap(azA), wrap(azB), rA, rB, hA, hB)
 end
-local ZM = {}
-for i = 1, #TS do ZM[i] = 0.5 end            -- horizontal plane
 
 -- 5. writing -------------------------------------------------------------------------------------
 reaper.Undo_BeginBlock()
 reaper.PreventUIRefresh(1)
 local n_do = write(pan_tr, pan_fx, P.d_overlap, T, DO, thin(T, { DO }, TOL_DIFF))
 local n_ds = write(pan_tr, pan_fx, P.d_shift, T, DS, thin(T, { DS }, TOL_DIFF))
-local idx = thin(TS, { AX, AY, BX, BY }, TOL_POS)
+local idx = thin(TS, { AX, AY, AZ, BX, BY, BZ }, TOL_POS)
 local ok = true
-for axis, V in ipairs({ AX, AY, ZM }) do ok = (write(enc_tr, enc_fx, pa[axis], TS, V, idx) ~= nil) and ok end
-for axis, V in ipairs({ BX, BY, ZM }) do ok = (write(enc_tr, enc_fx, pb[axis], TS, V, idx) ~= nil) and ok end
+for axis, V in ipairs({ AX, AY, AZ }) do ok = (write(enc_tr, enc_fx, pa[axis], TS, V, idx) ~= nil) and ok end
+for axis, V in ipairs({ BX, BY, BZ }) do ok = (write(enc_tr, enc_fx, pb[axis], TS, V, idx) ~= nil) and ok end
 write(pan_tr, pan_fx, P.link_applied, TS, LG, thin(TS, { LG }, TOL_LINK))
 write(pan_tr, pan_fx, P.az_a, TS, ZA, thin(TS, { ZA }, TOL_DEG))
 write(pan_tr, pan_fx, P.az_b, TS, ZB, thin(TS, { ZB }, TOL_DEG))
 reaper.PreventUIRefresh(-1)
-reaper.Undo_EndBlock("Variable link v2: apply", -1)
+reaper.Undo_EndBlock("Variable link v2.1: apply", -1)
 reaper.UpdateArrange()
 
 local logfile = reaper.GetProjectPath("") .. "/legame_v2_last_run.csv"
@@ -380,20 +412,27 @@ local meas_txt = (meas_used[0] and meas_used[1]) and "overlap and shift (changes
 local share_txt = (share_used[0] and share_used[1]) and "changes over time"
   or (share_used[1] and "movement only" or "movement and position")
 local msg = {
-  string.format("Variable link v2 from %.2f to %.2f s.", t0, t1),
+  string.format("Variable link v2.1 (%s) from %.2f to %.2f s.", VERSION, t0, t1),
   string.format("Sound A: '%s' -> source %d. Sound B: '%s' -> source %d. Encoder: %s.", na, SOURCE_A, nb, SOURCE_B, enc_name),
   string.format("Measure: %s. Spectral similarity: from %.2f to %.2f.", meas_txt, s_min, s_max),
-  string.format("Link (rule): %s, %.2f at the start. Mean rule link over the selection: %.2f.", cv(a_W), f_W(t0), m),
-  string.format("Sensitivity: %s, %.2f at the start.%s", cv(a_K), f_K(t0),
-    clipped > 0 and string.format(" Link clipped to 0..1 in %d of %d points.", clipped, n + 1) or ""),
-  string.format("Applied link: from %.2f to %.2f. Shared: %s. Own paths: A %s, B %s.", l_min, l_max, share_txt, cv(a_A), cv(a_B)),
-  string.format("Distance between own paths: from %.1f to %.1f degrees. Applied distance: from %.1f to %.1f degrees. Points written: %d.",
-    sepP_min, sepP_max, sepA_min, sepA_max, #idx),
+  string.format("Window: Many %.2f, One %.2f (%s). Link (rule): %s, %.2f at the start.",
+    f_lo(t0), f_hi(t0), (a_lo or a_hi) and "curves" or "fixed", cv(a_W), f_W(t0)),
+  string.format("Times: join %.2f s, split %.2f s (%s). Applied link: from %.2f to %.2f. Shared: %s.",
+    f_tj(t0), f_ts(t0), (a_tj or a_ts) and "curves" or "fixed", l_min, l_max, share_txt),
+  string.format("Places: A azimuth %.0f, distance %.2f, height %.2f; B azimuth %.0f, distance %.2f, height %.2f (at the start; %s).",
+    f_A(t0), f_rA(t0), f_hA(t0), f_B(t0), f_rB(t0), f_hB(t0), places_move and "some places move" or "still"),
+  string.format("Angle between places: from %.1f to %.1f degrees. Applied angle: from %.1f to %.1f. Distance A %.2f-%.2f, B %.2f-%.2f. Points written: %d.",
+    sepP_min, sepP_max, sepA_min, sepA_max, rA_min, rA_max, rB_min, rB_max, #idx),
   string.format("Hidden panel curves: overlap difference %s points, shift difference %s points.", tostring(n_do), tostring(n_ds)),
 }
-if math.abs(f_W(t0)) < 0.005 and not a_W then msg[#msg + 1] = "Note: Link = 0, the rule is off and each sound follows its own path." end
-if f_K(t0) < 0.005 and not a_K then msg[#msg + 1] = string.format("Note: Sensitivity = 0, the link stays at its average (%.2f): the spectrum moves nothing.", clamp(m, 0, 1)) end
-if not a_A and not a_B then msg[#msg + 1] = "Note: the own paths are still (no curves). With 'Movement and position' the link only changes the distance; with 'Movement only' nothing changes, because there is no movement to share." end
+if place_note then msg[#msg + 1] = place_note end
+if identical_s > 0.2 then
+  msg[#msg + 1] = string.format("WARNING: the two signals are identical for %.1f s of the selection. Joined they are fine; "
+    .. "apart they give one phantom image between the loudspeakers, not two sounds. To test separation use decorrelated versions.", identical_s)
+end
+if math.abs(f_W(t0)) < 0.005 and not a_W then msg[#msg + 1] = "Note: Link = 0, the rule is off and each sound stays at its place." end
+if s_max < f_lo(t0) and f_W(t0) > 0 then msg[#msg + 1] = "Note: the similarity never reaches Many: in agreement the sounds never leave their places. Lower Many." end
+if s_min > f_hi(t0) and f_W(t0) > 0 then msg[#msg + 1] = "Note: the similarity is always above One: in agreement the sounds are always one point. Raise One." end
 if not ok then msg[#msg + 1] = "WARNING: could not write all the encoder curves." end
 msg[#msg + 1] = f and ("Log: " .. logfile) or "Log not written."
 reaper.ShowConsoleMsg(table.concat(msg, "\n") .. "\n\n")

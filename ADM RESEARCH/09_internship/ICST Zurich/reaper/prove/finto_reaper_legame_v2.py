@@ -1,4 +1,4 @@
-"""Simulated REAPER for testing legame_v2_regola.lua outside REAPER (real Lua 5.4, real Python, real audio).
+"""[v2 only: the script is v2.1 since 8 Dec 2026, use finto_reaper_legame_v21.py] Simulated REAPER for testing legame_v2_regola.lua outside REAPER (real Lua 5.4, real Python, real audio).
 
 Reuses the simulator of finto_reaper_legame.py (v1). Usage: python finto_reaper_legame_v2.py
 """

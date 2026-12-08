@@ -1,36 +1,46 @@
 desc: Variable link v2 - rule 1c (ICST 2026)
-// 24 November 2026. Rule 1, model (c), version 2: four controls, no graphics window.
-// Each sound has its own path; spectral similarity decides how much movement they share.
+// Version 2.1, 8 December 2026 (v2: 24 November). Rule 1, model (c), no graphics window.
+// Each sound has a place (azimuth, distance, height). Spectral similarity decides how far the two
+// sounds leave their places to meet: from their places (many) to one shared point (one).
 // This panel does not process audio. legame_v2_regola.lua reads the controls and writes the curves.
 //
 // Similarity s = 1 - spectral difference (overlap or shift, as in the 18 Nov panel).
-// Rule link Lr (0 = each on its own, 1 = one group):
-//   Link w > 0  agreement:     Lr = w * s        similar spectra -> the sounds group together
-//   Link w < 0  contradiction: Lr = |w| * (1-s)  similar spectra -> the sounds move independently
-//   w = 0       rule off:      each sound follows its own path
-// Sensitivity k (contrast around the average link of the time selection, m = mean of Lr):
-//   L = clamp(m + k * (Lr - m), 0, 1)
-//   k = 0 -> the link stays at its average: the spectrum no longer moves anything
-//   k = 1 -> as in version 1
-//   k > 1 -> small spectral changes become large spatial changes
-// Geometry (azimuth, horizontal plane): centre c = mean of the two paths, D = distance between paths.
-//   Movement and position: applied separation = (1-L) * D               (L = 1: same point)
-//   Movement only:         applied separation = (1-L) * D + L * D0      (L = 1: parallel motion at the
-//                          distance D0 they had at the start of the selection)
-//   A = c - separation/2,  B = c + separation/2
-// Own paths of A and B are hidden parameters: draw them as automation lanes of this panel.
+// Window (replaces the v2 Sensitivity): g = 0 below "Many", 1 above "One", linear in between:
+//   g = clamp((s - many) / (one - many), 0, 1)
+// Rule link (0 = each at its place, 1 = one group):
+//   Link w > 0  agreement:     Lr = w * g        similar spectra -> the sounds join
+//   Link w < 0  contradiction: Lr = |w| * (1-g)  similar spectra -> the sounds stay apart
+//   w = 0       rule off:      each sound stays at its place
+// Time: the link follows Lr looking only at the past, with two times:
+//   Time to join (when the link grows), Time to split (when it falls). 0 s = immediate.
+// Geometry: centre = midpoint of the two places; D = angle between the places.
+//   Movement and position: separation = (1-L) * D; distance and height move towards their mean;
+//                          L = 1: same point.
+//   Movement only:         separation = (1-L) * D + L * D0 (parallel motion at the start distance).
+// Places: the first run copies them from the encoder (sources without curves) and marks them as
+// taken. Then they are yours: change them here, or draw them as automation lanes (own movement).
+// slider4 (v2 Sensitivity) is kept hidden only so that old projects open with the same numbering.
 
-slider1:link=1<-1,1,0.01>Link (+ agreement: similar together, - contradiction)
+slider1:link=1<-1,1,0.01>Link (+ agreement: similar join, - contradiction)
 slider2:measure=0<0,1,1{Overlap,Shift}>Spectral difference measure
 slider3:share=0<0,1,1{Movement and position,Movement only}>What they share
-slider4:sensitivity=1<0,5,0.01>Sensitivity (0 = link stays at its average, 1 = v1)
-slider5:path_a=-30<-180,180,1>-Own path of A (azimuth, degrees)
-slider6:path_b=30<-180,180,1>-Own path of B (azimuth, degrees)
+slider4:sensitivity=1<0,5,0.01>-Sensitivity (v2, not used in v2.1)
+slider5:path_a=-30<-180,180,1>Place of A: azimuth (degrees, 0 = front, + = right)
+slider6:path_b=30<-180,180,1>Place of B: azimuth (degrees)
 slider7:d_overlap=0<0,1,0.001>-Difference, overlap (written by the script)
 slider8:d_shift=0<0,1,0.001>-Difference, shift (written by the script)
 slider9:link_applied=0<0,1,0.001>-Applied link (written by the script)
 slider10:az_a=0<-180,180,0.1>-Applied azimuth of A (written by the script)
 slider11:az_b=0<-180,180,0.1>-Applied azimuth of B (written by the script)
+slider12:many=0.35<0,1,0.01>Many: below this similarity the sounds stay at their places
+slider13:one=0.85<0,1,0.01>One: above this similarity the sounds are one point
+slider14:t_join=1<0,10,0.05>Time to join (s)
+slider15:t_split=0.3<0,10,0.05>Time to split (s)
+slider16:dist_a=1<0,1,0.01>Place of A: distance (0 = centre, 1 = edge)
+slider17:dist_b=1<0,1,0.01>Place of B: distance
+slider18:height_a=0<-1,1,0.01>Place of A: height (-1 below, 0 ear level, +1 above)
+slider19:height_b=0<-1,1,0.01>Place of B: height
+slider20:taken=0<0,1,1{No,Yes}>-Places taken from the encoder (set by the script)
 
 in_pin:none
 out_pin:none
