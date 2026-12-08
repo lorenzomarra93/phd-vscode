@@ -12,3 +12,9 @@ Diagnosi: la regola fissa solo distanze, il risolutore resta vicino alla base �
 **Why:** Lorenzo cerca la forma oltre la regola locale; piano dic–gen con strumento congelato ([[project-icst-plan-dec-jan]], [[feedback-focus-gentle]]).
 
 **How to apply:** proposto ordine F-B → F-A/F-M → F-G → F-F a mano; prima uno schizzo 30–60 s con le tracce GR-Motion ([[project-icst-gr-motion]]) e F-B a mano nelle corsie, poi eventuale v2.3 con riga nel blocco 10. Chiedere quale funzione adotta. Collegato a [[project-icst-spatial-functions-ghisi]] (scia, percorso) e [[project-icst-four-levels]].
+
+**7 dic sera, DECISO di partire da accumulazione/rarefazione.** Domanda di Lorenzo: che valore aggiungono i descrittori se il gesto si fa senza? Risposta (§123): mano = curva (quanto, quando), descrittori = distribuzione (chi, dove, con chi); figura definita dal suono (p. 27); gesto spaziale da solo non garantisce uno/molti (P1); verifica = stessa curva con distribuzione dai descrittori / caso / rovesciata. Proposta corsia Riempimento a mano + distribuzione dai descrittori (v2.3), NON costruita.
+
+**7 dic sera, tassonomie (§124):** mappa in `ICST Zurich/tassonomie_macrogesti_2026-12-07.md`. Smalley 1997 p. 116: plugin = dilation/contraction, accumulazione vera = agglomeration testurale. Répons (Boulez e Gerzso 1988): velocità ∝ ampiezza, precedente descrittore → spazio per suono singolo. Fonti B da leggere: Brant 1967, Varèse zone d'intensità, UST, Roy 2003, Solomon 2007, Harley/Trochimczyk, SSMN.
+
+**7 dic sera, nel paper:** su richiesta, considerazioni e fonti entrate in paper_spazio_timbro.md (§2.1, §2.5 *Tassonomie dei macrogesti*, §2.6, §4.9, §6, 9 riferimenti). PDF in `06_bibliography/da_importare_zotero_2026-12-07/` (LEGGIMI + .ris); da scaricare a mano Frey 2009, Solomon 2007, Harley 1994, Dodge 2008, Trochimczyk 2001, Brant 1967, Roy 2003 (anti-bot o libri). SSMN ha già trend-setter/follower (solo spaziali).
