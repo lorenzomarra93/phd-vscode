@@ -3,6 +3,8 @@
 --     dato dall'automazione (punto neutro fisso), mappa comune, escursione per suono, Forza.
 --   Modulo 2, gruppo: regola 1 come il legame variabile v2.1 estesa a 8 suoni (+ accordo, - contraddizione),
 --     Forza, Sensibilita' (centro della finestra Molti/Uno), tempi di Unione e Separazione, carrier.
+--   v3c (8 dic, sera): elevazione mai sotto l'ascoltatore (Z >= 0, come nei plugin ICST); descrittore acceso/spento
+--     con un clic (cursore negativo = spento); brillantezza sempre riferita a f0; "neutro" si chiama calibrazione.
 --   v3b (8 dic, sera): con il modulo 1 spento il gruppo parte dalle curve presenti sull'encoder (per esempio il
 --     risultato di un calcolo del timbro), non dall'automazione di base. Ricalcolando solo il gruppo si riusa la
 --     partenza salvata (partenza_gruppo.txt), cosi' il gruppo non si somma a se stesso; se le curve si toccano a mano
@@ -10,15 +12,15 @@
 -- Proposta e decisioni: ../proposta_timbro_spazio3_2026-12-08.md. Calcolo: ../pipeline/timbro_spazio3.py.
 --
 -- Uso: pannello "Timbro e spazio 3" (timbro_spazio3_pannello.jsfx) su una traccia qualsiasi; selezione temporale;
---      tracce dei suoni selezionate (2..8, nell'ordine del progetto); poi CALCOLA nel pannello
---      (serve timbro_spazio3_ascolta.lua acceso) oppure questo script da Actions.
+--      tracce dei suoni selezionate (2..8, nell'ordine del progetto); poi Preview o WRITE nel pannello
+--      (serve timbro_spazio3_ascolta.lua acceso) oppure questo script da Actions (= WRITE).
 --      Senza selezione temporale o senza tracce selezionate usa quelle dell'ultimo calcolo.
 --      NON tenere nello stesso progetto il pannello della v1 (lo script v1 cerca "timbro e spazio" e troverebbe
 --      anche questo). Con la v2 non c'e' conflitto di nomi, ma le due scrivono le stesse sorgenti: una alla volta.
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-12-08-v3b"
+local VERSIONE     = "2026-12-08-v3c"
 local VERSIONE_AN  = "2026-12-08-v3-analisi"
 local PANEL_NAME   = "timbro e spazio 3"
 local ENCODER_NAME = "ambiencoder"
@@ -40,7 +42,7 @@ local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, modo = 6, t1 = 13, sor
             p_m1 = 900, p_forza1 = 901, p_asse = 902, p_segno = 905, p_neutro = 908, p_brill = 911, p_m2 = 912,
             p_regola = 913, p_regc = 914, p_forza2 = 915, p_sens = 916, p_unione = 917, p_sep = 918, p_segui = 919,
             p_ritardo = 920, p_esc = 930 }
-local MENU = { [0] = "nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "altezza" }
+local MENU = { [0] = "nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "f0 (altezza)" }
 local ASSI = { "Sx/Dx", "Dietro/Davanti", "Elevazione" }
 
 local function avviso(s) reaper.MB(s, TITOLO, 0) end
@@ -102,7 +104,9 @@ local N = #tracce
 
 local function par(p) return reaper.TrackFX_GetParam(pan_tr, pan_fx, p) end
 local function acceso(p) return par(p) >= 0.5 end
-local modo     = acceso(P.modo) and 1 or 0
+-- modo: dal tasto premuto nel pannello (Preview = 0, WRITE = 1, passato dall'ascoltatore in TIMBRO3_TASTO);
+-- lanciato da Actions = WRITE. Il cursore Modo del pannello non si usa piu'.
+local modo     = (TIMBRO3_TASTO == 0) and 0 or 1
 local m1       = acceso(P.m1)
 local forza1   = clamp(par(P.forza1), 0, 1)
 local assi, segni, neutri = {}, {}, {}
@@ -111,7 +115,8 @@ for a = 1, 3 do
   segni[a] = acceso(P.segno + a - 1) and -1 or 1
   neutri[a] = clamp(par(P.neutro + a - 1), 0, 1)
 end
-local brill    = acceso(P.brill) and "assoluta" or "riferita"
+-- v3c: brillantezza sempre riferita a f0 (f0 e' un descrittore a se'); il cursore Brillantezza non si usa piu'
+local brill    = "riferita"
 local m2       = acceso(P.m2)
 local regola   = clamp(par(P.regola), -1, 1)
 local forza2   = clamp(par(P.forza2), 0, 1)
@@ -760,7 +765,7 @@ end
 local mappa_txt = {}
 for a = 1, 3 do
   if assi[a] > 0 then
-    mappa_txt[#mappa_txt + 1] = string.format("%s <- %s%s (neutro %.2f)", ASSI[a], MENU[assi[a]],
+    mappa_txt[#mappa_txt + 1] = string.format("%s <- %s%s (calibrazione %.2f)", ASSI[a], MENU[assi[a]],
       segni[a] < 0 and " invertito" or "", neutri[a])
   end
 end
@@ -772,7 +777,7 @@ end
 local _, enc_traccia = reaper.GetTrackName(enc_tr)
 local msg = {
   string.format("Timbro e spazio 3 (%s), da %.2f a %.2f s. Modo: %s. Encoder: %s.", VERSIONE, t0, t1,
-    modo == 1 and "APPLICA (scrive X/Y/Z dentro la selezione)" or "MOSTRA (anteprima nel pannello, non scrive niente)", enc_nome),
+    modo == 1 and "WRITE (scrive X/Y/Z dentro la selezione)" or "PREVIEW (solo nel pannello, non scrive niente)", enc_nome),
   table.concat(righe_s, "\n"),
   string.format("Analisi: %s.", riuso and "riusata (audio e selezione invariati)" or "nuova"),
   m1 and string.format("Modulo 1 (singolo suono): forza %.0f %%; %s; brillantezza %s.", forza1 * 100,

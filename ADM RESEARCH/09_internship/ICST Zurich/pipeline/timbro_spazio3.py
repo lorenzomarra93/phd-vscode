@@ -52,7 +52,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import timbro_spazio as v1  # noqa: E402
 import somiglianza as sm  # noqa: E402
 
-VERSIONE = "2026-12-08-v3"
+VERSIONE = "2026-12-08-v3c"
 FPS = 20.0
 LISCIO_S = 0.15            # lisciatura causale dei descrittori (modulo 1)
 GATE_DB = 45.0             # silenzio della traccia (come la v1.2)
@@ -65,7 +65,7 @@ N_FFT = 4096
 # colonne di Q: 0 attacco, 1 brillantezza assoluta, 2 brillantezza riferita, 3 rumorosita', 4 densita',
 # 5 dinamica, 6 altezza. Menu del pannello: 0 nessuno, 1 attacco, 2 brillantezza, 3 rumorosita', 4 densita',
 # 5 dinamica, 6 altezza.
-NOMI_MENU = ["nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "altezza"]
+NOMI_MENU = ["nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "f0 (altezza)"]
 
 
 def colonna(d, riferita):
@@ -336,6 +336,7 @@ def cmd_applica(a):
                 off = np.nan_to_num(esc[None, :] * 2 * (q - neutri[ax]) * segni[ax], nan=0.0)
                 P1[:, :, ax] = B[:, :, ax] + a.forza1 * off
     P1 = np.clip(P1, -1, 1)
+    P1[:, :, 2] = np.maximum(P1[:, :, 2], 0.0)          # v3c: mai sotto l'ascoltatore (encoder ICST)
 
     # sovrapposizione spettrale di ogni coppia, sulla griglia
     S = np.full((G, N, N), np.nan)
@@ -454,6 +455,8 @@ def cmd_applica(a):
         F = B + rw * (F - B)
     F = np.clip(F, -1, 1)
     P1 = np.clip(P1, -1, 1)
+    F[:, :, 2] = np.maximum(F[:, :, 2], 0.0)            # v3c: elevazione mai sotto l'ascoltatore
+    P1[:, :, 2] = np.maximum(P1[:, :, 2], 0.0)
     d1 = np.linalg.norm(P1 - B, axis=2)
     d2 = np.linalg.norm(F - P1, axis=2)
 
@@ -484,7 +487,7 @@ def cmd_applica(a):
 
     print(f"sorgenti {N}, punti {G}, passo {dt:.3f} s")
     if a.mod1:
-        mappa = ", ".join(f"{n} <- {NOMI_MENU[d]}{'' if segni[i] > 0 else ' (invertito)'} neutro {neutri[i]:.2f}"
+        mappa = ", ".join(f"{n} <- {NOMI_MENU[d]}{'' if segni[i] > 0 else ' (invertito)'} calibrazione {neutri[i]:.2f}"
                           for i, (n, d) in enumerate(zip(["Sx/Dx", "Dietro/Davanti", "Elevazione"], assi)) if d)
         print(f"modulo 1: forza {a.forza1:.2f}; {mappa or 'nessun asse collegato'}; brillantezza {a.brillantezza}")
     else:

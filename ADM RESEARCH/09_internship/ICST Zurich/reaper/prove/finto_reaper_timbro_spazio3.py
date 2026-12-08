@@ -43,6 +43,8 @@ function R.Envelope_Evaluate(e, t)
 end
 local cst = R.CountSelectedTracks
 function R.CountSelectedTracks(p) if SEL1 - SEL0 < 0.01 then return 0 end return cst(p) end
+-- tasto del pannello come lo passa l'ascoltatore: modo 0 = Preview, 1 = WRITE, -1 = lanciato da Actions
+if PANNELLO_VAL[1] >= 0 then TIMBRO3_TASTO = PANNELLO_VAL[1] end
 """
 assert "Timbro e spazio 3" in f1.PRELUDIO and "Escursione 8" in f1.PRELUDIO
 
@@ -114,7 +116,7 @@ if __name__ == "__main__":
         att, br = np.nan_to_num(colonne(R, f"att{k}") - 0.5) * 0 + colonne(R, f"att{k}"), colonne(R, f"brill{k}")
         ys = colonne(B, f"y{k}") + np.nan_to_num(e_k * 2 * (att - 0.5))
         zs = colonne(B, f"z{k}") + np.nan_to_num(e_k * 2 * (br - 0.5))
-        err = max(err, np.abs(np.clip(ys, -1, 1) - colonne(R, f"y{k}"))[m].max(), np.abs(np.clip(zs, -1, 1) - colonne(R, f"z{k}"))[m].max(),
+        err = max(err, np.abs(np.clip(ys, -1, 1) - colonne(R, f"y{k}"))[m].max(), np.abs(np.clip(zs, 0, 1) - colonne(R, f"z{k}"))[m].max(),  # v3c: Z >= 0
                   np.abs(colonne(B, f"x{k}") - colonne(R, f"x{k}"))[m].max())
     esito(f"posizione = automazione + escursione x 2 (q - 0,5), errore {err:.5f}", err < 1e-3)
     fermo4 = max(np.abs(colonne(B, f"{a}4") - colonne(R, f"{a}4")).max() for a in "xyz")
@@ -243,6 +245,34 @@ if __name__ == "__main__":
     B16 = leggi("base_campionata.csv")
     e16 = max(np.abs(colonne(B16, f"{a}{k}")).max() for a in "xyz" for k in (1, 2))
     esito(f"partenza = base al centro (max {e16:.5f})", e16 < 1e-4)
+
+    # 17. lanciato da Actions (nessun tasto): scrive come WRITE
+    n_prima = len(P.curva(1, "Z"))
+    g = P.lancia(SCRIPT, pan(modo=-1, m1=1), sel=(4.0, 20.0), ntracce=2, titolo="17. da Actions, senza tasto: = WRITE")
+    esito("da Actions scrive (= WRITE)", any("WRITE (scrive" in str(v) for v in g.CONSOLE.values()) and P.curva(1, "Z") != [])
+    g = P.lancia(SCRIPT, pan(modo=0, m1=1), sel=(4.0, 20.0), ntracce=2, titolo="18. tasto Preview: non scrive")
+    esito("Preview non scrive", any("PREVIEW" in str(v) for v in g.CONSOLE.values()) and not any("Curve X/Y/Z scritte" in str(v) for v in g.CONSOLE.values()))
+
+    # 19-21. v3c: elevazione mai sotto l'ascoltatore; asse spento con il cursore negativo; brillantezza sempre riferita
+    P = f1.Progetto()
+    for k in range(8):
+        P.enc_val[k * 4 + 0] = (0.6 * np.sin(np.radians(-135 + 90 * k)) + 1) / 2
+        P.enc_val[k * 4 + 1] = (0.6 * np.cos(np.radians(-135 + 90 * k)) + 1) / 2
+    g = P.lancia(SCRIPT, pan(modo=1, az=2, nz=0.9, regola=-1.0), sel=SEL, ntracce=NT,
+                 titolo="19. calibrazione Z 0,9 (quasi tutti andrebbero sotto) + contraddizione")
+    R = leggi("risultato.csv")
+    zmin = min(np.nanmin(colonne(R, n)) for k in range(1, 5) for n in (f"z{k}", f"z1_{k}"))
+    esito(f"Z mai sotto l'ascoltatore (minimo {zmin:.4f})", zmin >= 0)
+    zenc = min(v for k in range(1, 5) for (_, v, *_r) in P.curva(k, "Z")) if P.curva(1, "Z") else 0.5
+    esito(f"curve Z dell'encoder >= 0,5 (minimo {zenc:.4f})", zenc >= 0.5 - 1e-6)
+    g = P.lancia(SCRIPT, pan(modo=1, m2=0, ax=0, ay=-1, az=2), sel=SEL, ntracce=NT, titolo="20. Dietro/Davanti spento (cursore -1)")
+    R, B = leggi("risultato.csv"), leggi("base_campionata.csv")
+    ey = max(np.abs(colonne(R, f"y{k}") - colonne(B, f"y{k}")).max() for k in range(1, 5))
+    esito(f"asse spento: Y resta sull'automazione (scarto {ey:.6f})", ey < 3e-5)
+    esito("console: Dietro/Davanti non compare nella mappa", not any("Dietro/Davanti <-" in str(v) for v in g.CONSOLE.values()))
+    g = P.lancia(SCRIPT, pan(modo=0, brill=1, ay=6), sel=SEL, ntracce=NT, titolo="21. cursore Brillantezza su assoluta: ignorato; f0 sul fronte")
+    esito("brillantezza riferita anche con il vecchio cursore su assoluta", any("brillantezza riferita" in str(v) for v in g.CONSOLE.values()))
+    esito("f0 si chiama 'f0 (altezza)' e la calibrazione 'calibrazione'", any("f0 (altezza) (calibrazione" in str(v) for v in g.CONSOLE.values()))
 
     print("\nRIASSUNTO:", sum(c for _, c in ok_tutti), "di", len(ok_tutti), "verifiche passate")
     for n, c in ok_tutti:

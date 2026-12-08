@@ -20,7 +20,7 @@ Tenuta minima e Transizione non ci sono più. I descrittori sono continui, quind
 |---|---|
 | `timbro_spazio3_pannello.jsfx` | il pannello. Copia installata in `~/Library/Application Support/REAPER/Effects/ICST_regole/`: se modifichi quello qui, ricopialo là. |
 | `timbro_spazio3.lua` | il calcolo: esporta l'audio, chiama Python, scrive X/Y/Z nell'encoder, aggiorna il pannello. Azione: **Custom: timbro_spazio3.lua** |
-| `timbro_spazio3_ascolta.lua` | l'ascoltatore: lancia `timbro_spazio3.lua` quando premi CALCOLA nel pannello (come nella v2) |
+| `timbro_spazio3_ascolta.lua` | l'ascoltatore: lancia `timbro_spazio3.lua` quando premi Preview o WRITE nel pannello |
 | `../pipeline/timbro_spazio3.py` | `analizza` (descrittori continui, 20 fotogrammi al secondo) e `applica` (i due moduli) |
 | `prove/finto_reaper_timbro_spazio3.py` | prova con un REAPER simulato (Lua vero, Python vero, audio vero) |
 
@@ -29,14 +29,14 @@ Tenuta minima e Transizione non ci sono più. I descrittori sono continui, quind
 ## Uso
 
 1. Aggiungi **JS: Timbro e spazio 3 (ICST 2026)** a una traccia qualsiasi (F5 nel browser degli effetti se non compare).
-2. Una volta per sessione: *Actions → Load ReaScript… → `timbro_spazio3_ascolta.lua`* → Run. Il pulsante CALCOLA diventa chiaro. Senza ascoltatore puoi lanciare **Custom: timbro_spazio3.lua** da Actions.
+2. Una volta per sessione: *Actions → Load ReaScript… → `timbro_spazio3_ascolta.lua`* → Run. Caricarlo non basta: va lanciato. Nella console compare «ascoltatore acceso» e i due tasti in alto diventano chiari. Senza ascoltatore puoi lanciare **Custom: timbro_spazio3.lua** da Actions, che vale come WRITE.
 3. Fai una selezione temporale e seleziona le tracce dei suoni (da 2 a 8). La prima traccia va sulla *prima sorgente* dell'encoder (in basso a destra della tabella, di default 1).
-4. Scegli **Mostra** (anteprima nel pannello, non scrive niente) o **Applica** (scrive X/Y/Z dentro la selezione).
-5. Premi **CALCOLA**. Se cambi un controllo, ripremilo: la barra in basso avvisa.
+4. Premi **Preview** (in alto a sinistra) per calcolare e vedere il risultato nel pannello senza scrivere niente, oppure **WRITE** (in alto a destra) per calcolare e scrivere X/Y/Z dentro la selezione.
+5. Se cambi un controllo, ripremi uno dei due: la barra in basso avvisa.
 
-Senza selezione temporale o senza tracce selezionate, CALCOLA usa quelle dell'ultimo calcolo. L'analisi si rifà solo se cambiano l'audio, la selezione o le tracce.
+Senza selezione temporale o senza tracce selezionate, Preview e WRITE usano quelle dell'ultimo calcolo. L'analisi si rifà solo se cambiano l'audio, la selezione o le tracce.
 
-**L'automazione resta tua.** Al primo calcolo lo script copia le curve X/Y/Z delle sorgenti in `base_automazione.txt` e calcola sempre a partire da quella copia, quindi un secondo Applica non si somma al primo. Se dopo un Applica modifichi a mano una curva, lo script se ne accorge e chiede:
+**L'automazione resta tua.** Al primo calcolo lo script copia le curve X/Y/Z delle sorgenti in `base_automazione.txt` e calcola sempre a partire da quella copia, quindi un secondo WRITE non si somma al primo. Se dopo un WRITE modifichi a mano una curva, lo script se ne accorge e chiede:
 - Sì = la curva di adesso diventa la nuova base;
 - No = tiene la copia;
 - Annulla = esce.
@@ -46,24 +46,25 @@ Cambiare il numero di tracce selezionate non conta come modifica.
 ## Sinistra: singolo suono
 
 Una riga per asse dello spazio: **Sx/Dx**, **Dietro/Davanti**, **Elevazione**. Ogni riga ha tre controlli:
-- **descrittore** (◀ ▶): nessuno, attacco, brillantezza, rumorosità, densità, dinamica, altezza;
+- **descrittore**: ◀ ▶ lo cambiano (attacco, brillantezza, rumorosità, densità, dinamica, f0 (altezza)); **un clic sul nome lo accende o lo spegne** (spento = nome grigio su fondo scuro, l'asse resta sull'automazione e il descrittore scelto si ricorda);
 - **verso** (+ / –): con + il valore alto va a destra, davanti e in alto; con – al contrario;
-- **neutro** (0…1, di default 0,5): il valore del descrittore per cui il suono sta esattamente al suo posto.
+- **calibrazione** (0…1): il valore del descrittore per cui il suono sta esattamente sull'**Asse Centrale**, cioè sulla sua automazione. Di default 0,5 su Sx/Dx e Dietro/Davanti, **0 sull'Elevazione** (vedi sotto).
 
 Formula, per ogni asse e ogni suono:
 
-  posizione = automazione + Forza × escursione del suono × 2 × (descrittore − neutro) × verso
+  posizione = automazione + Forza × escursione del suono × 2 × (descrittore − calibrazione) × verso
 
-- Il **posto** del suono è la sua automazione: è il punto 0 della mappa. Con brillantezza → Elevazione, un suono più scuro del neutro scende sotto il suo posto, uno più brillante sale.
-- **Escursione** (nella tabella, una per suono, 0…1, di default 0,5): quanto quel suono si allontana dal suo posto quando il descrittore va da neutro a 0 o a 1. Con 0 il suono resta fermo.
+- Il **posto** del suono è la sua automazione: è il punto 0 della mappa. Con brillantezza → Elevazione, un suono più scuro della calibrazione scende sotto il suo posto, uno più brillante sale.
+- **Mai sotto l'ascoltatore.** Come nei plugin ICST, l'elevazione in uscita non scende sotto il piano dell'ascoltatore (Z ≥ 0): quello che andrebbe più in basso resta sul piano. Per questo la calibrazione dell'Elevazione parte da 0: con i suoni all'altezza delle orecchie, il descrittore li può solo alzare e tutta l'escursione resta utile. Con calibrazione 0,5 e i suoni sul piano, la metà più scura (o grave) resterebbe schiacciata sul piano.
+- **Escursione** (nella tabella, una per suono, 0…1, di default 0,5): quanto quel suono si allontana dal suo posto quando il descrittore va dalla calibrazione a 0 o a 1. Con 0 il suono resta fermo.
 - **Forza** (0…100 %): con 0 resta l'automazione, con 100 % la mappa vale per intero.
 - Un descrittore che manca (per esempio l'altezza in un rumore) non sposta il suono.
-- **Brillantezza riferita a f0** (di default) o **assoluta**. La brillantezza assoluta sale con l'altezza della nota. Quella riferita, nei fotogrammi armonici, misura la ricetta delle armoniche riportata a 220 Hz, quindi la stessa ricetta vale uguale su ogni nota. Nei fotogrammi non armonici le due coincidono.
+- **Brillantezza e f0 sono due descrittori separati**, da usare anche insieme su due assi. La brillantezza è sempre **riferita a f0**: nei fotogrammi armonici misura la ricetta delle armoniche riportata a 220 Hz, quindi non sale con la nota, e così non ripete quello che dice già f0. Nei fotogrammi non armonici (rumori) è la brillantezza normale. Il vecchio interruttore riferita/assoluta è stato tolto (v3c).
 
 Valori di partenza: Dietro/Davanti ← attacco (secco = davanti), Elevazione ← brillantezza (brillante = in alto), Sx/Dx ← nessuno. Tutte e due le scelte vanno nella stessa direzione della percezione: transitori e acuti si perdono con la distanza, e i suoni brillanti si sentono più in alto (Pratt 1930).
 
 La **mappa 3D** a sinistra ha gli stessi assi dello spazio:
-- croce = il neutro, cioè il posto;
+- croce = l'**Asse Centrale**, cioè il posto dato dall'automazione (dove sta il suono quando il descrittore vale la calibrazione);
 - punti = i suoni nell'istante del cursore;
 - puntini tenui = il loro percorso nella selezione (casella *percorso*).
 
@@ -78,10 +79,10 @@ Le parole ai capi degli assi dicono quale valore va da quella parte.
 | rumorosità | rapporto armonico/rumore dal picco dell'autocorrelazione, 30 dB → 0, −5 dB → 1 |
 | densità | attacchi della traccia negli ultimi 3 s (guarda solo il passato), da 1 in 3 s a 8 al secondo |
 | dinamica | loudness pesata K su 100 ms, da −54 a −6 LUFS |
-| altezza | f0 nei fotogrammi armonici, da 50 a 1500 Hz in ottave |
+| f0 (altezza) | stima della frequenza fondamentale (autocorrelazione) nei fotogrammi armonici, da 50 a 1500 Hz in ottave |
 
 - **Silenzi.** Nei silenzi (45 dB sotto il picco della traccia) si tiene l'ultimo valore.
-- **Salti d'ottava.** Altezza e brillantezza riferita passano per una mediana di 3 fotogrammi, che toglie i salti d'ottava sugli attacchi.
+- **Salti d'ottava.** f0 e brillantezza passano per una mediana di 3 fotogrammi, che toglie i salti d'ottava sugli attacchi.
 - **Lisciatura.** Poi tutto passa per una lisciatura di 0,15 s che guarda solo il passato, così lo spazio non anticipa il suono.
 
 ## Centro: gruppo
@@ -112,7 +113,7 @@ Le parole ai capi degli assi dicono quale valore va da quella parte.
 Il gruppo si scioglie fino ai posti dati dal singolo suono, non oltre: la regola non spinge mai i suoni verso i bordi.
 
 **Da dove parte il gruppo (v3b).**
-- **Modulo 1 acceso:** tutto riparte dall'automazione di base salvata (`base_automazione.txt`). Un secondo Applica dà lo stesso risultato, non si somma.
+- **Modulo 1 acceso:** tutto riparte dall'automazione di base salvata (`base_automazione.txt`). Un secondo WRITE dà lo stesso risultato, non si somma.
 - **Modulo 1 spento:** il gruppo parte dalle **curve presenti adesso sull'encoder**. Per esempio: calcoli il timbro, poi spegni il modulo 1 e ricalcoli: il gruppo lavora sopra il risultato del timbro.
 - **Ricalcolare solo il gruppo** più volte (cambiando regola, forza, tempi) riparte ogni volta dalle stesse curve: la partenza è salvata in `partenza_gruppo.txt`, così il gruppo non si somma a se stesso.
 - **Se tocchi le curve a mano** (o fai Annulla), la partenza diventa quella che c'è adesso sull'encoder, compreso un gruppo già scritto.
@@ -132,7 +133,7 @@ Per ogni suono ci sono tre segni, collegati da una linea:
 - **puntino grigio** = dopo il singolo suono;
 - **punto pieno** = dopo il gruppo, cioè quello che va all'encoder.
 
-L'anello nero triplo indica il carrier. In modo Mostra compare la scritta *anteprima*.
+L'anello nero triplo indica il carrier. Dopo un Preview compare la scritta *preview: niente scritto*.
 
 ## Sotto: sorgenti
 
@@ -149,16 +150,16 @@ L'anello nero triplo indica il carrier. In modo Mostra compare la scritta *antep
 
 ## Prova con il REAPER simulato (8 dicembre)
 
-Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **33 verifiche su 33** (19 dell'8 dicembre, più 14 della sera: caso «tutti al centro» e partenza dalle curve dell'encoder).
-- Mostra non scrive niente e mette l'anteprima nel pannello.
+Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **41 verifiche su 41** (19 dell'8 dicembre, più 22 della sera: caso «tutti al centro», partenza dalle curve dell'encoder, tasti Preview/WRITE, elevazione mai sotto l'ascoltatore, asse spento, brillantezza sempre riferita).
+- Preview non scrive niente e mette il risultato nel pannello; da Actions vale come WRITE.
 - Il singolo suono segue la formula: errore 0,00005, cioè l'arrotondamento del file. Il dente scuro scende fra −0,45 e −0,17; il dente secco viene avanti.
 - Escursione 0: il suono resta sull'automazione.
-- Un secondo Applica dà lo stesso risultato e non si somma; l'analisi viene riusata.
+- Un secondo WRITE dà lo stesso risultato e non si somma; l'analisi viene riusata.
 - Forza 0 con il gruppo spento, e regola 0: torna l'automazione.
 - Due suoni, accordo, tempi 0: separazione (1 − L) × D come la v2.1, errore 0,004°.
 - Carrier: il carrier non si muove e nessuno si allontana da lui.
 - Regola automatizzata da −1 a +1: letta come curva.
-- Curva modificata a mano dopo un Applica: compare la domanda, e Sì prende la nuova base.
+- Curva modificata a mano dopo un WRITE: compare la domanda, e Sì prende la nuova base.
 - Due suoni al centro, solo il gruppo: compare l'avviso; No non scrive niente, Sì accende il modulo 1 e le curve si muovono.
 - Solo il gruppo dopo un calcolo del timbro: parte dalle curve scritte (scarto 0,004, il diradamento); ricalcolato uguale non si somma; un punto aggiunto a mano entra nella partenza e non nella base; riaccendendo il modulo 1 torna la base.
 

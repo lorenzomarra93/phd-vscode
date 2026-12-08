@@ -21,5 +21,9 @@ Proposta: `ICST Zurich/proposta_timbro_spazio3_2026-12-08.md`. A = una mappa ass
 
 **8 dic (sera), v3b, DECISO da Lorenzo:** con il modulo 1 spento il gruppo parte dalle curve presenti sull'encoder (non dalla base): `partenza_gruppo.txt` riusata finché le curve non cambiano (niente accumulo); base del modulo 1 intatta. Simulatore 33/33; protocollo "8 dic 2026 (5)".
 
+**8 dic (sera), pannello a due tasti, DECISO da Lorenzo:** Preview in alto a sinistra (non scrive), WRITE in alto a destra (scrive); Mostra/Applica e CALCOLA tolti; da Actions = WRITE; tasto passato via gmem 954 → ascoltatore → globale TIMBRO3_TASTO. L'ascoltatore non era mai stato caricato in REAPER (va caricato E lanciato ogni sessione; proposto __startup.lua, non fatto). 35/35, protocollo "8 dic 2026 (6)".
+
+**8 dic (sera), v3c modulo 1, DECISO da Lorenzo:** Z mai sotto l'ascoltatore (clip ≥ 0 dopo modulo 1 e in uscita; calibrazione Elevazione default 0, scelta mia per non schiacciare metà escursione); clic sul nome del descrittore = on/off (cursore negativo); brillantezza sempre riferita a f0, f0 descrittore separato "f0 (altezza)"; neutro → "calibrazione", croce 3D → "Asse Centrale". 41/41, protocollo "8 dic 2026 (7)". Lorenzo: "Iniziamo a mettere a posto il plugin. Partiamo dal modulo 1" → probabilmente seguiranno modulo 2 e panner.
+
 **How to apply (aggiornato):** al ritorno di Lorenzo: aprire il pannello in REAPER (eventuale `@gfx:riga: syntax error`), provarlo su track1/track2 e GR-Motion, confermare le scelte di dettaglio (escursione 0,5, neutro per asse, lisciatura 0,15 s, pesi L/(2−L)).
 
