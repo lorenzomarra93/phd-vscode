@@ -19,6 +19,8 @@ ANALIZZA: per ogni traccia, 20 fotogrammi al secondo, valori 0..1 come la v1.2:
   densita'      attacchi della traccia negli ultimi 3 s (causale), scala logaritmica 1 in 3 s .. 8 al s
   dinamica      loudness pesata K su 100 ms centrati sul fotogramma, -54 .. -6 LUFS
   altezza       f0 (se il fotogramma e' armonico), 50 .. 1500 Hz in ottave
+  inviluppo     (v3d) livello pesato K su finestre di 5 ms, 200 al secondo, -54 .. -6 LUFS come la dinamica,
+                salvato a parte (E, tE): l'inseguitore si applica in APPLICA con il Rilascio scelto
   piu' il profilo sulle 24 bande (somiglianza.py) per la sovrapposizione spettrale e il livello.
   Nei silenzi (45 dB sotto il picco della traccia) si tiene l'ultimo valore valido. Altezza e brillantezza
   riferita passano per una mediana causale di 3 fotogrammi (salti d'ottava sugli attacchi).
@@ -28,6 +30,9 @@ APPLICA:
   Modulo 1. Per ogni asse a con un descrittore q (menu comune a tutti i suoni) e ogni suono k:
      posizione_a = automazione_a + Forza1 * escursione_k * 2 (q - neutro_a) * segno_a
      (descrittori lisciati in modo causale, 0,15 s). Un descrittore che manca non sposta.
+     Inviluppo (v3d): inseguitore con attacco istantaneo e Rilascio R (--rilascio, ms): sale subito sul colpo,
+     scende al massimo con la costante R, nei silenzi continua a scendere; niente lisciatura ne' valori tenuti.
+     Il campione su ogni punto della griglia e' il massimo dell'ultimo passo, cosi' il colpo non cade fra due punti.
   Modulo 2. Somiglianza di ogni coppia s = sovrapposizione spettrale (come differenza_spettro.py, Overlap).
      finestra g = clamp((s - Molti) / (Uno - Molti)), Molti = Sensibilita' - 0,25, Uno = Sensibilita' + 0,25;
      legame obiettivo Lr = R g (R >= 0, accordo) oppure |R| (1 - g) (R < 0, contraddizione);
@@ -52,24 +57,49 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import timbro_spazio as v1  # noqa: E402
 import somiglianza as sm  # noqa: E402
 
-VERSIONE = "2026-12-08-v3c"
+VERSIONE = "2026-12-08-v3d"
 FPS = 20.0
 LISCIO_S = 0.15            # lisciatura causale dei descrittori (modulo 1)
 GATE_DB = 45.0             # silenzio della traccia (come la v1.2)
 GATE_COPPIA_DB = 50.0      # silenzio per la sovrapposizione (come differenza_spettro.py)
 DIN_FINESTRA_S = 0.10
+ENV_FPS = 200.0            # inviluppo (v3d): 200 valori al secondo su finestre di 5 ms
 FINESTRA_DENS = 3.0
 LARGHEZZA = 0.5            # finestra Molti/Uno attorno alla Sensibilita'
 MIN_DIST = 0.05            # sotto questa distanza dal centro un posto non ha direzione
 N_FFT = 4096
 # colonne di Q: 0 attacco, 1 brillantezza assoluta, 2 brillantezza riferita, 3 rumorosita', 4 densita',
-# 5 dinamica, 6 altezza. Menu del pannello: 0 nessuno, 1 attacco, 2 brillantezza, 3 rumorosita', 4 densita',
-# 5 dinamica, 6 altezza.
-NOMI_MENU = ["nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "f0 (altezza)"]
+# 5 dinamica, 6 altezza; sulla griglia anche 7 inviluppo. Menu del pannello: 0 nessuno, 1 attacco,
+# 2 brillantezza, 3 rumorosita', 4 densita', 5 dinamica, 6 altezza, 7 inviluppo.
+NOMI_MENU = ["nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "f0 (altezza)", "inviluppo"]
+N_DESCR = 7
 
 
 def colonna(d, riferita):
-    return {1: 0, 2: 2 if riferita else 1, 3: 3, 4: 4, 5: 5, 6: 6}[d]
+    return {1: 0, 2: 2 if riferita else 1, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}[d]
+
+
+def livello_fine(x, sr):
+    """Inviluppo grezzo (v3d): livello pesato K su finestre di 5 ms, ENV_FPS al secondo, 0..1 come la dinamica."""
+    hop = int(round(sr / ENV_FPS))
+    yk = v1.pesatura_k(x, sr)
+    cs = np.concatenate([[0.0], np.cumsum(yk * yk)])
+    centri = np.arange(1 + len(x) // hop) * hop
+    a = np.clip(centri - hop // 2, 0, len(x))
+    b = np.clip(centri + hop // 2, 0, len(x))
+    ms = (cs[b] - cs[a]) / np.maximum(b - a, 1)
+    return np.nan_to_num(scala(-0.691 + 10 * np.log10(np.maximum(ms, 1e-12)), v1.DIN_MIN, v1.DIN_MAX), nan=0.0)
+
+
+def insegui(e, dt, rilascio_s):
+    """Inseguitore: attacco istantaneo, rilascio esponenziale con costante rilascio_s."""
+    ar = 1 - math.exp(-dt / max(rilascio_s, 1e-4))
+    out = np.empty_like(e)
+    prec = e[0]
+    for i, v in enumerate(e):
+        prec = v if v >= prec else prec + ar * (v - prec)
+        out[i] = prec
+    return out
 
 
 def scala(v, a, b):
@@ -203,7 +233,7 @@ def analizza_traccia(x, sr, hop):
 
 
 def cmd_analizza(a):
-    Qs, Ps, Ls, Fn = [], [], [], None
+    Qs, Ps, Ls, Es, Fn = [], [], [], [], None
     sr0 = None
     for k, w in enumerate(a.tracce, start=1):
         x, sr = v1.carica(w)
@@ -220,6 +250,7 @@ def cmd_analizza(a):
         else:
             Q, p, liv = analizza_traccia(x, sr, hop)
             print(f"traccia {k}: {Q.shape[0]} fotogrammi, armonici {int(np.isfinite(Q[:, 6]).sum())}")
+        Es.append(livello_fine(x, sr))
         Qs.append(Q)
         Ps.append(p)
         Ls.append(liv)
@@ -228,7 +259,10 @@ def cmd_analizza(a):
     P = np.stack([p[:, :Fn] for p in Ps]).astype(np.float32)
     L = np.stack([liv[:Fn] for liv in Ls])
     t = a.t0 + np.arange(Fn) / FPS
-    np.savez_compressed(a.uscita, t=t, Q=Q, P=P, L=L, versione=VERSIONE)
+    FE = min(len(e) for e in Es)
+    E = np.stack([e[:FE] for e in Es]).astype(np.float32)
+    tE = a.t0 + np.arange(FE) / ENV_FPS
+    np.savez_compressed(a.uscita, t=t, Q=Q, P=P, L=L, E=E, tE=tE, versione=VERSIONE)
     print(f"analisi {VERSIONE}: {len(Qs)} tracce, {Fn} fotogrammi ({Fn / FPS:.1f} s)")
 
 
@@ -312,7 +346,7 @@ def cmd_applica(a):
     riferita = a.brillantezza == "riferita"
 
     # descrittori sulla griglia: silenzi tenuti, poi lisciatura causale
-    Qg = np.full((G, N, 7), np.nan)
+    Qg = np.full((G, N, 8), np.nan)
     for k in range(N):
         ok = La[k] > La[k].max() - GATE_DB
         for c in range(7):
@@ -322,8 +356,25 @@ def cmd_applica(a):
             if np.isfinite(v).any():
                 Qg[:, k, c] = liscia(np.interp(t, ta, v), dt, LISCIO_S)
 
-    # MODULO 1
+    # inviluppo (v3d): inseguitore a 200 al secondo, poi il massimo dell'ultimo passo su ogni punto della griglia
     assi = [int(round(v)) for v in lista(a.assi, 3, 0)]
+    if 7 in assi and a.mod1 and "E" not in an.files:
+        print("ERRORE: l'analisi non contiene l'inviluppo (analisi vecchia): rifai l'analisi", file=sys.stderr)
+        sys.exit(2)
+    if "E" in an.files:
+        Ea, tE = an["E"].astype(float), an["tE"]
+        dtE = 1.0 / ENV_FPS
+        i1 = np.searchsorted(tE, t, side="right")
+        i0 = np.minimum(np.searchsorted(tE, t - dt, side="right"), i1 - 1)
+        for k in range(N):
+            env = insegui(Ea[k], dtE, a.rilascio / 1000.0)
+            v = np.interp(t, tE, env)
+            for g in range(G):
+                if 0 <= i0[g] < i1[g] <= len(env):
+                    v[g] = max(v[g], env[max(i0[g], 0):i1[g]].max())
+            Qg[:, k, 7] = v
+
+    # MODULO 1
     segni = np.where(lista(a.segni, 3, 1) < 0, -1.0, 1.0)
     neutri = np.clip(lista(a.neutri, 3, 0.5), 0, 1)
     esc = np.clip(lista(a.escursioni, N, 0.5), 0, 1)
@@ -331,7 +382,7 @@ def cmd_applica(a):
     if a.mod1:
         for ax in range(3):
             d = assi[ax]
-            if 1 <= d <= 6:
+            if 1 <= d <= N_DESCR:
                 q = Qg[:, :, colonna(d, riferita)]
                 off = np.nan_to_num(esc[None, :] * 2 * (q - neutri[ax]) * segni[ax], nan=0.0)
                 P1[:, :, ax] = B[:, :, ax] + a.forza1 * off
@@ -465,12 +516,12 @@ def cmd_applica(a):
                  f"brillantezza={a.brillantezza} escursioni={a.escursioni} mod2={int(a.mod2)} "
                  f"regola={'curva' if a.regola_csv else f'{a.regola:g}'} forza2={a.forza2:g} sensibilita={a.sensibilita:g} "
                  f"molti={molti:g} uno={uno:g} unione_s={a.unione:g} separazione_s={a.separazione:g} segui={int(a.segui)} "
-                 f"ritardo_ms={a.ritardo:g} liscio_s={LISCIO_S:g}\n")
+                 f"ritardo_ms={a.ritardo:g} liscio_s={LISCIO_S:g} rilascio_ms={a.rilascio:g}\n")
         w = csv.writer(fh)
         intest = ["t", "carrier"]
         for k in range(1, N + 1):
             intest += [f"x{k}", f"y{k}", f"z{k}", f"x1_{k}", f"y1_{k}", f"z1_{k}", f"legame{k}",
-                       f"att{k}", f"brill{k}", f"rum{k}", f"dens{k}", f"din{k}", f"alt{k}"]
+                       f"att{k}", f"brill{k}", f"rum{k}", f"dens{k}", f"din{k}", f"alt{k}", f"inv{k}"]
         intest += [f"s{i + 1}_{j + 1}" for i, j in zip(I, J)]
         w.writerow(intest)
         cb = colonna(2, riferita)
@@ -478,7 +529,7 @@ def cmd_applica(a):
             r = [f"{t[g]:.4f}", int(carr[g])]
             for k in range(N):
                 q = Qg[g, k]
-                vals = [q[0], q[cb], q[3], q[4], q[5], q[6]]
+                vals = [q[0], q[cb], q[3], q[4], q[5], q[6], q[7]]
                 r += [f"{F[g, k, 0]:.5f}", f"{F[g, k, 1]:.5f}", f"{F[g, k, 2]:.5f}",
                       f"{P1[g, k, 0]:.5f}", f"{P1[g, k, 1]:.5f}", f"{P1[g, k, 2]:.5f}", f"{LEG[g, k]:.4f}"]
                 r += [("" if not np.isfinite(v) else f"{v:.4f}") for v in vals]
@@ -489,7 +540,8 @@ def cmd_applica(a):
     if a.mod1:
         mappa = ", ".join(f"{n} <- {NOMI_MENU[d]}{'' if segni[i] > 0 else ' (invertito)'} calibrazione {neutri[i]:.2f}"
                           for i, (n, d) in enumerate(zip(["Sx/Dx", "Dietro/Davanti", "Elevazione"], assi)) if d)
-        print(f"modulo 1: forza {a.forza1:.2f}; {mappa or 'nessun asse collegato'}; brillantezza {a.brillantezza}")
+        print(f"modulo 1: forza {a.forza1:.2f}; {mappa or 'nessun asse collegato'}; brillantezza {a.brillantezza}"
+              + (f"; rilascio dell'inviluppo {a.rilascio:g} ms" if 7 in assi else ""))
     else:
         print("modulo 1: spento")
     print("scarto del modulo 1 per suono (medio/massimo): " + "; ".join(f"{k + 1}: {d1[:, k].mean():.3f}/{d1[:, k].max():.3f}" for k in range(N)))
@@ -527,7 +579,7 @@ def main():
     p.add_argument("uscita")
     p.add_argument("--mod1", type=int, default=1)
     p.add_argument("--forza1", type=float, default=1.0)
-    p.add_argument("--assi", default="0,1,2", help="descrittore per Sx/Dx, Dietro/Davanti, Elevazione (0..6)")
+    p.add_argument("--assi", default="0,1,2", help="descrittore per Sx/Dx, Dietro/Davanti, Elevazione (0..7)")
     p.add_argument("--segni", default="1,1,1")
     p.add_argument("--neutri", default="0.5,0.5,0.5")
     p.add_argument("--brillantezza", choices=["riferita", "assoluta"], default="riferita")
@@ -543,6 +595,7 @@ def main():
     p.add_argument("--carrier-csv", default="")
     p.add_argument("--ritardo", type=float, default=1500.0)
     p.add_argument("--rampa", type=float, default=0.1)
+    p.add_argument("--rilascio", type=float, default=150.0, help="inviluppo: tempo di rilascio in ms (v3d)")
     a = ap.parse_args()
     a.forza1 = float(np.clip(a.forza1, 0, 1))
     a.forza2 = float(np.clip(a.forza2, 0, 1))

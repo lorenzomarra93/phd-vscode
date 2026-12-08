@@ -21,9 +21,9 @@ options:gmem=ICST_timbro_spazio3
 slider1:modo=1<0,1,1{Mostra,Applica}>-Modo
 slider2:m1=1<0,1,1{Spento,Acceso}>-Modulo singolo suono
 slider3:forza1=1<0,1,0.01>-Forza del singolo suono
-slider4:asse_x=0<-6,6,1>-Sx/Dx: descrittore (1 attacco 2 brillantezza 3 rumorosita 4 densita 5 dinamica 6 f0; negativo = spento)
-slider5:asse_y=1<-6,6,1>-Dietro/Davanti: descrittore (negativo = spento)
-slider6:asse_z=2<-6,6,1>-Elevazione: descrittore (negativo = spento)
+slider4:asse_x=0<-7,7,1>-Sx/Dx: descrittore (1 attacco 2 brillantezza 3 rumorosita 4 densita 5 dinamica 6 f0 7 inviluppo; negativo = spento)
+slider5:asse_y=1<-7,7,1>-Dietro/Davanti: descrittore (negativo = spento)
+slider6:asse_z=2<-7,7,1>-Elevazione: descrittore (negativo = spento)
 slider7:verso_x=0<0,1,1{Normale,Invertito}>-Sx/Dx: verso
 slider8:verso_y=0<0,1,1{Normale,Invertito}>-Dietro/Davanti: verso
 slider9:verso_z=0<0,1,1{Normale,Invertito}>-Elevazione: verso
@@ -49,6 +49,7 @@ slider28:esc5=0.5<0,1,0.01>-Forza del suono 5
 slider29:esc6=0.5<0,1,0.01>-Forza del suono 6
 slider30:esc7=0.5<0,1,0.01>-Forza del suono 7
 slider31:esc8=0.5<0,1,0.01>-Forza del suono 8
+slider32:ril_ms=150<5,1000,1>-Inviluppo: rilascio (ms)
 
 in_pin:none
 out_pin:none
@@ -58,10 +59,11 @@ ext_noinit = 1;
 
 // --- memoria condivisa (stessa mappa in timbro_spazio3.lua e timbro_spazio3_ascolta.lua) ---
 G_SERIE = 0; G_N = 1; G_NP = 2; G_T0 = 3; G_DT = 4; G_MODO = 6; G_T1 = 13; G_SORG = 20; G_NOMI = 40;
-G_BASE = 1000; G_M1 = 100000; G_FIN = 200000; G_Q = 300000; G_LEG = 500000; G_OV = 540000; G_CARR = 660000;
+G_BASE = 1000; G_M1 = 100000; G_FIN = 200000; G_Q = 300000; G_LEG = 530000; G_OV = 570000; G_CARR = 830000;
 G_PM1 = 900; G_PFORZA1 = 901; G_PASSE = 902; G_PVERSO = 905; G_PNEUTRO = 908; G_PBRILL = 911; G_PM2 = 912;
 G_PREGOLA = 913; G_PREGC = 914; G_PFORZA2 = 915; G_PSENS = 916; G_PUNIONE = 917; G_PSEP = 918; G_PSEGUI = 919;
-G_PRITARDO = 920; G_PESC = 930;
+G_PRITARDO = 920; G_PRILASCIO = 921; G_PESC = 930;
+N_D = 7;  // descrittori per punto (v3d: 7 = inviluppo)
 G_CMD = 950; G_VIVO = 952; G_OCC = 953; G_TASTO = 954;
 
 // --- memoria locale (8 posti ciascuno) ---
@@ -103,11 +105,11 @@ function pulsante(x, y, w, h, str, su) (
 function tocca(num) local(m) ( m = 2 ^ (num - 1); slider_automate(m); sliderchange(m); );
 function esc_di(k) ( slider(24 + k); );
 
-// menu dei descrittori: 0 nessuno, 1 attacco, 2 brillantezza, 3 rumorosita', 4 densita', 5 dinamica, 6 altezza
-function nome_m(d) ( d == 1 ? "attacco" : d == 2 ? "brillantezza" : d == 3 ? "rumorosità" : d == 4 ? "densità" : d == 5 ? "dinamica" : d == 6 ? "f0 (altezza)" : "nessuno"; );
-function basso_m(d) ( d == 1 ? "morbido" : d == 2 ? "scuro" : d == 3 ? "armonico" : d == 4 ? "rado" : d == 5 ? "piano" : d == 6 ? "grave" : ""; );
-function alto_m(d) ( d == 1 ? "secco" : d == 2 ? "brillante" : d == 3 ? "rumoroso" : d == 4 ? "denso" : d == 5 ? "forte" : d == 6 ? "acuto" : ""; );
-function corto_m(d) ( d == 1 ? "attacco" : d == 2 ? "brill." : d == 3 ? "rumor." : d == 4 ? "densità" : d == 5 ? "dinamica" : "f0"; );
+// menu dei descrittori: 0 nessuno, 1 attacco, 2 brillantezza, 3 rumorosita', 4 densita', 5 dinamica, 6 altezza, 7 inviluppo
+function nome_m(d) ( d == 1 ? "attacco" : d == 2 ? "brillantezza" : d == 3 ? "rumorosità" : d == 4 ? "densità" : d == 5 ? "dinamica" : d == 6 ? "f0 (altezza)" : d == 7 ? "inviluppo" : "nessuno"; );
+function basso_m(d) ( d == 1 ? "morbido" : d == 2 ? "scuro" : d == 3 ? "armonico" : d == 4 ? "rado" : d == 5 ? "piano" : d == 6 ? "grave" : d == 7 ? "coda" : ""; );
+function alto_m(d) ( d == 1 ? "secco" : d == 2 ? "brillante" : d == 3 ? "rumoroso" : d == 4 ? "denso" : d == 5 ? "forte" : d == 6 ? "acuto" : d == 7 ? "colpo" : ""; );
+function corto_m(d) ( d == 1 ? "att." : d == 2 ? "brill." : d == 3 ? "rumor." : d == 4 ? "dens." : d == 5 ? "dinam." : d == 6 ? "f0" : "inv."; );
 function nome_asse(a) ( a == 0 ? "Sx/Dx" : a == 1 ? "Dietro/Davanti" : "Elevazione"; );
 function asse_di(a) ( slider(4 + a); );
 function verso_di(a) ( slider(7 + a); );
@@ -117,8 +119,8 @@ function asse_del(d) ( asse_x == d ? 0 : asse_y == d ? 1 : asse_z == d ? 2 : -1;
 
 // dati sulla griglia del punto attuale (gc)
 function pos(gb, k, c) ( gmem[gb + (gc * N + k) * 3 + c]; );
-function qv(k, d) ( gmem[G_Q + (gc * N + k) * 6 + d - 1]; );
-function qvg(gi, k, d) ( gmem[G_Q + (gi * N + k) * 6 + d - 1]; );
+function qv(k, d) ( gmem[G_Q + (gc * N + k) * N_D + d - 1]; );
+function qvg(gi, k, d) ( gmem[G_Q + (gi * N + k) * N_D + d - 1]; );
 function ovv(i, j) local(a, b) ( a = min(i, j); b = max(i, j); a == b ? 1 : gmem[G_OV + gc * 64 + a * 8 + b]; );
 function legv(k) ( gmem[G_LEG + gc * N + k]; );
 
@@ -312,7 +314,7 @@ setc(0x444444); gfx_setfont(3);
 strcpy(#ax, asse_x >= 1 ? (verso_x >= 0.5 ? basso_m(asse_x) : alto_m(asse_x)) : "—");
 strcpy(#ay, asse_y >= 1 ? (verso_y >= 0.5 ? basso_m(asse_y) : alto_m(asse_y)) : "—");
 strcpy(#az, asse_z >= 1 ? (verso_z >= 0.5 ? basso_m(asse_z) : alto_m(asse_z)) : "—");
-sprintf(#t1, "a destra %s · davanti %s · in alto %s", #ax, #ay, #az);
+sprintf(#t1, "a destra %s · davanti %s · in alto %s (mai sotto l'ascoltatore)", #ax, #ay, #az);
 testo(V3X + 8, V3Y + 6, #t1);
 // Asse Centrale = il posto dato dall'automazione (dove sta il suono quando il descrittore vale la calibrazione)
 projt(u_neutro(0), u_neutro(1), u_neutro(2));
@@ -380,8 +382,8 @@ loop(3,
   setc(d >= 1 && su1 ? C_TESTO : C_SPENTO); gfx_setfont(d >= 1 ? 2 : 1);
   testo_c(LX + 118, y, 102, 20, da >= 1 ? nome_m(da) : "nessuno");
   clic && !preso && dentro(LX + 118, y, 102, 20) ? (slider(4 + a) = d >= 1 ? -d : (da >= 1 ? da : 1); tocca(4 + a); preso = 1;);
-  clic && !preso && dentro(LX + 96, y, 20, 20) ? (slider(4 + a) = da <= 1 ? 6 : da - 1; tocca(4 + a); preso = 1;);
-  clic && !preso && dentro(LX + 222, y, 20, 20) ? (slider(4 + a) = da >= 6 ? 1 : da + 1; tocca(4 + a); preso = 1;);
+  clic && !preso && dentro(LX + 96, y, 20, 20) ? (slider(4 + a) = da <= 1 ? N_D : da - 1; tocca(4 + a); preso = 1;);
+  clic && !preso && dentro(LX + 222, y, 20, 20) ? (slider(4 + a) = da >= N_D ? 1 : da + 1; tocca(4 + a); preso = 1;);
   pulsante(LX + 248, y, 26, 20, verso_di(a) >= 0.5 ? "–" : "+", 0);
   clic && !preso && dentro(LX + 248, y, 26, 20) ? (slider(7 + a) = verso_di(a) >= 0.5 ? 0 : 1; tocca(7 + a); preso = 1;);
   u = minic(30 + a, LX + 282, y + 1, 44, neutro_di(a), 0, 1, d >= 1 && su1);
@@ -391,8 +393,13 @@ loop(3,
 );
 setc(C_TESTO2); gfx_setfont(3); testo(LX + 118, 333, "descrittore (clic = on/off)"); testo(LX + 248, 333, "verso"); testo(LX + 282, 333, "calibrazione");
 setc(C_TESTO2); gfx_setfont(3);
-testo(LX, 418, "Brillantezza riferita a f0: non sale con la nota. f0 (altezza) = la nota stessa.");
-testo(LX, 431, "Elevazione: mai sotto l'ascoltatore.");
+// v3d: rilascio dell'inviluppo (attivo solo se l'inviluppo e' su un asse)
+inv_su = su1 && asse_del(7) >= 0;
+setc(inv_su ? C_TESTO : C_SPENTO); gfx_setfont(1); testo(LX, 419, "Rilascio");
+u = minic(34, LX + 96, 417, 164, sqrt((ril_ms - 5) / 995), 0, 1, inv_su);
+u >= 0 ? (ril_ms = max(5, min(1000, floor(5 + 995 * u * u + 0.5))); tocca(32););
+sprintf(#t1, "%d ms", ril_ms); setc(inv_su ? C_TESTO : C_SPENTO); gfx_setfont(3); testo_d(LX + 264, 416, 46, 20, #t1);
+setc(C_TESTO2); testo(LX + 316, 419, "inviluppo");
 sprintf(#v1, "%d %%", floor(forza1 * 100 + 0.5)); u = cursore(1, LX - 10, 444, LW + 10, "Forza", forza1, 0, 1, #v1, su1);
 u >= 0 ? (forza1 = floor(u * 100 + 0.5) / 100; tocca(3););
 
@@ -572,11 +579,11 @@ testo_d(TBX + 320, TBY, 40, 20, "Δ");
 gfx_setfont(3);
 testo(TBX + 372, TBY + 4, "forza");
 d = 1;
-loop(6,
+loop(N_D,
   a = asse_del(d);
   gfx_setfont(a >= 0 && su1 ? 2 : 3); setc(a >= 0 && su1 ? 0x000000 : 0x3A3A3A);
   a >= 0 ? sprintf(#t1, "%s %s", corto_m(d), a == 0 ? "↔" : a == 1 ? "↕" : "⇡") : strcpy(#t1, corto_m(d));
-  testo_d(TBX + 528 + (d - 1) * 62, TBY, 58, 20, #t1);
+  testo_d(TBX + 522 + (d - 1) * 54, TBY, 52, 20, #t1);
   d += 1;
 );
 gfx_setfont(3); setc(0x1A1A1A);
@@ -603,11 +610,11 @@ dati ? (
     gfx_setfont(3);
     sprintf(#t1, "%.2f", esc_di(k)); setc(su1 ? C_TESTO : C_SPENTO); testo_d(TBX + 474, y, 42, 18, #t1);
     d = 1;
-    loop(6,
+    loop(N_D,
       v = qv(k, d);
       v < 0 ? strcpy(#t1, "—") : sprintf(#t1, "%.2f", v);
       setc(asse_del(d) >= 0 && su1 ? C_TESTO : C_TESTO2);
-      testo_d(TBX + 528 + (d - 1) * 62, y, 58, 18, #t1);
+      testo_d(TBX + 522 + (d - 1) * 54, y, 52, 18, #t1);
       d += 1;
     );
     // sovrapposizione: con il carrier, o con la sorgente selezionata se il carrier e' spento
@@ -625,7 +632,7 @@ dati ? (
 );
 setc(C_TESTO2); gfx_setfont(3);
 testo(TBX + 4, 682, "◉ clic = carrier. forza = quanto il timbro sposta quel suono dal suo Asse Centrale (0 = fermo). Δ = scarto dall'automazione.");
-testo(TBX + 4, 698, "Descrittori in grassetto = collegati a un asse (↔ Sx/Dx, ↕ Dietro/Davanti, ⇡ Elevazione). sovrapp. = con il carrier, o con la riga selezionata.");
+testo(TBX + 4, 698, "Descrittori in grassetto = collegati a un asse (↔ Sx/Dx, ↕ Dietro/Davanti, ⇡ Elevazione); inv. = inviluppo. sovrapp. = con il carrier, o con la riga selezionata.");
 testo(TBX + 4, 714, "legame = quanto il suono è unito agli altri (0 al suo posto, 1 unito). Senza selezione di tempo o di tracce si usano quelle dell'ultimo calcolo.");
 
 // prima sorgente dell'encoder (in alto a destra della tabella)
@@ -646,7 +653,8 @@ dati ? (
              (m2 >= 0.5) != (gmem[G_PM2] >= 0.5) ||
              (gmem[G_PREGC] < 0.5 && abs(regola - gmem[G_PREGOLA]) > 0.005) || abs(forza2 - gmem[G_PFORZA2]) > 0.005 ||
              abs(sens - gmem[G_PSENS]) > 0.005 || abs(unione - gmem[G_PUNIONE]) > 0.01 || abs(separaz - gmem[G_PSEP]) > 0.01 ||
-             (segui >= 0.5) != (gmem[G_PSEGUI] >= 0.5) || abs(ritardo - gmem[G_PRITARDO]) > 1;
+             (segui >= 0.5) != (gmem[G_PSEGUI] >= 0.5) || abs(ritardo - gmem[G_PRITARDO]) > 1 ||
+             (asse_del(7) >= 0 && abs(ril_ms - gmem[G_PRILASCIO]) > 0.5);
   a = 0;
   loop(3,
     abs(max(0, asse_di(a)) - gmem[G_PASSE + a]) > 0.1 || (verso_di(a) >= 0.5) != (gmem[G_PVERSO + a] >= 0.5) ||

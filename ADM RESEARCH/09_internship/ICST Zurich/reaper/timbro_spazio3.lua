@@ -3,6 +3,9 @@
 --     dato dall'automazione (punto neutro fisso), mappa comune, forza per suono (era «escursione»), Forza.
 --   Modulo 2, gruppo: regola 1 come il legame variabile v2.1 estesa a 8 suoni (+ accordo, - contraddizione),
 --     Forza, Sensibilita' (centro della finestra Molti/Uno), tempi di Unione e Separazione, carrier.
+--   v3d (8 dic, notte): descrittore 7 "inviluppo" (attacco istantaneo, Rilascio regolabile nel pannello): sul colpo
+--     il suono va da una parte, nella coda torna. Con l'inviluppo su un asse il passo della griglia scende a 0,01 s.
+--     Memoria condivisa ridisposta (7 descrittori per punto; sovrapposizioni e carrier non si accavallano piu').
 --   v3c (8 dic, sera): elevazione mai sotto l'ascoltatore (Z >= 0, come nei plugin ICST); descrittore acceso/spento
 --     con un clic (cursore negativo = spento); brillantezza sempre riferita a f0; "neutro" si chiama calibrazione.
 --   v3b (8 dic, sera): con il modulo 1 spento il gruppo parte dalle curve presenti sull'encoder (per esempio il
@@ -20,8 +23,8 @@
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-12-08-v3c"
-local VERSIONE_AN  = "2026-12-08-v3-analisi"
+local VERSIONE     = "2026-12-08-v3d"
+local VERSIONE_AN  = "2026-12-08-v3d-analisi"
 local PANEL_NAME   = "timbro e spazio 3"
 local ENCODER_NAME = "ambiencoder"
 local GMEM         = "ICST_timbro_spazio3"
@@ -29,20 +32,22 @@ local EXT          = "ICST_timbro_spazio3"
 local MAX_SORGENTI = 8
 local MAX_PUNTI    = 4000
 local PASSO_MIN    = 0.05
+local PASSO_INV    = 0.01      -- v3d: passo con l'inviluppo su un asse (fino a 40 s di selezione, poi piu' largo)
 local TOLL_POS     = 0.002
 local BLOCCO       = 4096
 local TITOLO       = "Timbro e spazio 3"
 -- cursori del pannello (indice del parametro = numero del cursore - 1)
 local P = { modo = 0, m1 = 1, forza1 = 2, asse = 3, segno = 6, neutro = 9, brill = 12, m2 = 13, regola = 14,
             forza2 = 15, sens = 16, unione = 17, separazione = 18, segui = 19, carrier = 20, ritardo = 21,
-            prima = 22, esc = 23 }
+            prima = 22, esc = 23, rilascio = 31 }
 -- memoria condivisa (stessa mappa nel pannello)
 local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, modo = 6, t1 = 13, sorg = 20, nomi = 40,
-            base = 1000, m1 = 100000, fin = 200000, q = 300000, leg = 500000, ov = 540000, carr = 660000,
+            base = 1000, m1 = 100000, fin = 200000, q = 300000, leg = 530000, ov = 570000, carr = 830000,
             p_m1 = 900, p_forza1 = 901, p_asse = 902, p_segno = 905, p_neutro = 908, p_brill = 911, p_m2 = 912,
             p_regola = 913, p_regc = 914, p_forza2 = 915, p_sens = 916, p_unione = 917, p_sep = 918, p_segui = 919,
-            p_ritardo = 920, p_esc = 930 }
-local MENU = { [0] = "nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "f0 (altezza)" }
+            p_ritardo = 920, p_rilascio = 921, p_esc = 930 }
+local MENU = { [0] = "nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "f0 (altezza)", "inviluppo" }
+local N_D = 7                  -- descrittori per punto (colonne del risultato e memoria condivisa)
 local ASSI = { "Sx/Dx", "Dietro/Davanti", "Elevazione" }
 
 local function avviso(s) reaper.MB(s, TITOLO, 0) end
@@ -111,12 +116,14 @@ local m1       = acceso(P.m1)
 local forza1   = clamp(par(P.forza1), 0, 1)
 local assi, segni, neutri = {}, {}, {}
 for a = 1, 3 do
-  assi[a] = clamp(math.floor(par(P.asse + a - 1) + 0.5), 0, 6)
+  assi[a] = clamp(math.floor(par(P.asse + a - 1) + 0.5), 0, N_D)
   segni[a] = acceso(P.segno + a - 1) and -1 or 1
   neutri[a] = clamp(par(P.neutro + a - 1), 0, 1)
 end
 -- v3c: brillantezza sempre riferita a f0 (f0 e' un descrittore a se'); il cursore Brillantezza non si usa piu'
 local brill    = "riferita"
+local rilascio = clamp(par(P.rilascio), 5, 1000)       -- v3d: rilascio dell'inviluppo (ms)
+local usa_inv  = m1 and (assi[1] == 7 or assi[2] == 7 or assi[3] == 7)
 local m2       = acceso(P.m2)
 local regola   = clamp(par(P.regola), -1, 1)
 local forza2   = clamp(par(P.forza2), 0, 1)
@@ -421,7 +428,7 @@ if not riuso then
 end
 
 -- 4. base campionata, carrier, regola ------------------------------------------------------------
-local dt = math.max(PASSO_MIN, (t1 - t0) / (MAX_PUNTI - 1))
+local dt = math.max(usa_inv and PASSO_INV or PASSO_MIN, (t1 - t0) / (MAX_PUNTI - 1))
 local npunti = math.floor((t1 - t0) / dt + 0.5) + 1
 dt = (t1 - t0) / (npunti - 1)
 -- il gruppo lavora sulle distanze fra i suoni: se nella partenza stanno tutti nello stesso punto
@@ -565,10 +572,10 @@ local RIS = cartella .. "/risultato.csv"
 os.remove(RIS)
 local cmd = string.format('"%s" "%s" applica "%s" "%s" "%s" --mod1 %d --forza1 %.4f --assi %s --segni %s --neutri %s'
   .. ' --brillantezza %s --escursioni %s --mod2 %d --regola %.4f --forza2 %.4f --sensibilita %.4f --unione %.3f'
-  .. ' --separazione %.3f --carrier-csv "%s" --ritardo %.1f%s',
+  .. ' --separazione %.3f --carrier-csv "%s" --ritardo %.1f --rilascio %.1f%s',
   PYTHON, SCRIPT_PY, ANALISI, FILE_B, RIS, m1 and 1 or 0, forza1, unisci(assi, "%d"), unisci(segni, "%d"),
   unisci(neutri), brill, unisci(esc), m2 and 1 or 0, regola, forza2, sens, unione, separaz, FILE_C, ritardo,
-  segui and " --segui" or "")
+  rilascio, segui and " --segui" or "")
 if regola_auto then cmd = cmd .. string.format(' --regola-csv "%s"', FILE_R) end
 local uscita = esegui(cmd)
 if not uscita then avviso("Python si e' fermato durante il calcolo: il messaggio e' nella console.") return end
@@ -592,21 +599,21 @@ local R, testa = leggi_csv(RIS)
 if not R or #R ~= npunti then avviso("Il file del risultato manca o e' incompleto:\n" .. RIS) return end
 local COL = {}
 for i, nome in ipairs(testa) do COL[nome] = i end
--- per sorgente: x, y, z, x1, y1, z1, legame, att, brill, rum, dens, din, alt (13 colonne dopo t e carrier)
+-- per sorgente: x, y, z, x1, y1, z1, legame, att, brill, rum, dens, din, alt, inv (14 colonne dopo t e carrier)
 local FX, FY, FZ, MX, MY, MZ, LG, QQ = {}, {}, {}, {}, {}, {}, {}, {}
 local NP = N * (N - 1) // 2
 local OV = {}
 for g = 1, npunti do
   local r = R[g]
   for k = 1, N do
-    local c = 2 + (k - 1) * 13
+    local c = 2 + (k - 1) * (7 + N_D)
     local i = (g - 1) * N + k
     FX[i], FY[i], FZ[i] = tonumber(r[c + 1]), tonumber(r[c + 2]), tonumber(r[c + 3])
     MX[i], MY[i], MZ[i] = tonumber(r[c + 4]), tonumber(r[c + 5]), tonumber(r[c + 6])
     LG[i] = tonumber(r[c + 7]) or 0
-    for d = 1, 6 do QQ[(i - 1) * 6 + d] = tonumber(r[c + 7 + d]) or -1 end
+    for d = 1, N_D do QQ[(i - 1) * N_D + d] = tonumber(r[c + 7 + d]) or -1 end
   end
-  local c0 = 2 + N * 13
+  local c0 = 2 + N * (7 + N_D)
   for p = 1, NP do OV[(g - 1) * NP + p] = tonumber(r[c0 + p]) or -1 end
 end
 
@@ -688,6 +695,7 @@ W(G.p_m1, m1 and 1 or 0); W(G.p_forza1, forza1); W(G.p_brill, brill == "assoluta
 for a = 1, 3 do W(G.p_asse + a - 1, assi[a]); W(G.p_segno + a - 1, segni[a] < 0 and 1 or 0); W(G.p_neutro + a - 1, neutri[a]) end
 W(G.p_m2, m2 and 1 or 0); W(G.p_regola, regola); W(G.p_regc, regola_auto and 1 or 0); W(G.p_forza2, forza2)
 W(G.p_sens, sens); W(G.p_unione, unione); W(G.p_sep, separaz); W(G.p_segui, segui and 1 or 0); W(G.p_ritardo, ritardo)
+W(G.p_rilascio, rilascio)
 for k = 1, 8 do W(G.p_esc + k - 1, k <= N and esc[k] or 0) end
 for k = 1, N do
   W(G.sorg + k - 1, sorg[k].num)
@@ -702,7 +710,7 @@ for g = 1, npunti do
     W(G.base + o, BX[i]); W(G.base + o + 1, BY[i]); W(G.base + o + 2, BZ[i])
     W(G.m1 + o, MX[i]); W(G.m1 + o + 1, MY[i]); W(G.m1 + o + 2, MZ[i])
     W(G.fin + o, FX[i]); W(G.fin + o + 1, FY[i]); W(G.fin + o + 2, FZ[i])
-    for d = 1, 6 do W(G.q + (i - 1) * 6 + d - 1, QQ[(i - 1) * 6 + d]) end
+    for d = 1, N_D do W(G.q + (i - 1) * N_D + d - 1, QQ[(i - 1) * N_D + d]) end
     W(G.leg + i - 1, LG[i])
   end
   -- coppie i < j in una tavola 8 x 8 per punto: indice g*64 + i*8 + j (0-based)
@@ -740,20 +748,29 @@ local quando = os.date("%Y-%m-%d_%H%M%S")
 local reg = cartella .. "/registro/registro.csv"
 local fv = io.open(reg, "r")
 local nuovo = (fv == nil)
-if fv then fv:close() end
+if fv then
+  -- v3d: colonna rilascio_ms in coda; nei registri vecchi si aggiunge all'intestazione
+  local tutto = fv:read("a")
+  fv:close()
+  local prima_riga, resto = tutto:match("^([^\n]*)\n(.*)$")
+  if prima_riga and not prima_riga:find("rilascio_ms", 1, true) then
+    local fw = io.open(reg, "w")
+    if fw then fw:write(prima_riga .. ",rilascio_ms\n" .. resto) fw:close() end
+  end
+end
 local fr = io.open(reg, "a")
 if fr then
   if nuovo then
     fr:write("quando,t0,t1,modo,mod1,forza1,assi,segni,neutri,brillantezza,escursioni,mod2,regola,forza2,sensibilita,"
       .. "unione_s,separazione_s,segui,carrier_usati,ritardo_ms,sorgenti,scarto1_medio,scarto1_max,scarto2_medio,scarto2_max,"
-      .. "file,versione\n")
+      .. "file,versione,rilascio_ms\n")
   end
-  fr:write(string.format("%s,%.3f,%.3f,%s,%d,%.2f,%s,%s,%s,%s,%s,%d,%s,%.2f,%.2f,%.2f,%.2f,%d,%s,%.0f,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s\n",
+  fr:write(string.format("%s,%.3f,%.3f,%s,%d,%.2f,%s,%s,%s,%s,%s,%d,%s,%.2f,%.2f,%.2f,%.2f,%d,%s,%.0f,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s,%.0f\n",
     quando, t0, t1, modo == 1 and "applica" or "mostra", m1 and 1 or 0, forza1, unisci(assi, "%d"):gsub(",", "/"),
     (unisci(segni, "%d"):gsub(",", "/")), (unisci(neutri, "%.2f"):gsub(",", "/")), brill, (unisci(esc, "%.2f"):gsub(",", "/")),
     m2 and 1 or 0, regola_auto and string.format("curva%+.2f/%+.2f", reg_min, reg_max) or string.format("%.2f", regola),
     forza2, sens, unione, separaz, segui and 1 or 0, table.concat(usati, "/"), ritardo, prima, prima + N - 1,
-    s1_med, s1_max, s2_med, s2_max, quando .. "_risultato.csv", VERSIONE))
+    s1_med, s1_max, s2_med, s2_max, quando .. "_risultato.csv", VERSIONE, rilascio))
   fr:close()
   local a, b = io.open(RIS, "r"), io.open(cartella .. "/registro/" .. quando .. "_risultato.csv", "w")
   if a and b then b:write(a:read("a")) end
@@ -765,8 +782,9 @@ end
 local mappa_txt = {}
 for a = 1, 3 do
   if assi[a] > 0 then
-    mappa_txt[#mappa_txt + 1] = string.format("%s <- %s%s (calibrazione %.2f)", ASSI[a], MENU[assi[a]],
-      segni[a] < 0 and " invertito" or "", neutri[a])
+    mappa_txt[#mappa_txt + 1] = string.format("%s <- %s%s (calibrazione %.2f%s)", ASSI[a], MENU[assi[a]],
+      segni[a] < 0 and " invertito" or "", neutri[a],
+      assi[a] == 7 and string.format(", rilascio %.0f ms", rilascio) or "")
   end
 end
 local righe_s = {}

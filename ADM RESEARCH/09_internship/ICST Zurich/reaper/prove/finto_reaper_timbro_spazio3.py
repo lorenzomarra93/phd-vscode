@@ -18,7 +18,7 @@ CART = f1.PROG / "timbro_spazio3_analisi"
 
 PAN_PAR = ["Modo", "Modulo 1", "Forza 1", "Asse X", "Asse Y", "Asse Z", "Verso X", "Verso Y", "Verso Z",
            "Neutro X", "Neutro Y", "Neutro Z", "Brillantezza", "Modulo 2", "Regola", "Forza 2", "Sensibilita",
-           "Unione", "Separazione", "Segui", "Carrier", "Ritardo", "Prima sorgente"] + [f"Escursione {k}" for k in range(1, 9)]
+           "Unione", "Separazione", "Segui", "Carrier", "Ritardo", "Prima sorgente"] + [f"Escursione {k}" for k in range(1, 9)] + ["Rilascio"]
 lua_par = "{" + ",".join(f'"{p}"' for p in PAN_PAR) + "}"
 f1.PRELUDIO = f1.PRELUDIO.replace(
     'local pan_par = {"Modo","Regola","Forza","Transizione","Sensibilita","Asse X","Asse Y",\n'
@@ -49,10 +49,11 @@ if PANNELLO_VAL[1] >= 0 then TIMBRO3_TASTO = PANNELLO_VAL[1] end
 assert "Timbro e spazio 3" in f1.PRELUDIO and "Escursione 8" in f1.PRELUDIO
 
 #        modo m1 forza1 ax ay az vx vy vz  nx   ny   nz  brill m2 regola forza2 sens unione sep segui carr rit  prima
-PAN0 = [0, 1, 1.0, 0, 1, 2, 0, 0, 0, 0.5, 0.5, 0.5, 0, 1, 1.0, 1.0, 0.6, 1.0, 0.3, 0, 1, 1500, 1] + [0.5] * 8
+PAN0 = [0, 1, 1.0, 0, 1, 2, 0, 0, 0, 0.5, 0.5, 0.5, 0, 1, 1.0, 1.0, 0.6, 1.0, 0.3, 0, 1, 1500, 1] + [0.5] * 8 + [150]
 I = {n: i for i, n in enumerate(["modo", "m1", "forza1", "ax", "ay", "az", "vx", "vy", "vz", "nx", "ny", "nz", "brill",
                                   "m2", "regola", "forza2", "sens", "unione", "sep", "segui", "carrier", "ritardo", "prima"])}
 I.update({f"esc{k}": 22 + k for k in range(1, 9)})
+I["ril"] = 31
 
 
 def pan(**kw):
@@ -273,6 +274,44 @@ if __name__ == "__main__":
     g = P.lancia(SCRIPT, pan(modo=0, brill=1, ay=6), sel=SEL, ntracce=NT, titolo="21. cursore Brillantezza su assoluta: ignorato; f0 sul fronte")
     esito("brillantezza riferita anche con il vecchio cursore su assoluta", any("brillantezza riferita" in str(v) for v in g.CONSOLE.values()))
     esito("f0 si chiama 'f0 (altezza)' e la calibrazione 'calibrazione'", any("f0 (altezza) (calibrazione" in str(v) for v in g.CONSOLE.values()))
+
+    # 22-27. v3d: descrittore 7 = inviluppo (attacco istantaneo, rilascio regolabile)
+    g = P.lancia(SCRIPT, pan(modo=1, m2=0, ax=0, ay=7, az=-2, ril=150), sel=SEL, ntracce=NT,
+                 titolo="22. inviluppo su Dietro/Davanti, rilascio 150 ms, solo modulo 1")
+    R, B = leggi("risultato.csv"), leggi("base_campionata.csv")
+    t = colonne(R, "t")
+    m = dentro(t, *SEL)
+    passo = float(np.median(np.diff(t)))
+    esito(f"con l'inviluppo il passo della griglia e' 0,01 s (passo {passo:.4f})", abs(passo - 0.01) < 1e-3)
+    err = max(np.abs(np.clip(colonne(B, f"y{k}") + 2 * 0.5 * (colonne(R, f"inv{k}") - 0.5), -1, 1) - colonne(R, f"y{k}"))[m].max()
+              for k in range(1, 5))
+    esito(f"Y = automazione + forza x 2 (inviluppo - 0,5), errore {err:.5f}", err < 1e-3)
+    inv1 = {k: colonne(R, f"inv{k}") for k in range(1, 5)}
+    salita = max(np.nanmax(np.diff(v[m])) for v in inv1.values())
+    a_r = 1 - math.exp(-passo / 0.150)
+    # in discesa ogni passo perde al massimo la frazione a_r della distanza dal fondo (0) + il campionamento a 5 ms
+    disc = max(np.nanmax((v[m][:-1] - v[m][1:]) - a_r * v[m][:-1] * 1.6) for v in inv1.values())
+    esito(f"il colpo arriva in un passo (salto massimo {salita:.2f})", salita > 0.2)
+    esito(f"la coda non scende piu' in fretta del rilascio (eccesso {disc:.4f})", disc < 0.02)
+    esito("console: inviluppo con il rilascio", any("inviluppo (calibrazione 0.50, rilascio 150 ms)" in str(v) for v in g.CONSOLE.values()))
+    N_, NP_ = int(P.gmem[1]), int(P.gmem[2])
+    gq = 37
+    eq = max(abs(P.gmem[300000 + (gq * N_ + k) * 7 + 6] - inv1[k + 1][gq]) for k in range(N_))
+    esito(f"gmem: 7 descrittori per punto, il settimo = inviluppo (scarto {eq:.5f})", eq < 1e-3)
+    ecarr = max(abs(P.gmem.get(830000 + gg, 0) - float(R[gg]["carrier"])) for gg in range(0, NP_, 13))
+    esito(f"gmem: carrier intatto dopo le sovrapposizioni ({NP_} punti, scarto {ecarr:.3f})", ecarr < 1e-6 and max(P.gmem.keys()) < 1048576)
+    reg = (CART / "registro/registro.csv").read_text().splitlines()
+    esito("registro: colonna rilascio_ms (intestazione e riga)", reg[0].endswith(",rilascio_ms") and reg[-1].endswith(",150"))
+    g = P.lancia(SCRIPT, pan(modo=0, m2=0, ax=0, ay=7, az=-2, ril=800), sel=SEL, ntracce=NT,
+                 titolo="23. stesso calcolo con rilascio 800 ms (Preview)")
+    R8 = leggi("risultato.csv")
+    lento = np.nanmean([np.nanmean(colonne(R8, f"inv{k}")[m]) for k in range(1, 5)])
+    veloce = np.nanmean([np.nanmean(v[m]) for v in inv1.values()])
+    esito(f"rilascio piu' lungo = coda piu' lunga (media {veloce:.3f} -> {lento:.3f})", lento > veloce + 0.01)
+    esito("cambiare il rilascio non rifa' l'analisi", any("riusata" in str(v) for v in g.CONSOLE.values()))
+    g = P.lancia(SCRIPT, pan(modo=0, m2=0, ax=0, ay=1, az=-2), sel=SEL, ntracce=NT, titolo="24. senza inviluppo: passo di nuovo 0,05 s")
+    t24 = colonne(leggi("risultato.csv"), "t")
+    esito(f"senza inviluppo il passo resta 0,05 s ({float(np.median(np.diff(t24))):.3f})", abs(float(np.median(np.diff(t24))) - 0.05) < 1e-3)
 
     print("\nRIASSUNTO:", sum(c for _, c in ok_tutti), "di", len(ok_tutti), "verifiche passate")
     for n, c in ok_tutti:

@@ -46,7 +46,7 @@ Cambiare il numero di tracce selezionate non conta come modifica.
 ## Sinistra: singolo suono
 
 Una riga per asse dello spazio: **Sx/Dx**, **Dietro/Davanti**, **Elevazione**. Ogni riga ha tre controlli:
-- **descrittore**: ◀ ▶ lo cambiano (attacco, brillantezza, rumorosità, densità, dinamica, f0 (altezza)); **un clic sul nome lo accende o lo spegne** (spento = nome grigio su fondo scuro, l'asse resta sull'automazione e il descrittore scelto si ricorda);
+- **descrittore**: ◀ ▶ lo cambiano (attacco, brillantezza, rumorosità, densità, dinamica, f0 (altezza), inviluppo); **un clic sul nome lo accende o lo spegne** (spento = nome grigio su fondo scuro, l'asse resta sull'automazione e il descrittore scelto si ricorda);
 - **verso** (+ / –): con + il valore alto va a destra, davanti e in alto; con – al contrario;
 - **calibrazione** (0…1): il valore del descrittore per cui il suono sta esattamente sull'**Asse Centrale**, cioè sulla sua automazione. Di default 0,5 su Sx/Dx e Dietro/Davanti, **0 sull'Elevazione** (vedi sotto).
 
@@ -80,10 +80,21 @@ Le parole ai capi degli assi dicono quale valore va da quella parte.
 | densità | attacchi della traccia negli ultimi 3 s (guarda solo il passato), da 1 in 3 s a 8 al secondo |
 | dinamica | loudness pesata K su 100 ms, da −54 a −6 LUFS |
 | f0 (altezza) | stima della frequenza fondamentale (autocorrelazione) nei fotogrammi armonici, da 50 a 1500 Hz in ottave |
+| inviluppo (v3d) | livello pesato K su finestre di 5 ms, 200 al secondo, da −54 a −6 LUFS, seguito da un inseguitore: sale subito sul colpo, scende con il **Rilascio** |
 
 - **Silenzi.** Nei silenzi (45 dB sotto il picco della traccia) si tiene l'ultimo valore.
 - **Salti d'ottava.** f0 e brillantezza passano per una mediana di 3 fotogrammi, che toglie i salti d'ottava sugli attacchi.
 - **Lisciatura.** Poi tutto passa per una lisciatura di 0,15 s che guarda solo il passato, così lo spazio non anticipa il suono.
+
+### Inviluppo e Rilascio (v3d, per i suoni percussivi)
+
+L'attacco dà un valore per colpo e non cambia dentro il colpo; la dinamica è lisciata e nei silenzi resta ferma. L'**inviluppo** serve per «attacco da una parte, coda dall'altra»: sul colpo il suono va verso *colpo*, poi torna verso *coda*.
+
+- **Rilascio** (riga sotto i tre assi, 5…1000 ms, 150 di default; attivo solo se l'inviluppo è su un asse): il tempo con cui torna. Corto = la coda segue il decadimento del suono; lungo = scivola indietro piano anche se il suono si spegne subito. Cambiarlo non rifà l'analisi.
+- **Niente lisciatura e niente valori tenuti**: nei silenzi l'inviluppo continua a scendere fino a 0.
+- **Griglia più fitta**: con l'inviluppo su un asse il passo scende da 0,05 a 0,01 s (fino a 40 s di selezione; oltre, il passo si allarga per restare in 4000 punti). Ogni punto prende il massimo dell'ultimo passo, così un colpo non cade fra due punti.
+- **Esempio** con due percussioni alternate: Dietro/Davanti ← inviluppo, verso +, calibrazione bassa (0,2–0,3): chi colpisce viene avanti, l'altro scivola indietro.
+- **Limite**: un encoder è un punto. Se il suono colpisce di nuovo mentre la sua coda suona, la coda salta avanti con lui. Per avere attacco e coda in due posti nello stesso momento servono due tracce (transitorio e coda) su due sorgenti.
 
 ## Centro: gruppo
 
@@ -140,17 +151,17 @@ L'anello nero triplo indica il carrier. Dopo un Preview compare la scritta *prev
 - **CH**, **Nome**, **◉** (carrier).
 - **X, Y, Z** finali e **Δ** (scarto dall'automazione).
 - **forza**, il cursore di ogni suono (quanto il timbro lo sposta).
-- **I sei descrittori.** Quelli collegati a un asse sono in grassetto, con ↔ ↕ ⇡.
+- **I sette descrittori** (att., brill., rumor., dens., dinam., f0, inv.). Quelli collegati a un asse sono in grassetto, con ↔ ↕ ⇡.
 - **sovrapp.**: sovrapposizione con il carrier, o con la riga selezionata se il carrier è spento.
 - **legame**: con il carrier acceso si chiama *segue*.
 
 ## Registro
 
-`timbro_spazio3_analisi/registro/registro.csv` tiene una riga per calcolo, con tutti i controlli e gli scarti dei due moduli. Accanto c'è la copia del risultato di quel calcolo (`AAAA-MM-GG_hhmmss_risultato.csv`). Il risultato ha, per ogni suono: X/Y/Z finali, X/Y/Z dopo il singolo suono, legame e i sei descrittori, più la somiglianza di ogni coppia.
+`timbro_spazio3_analisi/registro/registro.csv` tiene una riga per calcolo, con tutti i controlli e gli scarti dei due moduli. Accanto c'è la copia del risultato di quel calcolo (`AAAA-MM-GG_hhmmss_risultato.csv`). Il risultato ha, per ogni suono: X/Y/Z finali, X/Y/Z dopo il singolo suono, legame e i sette descrittori, più la somiglianza di ogni coppia.
 
 ## Prova con il REAPER simulato (8 dicembre)
 
-Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **41 verifiche su 41** (19 dell'8 dicembre, più 22 della sera: caso «tutti al centro», partenza dalle curve dell'encoder, tasti Preview/WRITE, elevazione mai sotto l'ascoltatore, asse spento, brillantezza sempre riferita).
+Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **52 verifiche su 52** (19 dell'8 dicembre, più 22 della sera: caso «tutti al centro», partenza dalle curve dell'encoder, tasti Preview/WRITE, elevazione mai sotto l'ascoltatore, asse spento, brillantezza sempre riferita; più 11 dell'inviluppo v3d: passo 0,01 s, formula, colpo in un passo, coda non più veloce del rilascio, rilascio più lungo = coda più lunga senza rifare l'analisi, memoria condivisa, registro, ritorno a 0,05 s senza inviluppo).
 - Preview non scrive niente e mette il risultato nel pannello; da Actions vale come WRITE.
 - Il singolo suono segue la formula: errore 0,00005, cioè l'arrotondamento del file. Il dente scuro scende fra −0,45 e −0,17; il dente secco viene avanti.
 - Forza del suono 0: il suono resta sull'automazione.
