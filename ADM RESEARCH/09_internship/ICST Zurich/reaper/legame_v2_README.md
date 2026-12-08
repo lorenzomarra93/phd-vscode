@@ -1,5 +1,7 @@
 # Variable link v2.1: rule 1, model (c) (8 December 2026; v2: 24 November)
 
+*v2.1b, 8 December: places at the centre are not taken; see "Places: the first run".*
+
 Each sound has a **place** (azimuth, distance, height). Spectral similarity decides how far the two sounds leave their places to meet: at their places they are *many*, at one shared point they are *one*. With a positive Link (agreement) similar spectra join; with a negative Link (contradiction) similar spectra stay apart. This pair version is the basis of the coming timbral accumulation/rarefaction.
 
 The analysis is the one of the 18 November panel (`../pipeline/differenza_spettro.py`): overlap or shift over 24 Bark bands. v2.1 asks it for frame-by-frame values (`--liscio 0`) and smooths in Lua, looking only at the past.
@@ -55,6 +57,8 @@ With L = 0 the sounds are exactly at their places. With L = 1 they are one point
 ## Places: the first run
 At the first run with the v2.1 panel the script reads where sources 1 and 2 are in the encoder (azimuth, distance, height) and copies these values into the panel's place controls. From then on the places are yours: change them in the panel.
 
+A source at the centre of the encoder (distance below 0.05) has no direction: it is not taken, and the panel values stay (v2.1b). If both places end up at distance 0 the script asks whether to set them to 1: two sounds at the centre are always in one point, whatever their azimuth, and the encoder curves stay flat.
+
 It does this only if the two encoder sources have **no X/Y/Z automation**: curves are probably written by an earlier run and would bring back the old result. In that case it uses the panel values and says so in the console. To capture again: delete the X/Y/Z lanes of sources 1 and 2, put the sources where you want them in the encoder, run.
 
 In the project of 8 December the old *Own path* lanes (now *Place … azimuth*) are flat at −75° and +75°: that is the widest the sounds will go. Delete them or redraw them if you want other places.
@@ -65,7 +69,7 @@ In the project of 8 December the old *Own path* lanes (now *Place … azimuth*) 
 3. Place the sources in the encoder, or type the places in the panel.
 4. Time selection over the sounds; select **the two tracks**.
 5. Run **Custom: legame_v2_regola.lua**.
-6. The console reports similarity, window, times, places, angles and distances, and warns on identical signals. Log: `legame_v2_last_run.csv` next to the project, with the window and the times in the first line.
+6. The console says on which track the encoder X/Y/Z curves were written (and how many points) and where the panel curves are; it reports similarity, window, times, places, angles and distances, and warns on identical signals. Log: `legame_v2_last_run.csv` next to the project, with the window and the times in the first line.
 
 ## Test with track1 / track2 (simulated REAPER)
 Places ±75°, distance 1, Link +1, Overlap, window 0.35/0.85:

@@ -2524,3 +2524,18 @@ Lorenzo: si parte dalla v2.1; e la regola porta sempre i due suoni agli estremi,
 
 **Verifiche (REAPER simulato, track1/track2):** posti presi dall'encoder (A −30°/0,6, B +35°/0,6) e salvati nel pannello; angolo massimo 65°, distanza 0,6. Con posti ±75° e tempi 0: 150, 150, 19, 26, 150, 0, 119, 0° (v2: 108, 100, 28, 39, 107, 0, 82, 0°). Con unione 1 s e separazione 0,3 s il tratto identico di 2 s arriva solo a L 0,71 (44°). Al cambio netto di 15,95 s l'angolo apre a 16,05 s (v2 a ~15,5 s). Correzione: l'anticipo della v2 era ~0,5 s, non 0,7 (ai 14 e 20 s il materiale scivola già da solo). Legame 0: errore 0. Da provare nel REAPER vero: togliere e rimettere il pannello.
 
+## 127. v2.1 in REAPER: curve sull'encoder piatte, posti a distanza 0 (8 dicembre 2026)
+
+Lorenzo: «su reaper adesso crea le automazioni sulla traccia dove c'è il plugin non nella traccia dove c'è l'encoder».
+
+**Diagnosi.** Le curve X/Y/Z vengono scritte sull'encoder, ma sono piatte. Nel log `legame_v2_last_run.csv` distanza e altezza di A e B valgono 0,000 in tutte le 641 righe. Lorenzo aveva cancellato le corsie X/Y/Z dell'encoder e le sorgenti erano rimaste al centro. Alla prima esecuzione lo script ha copiato quei posti (distanza 0) nel pannello e ha segnato «presi». Due suoni a distanza 0 stanno sempre nello stesso punto qualunque sia l'azimut, quindi le curve dell'encoder restano ferme (due punti) e sembrano assenti. Si vedono muoversi solo le curve nascoste del pannello (differenze, legame applicato, azimut applicati), che descrivono l'angolo ma non hanno effetto sul suono. Gli azimut ±75° venivano dalle vecchie corsie *Own path*, ora *Place … azimuth*.
+
+**Correzione v2.1b** (`legame_v2_regola.lua`):
+- una sorgente a meno di 0,05 dal centro dell'encoder non ha direzione e non viene presa come posto (restano i valori del pannello); se nessuna viene presa, il pannello non viene segnato come «presi»;
+- se entrambi i posti sono a distanza < 0,05 e non automatizzati, una finestra chiede: Sì = porta le due distanze a 1 e continua, No = continua, Annulla = esci;
+- la console dice su quale traccia sono scritte le curve X/Y/Z delle sorgenti 1 e 2 e quanti punti, e su quale traccia stanno le curve del pannello.
+
+**Verifiche (REAPER simulato):** scenari 1–6 invariati; 7: encoder al centro, posti non presi, pannello non segnato; 8: posti già presi a distanza 0, risposta Sì → distanze 1, angoli come lo scenario 3 (150, 150, 73, 29, 150, 44, 122, 0°), X della sorgente 1 su 70 punti fra 0,02 e 0,50.
+
+**Per Lorenzo:** nel pannello impostare *Place of A/B: distance* (oggi 0, salvata) o rispondere Sì alla nuova finestra; rilanciare Custom: legame_v2_regola.lua; leggere in console la riga sulle curve dell'encoder. Riga nel blocco 10 del protocollo (8 dic 2026 (2)).
+

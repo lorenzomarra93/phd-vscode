@@ -34,12 +34,13 @@ local PANEL_NAME   = "variable link v2"
 local ENCODER_NAME = "ambiencoder"
 local SOURCE_A     = 1       -- encoder source for the upper track
 local SOURCE_B     = 2
-local VERSION      = "2026-12-08-v2.1"
+local VERSION      = "2026-12-08-v2.1b"
 local POINTS_PER_S = 20
 local TOL_POS      = 0.004   -- thinning of the X/Y curves (0..1 units, about half a degree)
 local TOL_DIFF     = 0.01
 local TOL_LINK     = 0.01
 local TOL_DEG      = 0.5
+local MIN_DIST     = 0.05    -- below this distance from the centre a place has no direction
 local BLOCK        = 4096
 local TITLE        = "Variable link v2.1"
 local P = { link = 0, measure = 1, share = 2, sensitivity = 3, path_a = 4, path_b = 5,
@@ -114,20 +115,28 @@ if reaper.TrackFX_GetParam(pan_tr, pan_fx, P.taken) < 0.5 then
       .. " already have X/Y/Z curves (probably from an earlier run). Places used: the panel values. "
       .. "To take them from the encoder: delete those X/Y/Z lanes, put the sources where you want them, run again."
   else
-    local got = {}
+    -- a source at the centre has no direction: it is not taken as a place (8 Dec, v2.1b)
+    local got, n_taken = {}, 0
     for k, pp in ipairs({ pa, pb }) do
       local x = 2 * reaper.TrackFX_GetParam(enc_tr, enc_fx, pp[1]) - 1
       local y = 2 * reaper.TrackFX_GetParam(enc_tr, enc_fx, pp[2]) - 1
       local z = 2 * reaper.TrackFX_GetParam(enc_tr, enc_fx, pp[3]) - 1
       local az, r = math.deg(math.atan(x, y)), math.sqrt(x * x + y * y)
-      local q = (k == 1) and { P.path_a, P.dist_a, P.height_a } or { P.path_b, P.dist_b, P.height_b }
-      if not has_curve(pan_tr, pan_fx, q[1]) then reaper.TrackFX_SetParam(pan_tr, pan_fx, q[1], az) end
-      reaper.TrackFX_SetParam(pan_tr, pan_fx, q[2], clamp(r, 0, 1))
-      reaper.TrackFX_SetParam(pan_tr, pan_fx, q[3], clamp(z, -1, 1))
-      got[k] = string.format("%s azimuth %.0f, distance %.2f, height %.2f", k == 1 and "A" or "B", az, r, z)
+      local nm = (k == 1) and "A" or "B"
+      if r < MIN_DIST then
+        got[k] = string.format("%s is at the centre of the encoder (distance %.2f): not taken, panel values kept", nm, r)
+      else
+        local q = (k == 1) and { P.path_a, P.dist_a, P.height_a } or { P.path_b, P.dist_b, P.height_b }
+        if not has_curve(pan_tr, pan_fx, q[1]) then reaper.TrackFX_SetParam(pan_tr, pan_fx, q[1], az) end
+        reaper.TrackFX_SetParam(pan_tr, pan_fx, q[2], clamp(r, 0, 1))
+        reaper.TrackFX_SetParam(pan_tr, pan_fx, q[3], clamp(z, -1, 1))
+        got[k] = string.format("%s azimuth %.0f, distance %.2f, height %.2f", nm, az, r, z)
+        n_taken = n_taken + 1
+      end
     end
-    reaper.TrackFX_SetParam(pan_tr, pan_fx, P.taken, 1)
-    place_note = "Places taken from the encoder (and now stored in the panel): " .. got[1] .. "; " .. got[2] .. "."
+    if n_taken > 0 then reaper.TrackFX_SetParam(pan_tr, pan_fx, P.taken, 1) end
+    place_note = (n_taken > 0 and "Places taken from the encoder (and now stored in the panel): " or "Places NOT taken from the encoder: ")
+      .. got[1] .. "; " .. got[2] .. "."
   end
 end
 
@@ -297,6 +306,22 @@ local f_hA, a_hA = reader(P.height_a)
 local f_hB, a_hB = reader(P.height_b)
 local places_move = a_A or a_B or a_rA or a_rB or a_hA or a_hB
 
+-- both places at the centre: the sounds cannot separate (the 8 Dec run wrote distance 0 everywhere)
+if not a_rA and not a_rB and f_rA(t0) < MIN_DIST and f_rB(t0) < MIN_DIST then
+  local r = reaper.MB(string.format("Both places are at the centre (distance A %.2f, B %.2f): the two sounds would always "
+    .. "be in the same point and the encoder curves would stay still.\n\n"
+    .. "Yes = set both distances to 1 (edge) and continue.\nNo = continue anyway.\nCancel = quit and set the "
+    .. "distances in the panel (Place of A/B: distance).", f_rA(t0), f_rB(t0)), TITLE, 3)
+  if r == 2 then return end
+  if r == 6 then
+    reaper.TrackFX_SetParam(pan_tr, pan_fx, P.dist_a, 1)
+    reaper.TrackFX_SetParam(pan_tr, pan_fx, P.dist_b, 1)
+    f_rA, a_rA = reader(P.dist_a)
+    f_rB, a_rB = reader(P.dist_b)
+    place_note = (place_note and (place_note .. " ") or "") .. "Distances set to 1 (both places were at the centre)."
+  end
+end
+
 -- "Movement only" with still places: there is no movement to share, so nothing changes
 if not a_Q and f_Q(t0) >= 0.5 and not places_move then
   local r = reaper.MB("'What they share' is set to Movement only, but the places are still: "
@@ -425,6 +450,10 @@ local msg = {
     sepP_min, sepP_max, sepA_min, sepA_max, rA_min, rA_max, rB_min, rB_max, #idx),
   string.format("Hidden panel curves: overlap difference %s points, shift difference %s points.", tostring(n_do), tostring(n_ds)),
 }
+local _, enc_track_name = reaper.GetTrackName(enc_tr)
+local _, pan_track_name = reaper.GetTrackName(pan_tr)
+msg[#msg + 1] = string.format("Encoder curves X/Y/Z of sources %d and %d written on track '%s' (%d points each). "
+  .. "Panel curves (differences, applied link, applied azimuths) on track '%s'.", SOURCE_A, SOURCE_B, enc_track_name, #idx, pan_track_name)
 if place_note then msg[#msg + 1] = place_note end
 if identical_s > 0.2 then
   msg[#msg + 1] = string.format("WARNING: the two signals are identical for %.1f s of the selection. Joined they are fine; "

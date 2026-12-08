@@ -135,3 +135,14 @@ if __name__ == "__main__":
     err = max(abs(float(x["az_A"]) + 60) + abs(float(x["az_B"]) - 40) + abs(float(x["dist_A"]) - 0.5) + abs(float(x["dist_B"]) - 0.8)
               + abs(float(x["height_A"]) - 0.3) for x in r6)
     print("  max error with link 0:", err)
+
+    # 7. the 8 Dec case: encoder sources at the centre after deleting their lanes
+    r7, lua7, g7 = run("7. encoder sources at the centre: not taken", P0, enc=enc_values([(0, 0.0, 0), (0, 0.0, 0)]))
+    print("  panel taken flag:", g7.TP.fx[1].val[20], " dist A/B:", g7.TP.fx[1].val[16], g7.TP.fx[1].val[17])
+    # 8. panel already taken with distance 0 (state left by the run of 12:25): Yes -> distances 1
+    P = list(P0); P[4], P[5], P[19] = -75, 75, 1; P[15], P[16] = 0, 0
+    r8, lua8, g8 = run("8. places at distance 0, answer Yes", P, answers=[6], quiet=True)
+    print("  dist A/B after:", g8.TP.fx[1].val[16], g8.TP.fx[1].val[17])
+    blocks(r8)
+    x = v1.leggi_env(lua8, "Multi-AmbiEncoder|0|0")
+    print("  encoder X 1:", len(x), "points, min", min(v for _, v in x), "max", max(v for _, v in x))
