@@ -1,0 +1,202 @@
+"""REAPER simulato per provare timbro_spazio3.lua fuori da REAPER (Lua 5.4 vero, Python vero, audio vero:
+le tracce di suoni_prova/eventi_2026-11-26). 8 dicembre 2026. Riusa il REAPER finto della v1.
+
+Uso: python finto_reaper_timbro_spazio3.py   (serve lupa: vedi timbro_spazio3_LEGGIMI.md)
+"""
+import csv
+import math
+from pathlib import Path
+
+import numpy as np
+
+import finto_reaper_timbro_spazio as f1
+
+ICST = Path(__file__).resolve().parents[2]
+SCRIPT = ICST / "reaper/timbro_spazio3.lua"
+f1.PROG = Path(__file__).resolve().parent / "progetto_timbro_spazio3"
+CART = f1.PROG / "timbro_spazio3_analisi"
+
+PAN_PAR = ["Modo", "Modulo 1", "Forza 1", "Asse X", "Asse Y", "Asse Z", "Verso X", "Verso Y", "Verso Z",
+           "Neutro X", "Neutro Y", "Neutro Z", "Brillantezza", "Modulo 2", "Regola", "Forza 2", "Sensibilita",
+           "Unione", "Separazione", "Segui", "Carrier", "Ritardo", "Prima sorgente"] + [f"Escursione {k}" for k in range(1, 9)]
+lua_par = "{" + ",".join(f'"{p}"' for p in PAN_PAR) + "}"
+f1.PRELUDIO = f1.PRELUDIO.replace(
+    'local pan_par = {"Modo","Regola","Forza","Transizione","Sensibilita","Asse X","Asse Y",\n'
+    '                 "Solo l\'angolo","Prima sorgente","Brillantezza","Asse Z","Tenuta","Categorie"}',
+    f"local pan_par = {lua_par}").replace(
+    '"JS: Timbro e spazio (ICST 2026)"', '"JS: Timbro e spazio 3 (ICST 2026)"') + r"""
+local gp = R.TrackFX_GetParam
+function R.TrackFX_GetParam(t, i, p)
+  local v = gp(t, i, p)
+  if t == TP and p == 20 then return v, 0, 8 end
+  if t == TP and p == 14 then return v, -1, 1 end
+  return v, 0, 1
+end
+function R.GetCursorPosition() return CURSORE or 0 end
+local ev = R.Envelope_Evaluate
+function R.Envelope_Evaluate(e, t)
+  local p = e.pts
+  for i = 1, #p - 1 do
+    if t >= p[i][1] and t < p[i + 1][1] and p[i][3] == 1 then return 0, p[i][2] end
+  end
+  return ev(e, t)
+end
+local cst = R.CountSelectedTracks
+function R.CountSelectedTracks(p) if SEL1 - SEL0 < 0.01 then return 0 end return cst(p) end
+"""
+assert "Timbro e spazio 3" in f1.PRELUDIO and "Escursione 8" in f1.PRELUDIO
+
+#        modo m1 forza1 ax ay az vx vy vz  nx   ny   nz  brill m2 regola forza2 sens unione sep segui carr rit  prima
+PAN0 = [0, 1, 1.0, 0, 1, 2, 0, 0, 0, 0.5, 0.5, 0.5, 0, 1, 1.0, 1.0, 0.6, 1.0, 0.3, 0, 1, 1500, 1] + [0.5] * 8
+I = {n: i for i, n in enumerate(["modo", "m1", "forza1", "ax", "ay", "az", "vx", "vy", "vz", "nx", "ny", "nz", "brill",
+                                  "m2", "regola", "forza2", "sens", "unione", "sep", "segui", "carrier", "ritardo", "prima"])}
+I.update({f"esc{k}": 22 + k for k in range(1, 9)})
+
+
+def pan(**kw):
+    p = list(PAN0)
+    for k, v in kw.items():
+        p[I[k]] = v
+    return p
+
+
+def leggi(nome):
+    righe = [r for r in (CART / nome).read_text().splitlines() if not r.startswith("#")]
+    return list(csv.DictReader(righe))
+
+
+def colonne(R, nome):
+    return np.array([float(r[nome]) if r[nome] != "" else np.nan for r in R])
+
+
+def dentro(t, a, b, m=0.15):
+    return (t > a + m) & (t < b - m)
+
+
+if __name__ == "__main__":
+    P = f1.Progetto()
+    NT = 4
+    for k in range(8):
+        az = np.radians(-135 + 90 * k)
+        P.enc_val[k * 4 + 0] = (0.6 * np.sin(az) + 1) / 2
+        P.enc_val[k * 4 + 1] = (0.6 * np.cos(az) + 1) / 2
+        P.enc_val[k * 4 + 2] = 0.5
+    gesto = [(t, (0.6 * np.sin(np.radians(-135 + 3 * t)) + 1) / 2, (0.6 * np.cos(np.radians(-135 + 3 * t)) + 1) / 2)
+             for t in np.arange(0, 30.01, 1.0)]
+    P.envs["Multi-AmbiEncoder|0|0"] = [(t, x, 0, 0) for t, x, y in gesto]
+    P.envs["Multi-AmbiEncoder|0|1"] = [(t, y, 0, 0) for t, x, y in gesto]
+    SEL = (2.0, 26.0)
+    ok_tutti = []
+
+    def esito(nome, cond):
+        ok_tutti.append((nome, bool(cond)))
+        print(f"  [{'ok' if cond else 'NO'}] {nome}")
+
+    # 1. MOSTRA: niente scritto, anteprima nel pannello
+    g = P.lancia(SCRIPT, pan(), sel=SEL, ntracce=NT, titolo="1. MOSTRA, due moduli accesi (valori di partenza)")
+    N_, NP_ = int(P.gmem[1]), int(P.gmem[2])
+    esito("niente scritto nell'encoder", P.curva(2, "X") == [] and len(P.curva(1, "X")) == len(gesto))
+    esito("gmem: serie, N=4, punti", P.gmem.get(0, 0) >= 1 and N_ == 4 and NP_ > 400)
+    diff = max(abs(P.gmem[200000 + i] - P.gmem[1000 + i]) for i in range(0, NP_ * N_ * 3, 7))
+    esito(f"l'anteprima differisce dall'automazione (max {diff:.3f})", diff > 0.05)
+    massimo = max(P.gmem.keys())
+    esito(f"indice massimo in gmem {massimo} < 1048576", massimo < 1048576)
+
+    # 2. APPLICA solo il modulo 1: verifica della formula
+    g = P.lancia(SCRIPT, pan(modo=1, m2=0, esc4=0.0), sel=SEL, ntracce=NT, titolo="2. APPLICA, solo singolo suono (Y <- attacco, Z <- brillantezza), escursione 4 = 0")
+    R = leggi("risultato.csv")
+    B = leggi("base_campionata.csv")
+    t = colonne(R, "t")
+    m = dentro(t, *SEL)
+    err = 0
+    for k in range(1, 5):
+        e_k = 0.0 if k == 4 else 0.5
+        att, br = np.nan_to_num(colonne(R, f"att{k}") - 0.5) * 0 + colonne(R, f"att{k}"), colonne(R, f"brill{k}")
+        ys = colonne(B, f"y{k}") + np.nan_to_num(e_k * 2 * (att - 0.5))
+        zs = colonne(B, f"z{k}") + np.nan_to_num(e_k * 2 * (br - 0.5))
+        err = max(err, np.abs(np.clip(ys, -1, 1) - colonne(R, f"y{k}"))[m].max(), np.abs(np.clip(zs, -1, 1) - colonne(R, f"z{k}"))[m].max(),
+                  np.abs(colonne(B, f"x{k}") - colonne(R, f"x{k}"))[m].max())
+    esito(f"posizione = automazione + escursione x 2 (q - 0,5), errore {err:.5f}", err < 1e-3)
+    fermo4 = max(np.abs(colonne(B, f"{a}4") - colonne(R, f"{a}4")).max() for a in "xyz")
+    esito(f"escursione 0: la sorgente 4 resta sull'automazione (scarto {fermo4:.5f})", fermo4 < 1e-4)
+    esito("curve scritte nell'encoder", len(P.curva(2, "Z")) > 2)
+    z3 = colonne(R, "z3")
+    print(f"  dente scuro (3): Z da {np.nanmin(z3[m]):.2f} a {np.nanmax(z3[m]):.2f}; dente secco (1) Y da "
+          f"{np.nanmin(colonne(R, 'y1')[m]):.2f} a {np.nanmax(colonne(R, 'y1')[m]):.2f}")
+
+    # 3. secondo APPLICA identico: la base salvata non si somma
+    z_prima = colonne(R, "z2").copy()
+    g = P.lancia(SCRIPT, pan(modo=1, m2=0, esc4=0.0), sel=SEL, ntracce=NT, titolo="3. stesso APPLICA di nuovo: base salvata, analisi riusata")
+    R = leggi("risultato.csv")
+    esito("risultato identico (non si somma)", np.nanmax(np.abs(colonne(R, "z2") - z_prima)) < 1e-6)
+    esito("analisi riusata", any("riusata" in str(v) for v in g.CONSOLE.values()))
+
+    # 4. forza 0 e modulo 2 spento: l'encoder torna all'automazione
+    g = P.lancia(SCRIPT, pan(modo=1, m2=0, forza1=0.0), sel=SEL, ntracce=NT, titolo="4. forza 0, gruppo spento")
+    R = leggi("risultato.csv")
+    e0 = max(np.abs(colonne(B, f"{a}{k}") - colonne(R, f"{a}{k}")).max() for a in "xyz" for k in range(1, 5))
+    esito(f"uguale all'automazione (scarto {e0:.6f})", e0 < 3e-5)
+
+    # 5. solo il gruppo, regola 0: identita'
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=0.0), sel=SEL, ntracce=NT, titolo="5. solo gruppo, regola 0")
+    R = leggi("risultato.csv")
+    e0 = max(np.abs(colonne(B, f"{a}{k}") - colonne(R, f"{a}{k}")).max() for a in "xyz" for k in range(1, 5))
+    esito(f"uguale all'automazione (scarto {e0:.6f})", e0 < 3e-5)
+
+    # 6. due suoni, solo gruppo, accordo +1, tempi 0: deve coincidere con la v2.1 (separazione (1 - L) D)
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=1.0, unione=0.0, sep=0.0), sel=SEL, ntracce=2, titolo="6. due suoni, accordo +1, tempi 0: confronto con la v2.1")
+    R = leggi("risultato.csv")
+    B2 = leggi("base_campionata.csv")
+    t = colonne(R, "t")
+    m = dentro(t, *SEL)
+    L = colonne(R, "legame1")
+    azb = [np.degrees(np.arctan2(colonne(B2, f"x{k}"), colonne(B2, f"y{k}"))) for k in (1, 2)]
+    azf = [np.degrees(np.arctan2(colonne(R, f"x{k}"), colonne(R, f"y{k}"))) for k in (1, 2)]
+    D = (azb[1] - azb[0] + 180) % 360 - 180
+    sep = (azf[1] - azf[0] + 180) % 360 - 180
+    lontani = m & (np.abs((1 - L) * D) > 1)
+    e6 = np.abs(sep - (1 - L) * D)[m].max()
+    esito(f"separazione = (1 - L) D come la v2.1 (errore massimo {e6:.4f} gradi)", e6 < 0.05)
+    s12 = colonne(R, "s1_2")
+    print(f"  somiglianza 1-2 da {np.nanmin(s12[m]):.2f} a {np.nanmax(s12[m]):.2f}; legame da {L[m].min():.2f} a {L[m].max():.2f}; "
+          f"angolo da {np.abs(sep[m]).min():.0f} a {np.abs(sep[m]).max():.0f} gradi (posti a {np.abs(D[m]).min():.0f}-{np.abs(D[m]).max():.0f})")
+
+    # 7. carrier acceso: il carrier non si sposta, gli altri vanno verso di lui
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=1.0, segui=1, carrier=2, unione=0.3, sep=0.3, ritardo=500), sel=SEL, ntracce=NT,
+                 titolo="7. carrier = traccia 2, accordo +1")
+    R = leggi("risultato.csv")
+    B = leggi("base_campionata.csv")
+    fermo = max(np.abs(colonne(B, f"{a}2") - colonne(R, f"{a}2")).max() for a in "xyz")
+    esito(f"il carrier resta sull'automazione (scarto {fermo:.6f})", fermo < 1e-5)
+    for k in (1, 3, 4):
+        db = np.hypot(colonne(B, f"x{k}") - colonne(B, "x2"), colonne(B, f"y{k}") - colonne(B, "y2"))
+        dr = np.hypot(colonne(R, f"x{k}") - colonne(R, "x2"), colonne(R, f"y{k}") - colonne(R, "y2"))
+        print(f"  sorgente {k}: legame medio {colonne(R, f'legame{k}')[m].mean():.2f}, distanza dal carrier media {db[m].mean():.2f} -> {dr[m].mean():.2f}")
+    esito("nessuno si allontana dal carrier", all(
+        (np.hypot(colonne(R, f"x{k}") - colonne(R, "x2"), colonne(R, f"y{k}") - colonne(R, "y2"))
+         <= np.hypot(colonne(B, f"x{k}") - colonne(B, "x2"), colonne(B, f"y{k}") - colonne(B, "y2")) + 1e-4)[m].all() for k in (1, 3, 4)))
+
+    # 8. regola automatizzata da -1 a +1 (valori veri)
+    P.envs["Regole|0|14"] = [(2.0, -1.0, 0, 0), (26.0, 1.0, 0, 0)]
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=0.0), sel=SEL, ntracce=NT, titolo="8. regola dall'automazione, da -1 a +1")
+    esito("la console riporta la curva della regola", any("regola dall'automazione" in str(v) for v in g.CONSOLE.values()))
+    del P.envs["Regole|0|14"]
+
+    # 9. tutti e due i moduli, 4 suoni, valori di partenza
+    g = P.lancia(SCRIPT, pan(modo=1), sel=SEL, ntracce=NT, titolo="9. APPLICA con i due moduli (valori di partenza)")
+    R = leggi("risultato.csv")
+    esito("risultato dentro i limiti -1..1", max(np.nanmax(np.abs(colonne(R, f"{a}{k}"))) for a in "xyz" for k in range(1, 5)) <= 1.0)
+    reg = (CART / "registro/registro.csv").read_text().splitlines()
+    esito(f"registro: {len(reg) - 1} righe", len(reg) - 1 >= 8)
+
+    # 10. automazione cambiata a mano dopo l'applicazione: la finestra deve comparire; Si' = nuova base
+    P.envs["Multi-AmbiEncoder|0|8"] = P.envs.get("Multi-AmbiEncoder|0|8", []) + [(13.0, 0.95, 0, 0)]
+    P.envs["Multi-AmbiEncoder|0|8"].sort()
+    g = P.lancia(SCRIPT, pan(modo=1), sel=SEL, ntracce=NT, risposte=[6], titolo="10. punto aggiunto a mano nella X della sorgente 3: risposta Si'")
+    esito("la finestra 'automazione cambiata' compare", any("MB: L'automazione" in str(v) for v in g.CONSOLE.values()))
+    esito("la nuova base contiene il punto a 13 s", "13.000000 0.950000" in (CART / "base_automazione.txt").read_text())
+
+    print("\nRIASSUNTO:", sum(c for _, c in ok_tutti), "di", len(ok_tutti), "verifiche passate")
+    for n, c in ok_tutti:
+        if not c:
+            print("  NON PASSATA:", n)

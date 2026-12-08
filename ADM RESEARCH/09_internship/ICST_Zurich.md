@@ -2539,3 +2539,28 @@ Lorenzo: «su reaper adesso crea le automazioni sulla traccia dove c'è il plugi
 
 **Per Lorenzo:** nel pannello impostare *Place of A/B: distance* (oggi 0, salvata) o rispondere Sì alla nuova finestra; rilanciare Custom: legame_v2_regola.lua; leggere in console la riga sulle curve dell'encoder. Riga nel blocco 10 del protocollo (8 dic 2026 (2)).
 
+## 128. Timbro e spazio 3: schizzo e tre versioni (8 dicembre 2026, sera)
+
+Lorenzo manda uno schizzo del plugin corretto. Sinistra: modulo dei singoli suoni (descrittori → Sx/Dx, Dietro/Davanti, Elevazione; on/off; Forza rispetto all'automazione). Centro: regole di forma dei gruppi, per ora solo accumulazione/rarefazione dal *Legame variabile* v2.1, con Forza, Sensibilità, carrier in basso. Destra: panner 3D. In basso: tabella sorgenti e descrittori. Scala di grigi. Tenuta minima e Transizione al minimo e nascoste.
+
+Proposta in `ICST Zurich/proposta_timbro_spazio3_2026-12-08.md`: catena automazione → modulo 1 → modulo 2 → encoder, Sensibilità = centro della finestra Molti/Uno. Versione A: una mappa assoluta per tutti. Versione B: una mappa per strumento, per scostamento attorno all'automazione. Versione C: la catena a vista (tre segni per sorgente nel panner) più la curva di riempimento del gruppo. Sette domande aperte. Nota: per Sciarrino l'accumulazione si basa sulla diversità; nello schizzo l'accumulazione sta a −1. NON deciso, niente codice.
+
+## 129. Timbro e spazio 3 costruito (8 dicembre 2026, sera)
+
+Decisioni di Lorenzo, una domanda alla volta (`ICST Zurich/proposta_timbro_spazio3_2026-12-08.md`):
+1. mappa attorno all'automazione con **punto neutro fisso**: il posto dato dall'automazione è il punto 0; scuro sotto, brillante sopra;
+2. **mappa comune** a tutti i suoni, escursione per suono;
+3. "attacchi" = solo il valore di partenza: ogni asse ha il menu dei sei descrittori;
+4. descrittori **continui**;
+5. cursore del gruppo **come la v2.1**: + accordo (chi si somiglia si unisce), − contraddizione (si uniscono i diversi). Lorenzo aveva scelto prima la lettura con i nomi di Sciarrino (−1 accumulazione, +1 moltiplicazione), poi è tornato ad accordo/contraddizione come "più accademica rispetto alla ricerca": Sciarrino resta nel paper come interpretazione;
+6. tempi di unione e separazione **visibili**;
+7. nome «Timbro e spazio 3», 1180 × 780, sfondo in scala di grigi.
+
+**Costruito:** pannello JSFX, script Lua, ascoltatore, `pipeline/timbro_spazio3.py` (analisi continua a 20 fotogrammi/s, i due moduli), LEGGIMI. Catena: automazione → singolo suono (posizione = automazione + Forza × escursione × 2 (q − neutro) × verso) → gruppo (somiglianza = sovrapposizione spettrale, finestra Molti/Uno = Sensibilità ± 0,25, legame causale con due tempi, pesi W = L/(2 − L) verso i posti degli altri; carrier: tutti verso il carrier fermo) → encoder.
+
+**Verifiche (REAPER simulato, quattro suoni di prova):** 19 su 19. Formula del singolo suono esatta (errore 0,00005 = arrotondamento); con due suoni il gruppo riproduce la v2.1 (separazione (1 − L) D, errore 0,004°); forza 0 o regola 0 = automazione; carrier fermo; nessun suono si allontana dal carrier; secondo Applica non si somma; modifica a mano riconosciuta. Corretto un difetto ereditato dalla v2: cambiare il numero di tracce apriva la domanda "automazione cambiata" (ora la firma si confronta curva per curva).
+
+**Revisione:** controllo automatico del JSFX (parentesi, notazione scientifica, nomi uguali a meno delle maiuscole, funzioni non definite) tarato sul pannello v2, che non dà segnalazioni; corretti due nomi in collisione (`vb`/`VB`, `QV`/`qv`) e tre testi troppo lunghi. Il pannello non è ancora stato aperto in REAPER.
+
+**Da fare con Lorenzo:** aprire il pannello in REAPER (eventuale `@gfx:riga: syntax error`), provare su track1/track2 e sulle quattro tracce di GR-Motion, confermare le scelte di dettaglio elencate nella proposta (escursione 0,5, neutro per asse, lisciatura 0,15 s). Strumento nuovo accanto alla v1.2 congelata e alla v2: riga nel blocco 10 del protocollo (8 dic 2026 (3)).
+
