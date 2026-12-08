@@ -140,8 +140,11 @@ if __name__ == "__main__":
     # 5. solo il gruppo, regola 0: identita'
     g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=0.0), sel=SEL, ntracce=NT, titolo="5. solo gruppo, regola 0")
     R = leggi("risultato.csv")
-    e0 = max(np.abs(colonne(B, f"{a}{k}") - colonne(R, f"{a}{k}")).max() for a in "xyz" for k in range(1, 5))
-    esito(f"uguale all'automazione (scarto {e0:.6f})", e0 < 3e-5)
+    B5 = leggi("base_campionata.csv")   # v3b: con il modulo 1 spento la partenza sono le curve sull'encoder
+    e0 = max(np.abs(colonne(B5, f"{a}{k}") - colonne(R, f"{a}{k}")).max() for a in "xyz" for k in range(1, 5))
+    esito(f"uguale alla partenza (scarto {e0:.6f})", e0 < 3e-5)
+    ep = max(np.abs(colonne(B5, f"{a}{k}") - colonne(B, f"{a}{k}")).max() for a in "xyz" for k in range(1, 5))
+    esito(f"la partenza (curve scritte dal 4) = l'automazione a meno del diradamento (scarto {ep:.4f})", ep < 0.005)
 
     # 6. due suoni, solo gruppo, accordo +1, tempi 0: deve coincidere con la v2.1 (separazione (1 - L) D)
     g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=1.0, unione=0.0, sep=0.0), sel=SEL, ntracce=2, titolo="6. due suoni, accordo +1, tempi 0: confronto con la v2.1")
@@ -195,6 +198,51 @@ if __name__ == "__main__":
     g = P.lancia(SCRIPT, pan(modo=1), sel=SEL, ntracce=NT, risposte=[6], titolo="10. punto aggiunto a mano nella X della sorgente 3: risposta Si'")
     esito("la finestra 'automazione cambiata' compare", any("MB: L'automazione" in str(v) for v in g.CONSOLE.values()))
     esito("la nuova base contiene il punto a 13 s", "13.000000 0.950000" in (CART / "base_automazione.txt").read_text())
+
+    # 11. caso di Lorenzo (8 dic sera): due suoni entrambi al centro, solo il gruppo -> avviso; No = niente scritto
+    P = f1.Progetto()
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=0.91, forza2=0.5), sel=SEL, ntracce=2,
+                 titolo="11. due suoni al centro, solo gruppo: risposta No")
+    esito("compare l'avviso 'tutti nello stesso punto'", any("stesso punto" in str(v) for v in g.CONSOLE.values()))
+    esito("No: niente scritto nell'encoder", P.curva(1, "X") == [] and P.curva(2, "Y") == [])
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=0.91, forza2=0.5), sel=SEL, ntracce=2, risposte=[6],
+                 titolo="12. stesso caso: risposta Si' (accende il modulo 1)")
+    R = leggi("risultato.csv")
+    esito("Si': il modulo 1 e' acceso nel pannello", float(g.TP.fx[1].val[2]) >= 0.5)
+    mov = max(np.nanmax(np.abs(colonne(R, f"{a}{k}"))) for a in "yz" for k in (1, 2))
+    esito(f"Si': le curve si muovono (max {mov:.2f})", mov > 0.05 and len(P.curva(1, "Z")) > 2)
+
+    # 13-16. v3b (8 dic sera): con il modulo 1 spento il gruppo parte dalle curve presenti sull'encoder
+    R12 = leggi("risultato.csv")
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=0.91, forza2=1.0), sel=SEL, ntracce=2,
+                 titolo="13. dopo il calcolo del timbro: solo gruppo, parte dalle curve sull'encoder")
+    B13, R13 = leggi("base_campionata.csv"), leggi("risultato.csv")
+    m = dentro(colonne(B13, "t"), *SEL)
+    e13 = max(np.abs(colonne(B13, f"{a}{k}") - colonne(R12, f"{a}{k}"))[m].max() for a in "xyz" for k in (1, 2))
+    esito(f"la partenza = le curve scritte dal calcolo precedente (scarto {e13:.4f})", e13 < 0.01)
+    mov13 = max(np.abs(colonne(R13, f"{a}{k}") - colonne(B13, f"{a}{k}"))[m].max() for a in "xyz" for k in (1, 2))
+    esito(f"il gruppo muove le curve (max {mov13:.3f})", mov13 > 0.01)
+    esito("console: 'curve presenti adesso'", any("curve presenti adesso" in str(v) for v in g.CONSOLE.values()))
+    esito("niente domanda 'automazione cambiata'", not any("MB: L'automazione" in str(v) for v in g.CONSOLE.values()))
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=0.91, forza2=1.0), sel=SEL, ntracce=2,
+                 titolo="14. stesso calcolo di nuovo: la partenza si riusa, il gruppo non si somma")
+    R14 = leggi("risultato.csv")
+    e14 = max(np.nanmax(np.abs(colonne(R14, f"{a}{k}") - colonne(R13, f"{a}{k}"))) for a in "xyz" for k in (1, 2))
+    esito(f"risultato identico al 13, a meno dell'arrotondamento del file (scarto {e14:.6f})", e14 < 3e-5)
+    esito("console: 'copia riusata'", any("copia riusata" in str(v) for v in g.CONSOLE.values()))
+    P.envs["Multi-AmbiEncoder|0|0"] = sorted(P.envs.get("Multi-AmbiEncoder|0|0", []) + [(13.0, 0.9, 0, 0)])
+    g = P.lancia(SCRIPT, pan(modo=1, m1=0, regola=0.91, forza2=1.0), sel=SEL, ntracce=2,
+                 titolo="15. punto aggiunto a mano nella X della sorgente 1: la partenza si rilegge, la base resta")
+    B15 = leggi("base_campionata.csv")
+    t15 = colonne(B15, "t")
+    esito("la partenza contiene il punto a 13 s", abs(np.interp(13.0, t15, colonne(B15, "x1")) - 0.8) < 0.01)
+    esito("la base del modulo 1 resta al centro", "costante 0.500000" in (CART / "base_automazione.txt").read_text()
+          and "13.000000 0.900000" not in (CART / "base_automazione.txt").read_text())
+    g = P.lancia(SCRIPT, pan(modo=1, m1=1, regola=0.91, forza2=0.5), sel=SEL, ntracce=2,
+                 titolo="16. modulo 1 di nuovo acceso: riparte dall'automazione di base")
+    B16 = leggi("base_campionata.csv")
+    e16 = max(np.abs(colonne(B16, f"{a}{k}")).max() for a in "xyz" for k in (1, 2))
+    esito(f"partenza = base al centro (max {e16:.5f})", e16 < 1e-4)
 
     print("\nRIASSUNTO:", sum(c for _, c in ok_tutti), "di", len(ok_tutti), "verifiche passate")
     for n, c in ok_tutti:

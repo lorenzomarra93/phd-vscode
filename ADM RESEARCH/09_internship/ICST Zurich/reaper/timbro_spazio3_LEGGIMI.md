@@ -111,6 +111,15 @@ Le parole ai capi degli assi dicono quale valore va da quella parte.
 
 Il gruppo si scioglie fino ai posti dati dal singolo suono, non oltre: la regola non spinge mai i suoni verso i bordi.
 
+**Da dove parte il gruppo (v3b).**
+- **Modulo 1 acceso:** tutto riparte dall'automazione di base salvata (`base_automazione.txt`). Un secondo Applica dà lo stesso risultato, non si somma.
+- **Modulo 1 spento:** il gruppo parte dalle **curve presenti adesso sull'encoder**. Per esempio: calcoli il timbro, poi spegni il modulo 1 e ricalcoli: il gruppo lavora sopra il risultato del timbro.
+- **Ricalcolare solo il gruppo** più volte (cambiando regola, forza, tempi) riparte ogni volta dalle stesse curve: la partenza è salvata in `partenza_gruppo.txt`, così il gruppo non si somma a se stesso.
+- **Se tocchi le curve a mano** (o fai Annulla), la partenza diventa quella che c'è adesso sull'encoder, compreso un gruppo già scritto.
+- **Riaccendendo il modulo 1** torna l'automazione di base; la base non cambia mai con il solo gruppo.
+- **Suoni tutti nello stesso punto** (di solito al centro): il gruppo non ha distanze da cambiare. Lo script lo dice e chiede: Sì accende il modulo 1 e calcola timbro + gruppo dalla base, No annulla.
+- Nota di ascolto: con tutti i suoni al centro le distanze le crea il modulo 1, e seguono già il timbro. In accordo (+) il gruppo conferma la mappa e cambia poco (scarto medio 0,01); in contraddizione (−) si sente di più.
+
 **Adesso** (sotto il carrier) mostra, nell'istante del cursore:
 - la somiglianza media delle coppie, con la finestra Molti/Uno in grigio;
 - il legame medio;
@@ -140,7 +149,7 @@ L'anello nero triplo indica il carrier. In modo Mostra compare la scritta *antep
 
 ## Prova con il REAPER simulato (8 dicembre)
 
-Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **19 verifiche su 19**.
+Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **33 verifiche su 33** (19 dell'8 dicembre, più 14 della sera: caso «tutti al centro» e partenza dalle curve dell'encoder).
 - Mostra non scrive niente e mette l'anteprima nel pannello.
 - Il singolo suono segue la formula: errore 0,00005, cioè l'arrotondamento del file. Il dente scuro scende fra −0,45 e −0,17; il dente secco viene avanti.
 - Escursione 0: il suono resta sull'automazione.
@@ -150,11 +159,13 @@ Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **19 verif
 - Carrier: il carrier non si muove e nessuno si allontana da lui.
 - Regola automatizzata da −1 a +1: letta come curva.
 - Curva modificata a mano dopo un Applica: compare la domanda, e Sì prende la nuova base.
+- Due suoni al centro, solo il gruppo: compare l'avviso; No non scrive niente, Sì accende il modulo 1 e le curve si muovono.
+- Solo il gruppo dopo un calcolo del timbro: parte dalle curve scritte (scarto 0,004, il diradamento); ricalcolato uguale non si somma; un punto aggiunto a mano entra nella partenza e non nella base; riaccendendo il modulo 1 torna la base.
 
 Il pannello **non è ancora stato aperto in REAPER**. Un JSFX si compila solo lì. È passato da un controllo automatico (parentesi, notazione scientifica, nomi che differiscono solo per le maiuscole, funzioni non definite), lo stesso che sul pannello v2 non trova nulla. Se all'apertura compaiono solo i cursori, o un messaggio `@gfx:riga: syntax error`, mandami la riga.
 
 ```sh
-/tmp/lupa_env/bin/python prove/finto_reaper_timbro_spazio3.py    # serve lupa, vedi legame_v2_README.md
+python prove/finto_reaper_timbro_spazio3.py    # serve lupa, vedi legame_v2_README.md
 ```
 
 ## Limiti

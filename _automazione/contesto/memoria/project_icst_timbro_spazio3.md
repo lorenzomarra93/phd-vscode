@@ -17,5 +17,9 @@ Proposta: `ICST Zurich/proposta_timbro_spazio3_2026-12-08.md`. A = una mappa ass
 
 **8 dic (sera), COSTRUITO:** `reaper/timbro_spazio3_pannello.jsfx` (installato in Effects/ICST_regole), `reaper/timbro_spazio3.lua` (azione Custom: timbro_spazio3.lua), `reaper/timbro_spazio3_ascolta.lua`, `pipeline/timbro_spazio3.py`, `reaper/timbro_spazio3_LEGGIMI.md`, prova `reaper/prove/finto_reaper_timbro_spazio3.py` 19/19 (con 2 suoni = v2.1 esatta). Lint EEL2 solo nello scratchpad (non durevole). ICST_Zurich §129, blocco 10 "8 dic 2026 (3)", paper "8 dicembre (4)", tesi cap. 5 Note di lavoro.
 
+**8 dic (sera), prima prova in REAPER:** il pannello si apre e calcola. Bug apparente: suoni entrambi al centro + solo gruppo = curve piatte (ogni calcolo riparte dalla base; nessuna distanza). Aggiunto avviso Sì/No (Sì accende il modulo 1), simulatore 23/23, LEGGIMI, ICST_Zurich §129, protocollo "8 dic 2026 (4)". Osservazione: con tutti al centro l'accordo (+) conferma la mappa del modulo 1 (scarto 0,01), la contraddizione (−) la cambia.
+
+**8 dic (sera), v3b, DECISO da Lorenzo:** con il modulo 1 spento il gruppo parte dalle curve presenti sull'encoder (non dalla base): `partenza_gruppo.txt` riusata finché le curve non cambiano (niente accumulo); base del modulo 1 intatta. Simulatore 33/33; protocollo "8 dic 2026 (5)".
+
 **How to apply (aggiornato):** al ritorno di Lorenzo: aprire il pannello in REAPER (eventuale `@gfx:riga: syntax error`), provarlo su track1/track2 e GR-Motion, confermare le scelte di dettaglio (escursione 0,5, neutro per asse, lisciatura 0,15 s, pesi L/(2−L)).
 

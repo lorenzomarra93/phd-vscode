@@ -6,7 +6,7 @@ desc: Timbro e spazio 3 (ICST 2026)
 // CENTRO, gruppo: regola 1 come il legame variabile v2.1. + accordo: chi si somiglia si unisce;
 //   - contraddizione: si uniscono i diversi. Sensibilita' = centro della finestra Molti/Uno (larga 0,5).
 //   Tempi di unione e di separazione. Carrier: tutti verso il carrier, che resta fermo.
-// DESTRA, spazio: anello = automazione, puntino grigio = dopo il singolo suono, punto pieno = dopo il gruppo.
+// DESTRA, spazio: anello = partenza (automazione di base; con il solo gruppo, le curve sull'encoder), puntino grigio = dopo il singolo suono, punto pieno = dopo il gruppo.
 // SOTTO, sorgenti: posizioni, escursione di ogni suono, descrittori, sovrapposizione, legame.
 // CALCOLA lancia timbro_spazio3.lua se timbro_spazio3_ascolta.lua e' acceso; altrimenti lo script da Actions.
 // Attenzione EEL2: niente numeri come 1e-6; i nomi non distinguono maiuscole e minuscole.
@@ -464,7 +464,7 @@ dati && lmax > 0.01 ? (strcpy(#nm, 300 + kmax); sprintf(#t1, "il più legato: %d
 SX = 808; SY = 72; SS = 360;
 vista_s();
 gfx_setfont(2); setc(C_TESTO); testo(SX, 48, "Spazio");
-gfx_setfont(3); setc(C_TESTO2); testo(SX + 54, 50, "○ automazione  · singolo  ● gruppo  ◎ carrier");
+gfx_setfont(3); setc(C_TESTO2); testo(SX + 54, 50, "○ partenza  · singolo  ● gruppo  ◎ carrier");
 setc(C_RADAR); gfx_rect(SX, SY, SS, SS);
 setc(0x7A7A7A); gfx_roundrect(SX, SY, SS, SS, 0, 0);
 projs(0, 0, 0); cx0 = pjx; cy0 = pjy;
@@ -645,7 +645,7 @@ dati ? (
   segui >= 0.5 && carrier != CC && gmem[G_PSEGUI] >= 0.5 ? cambiati = 1;
   strcpy(#perche, cambiati ? "Controlli cambiati: premi CALCOLA. " : "");
   !su1 && !su2 ? strcat(#perche, "Entrambi i moduli spenti: resta l'automazione. ") : (
-    su1 ? strcat(#perche, "Singolo suono acceso. ") : strcat(#perche, "Singolo suono spento. ");
+    su1 ? strcat(#perche, "Singolo suono acceso. ") : strcat(#perche, su2 ? "Singolo suono spento: il gruppo parte dalle curve sull'encoder. " : "Singolo suono spento. ");
     su2 ? (CC >= 1 ? (sprintf(#t1, "Gruppo verso il carrier %d. ", gmem[G_SORG + CC - 1]); strcat(#perche, #t1);)
                    : strcat(#perche, "Gruppo: ognuno verso chi gli somiglia. "))
         : strcat(#perche, "Gruppo spento. ");

@@ -3,6 +3,10 @@
 --     dato dall'automazione (punto neutro fisso), mappa comune, escursione per suono, Forza.
 --   Modulo 2, gruppo: regola 1 come il legame variabile v2.1 estesa a 8 suoni (+ accordo, - contraddizione),
 --     Forza, Sensibilita' (centro della finestra Molti/Uno), tempi di Unione e Separazione, carrier.
+--   v3b (8 dic, sera): con il modulo 1 spento il gruppo parte dalle curve presenti sull'encoder (per esempio il
+--     risultato di un calcolo del timbro), non dall'automazione di base. Ricalcolando solo il gruppo si riusa la
+--     partenza salvata (partenza_gruppo.txt), cosi' il gruppo non si somma a se stesso; se le curve si toccano a mano
+--     si rileggono. La base del modulo 1 resta salvata a parte e torna quando il modulo 1 si riaccende.
 -- Proposta e decisioni: ../proposta_timbro_spazio3_2026-12-08.md. Calcolo: ../pipeline/timbro_spazio3.py.
 --
 -- Uso: pannello "Timbro e spazio 3" (timbro_spazio3_pannello.jsfx) su una traccia qualsiasi; selezione temporale;
@@ -14,7 +18,7 @@
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-12-08-v3"
+local VERSIONE     = "2026-12-08-v3b"
 local VERSIONE_AN  = "2026-12-08-v3-analisi"
 local PANEL_NAME   = "timbro e spazio 3"
 local ENCODER_NAME = "ambiencoder"
@@ -119,6 +123,9 @@ local ritardo  = clamp(par(P.ritardo), 0, 4000)
 local prima    = clamp(math.floor(par(P.prima) + 0.5), 1, 64)
 local esc = {}
 for k = 1, N do esc[k] = clamp(par(P.esc + k - 1), 0, 1) end
+-- modulo 1 spento (o senza effetto) e gruppo acceso: il gruppo parte dalle curve presenti sull'encoder
+local m1_attivo = m1 and forza1 > 0 and (assi[1] + assi[2] + assi[3]) > 0
+local solo_gruppo = m2 and not m1_attivo
 local function unisci(V, f) local s = {} for i = 1, #V do s[i] = string.format(f or "%.3f", V[i]) end return table.concat(s, ",") end
 
 -- parametri X/Y/Z cercati per nome ("X 1", "Y 1"...), mai per posizione
@@ -167,9 +174,9 @@ local function leggi_inviluppo(p)
   return { costante = reaper.TrackFX_GetParam(enc_tr, enc_fx, p) }
 end
 
-local function leggi_file_base()
+local function leggi_file_base(percorso)
   local base = {}
-  local f = io.open(FILE_BASE, "r")
+  local f = io.open(percorso or FILE_BASE, "r")
   if not f then return base end
   local cur
   for riga in f:lines() do
@@ -187,8 +194,8 @@ local function leggi_file_base()
   return base
 end
 
-local function scrivi_file_base(base)
-  local f = io.open(FILE_BASE, "w")
+local function scrivi_file_base(base, percorso)
+  local f = io.open(percorso or FILE_BASE, "w")
   if not f then return false end
   local chiavi = {}
   for p in pairs(base) do chiavi[#chiavi + 1] = p end
@@ -239,11 +246,14 @@ local function cambiata(ora, prima_f)
 end
 local _, stato = reaper.GetProjExtState(0, EXT, "stato")
 local _, firma_salvata = reaper.GetProjExtState(0, EXT, "firma")
+local _, ultimo = reaper.GetProjExtState(0, EXT, "ultimo")
+local mano = stato == "finale" and cambiata(firma(), firma_salvata)
 local base = {}
 local base_nuova = false
 if stato == "finale" then
   base = leggi_file_base()
-  if cambiata(firma(), firma_salvata) then
+  -- con il solo gruppo le curve di adesso sono la partenza: la base del modulo 1 resta com'e', senza domande
+  if mano and not solo_gruppo then
     local r = reaper.MB("L'automazione delle sorgenti e' cambiata dopo l'ultima applicazione.\n\n"
       .. "Si' = usa l'automazione di adesso come nuova base (la copia precedente si perde).\n"
       .. "No = tieni la base salvata: le modifiche dentro la selezione verranno sovrascritte.\n"
@@ -263,6 +273,33 @@ for k = 1, N do
   end
 end
 if base_nuova and not scrivi_file_base(base) then avviso("Non riesco a scrivere:\n" .. FILE_BASE) return end
+
+-- partenza del gruppo quando il modulo 1 e' spento: le curve presenti sull'encoder. Se l'ultimo Applica era gia'
+-- del solo gruppo e nessuno ha toccato le curve, si riusa la partenza di allora (il gruppo non si somma a se stesso).
+local FILE_PART = cartella .. "/partenza_gruppo.txt"
+local partenza, part_txt = base, nil
+local function leggi_partenza()
+  local riusa = stato == "finale" and ultimo == "gruppo" and not mano
+  local part = riusa and leggi_file_base(FILE_PART) or {}
+  local nuova = false
+  for k = 1, N do
+    for _, p in ipairs({ sorg[k].x, sorg[k].y, sorg[k].z }) do
+      if not part[p] then
+        local b = leggi_inviluppo(p)
+        b.sorgente, b.p = sorg[k].num, p
+        part[p] = b
+        nuova = true
+      end
+    end
+  end
+  if nuova and not scrivi_file_base(part, FILE_PART) then return nil end
+  return part, riusa and not nuova and "curve sull'encoder prima dell'ultimo calcolo del solo gruppo (copia riusata, il gruppo non si somma)"
+    or (riusa and "copia riusata, completata con le curve di adesso" or "curve presenti adesso sull'encoder")
+end
+if solo_gruppo then
+  partenza, part_txt = leggi_partenza()
+  if not partenza then avviso("Non riesco a scrivere:\n" .. FILE_PART) return end
+end
 
 local function valuta(b, t)
   if b.costante then return b.costante end
@@ -382,6 +419,45 @@ end
 local dt = math.max(PASSO_MIN, (t1 - t0) / (MAX_PUNTI - 1))
 local npunti = math.floor((t1 - t0) / dt + 0.5) + 1
 dt = (t1 - t0) / (npunti - 1)
+-- il gruppo lavora sulle distanze fra i suoni: se nella partenza stanno tutti nello stesso punto
+-- (di solito al centro) e il modulo 1 e' spento, non c'e' niente da avvicinare o allontanare.
+local function xyz(src, k, t)
+  return 2 * valuta(src[sorg[k].x], t) - 1, 2 * valuta(src[sorg[k].y], t) - 1, 2 * valuta(src[sorg[k].z], t) - 1
+end
+if solo_gruppo then
+  local dmax, al_centro = 0, true
+  for g = 1, npunti do
+    local t = t0 + (g - 1) * dt
+    local Q = {}
+    for k = 1, N do
+      Q[k] = { xyz(partenza, k, t) }
+      if math.abs(Q[k][1]) + math.abs(Q[k][2]) > 0.01 then al_centro = false end
+    end
+    for a = 1, N - 1 do
+      for b = a + 1, N do
+        local dx, dy, dz = Q[a][1] - Q[b][1], Q[a][2] - Q[b][2], Q[a][3] - Q[b][3]
+        dmax = math.max(dmax, math.sqrt(dx * dx + dy * dy + dz * dz))
+      end
+    end
+  end
+  if dmax < 0.02 then
+    local r = reaper.MB("Con il modulo 1 spento il gruppo parte dalle curve presenti sull'encoder, ma li' i suoni sono "
+      .. "tutti nello stesso punto (" .. (al_centro and "al centro" or "insieme") .. "): il gruppo non ha distanze da "
+      .. "cambiare e le curve resterebbero ferme.\n\n"
+      .. "Si' = accendo il modulo 1 e calcolo timbro + gruppo dall'automazione di base salvata.\n"
+      .. "No = annullo (sposta prima i suoni sull'encoder, oppure fai un calcolo con il modulo 1).", TITOLO, 4)
+    if r ~= 6 then return end
+    if (assi[1] + assi[2] + assi[3]) == 0 then
+      avviso("Nel modulo 1 nessun asse ha un descrittore: scegline almeno uno e ricalcola.") return
+    end
+    reaper.TrackFX_SetParam(pan_tr, pan_fx, P.m1, 1)
+    m1 = true
+    if forza1 <= 0 then forza1 = 1 reaper.TrackFX_SetParam(pan_tr, pan_fx, P.forza1, 1) end
+    m1_attivo, solo_gruppo, partenza, part_txt = true, false, base, nil
+  end
+end
+
+-- partenza campionata: automazione di base (modulo 1 acceso) o curve dell'encoder (solo gruppo)
 local TS, BX, BY, BZ = {}, {}, {}, {}
 local FILE_B = cartella .. "/base_campionata.csv"
 local fb = io.open(FILE_B, "w")
@@ -394,9 +470,7 @@ for g = 1, npunti do
   TS[g] = t
   local riga = { string.format("%.4f", t) }
   for k = 1, N do
-    local x = 2 * valuta(base[sorg[k].x], t) - 1
-    local y = 2 * valuta(base[sorg[k].y], t) - 1
-    local z = 2 * valuta(base[sorg[k].z], t) - 1
+    local x, y, z = xyz(partenza, k, t)
     BX[#BX + 1], BY[#BY + 1], BZ[#BZ + 1] = x, y, z
     riga[#riga + 1] = string.format("%.5f,%.5f,%.5f", x, y, z)
   end
@@ -591,6 +665,7 @@ if modo == 1 then
   reaper.Undo_EndBlock("Timbro e spazio 3: applica", -1)
   reaper.UpdateArrange()
   reaper.SetProjExtState(0, EXT, "stato", "finale")
+  reaper.SetProjExtState(0, EXT, "ultimo", solo_gruppo and "gruppo" or "base")
   local unita = voci(firma_salvata)
   for p, v in pairs(voci(firma())) do unita[p] = v end
   local lista_f = {}
@@ -708,13 +783,17 @@ local msg = {
       forza2 * 100, sens, clamp(sens - 0.25, 0, 1), clamp(sens + 0.25, 0, 1), unione, separaz,
       segui and ((carrier_auto and "dall'automazione" or "fisso") .. " (valori usati: " .. table.concat(usati, ", ") .. ")"
         .. string.format(", ritardo massimo %.1f s", ritardo / 1000)) or "spento")) or "Modulo 2: spento.",
-  string.format("Scarto del modulo 1 dall'automazione: medio %.3f, massimo %.3f. Scarto del modulo 2: medio %.3f, massimo %.3f (unita' della scena).",
+  solo_gruppo and string.format("Scarto del gruppo dalle curve di partenza: medio %.3f, massimo %.3f (unita' della scena).", s2_med, s2_max)
+    or string.format("Scarto del modulo 1 dall'automazione: medio %.3f, massimo %.3f. Scarto del modulo 2: medio %.3f, massimo %.3f (unita' della scena).",
     s1_med, s1_max, s2_med, s2_max),
 }
 if modo == 1 then
   msg[#msg + 1] = string.format("Curve X/Y/Z scritte sulla traccia '%s' (%d punti in tutto).", enc_traccia, scritti)
 end
 msg[#msg + 1] = "Python:\n" .. (uscita_an ~= "" and uscita_an or "") .. uscita
+if solo_gruppo then
+  msg[#msg + 1] = "Partenza del gruppo (modulo 1 spento): " .. part_txt .. ". La base del modulo 1 resta salvata a parte."
+end
 msg[#msg + 1] = base_nuova and ("Copia dell'automazione di base aggiornata: " .. FILE_BASE) or "Automazione di base: copia salvata (intatta)."
 if troppe then msg[#msg + 1] = "Nota: piu' di " .. MAX_SORGENTI .. " tracce selezionate, usate le prime " .. MAX_SORGENTI .. "." end
 if not ok then msg[#msg + 1] = "ATTENZIONE: non tutte le curve dell'encoder sono state scritte." end
