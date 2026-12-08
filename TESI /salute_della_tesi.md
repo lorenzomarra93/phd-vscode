@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 394 voci; citata 78, da-leggere 262, letta 52, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 405 voci; citata 78, da-leggere 269, letta 56, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -29,9 +29,12 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Goodchild 2022
 - cap. 2: Huot 2019
 - cap. 2: Lossius 2013
+- cap. 2: Music 2025
 - cap. 2: Roma 2021
+- cap. 2: Saario 2025
 - cap. 2: Sazdov 2024
 - cap. 2: Schinkel-Bielefeld 2013
+- cap. 2: Scott 2016
 - cap. 2: Skains 2002
 - cap. 2: Zotter 2014
 - cap. 3: Altman 1992
@@ -66,14 +69,18 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Giannini 2022
 - cap. 6: Guastavino 2022
 - cap. 6: Lavandier 2014
+- cap. 6: Piao 2026
 - cap. 6: Waterschoot 2025
+- cap. 7: Boutard 2019
 - cap. 7: Brookes 2017
 - cap. 7: Costa 2026
 - cap. 7: Dean 2016
 - cap. 7: Fontana 2025
 - cap. 7: Frieler 2026
 - cap. 7: Goodchild 2022
+- cap. 7: Guastavino 2013
 - cap. 7: Guastavino 2022
+- cap. 7: Guastavino 2025
 - cap. 7: Lartillot 2017
 - cap. 7: Moore 2024
 - cap. 7: Sander 2022
