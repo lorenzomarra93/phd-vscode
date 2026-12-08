@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-07)
+## Controlli automatici (2026-12-08)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 368 voci; citata 78, da-leggere 240, letta 48, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 394 voci; citata 78, da-leggere 262, letta 52, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -37,7 +37,9 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Altman 1992
 - cap. 3: Cook 2021
 - cap. 3: Ferdeghini 2025
+- cap. 3: Fontana 2025
 - cap. 3: Greene 2016
+- cap. 3: Leonard 2018
 - cap. 3: Mason 2026
 - cap. 3: Moore 2024
 - cap. 5: Bregman 2004
@@ -60,14 +62,18 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Sciarrino 1998
 - cap. 5: Valkenburg 2001
 - cap. 6: Bryan-Kinns 2022
+- cap. 6: Eckel 2020
 - cap. 6: Giannini 2022
+- cap. 6: Guastavino 2022
 - cap. 6: Lavandier 2014
 - cap. 6: Waterschoot 2025
 - cap. 7: Brookes 2017
 - cap. 7: Costa 2026
 - cap. 7: Dean 2016
+- cap. 7: Fontana 2025
 - cap. 7: Frieler 2026
 - cap. 7: Goodchild 2022
+- cap. 7: Guastavino 2022
 - cap. 7: Lartillot 2017
 - cap. 7: Moore 2024
 - cap. 7: Sander 2022
@@ -83,21 +89,21 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 7 dicembre 2026: apertura del capitolo 4 e §4.1 (Lo spazio arriva tardi). Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7; 6 dic: §4.8–4.9). Con oggi il giro è completo: domani si ricomincia dal §4.2, guardando soprattutto se le risposte proposte sono entrate nel testo.*
+*Lettura dell'8 dicembre 2026: §4.2 (Progettare le regole, scrivere la partitura, eseguire), secondo giro. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7; 6 dic: §4.8–4.9; 7 dic: apertura e §4.1). Domani: §4.3.*
 
-**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 non è cambiato dal 1 dicembre (controllato contro `versioni/2026-12-06_…`). Restano aperte le 28 obiezioni del 1, 3, 4, 5 e 6 dicembre, con le due vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non ripeto le due che toccano già il §4.1: la risposta "per costruzione" (1/12-1) e le tre vie senza prove (1/12-6). Per la 1/12-6 c'è un appoggio nuovo: Robinson e Cooper 2025 (`robinson2025towards`, entrato oggi) scrivono, dal design dell'audio, che "the spatial characteristics of sound are often determined in a later step of the design process" (abstract).
+**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 non è cambiato dal 1 dicembre (controllato contro `versioni/2026-12-07_…`). Restano aperte le 33 obiezioni del 1, 3, 4, 5, 6 e 7 dicembre, con le due vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non ripeto le tre che toccano già il §4.2: la rifinitura a mano non misurata (3/12-5), L2 scritto conoscendo L1 (3/12-6), la partitura che nella musica per film spesso non c'è (7/12-5).
 
 **Le obiezioni più serie**
 
-1. **Fux non "ricava" le voci, e "formula compositiva" si scontra con la *Formelkomposition* citata due righe dopo.** Il terzo capoverso dice che il trattato di Fux "ricavava voci intere da un *cantus firmus* con corrispondenze rigide". La verifica delle citazioni del 6 dicembre ha letto Fux sulla scansione (p. 27): le regole del contrappunto limitano la scelta, non la determinano. Il capitolo ha bisogno proprio di questa differenza, perché la sua regola determina (L3 è deterministico, §4.2). Fux è il controesempio, non l'antenato: un sistema di vincoli dentro cui il compositore sceglie. Nello stesso capoverso, poi, "formula" ha due sensi. Il §4.1 chiama *formula compositiva* "una regola che ricava una dimensione musicale da un'altra"; la *Formelkomposition* di Stockhausen, citata subito dopo, è un nucleo melodico e ritmico proiettato su più scale temporali (Maconie 2005), cioè un materiale, non una corrispondenza. Il lettore che conosce Stockhausen sentirà il nome come preso in prestito. Serve un altro nome, oppure una frase che dica in che cosa la formula del capitolo differisce da quella di Stockhausen.
-2. **Mancano i precedenti più vicini: chi ricava già lo spazio dal suono.** Il §4.1 mette la pipeline contro una sola tradizione, l'iscrizione (Xenakis, Stockhausen, Brant, Hope, SSMN, Merlier). Ma in `tesi.bib`, con note di lettura, ci sono i lavori che ricavano lo spazio da caratteri musicali: la spazializzazione timbrica di Normandeau 2009 e di Kim-Boyle 2008, i grani posizionati per altezza e brillantezza in Einbond 2017 (p. 69), massa e densità che decidono la distribuzione in Vismara 2024 (p. 57). Un valutatore che li conosce dirà che "ricavare lo spazio" non è nuovo, e avrà ragione. Ciò che è nuovo è più stretto: ricavare lo spazio dalla partitura simbolica (armonia, dinamica e registro letti nel MusicXML) invece che dall'audio, con regole che il compositore scrive e può leggere. Il capoverso dell'iscrizione dovrebbe avere un gemello su questa seconda tradizione, e la frase "La pipeline di questo capitolo non aggiunge segni" dovrebbe dire da chi si distingue anche dall'altro lato. È anche il ponte naturale al capitolo 5, che lavora sull'audio.
-3. **"L'iscrizione congela lo spazio" è un contrasto ingiusto.** Il §4.1 dice che, posato il simbolo, "il suo comportamento non dipende più dalla musica che lo circonda". Ma chi scrive una traiettoria in SSMN la scrive guardando la musica, e la musica intorno non cambia dopo la stampa. Anche l'uscita della pipeline, una volta esportata come automazioni ADM, è ferma. La differenza vera non è fra spazio congelato e spazio vivo: è *quando* e *da chi* si calcola il legame fra musica e spazio. Nell'iscrizione lo calcola il compositore a mano, simbolo per simbolo; nella pipeline lo calcola la regola, e si ricalcola da sé quando cambia la partitura. Detto così l'argomento regge, ed è anche quello che chiedono i compositori intervistati da Garcia, Bresson e Carpentier 2015: lo spazio "carefully related with the score parts" (p. 151, nota `garcia2015.md`).
-4. **Il confine fra via "generativa" e via "per regole" non è tracciato.** Il quarto capoverso dice che le vie generative, "algoritmiche o basate sull'apprendimento", nascondono il legame fra partitura e spazio. Un algoritmo deterministico con regole scritte, però, è esattamente ciò che fa la pipeline; anche la spazializzazione algoritmica (Schacher 2018, in `tesi.bib` ma non ancora letto) può lavorare con regole esplicite. Mettere insieme algoritmi e apprendimento automatico confonde due criteri: se il processo è deterministico e se il compositore può leggerne la regola. Il criterio del capitolo è il secondo (la regola si legge, si discute, si cambia: §4.9). Va detto, e allora "generativo" andrebbe riservato ai sistemi la cui regola il compositore non scrive o non può leggere.
-5. **Nella musica per film la "partitura" spesso non c'è quando si decide lo spazio.** La domanda parla di "caratteri musicali già contenuti in una partitura", e il §4.2 fissa L2 come file MusicXML. Il primo capoverso, però, giustifica il lavoro con la musica per film, dove molta musica nasce in DAW come MIDI e audio, con mockup e sintetizzatori, e la partitura per l'orchestra si estrae dopo, quando c'è. Il valutatore chiederà per quale musica applicata vale la pipeline: per i cue orchestrali scritti in notazione, o anche per quelli nati in DAW? Il MIDI contiene altezze e dinamiche, quindi la risposta può essere positiva, ma il capitolo deve dirla, perché è il punto dove il paradosso dell'introduzione incontra la pratica. (Diversa da 6/12-5, che riguarda la consegna dei metadati al mix, non il punto di partenza.)
+1. **La libertà sta in L1, ma nello studio L1 era fermo.** Il secondo capoverso dice che "la libertà sta in L1, dove cambiare una regola cambia la drammaturgia spaziale di tutto il brano". L'ultimo capoverso dice che "In questo studio L1 è fissato" e che il compositore ha agito "solo su L2". Messe insieme, le due frasi dicono che il caso di studio non ha messo alla prova la libertà dove il capitolo la colloca. Il valutatore chiederà: che cosa ha deciso il compositore come compositore dello spazio? Le regole le ha scritte una volta, prima, come progettista del motore; poi ha scritto note. Due risposte oneste sono possibili. Dire che la libertà in L1 è un'ipotesi che il capitolo prepara e che il capitolo 5 mette alla prova (lì la regola si segue e si rovescia: corsia Regola da +1 a −1, ICST §121). Oppure mostrare almeno un caso, anche piccolo, in cui una costante di L1 cambiata cambia la scena dei dodici accordi (si lega a 1/12-5 e 5/12-3, ma qui il punto è la tesi del paragrafo, non la falsificabilità).
+2. **Pärt non segue "meccanicamente" una regola, e la libertà non sta solo nella regola.** Il capoverso dice che la voce *tintinnabuli* "ne segue meccanicamente" e che "la libertà sta nella regola". La verifica del 6 dicembre su Hillier 1997 dice altro: lo stile "was developed intuitively" (p. 97) e "the burden of choice and invention is laid immediately upon the composer" (p. 96); la voce M si scrive per prima (p. 95), e la posizione della voce T (sopra, sotto, alternata) è una scelta che Pärt fa brano per brano. Nel *tintinnabuli* la libertà sta nella melodia, cioè in L2, e nella scelta di quale variante della regola usare. L'analogia regge se dice meno: musica che nessuno chiama meccanica può nascere da una regola che produce una voce dall'altra. Non regge se deve provare dove sta la libertà. È anche una citazione di seconda mano del Pärt: la tesi lo usa come appoggio d'autorità, e un valutatore di composizione conosce le eccezioni (Hillier stesso descrive voci T con posizioni diverse nello stesso brano).
+3. **La "sbozzatura indipendente dall'impianto" contiene già un vincolo del renderer.** L'immagine della scultura dice che le regole "danno la forma grezza della scena, indipendente dall'impianto", e che il renderer è la macchinetta che la porta su un impianto. Ma il §4.4 scrive che il motore taglia $z$ a $[0, 1]$ perché il renderer Dolby Atmos non mette oggetti sotto il piano orizzontale. Il vincolo dell'impianto è dunque entrato nel motore, cioè in L3 o in L1, prima della macchinetta. Diverso da 6/12-3, che riguarda la stessa scena su renderer diversi: qui il punto è che il modello a tre livelli non ha un posto per i vincoli del formato. Basta dirlo: un quarto elemento (il formato di destinazione, i suoi limiti) che taglia L1, oppure il taglio spostato fuori dal motore, nel renderer, dove l'immagine lo mette. L'immagine della macchinetta di punti, poi, promette una copia fedele punto per punto: è proprio ciò che il §4.8 dice che non succede per la distanza e per il retro.
+4. **"Livello" vuol dire tre cose nella tesi.** Qui L1, L2 e L3 sono progettare, scrivere, eseguire. Nel §2.5 (bozza del 7 dic, dalla decisione dell'11 agosto) i "tre livelli" sono misura, ascolto proprio e giudizio dei colleghi. Nel log ICST (§26) i tre livelli di regole sono locali, relazionali e globali, e il §4.5 parla di "regole locali e vincoli globali"; nel log del 6 dicembre (§119) "livello 3" è il lavoro a mano con l'Animator. Il lettore che arriva al capitolo 5 con L1–L3 in testa leggerà "livello 3" come esecuzione del motore. Serve un nome solo per ogni cosa, deciso prima di scrivere i capitoli 2 e 5: per esempio *regola, partitura, esecuzione* senza numeri qui, e *livelli* solo per la validazione.
+5. **Il modello ha un solo autore; la musica applicata ne ha diversi.** L1 e L2 sono tutti e due del "compositore". Nella produzione per il film la musica passa per orchestratori, music editor, fonici di mix, e lo spazio lo decide di solito il fonico (Bruno, Ferdeghini e Meandri 2025 documentano lo studio di un compositore di Hollywood come flusso di file di produzione; Trubert e Mansion-Vaquié 2026 descrivono il lavoro del compositore per film come flusso). Il valutatore chiederà a chi appartiene L1 in una produzione vera: al compositore, che così prende una decisione oggi del fonico, o al fonico, che così scrive regole su una musica non sua. Diversa da 6/12-5 (che cosa succede ai metadati consegnati al mix): qui il punto è chi scrive la regola. Una frase basta, e prepara il capitolo 7.
 
-**Che cosa regge.** L'apertura funziona: un esempio d'ascolto in tre frasi, con un contrasto chiaro (Si bemolle maggiore davanti, cluster dietro) e la chiusa "Nessuno ha disegnato queste posizioni". È la sequenza che l'impianto chiede ai capitoli 3–6. La definizione di *formula compositiva* è breve e operativa. Il §4.1 non promette troppo: la domanda è una, e il rapporto con Catena e Frisk 2024 (posizioni come metadati, decodifica al renderer) è detto con precisione. La frase "quello che il compositore progetta è un insieme di rapporti, non posizioni singole" prepara bene il §4.7 e il capitolo 5.
+**Che cosa regge.** Il paragrafo è breve e chiaro: tre livelli definiti in una riga ciascuno, un'analogia, un'immagine e una dichiarazione di limite. L'ultimo capoverso è onesto: dice che L1 è fissato e che esporlo al compositore è lavoro futuro, invece di vendere un sistema che non c'è. La frase "L'immagine illustra, non dimostra" previene l'obiezione più facile alla metafora. La distinzione fra rigidità (L3) e libertà (L1) è il punto più utile per tutta la tesi, perché è la stessa che il capitolo 5 rende operativa con la regola seguita o contraddetta: proprio per questo conviene che qui sia detta senza appoggi che non reggono.
 
-**Una domanda per la discussione.** Se Einbond e Normandeau ricavano lo spazio dal suono e la sua pipeline lo ricava dalla partitura, che cosa sente l'ascoltatore di diverso? In altre parole: la differenza fra partitura e audio come punto di partenza è una differenza di metodo per il compositore, o produce scene spaziali che si riconoscono all'ascolto?
+**Una domanda per la discussione.** Se nel caso di studio ha scritto solo note e mai regole, in che senso è stato il compositore dello spazio? E se domani un fonico di mix scrivesse L1 sulla sua partitura, di chi sarebbe la drammaturgia spaziale del brano?
 
 ## Verifica delle citazioni
 
