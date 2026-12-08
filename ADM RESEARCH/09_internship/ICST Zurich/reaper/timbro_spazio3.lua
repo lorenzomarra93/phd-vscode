@@ -1,6 +1,6 @@
 -- Timbro e spazio 3 (8 dicembre 2026, sera): due moduli in catena sopra l'automazione.
 --   Modulo 1, singolo suono: descrittori continui -> Sx/Dx, Dietro/Davanti, Elevazione, attorno al posto
---     dato dall'automazione (punto neutro fisso), mappa comune, escursione per suono, Forza.
+--     dato dall'automazione (punto neutro fisso), mappa comune, forza per suono (era «escursione»), Forza.
 --   Modulo 2, gruppo: regola 1 come il legame variabile v2.1 estesa a 8 suoni (+ accordo, - contraddizione),
 --     Forza, Sensibilita' (centro della finestra Molti/Uno), tempi di Unione e Separazione, carrier.
 --   v3c (8 dic, sera): elevazione mai sotto l'ascoltatore (Z >= 0, come nei plugin ICST); descrittore acceso/spento
@@ -771,7 +771,7 @@ for a = 1, 3 do
 end
 local righe_s = {}
 for k = 1, N do
-  righe_s[#righe_s + 1] = string.format("  traccia '%s' -> sorgente %d, escursione %.2f%s", nomi[k], sorg[k].num, esc[k],
+  righe_s[#righe_s + 1] = string.format("  traccia '%s' -> sorgente %d, forza %.2f%s", nomi[k], sorg[k].num, esc[k],
     modo == 1 and string.format(", %d punti per curva", punti_per[k] or 0) or "")
 end
 local _, enc_traccia = reaper.GetTrackName(enc_tr)

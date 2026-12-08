@@ -52,11 +52,11 @@ Una riga per asse dello spazio: **Sx/Dx**, **Dietro/Davanti**, **Elevazione**. O
 
 Formula, per ogni asse e ogni suono:
 
-  posizione = automazione + Forza × escursione del suono × 2 × (descrittore − calibrazione) × verso
+  posizione = automazione + Forza × forza del suono × 2 × (descrittore − calibrazione) × verso
 
 - Il **posto** del suono è la sua automazione: è il punto 0 della mappa. Con brillantezza → Elevazione, un suono più scuro della calibrazione scende sotto il suo posto, uno più brillante sale.
-- **Mai sotto l'ascoltatore.** Come nei plugin ICST, l'elevazione in uscita non scende sotto il piano dell'ascoltatore (Z ≥ 0): quello che andrebbe più in basso resta sul piano. Per questo la calibrazione dell'Elevazione parte da 0: con i suoni all'altezza delle orecchie, il descrittore li può solo alzare e tutta l'escursione resta utile. Con calibrazione 0,5 e i suoni sul piano, la metà più scura (o grave) resterebbe schiacciata sul piano.
-- **Escursione** (nella tabella, una per suono, 0…1, di default 0,5): quanto quel suono si allontana dal suo posto quando il descrittore va dalla calibrazione a 0 o a 1. Con 0 il suono resta fermo.
+- **Mai sotto l'ascoltatore.** Come nei plugin ICST, l'elevazione in uscita non scende sotto il piano dell'ascoltatore (Z ≥ 0): quello che andrebbe più in basso resta sul piano. Per questo la calibrazione dell'Elevazione parte da 0: con i suoni all'altezza delle orecchie, il descrittore li può solo alzare e tutto lo spostamento resta utile. Con calibrazione 0,5 e i suoni sul piano, la metà più scura (o grave) resterebbe schiacciata sul piano.
+- **Forza del suono** (nella tabella, una per suono, 0…1, di default 0,5; fino alla v3c si chiamava *escursione*): quanto il timbro sposta quel suono dal suo Asse Centrale quando il descrittore va dalla calibrazione a 0 o a 1. Con 0 il suono resta fermo.
 - **Forza** (0…100 %): con 0 resta l'automazione, con 100 % la mappa vale per intero.
 - Un descrittore che manca (per esempio l'altezza in un rumore) non sposta il suono.
 - **Brillantezza e f0 sono due descrittori separati**, da usare anche insieme su due assi. La brillantezza è sempre **riferita a f0**: nei fotogrammi armonici misura la ricetta delle armoniche riportata a 220 Hz, quindi non sale con la nota, e così non ripete quello che dice già f0. Nei fotogrammi non armonici (rumori) è la brillantezza normale. Il vecchio interruttore riferita/assoluta è stato tolto (v3c).
@@ -139,7 +139,7 @@ L'anello nero triplo indica il carrier. Dopo un Preview compare la scritta *prev
 
 - **CH**, **Nome**, **◉** (carrier).
 - **X, Y, Z** finali e **Δ** (scarto dall'automazione).
-- **escursione**, il cursore di ogni suono.
+- **forza**, il cursore di ogni suono (quanto il timbro lo sposta).
 - **I sei descrittori.** Quelli collegati a un asse sono in grassetto, con ↔ ↕ ⇡.
 - **sovrapp.**: sovrapposizione con il carrier, o con la riga selezionata se il carrier è spento.
 - **legame**: con il carrier acceso si chiama *segue*.
@@ -153,7 +153,7 @@ L'anello nero triplo indica il carrier. Dopo un Preview compare la scritta *prev
 Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **41 verifiche su 41** (19 dell'8 dicembre, più 22 della sera: caso «tutti al centro», partenza dalle curve dell'encoder, tasti Preview/WRITE, elevazione mai sotto l'ascoltatore, asse spento, brillantezza sempre riferita).
 - Preview non scrive niente e mette il risultato nel pannello; da Actions vale come WRITE.
 - Il singolo suono segue la formula: errore 0,00005, cioè l'arrotondamento del file. Il dente scuro scende fra −0,45 e −0,17; il dente secco viene avanti.
-- Escursione 0: il suono resta sull'automazione.
+- Forza del suono 0: il suono resta sull'automazione.
 - Un secondo WRITE dà lo stesso risultato e non si somma; l'analisi viene riusata.
 - Forza 0 con il gruppo spento, e regola 0: torna l'automazione.
 - Due suoni, accordo, tempi 0: separazione (1 − L) × D come la v2.1, errore 0,004°.

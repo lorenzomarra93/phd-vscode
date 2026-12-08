@@ -4,12 +4,13 @@ desc: Timbro e spazio 3 (ICST 2026)
 //   con una mappa comune: Sx/Dx, Dietro/Davanti, Elevazione <- un descrittore ciascuno (clic sul nome = acceso/spento),
 //   verso, calibrazione (il valore del descrittore che lascia il suono sull'Asse Centrale, cioe' sulla sua automazione).
 //   Elevazione mai sotto l'ascoltatore (come nei plugin ICST). Brillantezza sempre riferita a f0; f0 e' un descrittore a se'.
-//   posizione = automazione + Forza x escursione del suono x 2 (descrittore - calibrazione) x verso.
+//   posizione = automazione + Forza x forza del suono x 2 (descrittore - calibrazione) x verso.
+//   (la forza del suono, nella tabella, si chiamava escursione fino alla v3c)
 // CENTRO, gruppo: regola 1 come il legame variabile v2.1. + accordo: chi si somiglia si unisce;
 //   - contraddizione: si uniscono i diversi. Sensibilita' = centro della finestra Molti/Uno (larga 0,5).
 //   Tempi di unione e di separazione. Carrier: tutti verso il carrier, che resta fermo.
 // DESTRA, spazio: anello = partenza (automazione di base; con il solo gruppo, le curve sull'encoder), puntino grigio = dopo il singolo suono, punto pieno = dopo il gruppo.
-// SOTTO, sorgenti: posizioni, escursione di ogni suono, descrittori, sovrapposizione, legame.
+// SOTTO, sorgenti: posizioni, forza di ogni suono, descrittori, sovrapposizione, legame.
 // Due tasti in alto (v3b, 8 dic sera): Preview (a sinistra) calcola e mostra qui senza scrivere; WRITE (a destra)
 // calcola e scrive X/Y/Z nell'encoder. Servono timbro_spazio3_ascolta.lua acceso; lo script da Actions = WRITE.
 // Il cursore Modo resta solo per compatibilita' con i progetti salvati: non si usa piu'.
@@ -40,14 +41,14 @@ slider20:segui=0<0,1,1{Spento,Acceso}>-Segui il carrier
 slider21:carrier=1<0,8,1>-Carrier (traccia)
 slider22:ritardo=1500<0,4000,10>-Ritardo massimo (ms)
 slider23:prima=1<1,64,1>-Prima sorgente dell'encoder
-slider24:esc1=0.5<0,1,0.01>-Escursione 1
-slider25:esc2=0.5<0,1,0.01>-Escursione 2
-slider26:esc3=0.5<0,1,0.01>-Escursione 3
-slider27:esc4=0.5<0,1,0.01>-Escursione 4
-slider28:esc5=0.5<0,1,0.01>-Escursione 5
-slider29:esc6=0.5<0,1,0.01>-Escursione 6
-slider30:esc7=0.5<0,1,0.01>-Escursione 7
-slider31:esc8=0.5<0,1,0.01>-Escursione 8
+slider24:esc1=0.5<0,1,0.01>-Forza del suono 1
+slider25:esc2=0.5<0,1,0.01>-Forza del suono 2
+slider26:esc3=0.5<0,1,0.01>-Forza del suono 3
+slider27:esc4=0.5<0,1,0.01>-Forza del suono 4
+slider28:esc5=0.5<0,1,0.01>-Forza del suono 5
+slider29:esc6=0.5<0,1,0.01>-Forza del suono 6
+slider30:esc7=0.5<0,1,0.01>-Forza del suono 7
+slider31:esc8=0.5<0,1,0.01>-Forza del suono 8
 
 in_pin:none
 out_pin:none
@@ -569,7 +570,7 @@ testo(TBX + 4, TBY + 3, "CH"); testo(TBX + 28, TBY + 3, "Nome"); testo_c(TBX + 1
 testo_d(TBX + 184, TBY, 42, 20, "X"); testo_d(TBX + 230, TBY, 42, 20, "Y"); testo_d(TBX + 276, TBY, 42, 20, "Z");
 testo_d(TBX + 320, TBY, 40, 20, "Δ");
 gfx_setfont(3);
-testo(TBX + 372, TBY + 4, "escursione");
+testo(TBX + 372, TBY + 4, "forza");
 d = 1;
 loop(6,
   a = asse_del(d);
@@ -623,7 +624,7 @@ dati ? (
   setc(C_TESTO2); gfx_setfont(1); testo(TBX + 4, TBY + 28, "Nessun dato: seleziona le tracce e una zona di tempo, poi Preview o WRITE.");
 );
 setc(C_TESTO2); gfx_setfont(3);
-testo(TBX + 4, 682, "◉ clic = carrier. escursione = quanto quel suono si allontana dal suo posto per il timbro (0 = fermo). Δ = scarto dall'automazione.");
+testo(TBX + 4, 682, "◉ clic = carrier. forza = quanto il timbro sposta quel suono dal suo Asse Centrale (0 = fermo). Δ = scarto dall'automazione.");
 testo(TBX + 4, 698, "Descrittori in grassetto = collegati a un asse (↔ Sx/Dx, ↕ Dietro/Davanti, ⇡ Elevazione). sovrapp. = con il carrier, o con la riga selezionata.");
 testo(TBX + 4, 714, "legame = quanto il suono è unito agli altri (0 al suo posto, 1 unito). Senza selezione di tempo o di tracce si usano quelle dell'ultimo calcolo.");
 
