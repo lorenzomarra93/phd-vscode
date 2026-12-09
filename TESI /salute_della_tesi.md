@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-08)
+## Controlli automatici (2026-12-09)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 420 voci; citata 78, da-leggere 282, letta 58, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 445 voci; citata 78, da-leggere 304, letta 61, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -45,18 +45,22 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Leonard 2018
 - cap. 3: Mason 2026
 - cap. 3: Moore 2024
+- cap. 5: Bonin 2020
 - cap. 5: Bregman 2004
 - cap. 5: Burtner 2002
 - cap. 5: Cheveigné 2007
 - cap. 5: Chowning 1971
 - cap. 5: Einbond 2023
 - cap. 5: Eno 1976
+- cap. 5: Ernst 2014
 - cap. 5: Frank 2019
 - cap. 5: Goodchild 2022
 - cap. 5: James 2015
 - cap. 5: Lavandier 2014
+- cap. 5: Levine 2017
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
+- cap. 5: Opstal 2010
 - cap. 5: Pastiadis 2014
 - cap. 5: Roma 2021
 - cap. 5: Sander 2022
@@ -71,6 +75,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Lavandier 2014
 - cap. 6: Piao 2026
 - cap. 6: Waterschoot 2025
+- cap. 7: Bonin 2020
 - cap. 7: Boutard 2019
 - cap. 7: Brookes 2017
 - cap. 7: Costa 2026
@@ -81,6 +86,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Guastavino 2013
 - cap. 7: Guastavino 2022
 - cap. 7: Guastavino 2025
+- cap. 7: Lartillot 2016
 - cap. 7: Lartillot 2017
 - cap. 7: Moore 2024
 - cap. 7: Sander 2022
