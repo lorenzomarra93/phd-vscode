@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 445 voci; citata 78, da-leggere 304, letta 61, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 466 voci; citata 78, da-leggere 323, letta 63, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -54,6 +54,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Eno 1976
 - cap. 5: Ernst 2014
 - cap. 5: Frank 2019
+- cap. 5: Gonzalez 2010
 - cap. 5: Goodchild 2022
 - cap. 5: James 2015
 - cap. 5: Lavandier 2014
@@ -68,12 +69,14 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Schütz 2024
 - cap. 5: Sciarrino 1998
 - cap. 5: Valkenburg 2001
+- cap. 5: Zölzer 2006
 - cap. 6: Bryan-Kinns 2022
 - cap. 6: Eckel 2020
 - cap. 6: Giannini 2022
 - cap. 6: Guastavino 2022
 - cap. 6: Lavandier 2014
 - cap. 6: Piao 2026
+- cap. 6: Rubio-Vargas 2023
 - cap. 6: Waterschoot 2025
 - cap. 7: Bonin 2020
 - cap. 7: Boutard 2019
