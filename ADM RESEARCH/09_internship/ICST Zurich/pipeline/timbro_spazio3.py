@@ -43,6 +43,13 @@ APPLICA:
      Carrier acceso: ogni suono va verso il carrier di L (con L = 1 lo raggiunge), inseguendo la sua posizione
         di tau secondi fa: tau = Ritardo (1 - g) in accordo, Ritardo g in contraddizione. Il carrier non si
         sposta. Al cambio di carrier si passa dal vecchio al nuovo nel tempo di Unione.
+  Modulo 3 (v3e, ritmo), dopo il modulo 2 e indipendente dalla sovrapposizione spettrale. Somiglianza di ritmo
+     di ogni coppia = correlazione degli inviluppi E (200 al secondo) sulla Finestra che guarda solo il passato,
+     riportata a 0..1: (r + 1) / 2. Colpiscono insieme -> 1, indipendenti -> 0,5, si alternano -> verso 0.
+     Dove una delle due tracce e' ferma (deviazione sotto RIT_SOGLIA) si tiene l'ultimo valore. Poi come il
+     modulo 2 senza carrier: finestra Molti/Uno attorno alla Sensibilita' del ritmo, Regola del ritmo (+ chi
+     colpisce insieme si unisce, - chi si alterna si unisce), tempi di Unione e Separazione, ognuno verso la
+     media pesata degli altri. uscita = P2 + Forza3 (P3 - P2).
      python timbro_spazio3.py applica ANALISI.npz BASE.csv USCITA.csv [opzioni: vedi main()]
 """
 import argparse
@@ -57,13 +64,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import timbro_spazio as v1  # noqa: E402
 import somiglianza as sm  # noqa: E402
 
-VERSIONE = "2026-12-08-v3d"
+VERSIONE = "2026-12-08-v3e"
 FPS = 20.0
 LISCIO_S = 0.15            # lisciatura causale dei descrittori (modulo 1)
 GATE_DB = 45.0             # silenzio della traccia (come la v1.2)
 GATE_COPPIA_DB = 50.0      # silenzio per la sovrapposizione (come differenza_spettro.py)
 DIN_FINESTRA_S = 0.10
 ENV_FPS = 200.0            # inviluppo (v3d): 200 valori al secondo su finestre di 5 ms
+RIT_SOGLIA = 0.03          # modulo 3: sotto questa deviazione dell'inviluppo (0..1) nella finestra la traccia e' ferma
 FINESTRA_DENS = 3.0
 LARGHEZZA = 0.5            # finestra Molti/Uno attorno alla Sensibilita'
 MIN_DIST = 0.05            # sotto questa distanza dal centro un posto non ha direzione
@@ -89,6 +97,30 @@ def livello_fine(x, sr):
     b = np.clip(centri + hop // 2, 0, len(x))
     ms = (cs[b] - cs[a]) / np.maximum(b - a, 1)
     return np.nan_to_num(scala(-0.691 + 10 * np.log10(np.maximum(ms, 1e-12)), v1.DIN_MIN, v1.DIN_MAX), nan=0.0)
+
+
+def misura_ritmo(ea, eb, n):
+    """Modulo 3: correlazione degli inviluppi su n campioni che guardano solo il passato, riportata a 0..1.
+    Restituisce (s, ok): s = (r + 1) / 2, NaN dove una delle due tracce e' ferma."""
+    def somma(v):
+        c = np.concatenate([[0.0], np.cumsum(v)])
+        idx = np.arange(1, len(v) + 1)
+        lo = np.maximum(idx - n, 0)
+        return c[idx] - c[lo], idx - lo
+    ea = np.asarray(ea, dtype=float)
+    eb = np.asarray(eb, dtype=float)
+    sa, m = somma(ea)
+    sb, _ = somma(eb)
+    saa, _ = somma(ea * ea)
+    sbb, _ = somma(eb * eb)
+    sab, _ = somma(ea * eb)
+    ma, mb = sa / m, sb / m
+    va = np.maximum(saa / m - ma * ma, 0.0)
+    vb = np.maximum(sbb / m - mb * mb, 0.0)
+    cov = sab / m - ma * mb
+    ok = (va > RIT_SOGLIA ** 2) & (vb > RIT_SOGLIA ** 2) & (m >= max(2, n // 2))
+    r = np.where(ok, cov / np.sqrt(np.maximum(va * vb, 1e-12)), np.nan)
+    return np.where(ok, np.clip((r + 1) / 2, 0, 1), np.nan), ok
 
 
 def insegui(e, dt, rilascio_s):
@@ -435,21 +467,29 @@ def cmd_applica(a):
     def polare_a_xyz(az, r, h):
         return np.stack([r * np.sin(np.radians(az)), r * np.cos(np.radians(az)), h], axis=-1)
 
-    def gruppo():
-        W = Lm / (2 - Lm)                                              # L <= 1 -> W <= 1
+    def gruppo_da(Pin, Lmat):
+        """Ognuno verso la media pesata dei posti degli altri, pesi W = L / (2 - L) (moduli 2 e 3)."""
+        xa, ya, ha = Pin[:, :, 0], Pin[:, :, 1], Pin[:, :, 2]
+        ra = np.hypot(xa, ya)
+        aza = np.degrees(np.arctan2(xa, ya))
+        cp = np.clip(ra / MIN_DIST, 0, 1)
+        W = Lmat / (2 - Lmat)                                          # L <= 1 -> W <= 1
         D = np.zeros((G, N, N))
         for i in range(N):
             for j in range(i + 1, N):
-                d = np.unwrap(wrap(az1[:, j] - az1[:, i]), period=360.0)
+                d = np.unwrap(wrap(aza[:, j] - aza[:, i]), period=360.0)
                 D[:, i, j], D[:, j, i] = d, -d
-        Wc = W * cpeso[:, None, :]
+        Wc = W * cp[:, None, :]
         num = (Wc * D).sum(2)
-        den = cpeso + Wc.sum(2)
-        az = az1 + np.where(den > 1e-9, num / np.where(den > 1e-9, den, 1), 0.0)
+        den = cp + Wc.sum(2)
+        az = aza + np.where(den > 1e-9, num / np.where(den > 1e-9, den, 1), 0.0)
         sw = 1 + W.sum(2)
-        r = (r1 + (W * r1[:, None, :]).sum(2)) / sw
-        h = (h1 + (W * h1[:, None, :]).sum(2)) / sw
-        return polare_a_xyz(az, r, h), Lm.max(2)
+        r = (ra + (W * ra[:, None, :]).sum(2)) / sw
+        h = (ha + (W * ha[:, None, :]).sum(2)) / sw
+        return polare_a_xyz(az, r, h), Lmat.max(2)
+
+    def gruppo():
+        return gruppo_da(P1, Lm)
 
     def verso_carrier(c):
         """Tutti verso il carrier c (0-based), che resta fermo; restituisce posizioni e legami."""
@@ -500,29 +540,69 @@ def cmd_applica(a):
         LEG = np.zeros((G, N))
         F = P1.copy()
 
+    # MODULO 3 (v3e): ritmo, sulle posizioni uscite dal modulo 2
+    F = np.clip(F, -1, 1)
+    F[:, :, 2] = np.maximum(F[:, :, 2], 0.0)
+    P2u = F.copy()
+    RT = np.full((G, len(I)), np.nan)
+    LEGR = np.zeros((G, N))
+    R3 = leggi_curva(a.regola3_csv, t, a.regola3, -1, 1)
+    molti3 = float(np.clip(a.sensibilita3 - LARGHEZZA / 2, 0, 1))
+    uno3 = float(np.clip(a.sensibilita3 + LARGHEZZA / 2, 0, 1))
+    if "E" in an.files:
+        Ea, tE = an["E"].astype(float), an["tE"]
+        nwin = max(4, int(round(a.finestra3 * ENV_FPS)))
+        for p_, (i, j) in enumerate(zip(I, J)):
+            sr_, ok_ = misura_ritmo(Ea[i], Ea[j], nwin)
+            v = tieni(sr_, ok_)
+            if np.isfinite(v).any():
+                RT[:, p_] = np.clip(np.interp(t, tE, v), 0, 1)
+    elif a.mod3:
+        print("ERRORE: l'analisi non contiene gli inviluppi (analisi vecchia): rifai l'analisi", file=sys.stderr)
+        sys.exit(2)
+    if a.mod3:
+        if uno3 > molti3 + 1e-6:
+            g3 = np.clip((RT - molti3) / (uno3 - molti3), 0, 1)
+        else:
+            g3 = (RT >= molti3).astype(float)
+        R3p = R3[:, None]
+        Lr3 = np.where(R3p >= 0, R3p * g3, -R3p * (1 - g3))
+        Lr3 = np.where(np.isfinite(RT), Lr3, 0.0)
+        Lp3 = segue(Lr3, dt, max(0.0, a.unione3), max(0.0, a.separazione3))
+        Lm3 = np.zeros((G, N, N))
+        Lm3[:, I, J] = Lm3[:, J, I] = Lp3
+        P3, LEGR = gruppo_da(P2u, Lm3)
+        F = P2u + a.forza3 * (P3 - P2u)
+
     if a.rampa > 0:
         rw = np.clip(np.minimum(t - t[0], t[-1] - t) / a.rampa, 0, 1)[:, None, None]
         P1 = B + rw * (P1 - B)
+        P2u = B + rw * (P2u - B)
         F = B + rw * (F - B)
     F = np.clip(F, -1, 1)
     P1 = np.clip(P1, -1, 1)
     F[:, :, 2] = np.maximum(F[:, :, 2], 0.0)            # v3c: elevazione mai sotto l'ascoltatore
     P1[:, :, 2] = np.maximum(P1[:, :, 2], 0.0)
     d1 = np.linalg.norm(P1 - B, axis=2)
-    d2 = np.linalg.norm(F - P1, axis=2)
+    d2 = np.linalg.norm(P2u - P1, axis=2)
+    d3 = np.linalg.norm(F - P2u, axis=2)
 
     with open(a.uscita, "w", newline="") as fh:
         fh.write(f"# {VERSIONE} mod1={int(a.mod1)} forza1={a.forza1:g} assi={a.assi} segni={a.segni} neutri={a.neutri} "
                  f"brillantezza={a.brillantezza} escursioni={a.escursioni} mod2={int(a.mod2)} "
                  f"regola={'curva' if a.regola_csv else f'{a.regola:g}'} forza2={a.forza2:g} sensibilita={a.sensibilita:g} "
                  f"molti={molti:g} uno={uno:g} unione_s={a.unione:g} separazione_s={a.separazione:g} segui={int(a.segui)} "
-                 f"ritardo_ms={a.ritardo:g} liscio_s={LISCIO_S:g} rilascio_ms={a.rilascio:g}\n")
+                 f"ritardo_ms={a.ritardo:g} liscio_s={LISCIO_S:g} rilascio_ms={a.rilascio:g} mod3={int(a.mod3)} "
+                 f"regola3={'curva' if a.regola3_csv else f'{a.regola3:g}'} forza3={a.forza3:g} sensibilita3={a.sensibilita3:g} "
+                 f"unione3_s={a.unione3:g} separazione3_s={a.separazione3:g} finestra3_s={a.finestra3:g}\n")
         w = csv.writer(fh)
         intest = ["t", "carrier"]
         for k in range(1, N + 1):
             intest += [f"x{k}", f"y{k}", f"z{k}", f"x1_{k}", f"y1_{k}", f"z1_{k}", f"legame{k}",
                        f"att{k}", f"brill{k}", f"rum{k}", f"dens{k}", f"din{k}", f"alt{k}", f"inv{k}"]
         intest += [f"s{i + 1}_{j + 1}" for i, j in zip(I, J)]
+        intest += [f"r{i + 1}_{j + 1}" for i, j in zip(I, J)]               # v3e: somiglianza di ritmo
+        intest += [f"legr{k}" for k in range(1, N + 1)]                    # v3e: legame del modulo 3
         w.writerow(intest)
         cb = colonna(2, riferita)
         for g in range(G):
@@ -534,6 +614,8 @@ def cmd_applica(a):
                       f"{P1[g, k, 0]:.5f}", f"{P1[g, k, 1]:.5f}", f"{P1[g, k, 2]:.5f}", f"{LEG[g, k]:.4f}"]
                 r += [("" if not np.isfinite(v) else f"{v:.4f}") for v in vals]
             r += [("" if not np.isfinite(v) else f"{v:.4f}") for v in S[g, I, J]]
+            r += [("" if not np.isfinite(v) else f"{v:.4f}") for v in RT[g]]
+            r += [f"{v:.4f}" for v in LEGR[g]]
             w.writerow(r)
 
     print(f"sorgenti {N}, punti {G}, passo {dt:.3f} s")
@@ -560,6 +642,20 @@ def cmd_applica(a):
         print("scarto del modulo 2 per suono (medio/massimo): " + "; ".join(f"{k + 1}: {d2[:, k].mean():.3f}/{d2[:, k].max():.3f}" for k in range(N)))
     else:
         print("modulo 2: spento")
+    if a.mod3:
+        print(f"modulo 3 (ritmo): regola {'curva da %+.2f a %+.2f' % (R3.min(), R3.max()) if a.regola3_csv else '%+.2f' % R3[0]}, "
+              f"forza {a.forza3:.2f}, molti {molti3:.2f}, uno {uno3:.2f}, finestra {a.finestra3:g} s, "
+              f"unione {a.unione3:g} s, separazione {a.separazione3:g} s")
+        rr = RT[np.isfinite(RT)]
+        if rr.size:
+            print(f"ritmo delle coppie (0 si alternano, 0,5 indipendenti, 1 insieme): min {rr.min():.2f}, "
+                  f"mediana {np.median(rr):.2f}, max {rr.max():.2f}")
+        else:
+            print("NOTA: nessuna coppia ha un ritmo misurabile (tracce ferme o silenziose): il modulo 3 non sposta niente.")
+        print("legame di ritmo per suono (medio/massimo): " + "; ".join(f"{k + 1}: {LEGR[:, k].mean():.2f}/{LEGR[:, k].max():.2f}" for k in range(N)))
+        print("scarto del modulo 3 per suono (medio/massimo): " + "; ".join(f"{k + 1}: {d3[:, k].mean():.3f}/{d3[:, k].max():.3f}" for k in range(N)))
+    else:
+        print("modulo 3 (ritmo): spento")
 
 
 def main():
@@ -596,9 +692,19 @@ def main():
     p.add_argument("--ritardo", type=float, default=1500.0)
     p.add_argument("--rampa", type=float, default=0.1)
     p.add_argument("--rilascio", type=float, default=150.0, help="inviluppo: tempo di rilascio in ms (v3d)")
+    p.add_argument("--mod3", type=int, default=0, help="modulo 3, ritmo (v3e)")
+    p.add_argument("--regola3", type=float, default=1.0)
+    p.add_argument("--regola3-csv", default="")
+    p.add_argument("--forza3", type=float, default=1.0)
+    p.add_argument("--sensibilita3", type=float, default=0.5)
+    p.add_argument("--unione3", type=float, default=0.3)
+    p.add_argument("--separazione3", type=float, default=0.3)
+    p.add_argument("--finestra3", type=float, default=0.5, help="finestra del confronto degli inviluppi (s)")
     a = ap.parse_args()
     a.forza1 = float(np.clip(a.forza1, 0, 1))
     a.forza2 = float(np.clip(a.forza2, 0, 1))
+    a.forza3 = float(np.clip(a.forza3, 0, 1))
+    a.finestra3 = float(np.clip(a.finestra3, 0.05, 5.0))
     cmd_applica(a)
 
 

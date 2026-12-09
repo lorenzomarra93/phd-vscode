@@ -50,6 +50,13 @@ slider29:esc6=0.5<0,1,0.01>-Forza del suono 6
 slider30:esc7=0.5<0,1,0.01>-Forza del suono 7
 slider31:esc8=0.5<0,1,0.01>-Forza del suono 8
 slider32:ril_ms=150<5,1000,1>-Inviluppo: rilascio (ms)
+slider33:m3=0<0,1,1{Spento,Acceso}>-Modulo ritmo
+slider34:regola3=1<-1,1,0.01>-Ritmo: regola (- contraddizione, + accordo)
+slider35:forza3=1<0,1,0.01>-Ritmo: forza
+slider36:sens3=0.5<0,1,0.01>-Ritmo: sensibilita
+slider37:unione3=0.3<0,10,0.05>-Ritmo: tempo di unione (s)
+slider38:separaz3=0.3<0,10,0.05>-Ritmo: tempo di separazione (s)
+slider39:fin3=0.5<0.05,5,0.05>-Ritmo: finestra (s)
 
 in_pin:none
 out_pin:none
@@ -60,9 +67,11 @@ ext_noinit = 1;
 // --- memoria condivisa (stessa mappa in timbro_spazio3.lua e timbro_spazio3_ascolta.lua) ---
 G_SERIE = 0; G_N = 1; G_NP = 2; G_T0 = 3; G_DT = 4; G_MODO = 6; G_T1 = 13; G_SORG = 20; G_NOMI = 40;
 G_BASE = 1000; G_M1 = 100000; G_FIN = 200000; G_Q = 300000; G_LEG = 530000; G_OV = 570000; G_CARR = 830000;
+G_RIT = 840000; G_LEGR = 960000;  // v3e: ritmo delle coppie (28 per punto), legame di ritmo (8 per punto)
 G_PM1 = 900; G_PFORZA1 = 901; G_PASSE = 902; G_PVERSO = 905; G_PNEUTRO = 908; G_PBRILL = 911; G_PM2 = 912;
 G_PREGOLA = 913; G_PREGC = 914; G_PFORZA2 = 915; G_PSENS = 916; G_PUNIONE = 917; G_PSEP = 918; G_PSEGUI = 919;
 G_PRITARDO = 920; G_PRILASCIO = 921; G_PESC = 930;
+G_PM3 = 940; G_PREGOLA3 = 941; G_PREGC3 = 942; G_PFORZA3 = 943; G_PSENS3 = 944; G_PUNIONE3 = 945; G_PSEP3 = 946; G_PFIN3 = 947;
 N_D = 7;  // descrittori per punto (v3d: 7 = inviluppo)
 G_CMD = 950; G_VIVO = 952; G_OCC = 953; G_TASTO = 954;
 
@@ -123,6 +132,9 @@ function qv(k, d) ( gmem[G_Q + (gc * N + k) * N_D + d - 1]; );
 function qvg(gi, k, d) ( gmem[G_Q + (gi * N + k) * N_D + d - 1]; );
 function ovv(i, j) local(a, b) ( a = min(i, j); b = max(i, j); a == b ? 1 : gmem[G_OV + gc * 64 + a * 8 + b]; );
 function legv(k) ( gmem[G_LEG + gc * N + k]; );
+// v3e: ritmo della coppia (i, j) e legame di ritmo del suono k
+function ritv(i, j) local(a, b) ( a = min(i, j); b = max(i, j); a == b ? 1 : gmem[G_RIT + gc * 28 + a * N - a * (a + 1) / 2 + b - a - 1]; );
+function legrv(k) ( gmem[G_LEGR + gc * N + k]; );
 
 function prepara() local(k, c, i) (
   k = 0;
@@ -215,7 +227,7 @@ function interruttore(x, y, su) (
   pulsante(x, y, 72, 22, su ? "acceso" : "spento", su);
 );
 
-@gfx 1180 780
+@gfx 1180 890
 gfx_setfont(1, "Helvetica Neue", 13);
 gfx_setfont(2, "Helvetica Neue", 13, 'b');
 gfx_setfont(3, "Helvetica Neue", 11);
@@ -244,7 +256,7 @@ dati ? (
   gc = 0; CC = 0;
 );
 NMAX = dati ? N : 8;
-su1 = m1 >= 0.5; su2 = m2 >= 0.5;
+su1 = m1 >= 0.5; su2 = m2 >= 0.5; su3 = m3 >= 0.5;
 
 // --- barra in alto ---
 setc(C_FIN); gfx_rect(0, 0, gfx_w, gfx_h);
@@ -483,7 +495,7 @@ dati && lmax > 0.01 ? (strcpy(#nm, 300 + kmax); sprintf(#t1, "il più legato: %d
 SX = 808; SY = 72; SS = 360;
 vista_s();
 gfx_setfont(2); setc(C_TESTO); testo(SX, 48, "Spazio");
-gfx_setfont(3); setc(C_TESTO2); testo(SX + 54, 50, "○ partenza  · singolo  ● gruppo  ◎ carrier");
+gfx_setfont(3); setc(C_TESTO2); testo(SX + 54, 50, "○ partenza  · singolo  ● uscita  ◎ carrier");
 setc(C_RADAR); gfx_rect(SX, SY, SS, SS);
 setc(0x7A7A7A); gfx_roundrect(SX, SY, SS, SS, 0, 0);
 projs(0, 0, 0); cx0 = pjx; cy0 = pjy;
@@ -568,9 +580,40 @@ clic && dentro(SX + 156, VB, 46, 24) ? (s_yaw = $pi / 2; s_pitch = 0;);
 setc(C_TESTO2); gfx_setfont(3); testo_d(SX + 206, VB, 154, 24, "trascina per ruotare");
 
 // =====================================================================================================
+// --- FASCIA: RITMO (modulo 3, v3e) ---
+RY = 474;
+gfx_setfont(2); setc(C_TESTO); testo(12, RY + 4, "Ritmo");
+gfx_setfont(3); setc(C_TESTO2); testo(60, RY + 6, "regola 1 sul ritmo: chi colpisce insieme / chi si alterna → unione · dopo il gruppo, non guarda lo spettro");
+interruttore(1096, RY, su3);
+clic && !preso && dentro(1096, RY, 72, 22) ? (m3 = su3 ? 0 : 1; tocca(33); preso = 1;);
+setc(C_CAMPO); gfx_rect(12, RY + 26, 1156, 86); setc(0x4A4A4A); gfx_roundrect(12, RY + 26, 1156, 86, 4, 1);
+segno(#v2, regola3); u = cursore(40, 12, RY + 32, 376, "Regola", regola3, -1, 1, #v2, su3);
+u >= 0 ? (regola3 = floor((u * 2 - 1) * 100 + 0.5) / 100; tocca(34););
+setc(su3 ? C_TESTO2 : C_SPENTO); gfx_setfont(3);
+testo(12 + 96, RY + 54, "◀ contraddizione"); testo_d(12 + 96, RY + 51, 376 - 96 - 64, 14, "accordo ▶");
+sprintf(#v3, "%d %%", floor(forza3 * 100 + 0.5)); u = cursore(41, 12, RY + 68, 376, "Forza", forza3, 0, 1, #v3, su3);
+u >= 0 ? (forza3 = floor(u * 100 + 0.5) / 100; tocca(35););
+sprintf(#v4, "%.2f", sens3); u = cursore(42, 400, RY + 32, 376, "Sensibilità", sens3, 0, 1, #v4, su3);
+u >= 0 ? (sens3 = floor(u * 100 + 0.5) / 100; tocca(36););
+sprintf(#v5, "%.2f s", fin3); u = cursore(43, 400, RY + 68, 376, "Finestra", fin3, 0.05, 5, #v5, su3);
+u >= 0 ? (fin3 = max(0.05, floor((0.05 + u * 4.95) * 20 + 0.5) / 20); tocca(39););
+sprintf(#v6, "%.2f s", unione3); u = cursore(44, 788, RY + 32, 376, "Unione", unione3, 0, 10, #v6, su3);
+u >= 0 ? (unione3 = floor(u * 200 + 0.5) / 20; tocca(37););
+sprintf(#v7, "%.2f s", separaz3); u = cursore(45, 788, RY + 68, 376, "Separazione", separaz3, 0, 10, #v7, su3);
+u >= 0 ? (separaz3 = floor(u * 200 + 0.5) / 20; tocca(38););
+setc(su3 ? C_TESTO2 : C_SPENTO); gfx_setfont(3);
+sprintf(#t1, "ritmo: 1 colpiscono insieme · 0,5 indipendenti · verso 0 si alternano. Sotto %.2f ognuno al suo posto, sopra %.2f un punto solo.",
+  max(0, sens3 - 0.25), min(1, sens3 + 0.25));
+dati && su3 ? (
+  lr = 0; k = 0; loop(N, lr += legrv(k); k += 1;); lr /= N;
+  sprintf(#t2, "  Adesso: legame di ritmo medio %.2f.", lr); strcat(#t1, #t2);
+);
+testo(18, RY + 96, #t1);
+
+// =====================================================================================================
 // --- SOTTO: SORGENTI ---
-TBX = 18; TBY = 494; TBW = 1144;
-cornice(12, 480, 1156, 252, "Sorgenti");
+TBX = 18; TBY = 606; TBW = 1144;
+cornice(12, 592, 1156, 252, "Sorgenti");
 setc(0xA9A9A9); gfx_rect(TBX, TBY, TBW, 20);
 setc(0x1A1A1A); gfx_setfont(2);
 testo(TBX + 4, TBY + 3, "CH"); testo(TBX + 28, TBY + 3, "Nome"); testo_c(TBX + 160, TBY, 22, 20, "◉");
@@ -588,6 +631,7 @@ loop(N_D,
 );
 gfx_setfont(3); setc(0x1A1A1A);
 testo_d(TBX + 904, TBY, 70, 20, "sovrapp."); testo_d(TBX + 978, TBY, 64, 20, CC >= 1 ? "segue" : "legame");
+testo_d(TBX + 1046, TBY, 60, 20, "ritmo");
 dati ? (
   k = 0;
   loop(N,
@@ -624,6 +668,10 @@ dati ? (
     setc(C_TESTO); testo_d(TBX + 904, y, 70, 18, #t1);
     CC >= 1 && k + 1 == CC ? strcpy(#t1, "carrier") : sprintf(#t1, "%.2f", legv(k));
     testo_d(TBX + 978, y, 64, 18, #t1);
+    // ritmo con la stessa riga di riferimento della sovrapposizione
+    v = k == rif ? -2 : ritv(k, rif);
+    v == -2 ? strcpy(#t1, "·") : v < 0 ? strcpy(#t1, "—") : sprintf(#t1, "%.2f", v);
+    setc(su3 ? C_TESTO : C_TESTO2); testo_d(TBX + 1046, y, 60, 18, #t1);
     setc(tcol(gmem[G_SORG + k])); gfx_rect(TBX + TBW - 6, y, 6, 18);
     k += 1;
   );
@@ -631,9 +679,9 @@ dati ? (
   setc(C_TESTO2); gfx_setfont(1); testo(TBX + 4, TBY + 28, "Nessun dato: seleziona le tracce e una zona di tempo, poi Preview o WRITE.");
 );
 setc(C_TESTO2); gfx_setfont(3);
-testo(TBX + 4, 682, "◉ clic = carrier. forza = quanto il timbro sposta quel suono dal suo Asse Centrale (0 = fermo). Δ = scarto dall'automazione.");
-testo(TBX + 4, 698, "Descrittori in grassetto = collegati a un asse (↔ Sx/Dx, ↕ Dietro/Davanti, ⇡ Elevazione); inv. = inviluppo. sovrapp. = con il carrier, o con la riga selezionata.");
-testo(TBX + 4, 714, "legame = quanto il suono è unito agli altri (0 al suo posto, 1 unito). Senza selezione di tempo o di tracce si usano quelle dell'ultimo calcolo.");
+testo(TBX + 4, 794, "◉ clic = carrier. forza = quanto il timbro sposta quel suono dal suo Asse Centrale (0 = fermo). Δ = scarto dall'automazione.");
+testo(TBX + 4, 810, "Descrittori in grassetto = collegati a un asse (↔ Sx/Dx, ↕ Dietro/Davanti, ⇡ Elevazione); inv. = inviluppo. sovrapp. e ritmo = con il carrier, o con la riga selezionata.");
+testo(TBX + 4, 826, "legame = quanto il suono è unito agli altri (0 al suo posto, 1 unito). Senza selezione di tempo o di tracce si usano quelle dell'ultimo calcolo.");
 
 // prima sorgente dell'encoder (in alto a destra della tabella)
 PSY = TBY + 20 + 8 * 18 + 4;
@@ -654,7 +702,10 @@ dati ? (
              (gmem[G_PREGC] < 0.5 && abs(regola - gmem[G_PREGOLA]) > 0.005) || abs(forza2 - gmem[G_PFORZA2]) > 0.005 ||
              abs(sens - gmem[G_PSENS]) > 0.005 || abs(unione - gmem[G_PUNIONE]) > 0.01 || abs(separaz - gmem[G_PSEP]) > 0.01 ||
              (segui >= 0.5) != (gmem[G_PSEGUI] >= 0.5) || abs(ritardo - gmem[G_PRITARDO]) > 1 ||
-             (asse_del(7) >= 0 && abs(ril_ms - gmem[G_PRILASCIO]) > 0.5);
+             (asse_del(7) >= 0 && abs(ril_ms - gmem[G_PRILASCIO]) > 0.5) ||
+             (m3 >= 0.5) != (gmem[G_PM3] >= 0.5) || (gmem[G_PREGC3] < 0.5 && abs(regola3 - gmem[G_PREGOLA3]) > 0.005) ||
+             abs(forza3 - gmem[G_PFORZA3]) > 0.005 || abs(sens3 - gmem[G_PSENS3]) > 0.005 || abs(fin3 - gmem[G_PFIN3]) > 0.01 ||
+             abs(unione3 - gmem[G_PUNIONE3]) > 0.01 || abs(separaz3 - gmem[G_PSEP3]) > 0.01;
   a = 0;
   loop(3,
     abs(max(0, asse_di(a)) - gmem[G_PASSE + a]) > 0.1 || (verso_di(a) >= 0.5) != (gmem[G_PVERSO + a] >= 0.5) ||
@@ -664,11 +715,12 @@ dati ? (
   k = 0; loop(N, abs(esc_di(k) - gmem[G_PESC + k]) > 0.005 ? cambiati = 1; k += 1;);
   segui >= 0.5 && carrier != CC && gmem[G_PSEGUI] >= 0.5 ? cambiati = 1;
   strcpy(#perche, cambiati ? "Controlli cambiati: premi Preview o WRITE. " : "");
-  !su1 && !su2 ? strcat(#perche, "Entrambi i moduli spenti: resta l'automazione. ") : (
-    su1 ? strcat(#perche, "Singolo suono acceso. ") : strcat(#perche, su2 ? "Singolo suono spento: il gruppo parte dalle curve sull'encoder. " : "Singolo suono spento. ");
+  !su1 && !su2 && !su3 ? strcat(#perche, "Tutti i moduli spenti: resta l'automazione. ") : (
+    su1 ? strcat(#perche, "Singolo suono acceso. ") : strcat(#perche, su2 || su3 ? "Singolo suono spento: si parte dalle curve sull'encoder. " : "Singolo suono spento. ");
     su2 ? (CC >= 1 ? (sprintf(#t1, "Gruppo verso il carrier %d. ", gmem[G_SORG + CC - 1]); strcat(#perche, #t1);)
                    : strcat(#perche, "Gruppo: ognuno verso chi gli somiglia. "))
         : strcat(#perche, "Gruppo spento. ");
+    strcat(#perche, su3 ? "Ritmo acceso. " : "Ritmo spento. ");
   );
   MODO_D < 0.5 ? strcat(#perche, "Preview: niente scritto.");
   testo(16, gfx_h - 28, #perche);

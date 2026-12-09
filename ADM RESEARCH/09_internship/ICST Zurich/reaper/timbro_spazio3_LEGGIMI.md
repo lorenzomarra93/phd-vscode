@@ -137,6 +137,19 @@ Il gruppo si scioglie fino ai posti dati dal singolo suono, non oltre: la regola
 - il legame medio;
 - il suono più legato.
 
+## Fascia in mezzo: ritmo (modulo 3, v3e)
+
+Il ritmo è un modulo a sé, **indipendente dalla sovrapposizione spettrale**: guarda solo come colpiscono i suoni. Viene dopo il gruppo (catena: singolo suono → gruppo → ritmo) e funziona anche da solo.
+
+- **Misura.** Per ogni coppia, la correlazione dei due inviluppi (quelli a 200 al secondo dell'analisi) sulla **Finestra** che guarda solo il passato, riportata a 0…1: **1 = colpiscono insieme, 0,5 = indipendenti, verso 0 = si alternano** (su colpi sintetici: insieme 1,00, alternati 0,28, indipendenti 0,51). Dove una delle due tracce è ferma o in silenzio si tiene l'ultimo valore.
+- **Regola** (−1…+1, automatizzabile come quella del gruppo): + accordo = chi colpisce insieme si unisce, chi si alterna resta separato (due ritmi in dialogo); − contraddizione = chi si alterna si unisce (l'alternanza diventa una linea sola), chi colpisce insieme si separa.
+- **Forza**, **Sensibilità** (centro della finestra Molti/Uno, ±0,25, di default 0,5), **Unione** e **Separazione** (di default 0,3 s, più corti del gruppo perché il ritmo cambia in fretta): come nel gruppo.
+- **Finestra** (0,05…5 s, di default 0,5): quanto passato guarda il confronto. Corta = reagisce colpo per colpo ma è nervosa; lunga = stabile ma in ritardo di circa metà finestra.
+- Niente carrier: ognuno va verso chi ha un ritmo simile (grappoli).
+- Con il modulo 1 spento anche il solo ritmo parte dalle curve presenti sull'encoder, come il gruppo.
+- Nella tabella, la colonna **ritmo** dà il valore con il carrier o con la riga selezionata; nella fascia c'è il legame di ritmo medio dell'istante.
+- Il pannello è più alto (890 px): se lo vedi tagliato, allarga la finestra.
+
 ## Destra: spazio
 
 Per ogni suono ci sono tre segni, collegati da una linea:
@@ -161,7 +174,7 @@ L'anello nero triplo indica il carrier. Dopo un Preview compare la scritta *prev
 
 ## Prova con il REAPER simulato (8 dicembre)
 
-Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **52 verifiche su 52** (19 dell'8 dicembre, più 22 della sera: caso «tutti al centro», partenza dalle curve dell'encoder, tasti Preview/WRITE, elevazione mai sotto l'ascoltatore, asse spento, brillantezza sempre riferita; più 11 dell'inviluppo v3d: passo 0,01 s, formula, colpo in un passo, coda non più veloce del rilascio, rilascio più lungo = coda più lunga senza rifare l'analisi, memoria condivisa, registro, ritorno a 0,05 s senza inviluppo).
+Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **63 verifiche su 63** (19 dell'8 dicembre, più 22 della sera: caso «tutti al centro», partenza dalle curve dell'encoder, tasti Preview/WRITE, elevazione mai sotto l'ascoltatore, asse spento, brillantezza sempre riferita; più 11 dell'inviluppo v3d: passo 0,01 s, formula, colpo in un passo, coda non più veloce del rilascio, rilascio più lungo = coda più lunga senza rifare l'analisi, memoria condivisa, registro, ritorno a 0,05 s senza inviluppo; più 11 del ritmo v3e: misura su colpi sintetici, valori fra 0 e 1, il ritmo lega e sposta con il gruppo spento, Forza 0, contraddizione, Regola automatizzata, solo ritmo dalle curve dell'encoder, memoria condivisa, registro).
 - Preview non scrive niente e mette il risultato nel pannello; da Actions vale come WRITE.
 - Il singolo suono segue la formula: errore 0,00005, cioè l'arrotondamento del file. Il dente scuro scende fra −0,45 e −0,17; il dente secco viene avanti.
 - Forza del suono 0: il suono resta sull'automazione.

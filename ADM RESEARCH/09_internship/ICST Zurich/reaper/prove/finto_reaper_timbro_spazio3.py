@@ -18,7 +18,8 @@ CART = f1.PROG / "timbro_spazio3_analisi"
 
 PAN_PAR = ["Modo", "Modulo 1", "Forza 1", "Asse X", "Asse Y", "Asse Z", "Verso X", "Verso Y", "Verso Z",
            "Neutro X", "Neutro Y", "Neutro Z", "Brillantezza", "Modulo 2", "Regola", "Forza 2", "Sensibilita",
-           "Unione", "Separazione", "Segui", "Carrier", "Ritardo", "Prima sorgente"] + [f"Escursione {k}" for k in range(1, 9)] + ["Rilascio"]
+           "Unione", "Separazione", "Segui", "Carrier", "Ritardo", "Prima sorgente"] + [f"Escursione {k}" for k in range(1, 9)] + ["Rilascio",
+           "Modulo 3", "Regola 3", "Forza 3", "Sensibilita 3", "Unione 3", "Separazione 3", "Finestra 3"]
 lua_par = "{" + ",".join(f'"{p}"' for p in PAN_PAR) + "}"
 f1.PRELUDIO = f1.PRELUDIO.replace(
     'local pan_par = {"Modo","Regola","Forza","Transizione","Sensibilita","Asse X","Asse Y",\n'
@@ -49,11 +50,12 @@ if PANNELLO_VAL[1] >= 0 then TIMBRO3_TASTO = PANNELLO_VAL[1] end
 assert "Timbro e spazio 3" in f1.PRELUDIO and "Escursione 8" in f1.PRELUDIO
 
 #        modo m1 forza1 ax ay az vx vy vz  nx   ny   nz  brill m2 regola forza2 sens unione sep segui carr rit  prima
-PAN0 = [0, 1, 1.0, 0, 1, 2, 0, 0, 0, 0.5, 0.5, 0.5, 0, 1, 1.0, 1.0, 0.6, 1.0, 0.3, 0, 1, 1500, 1] + [0.5] * 8 + [150]
+PAN0 = [0, 1, 1.0, 0, 1, 2, 0, 0, 0, 0.5, 0.5, 0.5, 0, 1, 1.0, 1.0, 0.6, 1.0, 0.3, 0, 1, 1500, 1] + [0.5] * 8 + [150, 0, 1.0, 1.0, 0.5, 0.3, 0.3, 0.5]
 I = {n: i for i, n in enumerate(["modo", "m1", "forza1", "ax", "ay", "az", "vx", "vy", "vz", "nx", "ny", "nz", "brill",
                                   "m2", "regola", "forza2", "sens", "unione", "sep", "segui", "carrier", "ritardo", "prima"])}
 I.update({f"esc{k}": 22 + k for k in range(1, 9)})
 I["ril"] = 31
+I.update({n: 32 + i for i, n in enumerate(["m3", "regola3", "forza3", "sens3", "unione3", "sep3", "fin3"])})
 
 
 def pan(**kw):
@@ -301,7 +303,8 @@ if __name__ == "__main__":
     ecarr = max(abs(P.gmem.get(830000 + gg, 0) - float(R[gg]["carrier"])) for gg in range(0, NP_, 13))
     esito(f"gmem: carrier intatto dopo le sovrapposizioni ({NP_} punti, scarto {ecarr:.3f})", ecarr < 1e-6 and max(P.gmem.keys()) < 1048576)
     reg = (CART / "registro/registro.csv").read_text().splitlines()
-    esito("registro: colonna rilascio_ms (intestazione e riga)", reg[0].endswith(",rilascio_ms") and reg[-1].endswith(",150"))
+    ic = reg[0].split(",").index("rilascio_ms") if "rilascio_ms" in reg[0].split(",") else -1
+    esito("registro: colonna rilascio_ms (intestazione e riga)", ic >= 0 and reg[-1].split(",")[ic] == "150")
     g = P.lancia(SCRIPT, pan(modo=0, m2=0, ax=0, ay=7, az=-2, ril=800), sel=SEL, ntracce=NT,
                  titolo="23. stesso calcolo con rilascio 800 ms (Preview)")
     R8 = leggi("risultato.csv")
@@ -312,6 +315,69 @@ if __name__ == "__main__":
     g = P.lancia(SCRIPT, pan(modo=0, m2=0, ax=0, ay=1, az=-2), sel=SEL, ntracce=NT, titolo="24. senza inviluppo: passo di nuovo 0,05 s")
     t24 = colonne(leggi("risultato.csv"), "t")
     esito(f"senza inviluppo il passo resta 0,05 s ({float(np.median(np.diff(t24))):.3f})", abs(float(np.median(np.diff(t24))) - 0.05) < 1e-3)
+
+    # 25-31. v3e: modulo 3, ritmo (indipendente dalla sovrapposizione spettrale)
+    import subprocess
+    prova = subprocess.run([str(ICST.parents[1] / ".venv/bin/python"), "-c", (
+        "import sys; sys.path.insert(0, %r)\n" % str(ICST / "pipeline") +
+        "import numpy as np, timbro_spazio3 as ts\n"
+        "t = np.arange(0, 4, 1 / 200)\n"
+        "def c(p, f):\n"
+        "    e = np.zeros_like(t)\n"
+        "    for x in np.arange(f, 4, p):\n"
+        "        m = t >= x; e[m] = np.maximum(e[m], 0.9 * np.exp(-(t[m] - x) / 0.08))\n"
+        "    return e\n"
+        "a = c(0.25, 0)\n"
+        "print(*[round(float(np.nanmedian(ts.misura_ritmo(a, b, 100)[0][200:])), 3) for b in (c(0.25, 0), c(0.25, 0.125), c(0.31, 0.05))])\n")],
+        capture_output=True, text=True)
+    try:
+        r_ins, r_alt, r_ind = (float(v) for v in prova.stdout.split())
+    except ValueError:
+        print(prova.stderr)
+        r_ins = r_alt = r_ind = -1
+    esito(f"misura del ritmo: insieme {r_ins:.2f}, alternati {r_alt:.2f}, indipendenti {r_ind:.2f}",
+          r_ins > 0.95 and 0 <= r_alt < 0.4 and 0.4 < r_ind < 0.6)
+    g = P.lancia(SCRIPT, pan(modo=1, m2=0, ax=0, ay=7, az=-2, m3=1, regola3=1.0), sel=SEL, ntracce=NT,
+                 titolo="25. ritmo acceso (accordo), gruppo spento, inviluppo sul fronte")
+    R, B = leggi("risultato.csv"), leggi("base_campionata.csv")
+    t = colonne(R, "t")
+    m = dentro(t, *SEL)
+    rr = np.concatenate([colonne(R, f"r{i}_{j}") for i in range(1, 4) for j in range(i + 1, 5)])
+    rr = rr[np.isfinite(rr)]
+    esito(f"ritmo delle coppie fra 0 e 1 ({rr.size} valori, da {rr.min():.2f} a {rr.max():.2f})", rr.size > 0 and rr.min() >= 0 and rr.max() <= 1)
+    lgr = max(np.nanmax(colonne(R, f"legr{k}")) for k in range(1, 5))
+    mov = max(np.abs(colonne(R, f"{a}{k}") - colonne(R, f"{a}1_{k}"))[m].max() for a in "xyz" for k in range(1, 5))
+    esito(f"il ritmo lega (legame massimo {lgr:.2f}) e sposta (max {mov:.3f}) con il gruppo spento", lgr > 0.05 and mov > 0.01)
+    esito("console: modulo 3 con la sua regola", any("Modulo 3 (ritmo): regola +1.00" in str(v) for v in g.CONSOLE.values()))
+    N_, NP_ = int(P.gmem[1]), int(P.gmem[2])
+    gq = 401
+    er = abs(P.gmem[840000 + gq * 28 + 0] - (float(R[gq]["r1_2"]) if R[gq]["r1_2"] else -1))
+    er += abs(P.gmem[840000 + gq * 28 + 4] - (float(R[gq]["r2_4"]) if R[gq]["r2_4"] else -1))   # (2,4) = 5a coppia con 4 suoni
+    el = max(abs(P.gmem[960000 + gq * N_ + k] - float(R[gq][f"legr{k + 1}"])) for k in range(N_))
+    esito(f"gmem: ritmo delle coppie e legame di ritmo (scarto {er + el:.5f}), indice massimo < 1048576",
+          er + el < 1e-3 and max(P.gmem.keys()) < 1048576)
+    reg = (CART / "registro/registro.csv").read_text().splitlines()
+    esito("registro: colonne del modulo 3", reg[0].endswith("mod3,regola3,forza3,sensibilita3,unione3_s,separazione3_s,finestra3_s")
+          and reg[-1].split(",")[-7] == "1")
+    g = P.lancia(SCRIPT, pan(modo=0, m2=0, ax=0, ay=7, az=-2, m3=1, forza3=0.0), sel=SEL, ntracce=NT, titolo="26. ritmo con forza 0")
+    R0 = leggi("risultato.csv")
+    e0 = max(np.abs(colonne(R0, f"{a}{k}") - colonne(R0, f"{a}1_{k}")).max() for a in "xyz" for k in range(1, 5))
+    esito(f"forza del ritmo 0: resta l'uscita del modulo 1 (scarto {e0:.6f})", e0 < 3e-5)
+    g = P.lancia(SCRIPT, pan(modo=0, m2=0, ax=0, ay=7, az=-2, m3=1, regola3=-1.0), sel=SEL, ntracce=NT, titolo="27. ritmo in contraddizione")
+    Rc = leggi("risultato.csv")
+    # in contraddizione si legano le coppie con ritmo basso: legame atteso piu' alto dove il ritmo e' sotto Molti
+    esito("contraddizione: si legano le coppie che non colpiscono insieme",
+          any("Modulo 3 (ritmo): regola -1.00" in str(v) for v in g.CONSOLE.values())
+          and max(np.nanmax(colonne(Rc, f"legr{k}")) for k in range(1, 5)) > 0.05)
+    P.envs["Regole|0|33"] = [(2.0, -1.0, 0, 0), (26.0, 1.0, 0, 0)]
+    g = P.lancia(SCRIPT, pan(modo=0, m2=0, ax=0, ay=7, az=-2, m3=1), sel=SEL, ntracce=NT, titolo="28. Regola del ritmo automatizzata")
+    esito("Regola del ritmo letta come curva", any("Modulo 3 (ritmo): regola dall'automazione" in str(v) for v in g.CONSOLE.values())
+          and (CART / "regola3.csv").exists())
+    del P.envs["Regole|0|33"]
+    g = P.lancia(SCRIPT, pan(modo=0, m1=0, m2=0, m3=1), sel=SEL, ntracce=NT, titolo="29. solo il ritmo, modulo 1 spento")
+    esito("solo il ritmo: parte dalle curve sull'encoder", any("Partenza di gruppo e ritmo (modulo 1 spento)" in str(v) for v in g.CONSOLE.values()))
+    g = P.lancia(SCRIPT, pan(modo=0, m2=1, m3=0), sel=SEL, ntracce=NT, titolo="30. ritmo spento: il gruppo come prima")
+    esito("ritmo spento: console 'Modulo 3 (ritmo): spento'", any("Modulo 3 (ritmo): spento" in str(v) for v in g.CONSOLE.values()))
 
     print("\nRIASSUNTO:", sum(c for _, c in ok_tutti), "di", len(ok_tutti), "verifiche passate")
     for n, c in ok_tutti:

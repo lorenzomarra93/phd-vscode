@@ -3,6 +3,10 @@
 --     dato dall'automazione (punto neutro fisso), mappa comune, forza per suono (era «escursione»), Forza.
 --   Modulo 2, gruppo: regola 1 come il legame variabile v2.1 estesa a 8 suoni (+ accordo, - contraddizione),
 --     Forza, Sensibilita' (centro della finestra Molti/Uno), tempi di Unione e Separazione, carrier.
+--   v3e (8 dic, notte): modulo 3, RITMO, dopo il gruppo e indipendente dalla sovrapposizione spettrale: somiglianza
+--     di ritmo = correlazione degli inviluppi (insieme 1, indipendenti 0,5, alternati verso 0), con Regola, Forza,
+--     Sensibilita', Finestra, Unione e Separazione propri; Regola del ritmo automatizzabile come quella del gruppo.
+--     Con il modulo 1 spento anche il solo ritmo parte dalle curve presenti sull'encoder.
 --   v3d (8 dic, notte): descrittore 7 "inviluppo" (attacco istantaneo, Rilascio regolabile nel pannello): sul colpo
 --     il suono va da una parte, nella coda torna. Con l'inviluppo su un asse il passo della griglia scende a 0,01 s.
 --     Memoria condivisa ridisposta (7 descrittori per punto; sovrapposizioni e carrier non si accavallano piu').
@@ -23,7 +27,7 @@
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-12-08-v3d"
+local VERSIONE     = "2026-12-08-v3e"
 local VERSIONE_AN  = "2026-12-08-v3d-analisi"
 local PANEL_NAME   = "timbro e spazio 3"
 local ENCODER_NAME = "ambiencoder"
@@ -39,13 +43,17 @@ local TITOLO       = "Timbro e spazio 3"
 -- cursori del pannello (indice del parametro = numero del cursore - 1)
 local P = { modo = 0, m1 = 1, forza1 = 2, asse = 3, segno = 6, neutro = 9, brill = 12, m2 = 13, regola = 14,
             forza2 = 15, sens = 16, unione = 17, separazione = 18, segui = 19, carrier = 20, ritardo = 21,
-            prima = 22, esc = 23, rilascio = 31 }
+            prima = 22, esc = 23, rilascio = 31,
+            m3 = 32, regola3 = 33, forza3 = 34, sens3 = 35, unione3 = 36, separazione3 = 37, finestra3 = 38 }
 -- memoria condivisa (stessa mappa nel pannello)
 local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, modo = 6, t1 = 13, sorg = 20, nomi = 40,
             base = 1000, m1 = 100000, fin = 200000, q = 300000, leg = 530000, ov = 570000, carr = 830000,
+            rit = 840000, legr = 960000,      -- v3e: ritmo delle coppie (28 per punto), legame di ritmo (8 per punto)
             p_m1 = 900, p_forza1 = 901, p_asse = 902, p_segno = 905, p_neutro = 908, p_brill = 911, p_m2 = 912,
             p_regola = 913, p_regc = 914, p_forza2 = 915, p_sens = 916, p_unione = 917, p_sep = 918, p_segui = 919,
-            p_ritardo = 920, p_rilascio = 921, p_esc = 930 }
+            p_ritardo = 920, p_rilascio = 921, p_esc = 930,
+            p_m3 = 940, p_regola3 = 941, p_regc3 = 942, p_forza3 = 943, p_sens3 = 944, p_unione3 = 945, p_sep3 = 946,
+            p_fin3 = 947 }
 local MENU = { [0] = "nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "f0 (altezza)", "inviluppo" }
 local N_D = 7                  -- descrittori per punto (colonne del risultato e memoria condivisa)
 local ASSI = { "Sx/Dx", "Dietro/Davanti", "Elevazione" }
@@ -135,9 +143,17 @@ local ritardo  = clamp(par(P.ritardo), 0, 4000)
 local prima    = clamp(math.floor(par(P.prima) + 0.5), 1, 64)
 local esc = {}
 for k = 1, N do esc[k] = clamp(par(P.esc + k - 1), 0, 1) end
+-- v3e: modulo 3, ritmo
+local m3       = acceso(P.m3)
+local regola3  = clamp(par(P.regola3), -1, 1)
+local forza3   = clamp(par(P.forza3), 0, 1)
+local sens3    = clamp(par(P.sens3), 0, 1)
+local unione3  = clamp(par(P.unione3), 0, 10)
+local separaz3 = clamp(par(P.separazione3), 0, 10)
+local fin3     = clamp(par(P.finestra3), 0.05, 5)
 -- modulo 1 spento (o senza effetto) e gruppo acceso: il gruppo parte dalle curve presenti sull'encoder
 local m1_attivo = m1 and forza1 > 0 and (assi[1] + assi[2] + assi[3]) > 0
-local solo_gruppo = m2 and not m1_attivo
+local solo_gruppo = (m2 or m3) and not m1_attivo
 local function unisci(V, f) local s = {} for i = 1, #V do s[i] = string.format(f or "%.3f", V[i]) end return table.concat(s, ",") end
 
 -- parametri X/Y/Z cercati per nome ("X 1", "Y 1"...), mai per posizione
@@ -557,6 +573,27 @@ if REG then
   regola_auto = reg_max - reg_min >= 0.005
   if not regola_auto then regola = REG[1] end
 end
+-- v3e: Regola del ritmo, fissa o dall'automazione
+local REG3 = curva_pannello(P.regola3, -1, 1)
+local regola3_auto, reg3_min, reg3_max = false, regola3, regola3
+if REG3 then
+  reg3_min, reg3_max = 1, -1
+  for g = 1, npunti do
+    REG3[g] = clamp(REG3[g], -1, 1)
+    reg3_min, reg3_max = math.min(reg3_min, REG3[g]), math.max(reg3_max, REG3[g])
+  end
+  regola3_auto = reg3_max - reg3_min >= 0.005
+  if not regola3_auto then regola3 = REG3[1] end
+end
+local FILE_R3 = cartella .. "/regola3.csv"
+os.remove(FILE_R3)
+if regola3_auto then
+  local f3 = io.open(FILE_R3, "w")
+  if not f3 then avviso("Non riesco a scrivere:\n" .. FILE_R3) return end
+  f3:write("t,regola3\n")
+  for g = 1, npunti do f3:write(string.format("%.4f,%.4f\n", TS[g], REG3[g])) end
+  f3:close()
+end
 local FILE_R = cartella .. "/regola.csv"
 os.remove(FILE_R)
 if regola_auto then
@@ -577,6 +614,9 @@ local cmd = string.format('"%s" "%s" applica "%s" "%s" "%s" --mod1 %d --forza1 %
   unisci(neutri), brill, unisci(esc), m2 and 1 or 0, regola, forza2, sens, unione, separaz, FILE_C, ritardo,
   rilascio, segui and " --segui" or "")
 if regola_auto then cmd = cmd .. string.format(' --regola-csv "%s"', FILE_R) end
+cmd = cmd .. string.format(' --mod3 %d --regola3 %.4f --forza3 %.4f --sensibilita3 %.4f --unione3 %.3f --separazione3 %.3f'
+  .. ' --finestra3 %.3f', m3 and 1 or 0, regola3, forza3, sens3, unione3, separaz3, fin3)
+if regola3_auto then cmd = cmd .. string.format(' --regola3-csv "%s"', FILE_R3) end
 local uscita = esegui(cmd)
 if not uscita then avviso("Python si e' fermato durante il calcolo: il messaggio e' nella console.") return end
 
@@ -602,7 +642,7 @@ for i, nome in ipairs(testa) do COL[nome] = i end
 -- per sorgente: x, y, z, x1, y1, z1, legame, att, brill, rum, dens, din, alt, inv (14 colonne dopo t e carrier)
 local FX, FY, FZ, MX, MY, MZ, LG, QQ = {}, {}, {}, {}, {}, {}, {}, {}
 local NP = N * (N - 1) // 2
-local OV = {}
+local OV, RT, LGR = {}, {}, {}
 for g = 1, npunti do
   local r = R[g]
   for k = 1, N do
@@ -615,6 +655,8 @@ for g = 1, npunti do
   end
   local c0 = 2 + N * (7 + N_D)
   for p = 1, NP do OV[(g - 1) * NP + p] = tonumber(r[c0 + p]) or -1 end
+  for p = 1, NP do RT[(g - 1) * NP + p] = tonumber(r[c0 + NP + p]) or -1 end
+  for k = 1, N do LGR[(g - 1) * N + k] = tonumber(r[c0 + 2 * NP + k]) or 0 end
 end
 
 -- 6. scrittura nell'encoder (solo in modo Applica) -----------------------------------------------
@@ -696,6 +738,8 @@ for a = 1, 3 do W(G.p_asse + a - 1, assi[a]); W(G.p_segno + a - 1, segni[a] < 0 
 W(G.p_m2, m2 and 1 or 0); W(G.p_regola, regola); W(G.p_regc, regola_auto and 1 or 0); W(G.p_forza2, forza2)
 W(G.p_sens, sens); W(G.p_unione, unione); W(G.p_sep, separaz); W(G.p_segui, segui and 1 or 0); W(G.p_ritardo, ritardo)
 W(G.p_rilascio, rilascio)
+W(G.p_m3, m3 and 1 or 0); W(G.p_regola3, regola3); W(G.p_regc3, regola3_auto and 1 or 0); W(G.p_forza3, forza3)
+W(G.p_sens3, sens3); W(G.p_unione3, unione3); W(G.p_sep3, separaz3); W(G.p_fin3, fin3)
 for k = 1, 8 do W(G.p_esc + k - 1, k <= N and esc[k] or 0) end
 for k = 1, N do
   W(G.sorg + k - 1, sorg[k].num)
@@ -712,6 +756,7 @@ for g = 1, npunti do
     W(G.fin + o, FX[i]); W(G.fin + o + 1, FY[i]); W(G.fin + o + 2, FZ[i])
     for d = 1, N_D do W(G.q + (i - 1) * N_D + d - 1, QQ[(i - 1) * N_D + d]) end
     W(G.leg + i - 1, LG[i])
+    W(G.legr + i - 1, LGR[i])
   end
   -- coppie i < j in una tavola 8 x 8 per punto: indice g*64 + i*8 + j (0-based)
   local p = 0
@@ -719,6 +764,7 @@ for g = 1, npunti do
     for j = i + 1, N - 1 do
       p = p + 1
       W(G.ov + (g - 1) * 64 + i * 8 + j, OV[(g - 1) * NP + p])
+      W(G.rit + (g - 1) * 28 + p - 1, RT[(g - 1) * NP + p])     -- coppie nell'ordine (1,2), (1,3) ... (2,3) ...
     end
   end
   W(G.carr + g - 1, CARR[g])
@@ -753,9 +799,15 @@ if fv then
   local tutto = fv:read("a")
   fv:close()
   local prima_riga, resto = tutto:match("^([^\n]*)\n(.*)$")
-  if prima_riga and not prima_riga:find("rilascio_ms", 1, true) then
-    local fw = io.open(reg, "w")
-    if fw then fw:write(prima_riga .. ",rilascio_ms\n" .. resto) fw:close() end
+  if prima_riga then
+    local agg = ""
+    for _, col in ipairs({ "rilascio_ms", "mod3", "regola3", "forza3", "sensibilita3", "unione3_s", "separazione3_s", "finestra3_s" }) do
+      if not prima_riga:find(col, 1, true) then agg = agg .. "," .. col end
+    end
+    if agg ~= "" then
+      local fw = io.open(reg, "w")
+      if fw then fw:write(prima_riga .. agg .. "\n" .. resto) fw:close() end
+    end
   end
 end
 local fr = io.open(reg, "a")
@@ -763,14 +815,16 @@ if fr then
   if nuovo then
     fr:write("quando,t0,t1,modo,mod1,forza1,assi,segni,neutri,brillantezza,escursioni,mod2,regola,forza2,sensibilita,"
       .. "unione_s,separazione_s,segui,carrier_usati,ritardo_ms,sorgenti,scarto1_medio,scarto1_max,scarto2_medio,scarto2_max,"
-      .. "file,versione,rilascio_ms\n")
+      .. "file,versione,rilascio_ms,mod3,regola3,forza3,sensibilita3,unione3_s,separazione3_s,finestra3_s\n")
   end
-  fr:write(string.format("%s,%.3f,%.3f,%s,%d,%.2f,%s,%s,%s,%s,%s,%d,%s,%.2f,%.2f,%.2f,%.2f,%d,%s,%.0f,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s,%.0f\n",
+  fr:write(string.format("%s,%.3f,%.3f,%s,%d,%.2f,%s,%s,%s,%s,%s,%d,%s,%.2f,%.2f,%.2f,%.2f,%d,%s,%.0f,%d-%d,%.3f,%.3f,%.3f,%.3f,%s,%s,%.0f,%d,%s,%.2f,%.2f,%.2f,%.2f,%.2f\n",
     quando, t0, t1, modo == 1 and "applica" or "mostra", m1 and 1 or 0, forza1, unisci(assi, "%d"):gsub(",", "/"),
     (unisci(segni, "%d"):gsub(",", "/")), (unisci(neutri, "%.2f"):gsub(",", "/")), brill, (unisci(esc, "%.2f"):gsub(",", "/")),
     m2 and 1 or 0, regola_auto and string.format("curva%+.2f/%+.2f", reg_min, reg_max) or string.format("%.2f", regola),
     forza2, sens, unione, separaz, segui and 1 or 0, table.concat(usati, "/"), ritardo, prima, prima + N - 1,
-    s1_med, s1_max, s2_med, s2_max, quando .. "_risultato.csv", VERSIONE, rilascio))
+    s1_med, s1_max, s2_med, s2_max, quando .. "_risultato.csv", VERSIONE, rilascio, m3 and 1 or 0,
+    regola3_auto and string.format("curva%+.2f/%+.2f", reg3_min, reg3_max) or string.format("%.2f", regola3),
+    forza3, sens3, unione3, separaz3, fin3))
   fr:close()
   local a, b = io.open(RIS, "r"), io.open(cartella .. "/registro/" .. quando .. "_risultato.csv", "w")
   if a and b then b:write(a:read("a")) end
@@ -806,8 +860,12 @@ local msg = {
       forza2 * 100, sens, clamp(sens - 0.25, 0, 1), clamp(sens + 0.25, 0, 1), unione, separaz,
       segui and ((carrier_auto and "dall'automazione" or "fisso") .. " (valori usati: " .. table.concat(usati, ", ") .. ")"
         .. string.format(", ritardo massimo %.1f s", ritardo / 1000)) or "spento")) or "Modulo 2: spento.",
-  solo_gruppo and string.format("Scarto del gruppo dalle curve di partenza: medio %.3f, massimo %.3f (unita' della scena).", s2_med, s2_max)
-    or string.format("Scarto del modulo 1 dall'automazione: medio %.3f, massimo %.3f. Scarto del modulo 2: medio %.3f, massimo %.3f (unita' della scena).",
+  m3 and ((regola3_auto and string.format("Modulo 3 (ritmo): regola dall'automazione da %+.2f a %+.2f", reg3_min, reg3_max)
+      or string.format("Modulo 3 (ritmo): regola %+.2f", regola3))
+    .. string.format(", forza %.0f %%, sensibilita' %.2f (molti %.2f, uno %.2f), finestra %.2f s, unione %.2f s, separazione %.2f s.",
+      forza3 * 100, sens3, clamp(sens3 - 0.25, 0, 1), clamp(sens3 + 0.25, 0, 1), fin3, unione3, separaz3)) or "Modulo 3 (ritmo): spento.",
+  solo_gruppo and string.format("Scarto di gruppo e ritmo dalle curve di partenza: medio %.3f, massimo %.3f (unita' della scena).", s2_med, s2_max)
+    or string.format("Scarto del modulo 1 dall'automazione: medio %.3f, massimo %.3f. Scarto di gruppo e ritmo: medio %.3f, massimo %.3f (unita' della scena).",
     s1_med, s1_max, s2_med, s2_max),
 }
 if modo == 1 then
@@ -815,7 +873,7 @@ if modo == 1 then
 end
 msg[#msg + 1] = "Python:\n" .. (uscita_an ~= "" and uscita_an or "") .. uscita
 if solo_gruppo then
-  msg[#msg + 1] = "Partenza del gruppo (modulo 1 spento): " .. part_txt .. ". La base del modulo 1 resta salvata a parte."
+  msg[#msg + 1] = "Partenza di gruppo e ritmo (modulo 1 spento): " .. part_txt .. ". La base del modulo 1 resta salvata a parte."
 end
 msg[#msg + 1] = base_nuova and ("Copia dell'automazione di base aggiornata: " .. FILE_BASE) or "Automazione di base: copia salvata (intatta)."
 if troppe then msg[#msg + 1] = "Nota: piu' di " .. MAX_SORGENTI .. " tracce selezionate, usate le prime " .. MAX_SORGENTI .. "." end
