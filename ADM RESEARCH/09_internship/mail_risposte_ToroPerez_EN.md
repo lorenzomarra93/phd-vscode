@@ -899,3 +899,25 @@ Allegato: `ICST Zurich/protocollo/protocol_study_EN.md` (esportarlo in PDF prima
 >
 > Best,
 > Lorenzo
+
+## T. Risposta a Hanna: metodologia e ascolto comparativo (10 dicembre 2026, bozza NON inviata)
+
+Contesto: `ICST_Zurich.md` §130. Destinataria: probabilmente Hanna Järveläinen, da confermare. Sostituisce la bozza §P.
+
+> Dear Hanna,
+>
+> Thank you for the suggestion. Yes, I would like to include comparative listening, using passages from the piece itself.
+>
+> The study is practice-led, so my main data come from composing. For each passage I record whether I keep, correct or reverse what the timbre analysis proposes, and why. The listening sessions in January would be an outside check on those decisions.
+>
+> I have one doubt about comparing a version with the descriptor automation and a version without it. Listeners might hear a difference simply because one version moves, and I could not tell whether the link with timbre matters. I would rather compare short passages (20 to 30 seconds) in pairs, without saying which version is which:
+>
+> 1. The descriptor automation against the same movements assigned to the wrong sounds. In which version do the movements seem to belong to the sounds?
+> 2. The descriptor automation against a version I spatialise by hand, without the analysis. Which one works better musically, and why?
+>
+> I am thinking of four passages and about six listeners from the ICST, thirty minutes each including a short discussion. With so few people I would report the answers descriptively and make no general claims about perception.
+>
+> Could we meet for half an hour before the Christmas break? I would like your opinion on the control version and the number of listeners. I also need to know whether ZHdK requires an ethics or consent procedure.
+>
+> Best,
+> Lorenzo
