@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 523 voci; citata 78, da-leggere 375, letta 68, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 540 voci; citata 78, da-leggere 390, letta 70, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -77,6 +77,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Schubert 2006
 - cap. 5: Schütz 2024
 - cap. 5: Sciarrino 1998
+- cap. 5: Topper 2002
 - cap. 5: Valkenburg 2001
 - cap. 5: Zölzer 2006
 - cap. 6: Bryan-Kinns 2022
@@ -101,6 +102,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Guastavino 2025
 - cap. 7: Lartillot 2016
 - cap. 7: Lartillot 2017
+- cap. 7: Molter 2020
 - cap. 7: Moore 2024
 - cap. 7: Sander 2022
 - cap. 7: Sandler 2017
@@ -199,6 +201,24 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 2026-12-07 | Sciarrino 1998 | 5.6 | Il taglio resta della mano | confermata | pp. 140–141 (marcatori di pagina radi nell'OCR in questa zona): "la scelta del punto in cui cadrà l'interruzione diviene importantissima per il risultato estetico. Non conta che siano valutazioni istintive o meno, a guidare l'artista". |
 | 2026-12-07 | Kendall 2010 | 5.6 | Livello 1 brillante = alto | confermata, con un contrasto | p. 231: "bright events appear more elevated than dark ones" (nota `literature_notes/kendall2010.md`). Ma Cross 2023, p. 232, nega il legame (nota `cross2023.md`): se la quota entra nelle funzioni di forma, la tesi deve dire perché segue Kendall. |
 
+
+**Fuori dal cap. 4: il §2 del paper ICST (`ADM RESEARCH/09_internship/ICST Zurich/paper_spazio_timbro.md`), da cui verrà la rassegna del cap. 5.** Dal 10 dic sera, perché il cap. 4 è chiuso e Lorenzo non ha scritto testo nuovo. Controllate sulle note di lettura (e, per Einbond, sul PDF aperto). Il paper non si modifica: le precisazioni servono quando il testo passerà nel cap. 5.
+
+| Data | Citazione | § del paper | Che cosa le fa dire il paper | Esito | Pagina o motivo |
+|---|---|---|---|---|---|
+| 2026-12-10 | Topper, Burtner e Serafin 2002 | 2.1 | Scompongono un algoritmo di sintesi in componenti spettrali, una per altoparlante "o a un gruppo"; secondo la distribuzione si fondono o si separano; l'*objecthood* diventa strumento | confermata, con una precisazione | pp. 133–134 (DAFx-02): "situating it on the threshold of streaming, between unity and multiplicity" (p. 133); fusione o localizzazione secondo come le componenti sono spazializzate (p. 134). Nella nota ogni componente va a un altoparlante di un anello di otto: "o a un gruppo" non trovato. Senza DOI, non in `tesi.bib`. Nota `topper2002.md`. |
+| 2026-12-10 | Wolstanholme, Vahidi e McPherson 2023 | 2.1 | Parziali, bin o bande disposti attorno all'ascoltatore "sotto una cupola"; fusione con inviluppo comune, separazione più facile con spettri inarmonici e verso il bordo della sala | da precisare | I tre risultati ci sono (nota `wolstanholme2023.md`), ma: (1) l'impianto è un sistema a 16 canali con VBAP all'Iklectik Art Lab, la nota non parla di cupola; (2) sono ascolti degli autori, senza test con ascoltatori: "osservano" regge, va detto. La nota non ha pagine. |
+| 2026-12-10 | Truax 1998 | 2.1 | Flussi di grani non sincronizzati su canali diversi, senza panning: segnali decorrelati, il suono acquista volume se resta fuso | confermata | Sez. I e II (versione web dell'autore, senza pagine della rivista): "Uncorrelated signals will increase the apparent volume of a sound provided there is a basis for perceptual fusion"; "with no use of panning". Per la pagina serve *Organised Sound* 3(2): 141–146. Nota `truax1998.md`. |
+| 2026-12-10 | Einbond 2017 | 2.1 | In *Cartographies* (2014) analizza dal vivo il pianoforte e ne usa i descrittori per spazializzare l'elettronica sulla cupola dello ZKM | confermata, con una precisazione | p. 65 (PDF aperto, City): "descriptor values analyzed from the live performers are used to pilot spatial trajectories of prerecorded samples"; p. 66: il mosaico usa "the prerecorded database of piano samples". L'elettronica spazializzata sono campioni di pianoforte preregistrati, non il suono dal vivo: conviene dirlo. |
+| 2026-12-10 | Gatti e Fiorini 2025 | 2.1 | I descrittori guidano una traiettoria circolare con metafore esplicite (più attacchi, moto più veloce; più rumore, più spazio); con un esecutore che guida, gli altri a angoli fissi per restare separati | confermata | SMC 2025, §2.4 e §3.3 (nota `gatti2025.md`, senza pagine): velocità da variazione spettrale e attacchi; "un rumore bianco occupa più volume"; modo *Influencer Leader* con le sorgenti a 180° o a intervalli angolari. Nella nota l'influencer è una sorgente (un agente o l'esecutore): "esecutore" regge solo se è il musicista a fare da influencer. |
+| 2026-12-10 | Lee 2026 | 2.1 | Spazializzazione come composizione, non missaggio finale; posizione, traiettoria, larghezza e diffusione scritte dall'autore; i dati dell'esecutore muovono anche lo spazio | confermata | Atti Timbre 2026, arXiv 2610.29026 (4 pp., nota `lee2026.md` senza pagine): "Spatialisation is treated as composition rather than post-mix"; dati MIDI del percussionista (velocity, CC, MPE) anche sullo spazio. È un *research-creation report* senza valutazione. |
+| 2026-12-10 | Lewis e Stavropoulos 2025 | 2.5 | Lo spazio va inteso come "an embodied, relational and even political act" | confermata | p. 88, citazione esatta: "It is no longer sufficient to view the spatial aspect of sonic art purely as a musical parameter, compositional technique or engineering problem; it must be understood as an embodied, relational and even political act." Nota `lewis2025.md`. |
+| 2026-12-10 | Lewis e Stavropoulos 2025 (su Loveless e Bhagat) | 2.5 | Precisione spaziale, controllo del materiale e autorità del compositore come valori delle sale immersive moderniste | confermata, su fonte secondaria | p. 87, riassunto dell'editoriale: "the supremacy of composer authority". Il paper lo dichiara ("nel riassunto dell'editoriale"); l'articolo di Loveless e Bhagat non è stato letto. Romero 2025 resta da controllare sul suo testo. |
+| 2026-12-10 | Nyström 2017 | 2.1 | La tessitura spaziale è processuale, relazionale ed emergente, non riducibile alla morfologia di un oggetto | confermata | Manoscritto accettato (City), p. 4: "Spatial texture arises from relationships among sounds"; p. 7: il moto "emerges in the collective pattern rather than in trajectories of the parts". Pagine del manoscritto, non della rivista (*Organised Sound* 22(3): 336–344). Nota `nystrom2017.md`. |
+| 2026-12-10 | Bremen e Middlebrooks 2013 | 2.2 | Circa 10 dB di guadagno a 600 Hz e quasi nulla a 4 kHz nella stessa banda; in un'altra banda guadagno robusto anche con attacchi sincroni; nei gravi le ITD pesano più dell'attacco comune | confermata | Abstract (p. 1): "Substantial spatial release was observed in conditions in which the onsets of the signal and all masker components were synchronized"; p. 9: gli indizi spaziali "even outweighed temporal cues". I valori di 10 dB e 4 kHz sono nella nota (`bremen2013.md`), senza pagina: da aggiungere quando il testo passa nel cap. 5. |
+| 2026-12-10 | Pilaszanovich et al. 2026 | 2.2 | Le stime del numero di voci non cambiano fra azimut, elevazione e distanza e non dipendono da come l'ascoltatore localizza; conta la copertura spettro-temporale, soprattutto fra tre e cinque sorgenti | confermata | *Trends in Hearing*, senza pagine (abstract e Discussion): "numerosity judgements showed no systematic relationship with individual spatial hearing performance". Gli autori avvertono che il compito "cannot directly verify object-based enumeration": il paper scrive "sembra una stima", ed è giusto. Nota `pilaszanovich2026.md`. |
+
+**Aggiornamento del 10 dic sera:** undici controlli sul §2 del paper ICST, perché il cap. 4 è chiuso. Nove confermati (due con una precisazione), uno su fonte secondaria dichiarata, uno da precisare (Wolstanholme et al. 2023: non è scritto che l'impianto fosse una cupola). Einbond 2017 controllato sul PDF: i descrittori dal vivo guidano campioni preregistrati (p. 65). Tre fonti non hanno pagine nella nota (Wolstanholme, Gatti e Fiorini, Lee) e due hanno solo le pagine di una versione d'autore (Truax 1998, Nyström 2017). Prossime sere: Romero 2025, Cross 2023 contro Kendall 2010 (§2.2), Middlebrooks e Onsan 2012 (8°), Zhong e Yost 2017, Riera Robusté 2018, Barrett 2016.
 
 **Aggiornamento del 9 dic sera:** otto controlli. Baalman 2010 confermata sul testo primario (la dissertazione aperta del 2008, pp. iii, 71, 75): conviene citare quella. Blauert 1997 regge per "meglio davanti" su una seconda fonte (Baalman 2008, p. 5). Kendall 2010, p. 233, confermata come sostituto per le immagini fantasma ai lati. Middlebrooks e Green 1991, appena entrata in `tesi.bib`, non basta dall'abstract. Hope 2017 resta da precisare; Grisey 2000 invariata; Murail 2005 ancora senza testo (proposta: toglierla). Nell'elenco dei Riferimenti del capitolo manca Marra 2026. Il cap. 4 non è cambiato dal 1° dicembre: con stasera la verifica del cap. 4 è chiusa, salvo i testi chiusi (Murail 2005, il libro di Blauert, il paper AES di Gerzon e Barton, Mills 1958 sul JASA). Dalla prossima sera, se Lorenzo non scrive testo nuovo, la verifica passa alle citazioni delle sue note recenti (log ICST, funzioni di forma).
 
