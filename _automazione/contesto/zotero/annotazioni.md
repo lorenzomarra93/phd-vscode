@@ -1,6 +1,6 @@
 # Annotazioni Zotero di Lorenzo
 
-Esportate il 2026-12-05 12:39: 39 annotazioni su 4 testi. Sono le sue letture: trattale come fonti primarie per le note di lettura.
+Esportate il 2026-12-10 14:23: 39 annotazioni su 4 testi. Sono le sue letture: trattale come fonti primarie per le note di lettura.
 
 ## A speaker agnostic approach to spatialisation in electroacoustic music
 chiave Zotero: `226S2EYQ`

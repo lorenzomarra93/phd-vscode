@@ -912,10 +912,10 @@ Contesto: `ICST_Zurich.md` §130. Destinataria: probabilmente Hanna Järveläine
 >
 > I have one doubt about comparing a version with the descriptor automation and a version without it. Listeners might hear a difference simply because one version moves, and I could not tell whether the link with timbre matters. I would rather compare short passages (20 to 30 seconds) in pairs, without saying which version is which:
 >
-> 1. The descriptor automation against the same movements assigned to the wrong sounds. In which version do the movements seem to belong to the sounds?
+> 1. The descriptor automation against the same movements assigned to the wrong sounds. In two passages the distance between sounds follows how much their spectra overlap; in the other two it follows how closely their rhythms coincide. In which version does the distance between the sounds seem to follow their similarity?
 > 2. The descriptor automation against a version I spatialise by hand, without the analysis. Which one works better musically, and why?
 >
-> I am thinking of four passages and about six listeners from the ICST, thirty minutes each including a short discussion. With so few people I would report the answers descriptively and make no general claims about perception.
+> I am thinking of four passages and about six listeners from the ICST. Each session would take about forty minutes: the whole piece once without any explanation, then the pairs, then a short discussion. With so few people I would report the answers descriptively and make no general claims about perception.
 >
 > Could we meet for half an hour before the Christmas break? I would like your opinion on the control version and the number of listeners. I also need to know whether ZHdK requires an ethics or consent procedure.
 >

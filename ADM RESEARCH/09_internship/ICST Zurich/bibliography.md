@@ -273,3 +273,12 @@ Tutte lette solo nell'abstract o in estratti, salvo dove indicato. Dettagli, lin
 - **Di Scipio 2003**, OS 8(3); **Eno 1976**, *Studio International*. Comporre interazioni, non suoni. §4.1.
 - **Bernard 1987**, *Music Analysis* 6(3) (da verificare): micropolifonia di Ligeti. §2.1. Da cercare Bernard 1994.
 - **Swain, Ballard 1991**, IJCV 7(1): intersezione di istogrammi = colore in comune. §4.4.
+
+## Aggiunte del 10 dicembre (ascolto di brani propri come metodo, quaderno §130.3)
+- **Wendt, Sharma, Frank, Zotter, Höldrich 2017**, CMJ 41(1), 76–88. Esperimento 3 letto. Dodici miniature di 30 s del compositore, sei esperti, terne alla cieca con controllo. §4.7.
+- **Catena 2025**, EMS25, zenodo.org/records/18898494. Letto. Due brani propri interi, 15 ascoltatori, ascolto senza e poi con nota di programma. §4.7.
+- **Cadman 2025**, tesi, University of Derby, doi 10.48773/qx85y. Solo estratti dei motori di ricerca, sito bloccato. Otto lavori propri in due versioni, "composed" e "non-composed". **Da leggere per primo (cap. 4).**
+- **Macedo 2014**, *Aural Territories*, Divergence Press, doi 10.5920/divp.2015.35. Letta la parte sul pubblico. Concerto di quattro brani propri, 30 questionari su 50 presenti.
+- **Hill (Knight-Hill) 2013**, *Understanding Interpretation, Informing Composition*, OS 18(1), 43–59. Solo abstract. I risultati degli ascolti portano a ricomporre i brani. Utile anche per Greenwich.
+- **Weale 2006**, *Discovering How Accessible Electroacoustic Music Can Be: The Intention/Reception Project*, OS 11(2). Solo abstract.
+- **Lynch, Sazdov 2017**, CMJ 41(1), 13–33 (già in elenco). 24 ascoltatori, scene di 15 s da un estratto di Debussy elaborato, volume pareggiato, scale. Metodo psicoacustico, non brano proprio.
