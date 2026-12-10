@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 513 voci; citata 78, da-leggere 365, letta 68, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 523 voci; citata 78, da-leggere 375, letta 68, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -28,17 +28,20 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Costa 2026
 - cap. 2: Francombe 2023
 - cap. 2: Frank 2019
+- cap. 2: Gathering 2026
 - cap. 2: Goodchild 2022
 - cap. 2: Huot 2019
 - cap. 2: Lossius 2013
 - cap. 2: Music 2025
 - cap. 2: Peters 2010
+- cap. 2: Pomberger 2011
 - cap. 2: Roma 2021
 - cap. 2: Saario 2025
 - cap. 2: Sazdov 2024
 - cap. 2: Schinkel-Bielefeld 2013
 - cap. 2: Scott 2016
 - cap. 2: Skains 2002
+- cap. 2: Vries 1993
 - cap. 2: Zotter 2014
 - cap. 3: Altman 1992
 - cap. 3: Burson 2015
@@ -91,6 +94,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Dean 2016
 - cap. 7: Fontana 2025
 - cap. 7: Frieler 2026
+- cap. 7: Gathering 2026
 - cap. 7: Goodchild 2022
 - cap. 7: Guastavino 2013
 - cap. 7: Guastavino 2022
@@ -101,6 +105,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Sander 2022
 - cap. 7: Sandler 2017
 - cap. 7: Touizrar 2026
+- cap. 7: Walstijn 2014
 - cap. 7: Witek 2021
 
 **Segni di stile da rivedere** (KISS, niente anticipazioni, niente trattini lunghi):
@@ -202,3 +207,5 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 **Aggiornamento del 7 dic sera:** Mills 1958 confermata su fonte secondaria (Mills 1972 nel *Handbook* di Truax); Grisey 2000 e Murail 2005 ancora senza testo. Restano sei citazioni del cap. 4 da leggere sul testo: Maconie 2005, Merlier 2018, Grisey 2000, Murail 2005, Blauert 1997, Gerzon e Barton 1992. Per Merlier la ricerca di stasera trova solo il suo *Vocabulaire de l'espace en musique électroacoustique* e un articolo del 2023 (*Organised Sound*) che cita "Merlier 2018" fra gli studi sulla notazione cartesiana di altezza, larghezza e profondità: la sede del 2018 resta da trovare.
 
 **Ancora da verificare (aggiornato il 6 dic sera):** Maconie 2005 (libro, non aperto), Merlier 2018 (PDF degli atti TENOR non trovato, neanche stasera con la ricerca web; i testi che lo citano danno solo il tema), Grisey 2000 (copia in rete non raggiungibile stasera) e Murail 2005 (chiuso), Blauert 1997 (non nel repository: il PDF omonimo è un elenco di libri), Gerzon e Barton 1992 e Mills 1958 (controllati solo in modo indiretto). Con stasera tutte le citazioni autore-anno del cap. 4 sono state controllate almeno una volta, tranne queste sette. Marra 2026 è il paper di Lorenzo: non lo controllo. Da notare per la bibliografia: "Baalman 2010" nel cap. 4 indica il libro sulla WFS (`baalman_wfs`), ma da stasera in `tesi.bib` c'è anche l'articolo `baalman2010spatial` (*Organised Sound*, stesso anno): servono 2010a e 2010b, oppure la dissertazione 2008.
+
+**Correzione del 10 dic pomeriggio** (nota di lettura `zotter2019ambisonics.md`, controllata sull'intestazione stampata delle pagine del PDF Springer): nelle righe dell'8 dic su Gerzon e Barton 1992 e su Kronlachner 2014 le pagine di Zotter e Frank 2019 sono spostate di uno. La frase su Gerzon ("Gerzon [27, Eq. 4a] described the effect dominance…") è a **p. 109**, non 110; quella su Kronlachner ("Kronlachner [17] describes another warping curve") a **p. 110**, non 111. Per il §4.8 la stessa nota aggiunge che il libro non confronta mai una cupola con il 7.1.4 e non sostiene le immagini fantasma "ambigue ai lati" (le coppie frontali e laterali danno "pretty much the same tendency", p. 28): per i lati restano Ratliff 1974, Blauert 1997 e Baalman 2008 (p. 9, su 5.1 e 7.1 senza altoparlanti alti). Baalman 2008 conferma "rende la direzione molto meglio" (pp. iii, 11), ma la WFS che descrive non ha la dimensione verticale (p. 12): vale per il piano orizzontale, non per $z$.
