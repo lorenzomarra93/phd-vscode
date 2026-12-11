@@ -51,6 +51,52 @@
 - **C. Formato.** Una *listening session* con le versioni regola / mano / caso dello stesso schizzo darebbe al pubblico l'ascolto del confronto; Falmouth deve dire quale impianto offre.
 - Domanda per Lorenzo: questa call va alla pipeline del cap. 4 (A), come deciso il 5 nov, oppure, dopo la scelta di Copenaghen, a "uno o molti" (B)? Le due cose non dovrebbero finire nella stessa sede.
 
+## Aggiornamento dell'11 dicembre (giro della sera)
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata nella sostanza.** Abstract di 300–500 parole su EasyChair (`inmusic27`) entro il **4 gennaio 2027**; notifica il 31 gennaio; relazioni di 15 minuti più 5 di domande; pochi posti per demo, performance, installazioni, listening session e workshop. Nessun avviso di proroga. Le date restano "to be confirmed, subject to change".
+- **Cose che il file non riportava:** chiusura delle iscrizioni il 31 maggio 2027; un terzo indirizzo, publications@innovationinmusic.uk, per il capitolo Routledge; gli argomenti sono dieci aree, fra cui anche sostenibilità, diversità e "life on or off the edge".
+- **Residui dell'edizione 2026, ancora sul sito:** quote in corone danesi (2800 DKK early bird, 3300 DKK), link delle iscrizioni verso InMusic26, viaggio e alberghi di Aalborg, e la doppia data del capitolo (27 luglio 2026 contro 26 luglio 2027, già segnata al §2). La pagina nomina anche tre keynote (Anna Lidell, Palle Dahlstedt, Marie Koldkjær Højlund); possono essere un residuo di Aalborg come le quote, quindi non vanno citati come keynote di Falmouth finché il sito non lo conferma. Domanda utile per info@innovationinmusic.uk insieme a quella sulla data del capitolo.
+
+### Fonti di `tesi.bib` entrate dopo il 6 dic, utili alla call
+
+Sul mapping (la regola come scelta leggibile):
+- `hunt2003importance` (Hunt, Wanderley e Paradis 2003, *JNMR*, entrata l'11 dic, `da-leggere`): il mapping uno a uno, uno a molti, molti a uno cambia lo strumento. È il lessico che questo pubblico conosce: la pipeline è un mapping dalla partitura (o dal rapporto fra suoni) ai metadati.
+- `mcpherson2024mapping` (McPherson, Morrison, Davison e Wanderley 2024, *JNMR*, entrata l'11 dic, `da-leggere`): il mapping come pratica tecnoscientifica, una scelta culturale e non solo tecnica.
+- `robinson2025towards` (Robinson e Cooper 2025, DIS '25, `da-leggere`, nota `ADM RESEARCH/06_bibliography/literature_notes/robinson2025.md` solo dall'abstract): lo spazio deciso dopo crea attriti; propongono strumenti a oggetti che lo decidono insieme alle altre qualità del suono. È il precedente più vicino alla mossa A dal lato del design di strumenti: va letto prima di scrivere "nessuno".
+- `pavia2026from` (Pavia 2026, SMC 2026, `letta`, nota `.../literature_notes/pavia2026.md`): una grammatica spaziale a quattro livelli, indipendente dalla resa; conta "when a parametric transformation acquires structural relevance within the musical discourse" (p. 123). Il suo strumento porta traiettorie in REAPER con script Lua (p. 125), come *timbro e spazio*, ma traduce traiettorie, non regole.
+
+Sull'immersivo e sulla pratica di produzione:
+- `rada2026immersive` (Rada, Mason e De Sena 2026, *JAES*, letta l'11 dic, nota `.../literature_notes/rada2026immersive.md`): 30 professionisti di Atmos; "many productions begin by adapting the stereo master rather than treating space as a primary musical parameter" (p. 2); le "metadata policies" dei mixer registrano posizioni e tag, non il perché (pp. 9–10; lettura nostra, non degli autori). È la voce più adatta al pubblico di Falmouth. Pagine del manoscritto accettato, da controllare sulla versione JAES.
+- `velotti2023immersivity` (Velotti 2023, letta l'11 dic, nota `.../literature_notes/velotti2023immersivity.md`): "immersive" usato alla leggera "risks being meaningless since its negation does not seem to change anything" (p. 142). Utile per stare sul tema "edge": l'immersione come soglia, non come stato.
+- `dewey2024practitioners`: già al §4; dall'11 dic ha una nota, **solo dall'abstract** (PDF bloccato).
+- `michael2026immersive` (Michael 2026, letta il 9 dic) e `agrawal2020defining` (Agrawal et al. 2020, *JAES*, letta l'8 dic): l'immersione non è una proprietà del sistema (Agrawal, p. 404). Le citazioni con pagina sono nel file di Copenaghen (aggiornamenti dell'8 e del 9 dic).
+
+Sul lato tecnico:
+- `mason2016requirements` (Mason et al. 2016, ORPHEUS D4.1, letta l'11 dic, nota `.../literature_notes/mason2016requirements.md`): ADM in BW64 anche per l'archivio; "The reproduction system itself should not be specified in the scene description" (p. 15). Appoggia l'uscita ADM della pipeline.
+- `schacher2010seven` (Schacher 2010, `da-leggere`): sette anni degli strumenti Ambisonics dell'ICST per Max. Dice da dove vengono gli strumenti su cui *timbro e spazio* si appoggia.
+- `moulson2024practical` (Moulson et al. 2024, *JAES*, `da-leggere`): produzione automatica di audio di nuova generazione per lo sport dal vivo. Un caso di regole automatiche nella produzione a oggetti, fuori dalla musica.
+- Da vedere solo se servono: `engeln2025spatial` (editing di traiettorie 3D), `lecomte2022spatbox` (un motore di traiettorie), `tom2020automatic` (mix spaziale automatico dal mascheramento).
+
+### I risultati di Lorenzo che rispondono alla call (dopo il 6 dic)
+
+- **Quattro livelli di un solo flusso di lavoro** (log `ADM RESEARCH/09_internship/ICST_Zurich.md` §110): suono, rapporti, piani, sala. La pipeline di I3DA (cap. 4) e *timbro e spazio* (ICST) diventano due ingressi della stessa architettura. Per una sessione di questa comunità è il quadro più chiaro.
+- **Le regole restano automazioni in REAPER** (§119, decisione §119.1): ogni decisione della regola è un punto visibile e correggibile nelle corsie, e l'automazione X/Y/Z si converte verso ADM-OSC e altri renderer. È detto nella lingua del pubblico di Falmouth (DAW, automazione, renderer).
+- **Plugin v2 semplice e primo uso** (§116–117): quattro descrittori (sovrapposizione spettrale, dinamica, centroide o f0, rumorosità), regola Distanza, carrier. Primi numeri dal registro `ICST Ambisonic Reaper Setup/timbro_spazio2_analisi/registro/registro_semplice.csv` (3 dic): con la sola sovrapposizione l'accordo passa da +0,06 a +0,24; con la sola dinamica da +0,10 a +0,48; con la sola rumorosità lo scarto è zero (§117).
+- **v2.2, la regola come curva** (§121): la regola si automatizza da accordo a contraddizione e viene applicata punto per punto (`regola.csv`). Nel REAPER simulato, con la curva da +1 a −1, il guadagno d'accordo va da +0,25 nel primo terzo a −0,13 nell'ultimo. Sono prove su dati di prova, non ascolti.
+- **GR-Motion per l'étude** (§120; `ADM RESEARCH/09_internship/ICST Zurich/GR-Motion/analisi_GR-Motion_2026-12-07.md`): quattro tracce nate già in rapporto dentro un granulatore. Materiale per una listening session.
+- **Funzioni di forma da Sciarrino** (§122, `ICST Zurich/funzioni_di_forma_sciarrino_2026-12-07.md`, proposta NON decisa): figure (accumulazione, moltiplicazione, little bang, trasformazione, finestra) sopra la regola. Se decisa e provata entro il 4 gennaio, è la parte nuova che il capitolo Routledge chiede.
+- **Paper ICST** (§117.2): `ICST Zurich/paper_latex/timbre_space_v3_2026-12-05.tex`, con l'abstract già passato per la guida di scrittura. P1 resta a 20 prove su 48.
+- **La lacuna del cap. 4** (`TESI /mappe/cap4_mappa.md`, "La lacuna che il capitolo occupa"): nella letteratura consultata nessuno ricava la posizione dalla tensione armonica scritta; chi genera lo spazio lo ricava da caratteri del suono, da vincoli o da comportamenti autonomi. La mappa chiede la formula prudente "nella letteratura consultata".
+
+### Mosse possibili, aggiornate (schema, non abstract; sostituisce il §6)
+
+- **A. Lo spazio come parametro di partenza, non come adattamento del master.** Il bordo è fra composizione e mix: Rada et al. 2026 e Dewey et al. 2024 mostrano che lo spazio parte dallo stereo; Robinson e Cooper 2025 chiedono strumenti che lo decidano prima. Risposta di Lorenzo: regole scritte che producono automazioni leggibili in REAPER e metadati ADM (cap. 4, §119). Parte nuova rispetto a I3DA: l'architettura a quattro livelli (§110) e la regola che viaggia nei metadati, non solo le posizioni (Mason 2016; le "metadata policies" di Rada).
+- **B. Il mapping come scelta compositiva leggibile.** Con il lessico di Hunt et al. 2003 e McPherson et al. 2024: la regola di *timbro e spazio* è un mapping dal rapporto fra suoni alla distanza, e con la v2.2 il compositore lo scrive nel tempo come una curva. Pavia 2026 dà il contrasto: traduce traiettorie, non regole. Rischio: i numeri vengono dal REAPER simulato; prima del 4 gennaio serve almeno uno schizzo ascoltato (piano dic–gen).
+- **C. Sulla soglia fra uno e molti** (la vecchia B): resta valida per "the edge of the audible", ma solo se Copenaghen non la prende. Formato possibile: listening session con le versioni regola / mano / caso dello stesso schizzo (GR-Motion, §120).
+- **Da decidere (Lorenzo):** che cosa va a Copenaghen (lunedì) decide che cosa resta qui. Se Copenaghen prende "uno o molti", qui vanno A o B; A e B si possono anche unire in un solo abstract (il bordo fra partitura e mix, detto con il lessico del mapping).
+
 ## 7. Prossime scadenze
 
 - 13 dic: ARE 2027 (solo con un'opera pronta). 14 dic: Copenaghen e MaMI (file del 4 e del 5 dic).

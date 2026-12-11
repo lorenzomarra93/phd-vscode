@@ -124,6 +124,29 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
 - **Dalla mappa del cap. 4 (stasera, `TESI /mappe/cap4_mappa.md`):** fra i testi di `tesi.bib` chi misura la tensione musicale e chi genera lo spazio per regole non si citano mai (0 archi nelle due direzioni). Per la mossa B ("chi modella chi") è un dettaglio utile: i modelli che oggi muovono lo spazio leggono gesti, descrittori del suono o comportamenti autonomi, mai la scrittura musicale. La regola di Lorenzo legge la partitura (cap. 4) o il rapporto fra suoni (ICST): il modello è il compositore, scritto.
 - **Schema invariato:** A (la promessa della separazione, "uno o molti"; appoggi: P1 preliminare, Agrawal 2020, Michael 2026, ora Burson 2015) oppure B (chi modella chi; appoggi: Lewis e Stavropoulos 2025, Merlier 2018, Peters 2011, la mappa del cap. 4). La scelta e le 200 parole restano di Lorenzo.
 
+## Aggiornamento dell'11 dicembre (sera)
+
+- **Call riletta stasera** (Research Catalogue): invariata. "Monday, December 14, 2026, 12pm CET"; "200 words"; bio "max. 100 words"; info (at) spaes.org; notifica "January 14, 2027". Nessun avviso di proroga.
+- **Stato:** nessun commit di Lorenzo dopo l'8 dic; nel log ICST l'abstract non c'è (ultima sezione §122). È l'ultima sera utile prima del fine settimana: restano sabato, domenica e lunedì mattina.
+- **Letta oggi per intero, la più utile per il filone 1:** Velotti 2023 (`velotti2023immersivity`, nota `ADM RESEARCH/06_bibliography/literature_notes/velotti2023immersivity.md`). "Used loosely, however, “immersive” risks being meaningless since its negation does not seem to change anything" (p. 142); "It is true that in VR the frame has disappeared, but in a sense it persists: I am wearing a headset" (p. 148). Il criterio di Avedon (l'arte come incontro fra controllo e incontrollabile, p. 153) dà alla mossa B un'altra faccia: la regola scritta è il controllo, l'ascolto che la smentisce (P1) è l'incontrollabile. Questo collegamento è una lettura dell'agente, non di Velotti.
+- **Letta oggi per intero, per il filone 2 ("who is modelling whom"):** Rada, Mason e De Sena 2026 (`rada2026immersive`, nota `.../literature_notes/rada2026immersive.md`). Molte produzioni partono dal master stereo, "rather than treating space as a primary musical parameter" (p. 2); e "Dolby does not provide public technical documentation describing how its renderer derives binaural output from ADM file metadata" (p. 14). Quindi il modello che decide l'ascolto finale è il renderer, e nessuno lo vede. Pagine del manoscritto accettato: vanno controllate sulla versione JAES prima di citarle. Solo musica discografica.
+- **Note brevi di oggi:** Dewey, Moore e Lee 2024 ha ora una nota (`.../literature_notes/dewey2024practitioners.md`), ma **solo dall'abstract** (PDF bloccato): non citarla con pagine. Mason et al. 2016 (`mason2016requirements`, letta) chiede che "The reproduction system itself should not be specified in the scene description" (p. 15): è la promessa dell'indipendenza dall'impianto, scritta in un rapporto tecnico. Utile solo se la proposta parla di formato.
+- **Voci entrate oggi in `tesi.bib` utili alla call** (tutte `da-leggere`, note solo dall'abstract o dal campo `perche`):
+  - `mcpherson2024mapping` (McPherson, Morrison, Davison e Wanderley 2024, *JNMR*): il mapping come scelta culturale, non solo tecnica. Filone 2.
+  - `balighi2026embedding` (Balighi 2026, *Organised Sound*): un quadro etico per strumenti che incorporano sensori, mapping e modelli, con installazioni che ascoltano il pubblico. Filone 2.
+  - `barnard2023nightports` (Barnard, Martin e Slater 2023, I3DA): lo stesso concerto in tre versioni, in sala, ibrida e in cuffia. Filone 4 (l'immersione come infrastruttura che cambia).
+  - `carreiro2026espectador` (Carreiro e Opolski 2026): lo spettatore che si personalizza l'ascolto in streaming diventa co-mixer. Filone 4, se la proposta tocca le "bolle" personali.
+  - `matthews2019activating` (Matthews 2019, *Organised Sound*): la musica spaziale come pratica che insegna ad ascoltare. Filone 1, come voce a favore da discutere.
+  - `hultqvist2025sounds` (Hultqvist, Östersjö e Berg 2025): un audio paper. Serve solo come esempio del formato C.
+- **Lista di controllo per lunedì 14:**
+  1. Scegliere A o B (§6). Le 200 parole sono di Lorenzo.
+  2. Contare le parole: abstract al massimo 200, bio al massimo 100 (base: la bio di I3DA in `i3da conference /`).
+  3. Indicare il formato scelto fra i tre della call: relazione di 15–20 minuti, panel, contributo artistico.
+  4. Se l'abstract usa P1, dirlo preliminare (20 prove su 48).
+  5. Mandare per email a info (at) spaes.org, cioè info@spaes.org. La call non indica oggetto né formato del file: abstract e bio nel corpo della mail o in un allegato semplice, con nome, ente e contatto.
+  6. Entro **lunedì 14 dicembre, ore 12 CET** (a Zurigo è la stessa ora). Meglio domenica sera.
+  7. Lo stesso giorno scade *Music and the Moving Image* (file `2026-12-05_music_and_the_moving_image.md`).
+
 ## 7. Prossime scadenze (per i giri successivi)
 
 - *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.
