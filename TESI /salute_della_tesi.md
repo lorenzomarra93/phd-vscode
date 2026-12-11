@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 562 voci; citata 78, da-leggere 409, letta 73, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 572 voci; citata 78, da-leggere 418, letta 74, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -45,6 +45,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Wanderley 2003
 - cap. 2: Zotter 2014
 - cap. 3: Altman 1992
+- cap. 3: Boutard 2023
 - cap. 3: Burson 2015
 - cap. 3: Cook 2021
 - cap. 3: Ferdeghini 2025
@@ -52,9 +53,10 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Greene 2016
 - cap. 3: Leonard 2018
 - cap. 3: Martin 2023
-- cap. 3: Mason 2026
 - cap. 3: Moore 2024
+- cap. 3: Sena 2026
 - cap. 5: Bonin 2020
+- cap. 5: Boutard 2023
 - cap. 5: Bregman 2004
 - cap. 5: Burtner 2002
 - cap. 5: Cheveigné 2007
@@ -111,6 +113,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Morrison 2024
 - cap. 7: Sander 2022
 - cap. 7: Sandler 2017
+- cap. 7: Schubert 2022
 - cap. 7: Touizrar 2026
 - cap. 7: Walstijn 2014
 - cap. 7: Witek 2021
