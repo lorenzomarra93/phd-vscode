@@ -147,6 +147,25 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
   6. Entro **lunedì 14 dicembre, ore 12 CET** (a Zurigo è la stessa ora). Meglio domenica sera.
   7. Lo stesso giorno scade *Music and the Moving Image* (file `2026-12-05_music_and_the_moving_image.md`).
 
+## Aggiornamento del 12 dicembre (giro della sera)
+
+- **Call riletta stasera** (Research Catalogue): aperta e invariata. "Monday, December 14, 2026, 12pm CET"; "200 words"; bio "max. 100 words"; info (at) spaes.org; notifica "January 14, 2027". Nessuna proroga. La pagina non chiede oggetto della mail né formato del file.
+- **Stato:** nessun commit di Lorenzo dopo l'8 dic. Nel log ICST l'abstract non c'è (ultima sezione §122, 7 dic). In `ADM RESEARCH/` nessun file nuovo con "abstract", "Copenhagen" o "spaes". Restano domenica 13 e lunedì mattina.
+- **Due domande aperte chiuse dal repository:**
+  - *Testi di Gerriet Krishna Sharma* (§3, "da cercare"): ce ne sono due in `tesi.bib`. Sharma, Zotter e Frank 2014 (`sharma2014orchestrating`, letta, nota `ADM RESEARCH/06_bibliography/literature_notes/sharma2014.md`): due brani per l'IKO come "exploratory works", con una domanda di ricerca artistica sulla sala. Sharma, Frank e Zotter 2019 (`sharma2019evaluation`, *Applied Sciences*, `da-leggere`). Se l'abstract nomina la sala o l'ascolto esplorativo, Sharma 2014 è il ponte con chi legge.
+  - *Bio "da quella di I3DA"* (agg. 6 e 11 dic): in `i3da conference /` non c'è una bio scritta. C'è solo la frase d'apertura del discorso (`Speech_I3DA2026_Lorenzo_Marra.md`, riga 27). La bio di 100 parole va scritta da capo.
+- **Ancora aperto:** le pagine di Rada et al. 2026 sono del manoscritto accettato (nota `rada2026immersive.md`). In un abstract di 200 parole basta citarlo senza pagina.
+- **Lista di controllo finale** (sostituisce quella dell'11 dic, stesse voci più precise):
+  1. Mossa scelta: A o B (§6). Testo di Lorenzo.
+  2. Abstract: al massimo 200 parole, titolo escluso. Contare con uno strumento, non a occhio.
+  3. Bio: al massimo 100 parole, in terza persona; da scrivere (vedi sopra). Dentro: ruolo al Conservatorio di Vicenza, visiting all'ICST di Zurigo, I3DA 2026.
+  4. Titolo della proposta.
+  5. Formato dichiarato: relazione di 15–20 minuti, panel o contributo artistico (listening session, performance lecture, sound lecture, audio paper).
+  6. P1 detto preliminare (20 prove su 48), se usato.
+  7. Mail a info@spaes.org. Oggetto suggerito, non richiesto: "Critical Immersion Studies: proposal, Marra". Abstract e bio nel corpo della mail; allegato PDF solo come copia. Nome, ente, indirizzo email in fondo.
+  8. Ora: **lunedì 14 dicembre, ore 12 CET** (Zurigo è nello stesso fuso). Meglio domenica sera, poi controllare che la mail sia partita.
+- **Scadenza successiva:** *Innovation in Music 2027*, **4 gennaio 2027**, abstract di 300–500 parole su EasyChair (`inmusic27`). Pagina controllata stasera: invariata, nessuna proroga, date del convegno ancora "to be confirmed". File `2026-12-06_innovation_in_music.md`.
+
 ## 7. Prossime scadenze (per i giri successivi)
 
 - *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.

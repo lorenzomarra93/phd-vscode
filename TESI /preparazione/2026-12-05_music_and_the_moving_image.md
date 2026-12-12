@@ -95,3 +95,20 @@ Qui è il punto debole: **il pilota del cap. 3 non c'è ancora**. Che cosa esist
   6. Inviare dal modulo online della pagina NYU (link "this link" nella sezione del convegno) e conservare la mail di conferma.
   7. Scadenza **lunedì 14 dicembre 2026**: la pagina non dà l'ora. Mandare domenica 13, o al più tardi lunedì mattina. Per dubbi: MaMIConference@nyu.edu.
   8. Lo stesso giorno, ore 12 CET, scade Copenaghen (`2026-12-04_critical_immersion_studies.md`).
+
+## Aggiornamento del 12 dicembre (giro della sera)
+
+- **Call riletta stasera** (NYU Steinhardt): aperta e invariata. "Deadline: Monday, December 14, 2026", ancora **senza ora né fuso**. Al massimo 250 parole; relazioni di 20 minuti al massimo; criteri: pertinenza, originalità, chiarezza. Nessuna proroga. La quota d'iscrizione non è indicata.
+- **Modulo d'invio:** il link della pagina porta a una pagina Google Apps Script intitolata "MaMI 2027" e "Abstract submission" (https://script.google.com/a/macros/nyu.edu/s/AKfycbwxLPXRLgOxXSkiTcGf0dcJ2LlWb83TlIUUnRx0qalSMP4XBNb4hW2gUQWDXl1ruSiD0A/exec). La pagina risponde, ma i campi si vedono solo nel browser: non so se chiede bio, titolo o ente. Il percorso "/a/macros/nyu.edu/" può chiedere un accesso Google: conviene aprirlo **domenica**, non lunedì all'ultimo. Se non si apre, scrivere a MaMIConference@nyu.edu. Per i panel c'è un modulo Google a parte.
+- **Fuso della scadenza:** la pagina non lo dice. Il convegno è a New York (EST, UTC−5). Ipotesi prudente: le 23:59 di lunedì a New York sono le 5:59 di martedì a Zurigo; ma senza ora scritta il modulo potrebbe chiudersi prima. Mandare entro domenica 13.
+- **Stato:** nessun commit di Lorenzo dopo l'8 dic, nessuna decisione e nessun abstract nel repository (nessun file nuovo in `ADM RESEARCH/` con "MaMI", "Moving Image" o "abstract"). Il pilota del cap. 3 non c'è. Restano B, C o la rinuncia (§6).
+- **Da oggi in `tesi.bib`, utili alla mossa B** (solo abstract, `da-leggere`): Gaudin e Roche 2025, *Sound and Space in Film* (`gaudin2025sound`): il primo libro intero su suono e spazio nel film; un valutatore di MaMI se lo aspetta. Dienstfrey 2020 (`dienstfrey2020monocentrism`): il "monocentrismo", la norma di mix che tiene il dialogo al centro. Newland 2023 (`newland2023architecture`, *MSMI*): lo spazio sonoro di *The Passenger* come forma architettonica. Bozza di oggi `TESI /bozze/2026-12-12_cap3_§3.1.md`: perché una tipologia; dice che storia del surround, pratica e narratologia non mettono mai insieme forma della musica, canali e tempo del film. È la frase di "originalità" per la mossa B.
+- **Domande aperte dagli aggiornamenti precedenti:** Elvemo 2013 e Casanelles 2016 restano `da-leggere`, senza nota. Non citarli come se dicessero qualcosa di preciso; al più nominarli come lavori vicini. Deutsch 2007 è stato letto oggi (nota `deutsch2007soundtrack.md`): non parla mai di posizione nei canali, quindi non toglie originalità a D4.
+- **Lista di controllo finale:**
+  1. Decidere: mandare (B o C) o rinunciare. Se si rinuncia, nessuna azione; resta *The Sounds of Cinema* (15 mar 2027).
+  2. Titolo e al massimo 250 parole, contate con uno strumento. Bio non richiesta dalla pagina, ma tenere pronta quella di Copenaghen se il modulo la chiede.
+  3. Termini tecnici spiegati in parole semplici ("accessible language").
+  4. Niente prova del 26 ottobre (file non legittimo).
+  5. Aprire il modulo domenica; conservare la mail di conferma.
+  6. Scadenza lunedì 14 dicembre, ora non indicata: mandare domenica 13. Dubbi a MaMIConference@nyu.edu.
+  7. Copenaghen chiude prima: lunedì 14 alle 12 CET.
