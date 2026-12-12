@@ -17,15 +17,17 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 607 voci; citata 78, da-leggere 446, letta 81, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 616 voci; citata 78, da-leggere 455, letta 81, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 1: Ahrens 2010
+- cap. 1: Deutsch 2007
 - cap. 1: Marentakis 2011
 - cap. 2: Bech 2026
 - cap. 2: Bresson 2015
 - cap. 2: Costa 2026
+- cap. 2: Czakon 2025
 - cap. 2: Francombe 2023
 - cap. 2: Frank 2019
 - cap. 2: Gathering 2026
@@ -48,12 +50,15 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Boutard 2023
 - cap. 3: Burson 2015
 - cap. 3: Cook 2021
+- cap. 3: Czakon 2025
+- cap. 3: Deutsch 2007
 - cap. 3: Ferdeghini 2025
 - cap. 3: Fontana 2025
 - cap. 3: Greene 2016
 - cap. 3: Leonard 2018
 - cap. 3: Martin 2023
 - cap. 3: Moore 2024
+- cap. 3: Schlecht 2021
 - cap. 3: Sena 2026
 - cap. 5: Bonin 2020
 - cap. 5: Boutard 2023
@@ -79,6 +84,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Lund 2025
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
+- cap. 5: Nyström 2018
 - cap. 5: Opstal 2010
 - cap. 5: Pastiadis 2014
 - cap. 5: Roma 2021
@@ -90,14 +96,17 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Topper 2002
 - cap. 5: Valkenburg 2001
 - cap. 5: Zölzer 2006
+- cap. 6: Abel 2023
 - cap. 6: Bryan-Kinns 2022
 - cap. 6: Eckel 2020
 - cap. 6: Giannini 2022
+- cap. 6: Gillies 2020
 - cap. 6: Guastavino 2022
 - cap. 6: Lavandier 2014
 - cap. 6: Piao 2026
 - cap. 6: Rubio-Vargas 2023
 - cap. 6: Saue 2018
+- cap. 6: Schlecht 2021
 - cap. 6: Wanderley 2021
 - cap. 6: Waterschoot 2025
 - cap. 6: Östersjö 2025
@@ -120,6 +129,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Molter 2020
 - cap. 7: Moore 2024
 - cap. 7: Morrison 2024
+- cap. 7: Nyström 2018
 - cap. 7: Sander 2022
 - cap. 7: Sandler 2017
 - cap. 7: Schubert 2022
