@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-11)
+## Controlli automatici (2026-12-12)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 581 voci; citata 78, da-leggere 424, letta 77, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 607 voci; citata 78, da-leggere 446, letta 81, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -65,13 +65,18 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Einbond 2023
 - cap. 5: Eno 1976
 - cap. 5: Ernst 2014
+- cap. 5: Fairhurst 2014
 - cap. 5: Frank 2019
+- cap. 5: Gianferrara 2025
+- cap. 5: Giannini 2024
 - cap. 5: Gonzalez 2010
 - cap. 5: Goodchild 2022
 - cap. 5: James 2015
 - cap. 5: Kritikos 2019
 - cap. 5: Lavandier 2014
 - cap. 5: Levine 2017
+- cap. 5: London 2026
+- cap. 5: Lund 2025
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
 - cap. 5: Opstal 2010
@@ -81,6 +86,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Schubert 2006
 - cap. 5: Schütz 2024
 - cap. 5: Sciarrino 1998
+- cap. 5: Suied 2011
 - cap. 5: Topper 2002
 - cap. 5: Valkenburg 2001
 - cap. 5: Zölzer 2006
@@ -92,6 +98,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Piao 2026
 - cap. 6: Rubio-Vargas 2023
 - cap. 6: Saue 2018
+- cap. 6: Wanderley 2021
 - cap. 6: Waterschoot 2025
 - cap. 6: Östersjö 2025
 - cap. 7: Bonin 2020
@@ -102,6 +109,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Fontana 2025
 - cap. 7: Frieler 2026
 - cap. 7: Gathering 2026
+- cap. 7: Giannini 2024
 - cap. 7: Goodchild 2022
 - cap. 7: Guastavino 2013
 - cap. 7: Guastavino 2022
@@ -127,25 +135,27 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura dell'11 dicembre 2026: §4.5 (La calibrazione), secondo giro. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7; 6 dic: §4.8–4.9; 7 dic: apertura e §4.1; 8 dic: §4.2; 9 dic: §4.3; 10 dic: §4.4). Oggi ho letto il codice che il paragrafo descrive (`attract_to_front` e `_attracted` in `ADM RESEARCH/03_parameter_space_mapping_pipeline/src/cre/calibration.py`, e `scripts/run_paper_pipeline.py`) e ho confrontato voce per voce le 48 posizioni prima e dopo la calibrazione nel caso di studio (`08_paper_i3da_2026/test 2 accordi/test2_44_raw.csv` e `test2_44_calibrated.csv`, con la tensione da `test2_44_descriptors.csv`). Domani: §4.6.*
+*Lettura del 12 dicembre 2026: §4.6 (Banco di prova: dodici accordi per quartetto d'archi), secondo giro. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7; 6 dic: §4.8–4.9; 7 dic: apertura e §4.1; 8 dic: §4.2; 9 dic: §4.3; 10 dic: §4.4; 11 dic: §4.5). Oggi ho rifatto i conti del paragrafo sui dati del caso di studio (`ADM RESEARCH/08_paper_i3da_2026/test 2 accordi/test2_44_descriptors.csv`, `test2_44_raw.csv`, `test2_44_calibrated.csv`). Domani: §4.7.*
 
-**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 non è cambiato dal 1 dicembre (controllato contro `versioni/2026-12-10_Tesi_Lorenzo_Marra.md`). Restano aperte le 48 obiezioni dal 1 al 10 dicembre, con le due vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Un dato nuovo per la 4/12-6 (l'eccezione su $k$): nel caso di studio l'eccezione **non è scattata**, il motore ha applicato $k = 1{,}5$ (sotto, obiezione 5). L'obiezione resta aperta finché il testo non lo dice. Non ripeto quelle già fatte sul §4.5: la ragione percettiva contro "non la adatta alla percezione" (4/12-1), l'eccezione scritta per salvare il risultato (4/12-6), i due sensi di "davanti" (4/12-2), l'unità di calibrazione e la tracciabilità (6/12-2).
+**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 è identico a quello della versione dell'11 dicembre (`versioni/2026-12-11_Tesi_Lorenzo_Marra.md`). Restano aperte le 53 obiezioni dal 1 all'11 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non ripeto quelle già fatte sul §4.6: la nota tenuta che viaggia (5/12-1), il registro prima del taglio di $z$ (5/12-2), la classifica degli effetti senza misura comune (5/12-3), la pratica artistica (1/12-3), L2 scritto conoscendo L1 (3/12-6); né quelle dell'11 dicembre sulla calibrazione, che il §4.6 riassume. Ho controllato i numeri che il paragrafo dà: 24 posizioni su 48 sotto il piano, tutte le voci delle bb. 1–4; la quinta vuota che sale di 1,20 per tre ottave; il 19 % e il 38 % entro ±30°; i tre accordi più tesi (bb. 4, 7, 10) che tengono voci dietro dopo la calibrazione. Tornano.
 
 **Le obiezioni più serie**
 
-1. **La curva stringe il davanti, cioè proprio dove l'udito distingue meglio.** Il paragrafo apre con Mills 1958: "L'udito distingue meglio le direzioni davanti a sé". Poi applica $\lvert\psi\rvert \leftarrow E\,(e^{k\lvert\psi\rvert/E} - 1)/(e^{k} - 1)$. Vicino al davanti la pendenza di questa curva è $k/(e^k - 1) = 0{,}43$: due voci vicine al centro finiscono a meno della metà della loro distanza. Vicino all'estremo la pendenza è 1,93: lì le distanze quasi raddoppiano. Nel caso di studio l'estremo sta dietro, quindi la curva stringe le voci davanti e lascia larghe quelle dietro, dove la localizzazione è peggiore. Esempio: nelle bb. 3 e 11 violino I e viola passano da 21,3° a 9,7° di distanza (da −16,3° e +5,0° a −7,5° e +2,2°). Con la sfocatura di ±5° davanti (Blauert, citato da Schacher 2018, p. 25) le due voci quasi si toccano. La premessa percettiva chiede di sfruttare la risoluzione del davanti; la curva la spreca. Diversa da 4/12-1, dove il punto è quale *ragione* giustifica la calibrazione. Qui il punto è che la *forma* della curva va contro la ragione citata. Basta dirlo, e dire che il prezzo sono gli angoli dentro l'accordo *davanti*. Oppure si sceglie una curva che sposti senza stringere, per esempio una rotazione per lato o una curva con pendenza 1 nel settore di ±30°.
+1. **Le figure sono nove, non dodici.** "La pipeline trasforma i dodici accordi in dodici figure tridimensionali diverse." Tre battute ripetono un'altra battuta in un'altra ottava: la b. 11 è la b. 3 due ottave sopra (stesse classi di altezza, stessa tensione 0,358), la b. 9 è la b. 5 due ottave sopra, la b. 12 è la b. 1 tre ottave sopra. Viste dall'alto le tre coppie sono identiche, angolo per angolo (per esempio −16,3°, −101,2°, 5,0°, 47,5° nelle bb. 3 e 11). Le figure diverse sono dodici solo se si contano altezza e raggio. Le ripetizioni servono a provare R3, ed è una buona scelta. Ma il testo non le dichiara, e le percentuali del paragrafo (24 su 48 sotto il piano, dal 19 % al 38 % entro ±30°, il 33° in mediana) contano due volte tre accordi. Basta dirlo: nove accordi diversi, tre ripresi all'ottava come controllo di R3.
 
-2. **L'estremo sta dietro, quindi la regola non guarda il brano.** "Trova $E$, l'angolo massimo che il brano raggiunge su quel lato." Nel caso di studio $E$ vale 178,2° a sinistra (violoncello, b. 10) e 175,0° a destra (violino II, b. 4). Le "posizioni più larghe del brano" che "restano dove le hanno messe le regole" sono voci quasi alle spalle. Sui lati non resta ferma nessuna voce. Con $E$ vicino a 180° la curva è in pratica la stessa per ogni brano. Per R1 basta un Si in un accordo appena teso per mandare una voce dietro (soglia $t^* = 0$, obiezione 10/12-5), quindi $E \approx 180°$ sarà la regola, non l'eccezione. Il titolo dice "una regola che guarda tutto il brano"; i conti dicono che guarda solo l'accordo più girato. Vicina a 6/12-2, che parla di tracciabilità e del cue come unità. Qui il punto è più netto: in pratica la regola globale è una funzione fissa dell'angolo. Basta dire che $E$ è quasi sempre il retro e chiamarla curva fissa. Oppure si calcola $E$ solo sulla metà anteriore e il retro si lascia com'è.
+2. **Nel caso di studio registro e tempo sono la stessa cosa.** "Lungo il brano la scena sale con il registro." L'altezza media degli accordi cresce quasi sempre con il numero di battuta: da 51,8 (b. 1) a 87,8 (b. 12), correlazione 0,96 con la battuta. Il risultato quindi non separa R3 da un andamento del brano nel tempo: qualunque regola che alzasse la scena con il tempo darebbe la stessa figura. Un valutatore che compone noterà anche gli estremi. Nella b. 12 il violino I tiene un Re7 (MIDI 98) e la viola un Re6 (86), in una partitura "per quartetto d'archi" realizzata con campioni. È un insieme di stimoli, legittimo, ma il registro si muove come nessun quartetto lo muoverebbe. Basta dirlo nel paragrafo. Oppure si aggiunge una permutazione delle battute (stessi accordi, altro ordine) e si mostra che la scena segue il registro e non la battuta.
 
-3. **La calibrazione cambia il davanti e il dietro di tre accordi su sei.** "Distanza, altezza e ordine delle direzioni restano quelli prodotti dalle regole", e la calibrazione "sacrifica una cosa sola, gli angoli fra le voci dentro l'accordo". Raggio e altezza restano, ho controllato voce per voce. Ma la curva porta davanti voci che R1 aveva messo dietro: violino II delle bb. 3 e 11 da −101,2° a −68,8°, viola della b. 6 da −104,3° a −72,0°, violino II della b. 7 da −115,6° a −84,2°. Le voci dietro scendono da 10 a 6. Gli accordi con almeno una voce dietro scendono da sei (bb. 3, 4, 6, 7, 10, 11) a tre (bb. 4, 7, 10). Il codice protegge il retro solo al picco di tensione (`rear_peak`). Il §4.4 dice che "la tensione che cresce apre l'accordo dal davanti verso il retro". Dopo la calibrazione questo vale solo per gli accordi più tesi: la b. 3 e la b. 11 ($t = 0{,}358$) perdono il retro, la b. 7 ($t = 0{,}475$) lo tiene. Il sacrificio non è uno solo, e tocca proprio il significato di R1. Diversa da 4/12-6: quella chiede perché esiste l'eccezione, questa dice che l'eccezione protegge troppo poco. Basta dirlo con questi numeri. Oppure si estende la protezione a ogni voce dietro (allora la curva lavora solo sulla metà anteriore, come nella seconda via dell'obiezione 2).
+3. **Tensione e dinamica vanno insieme, quindi R1 e R2 agiscono sugli stessi accordi.** "Le regole restano distinte anche nel risultato." Nel caso di studio gli accordi più tesi sono anche i più forti: correlazione 0,41 fra $t$ e $ar v$ (b. 4: $t = 0{,}633$, $ar v = 0{,}875$, raggio 0,887, il più vicino; b. 1: $t = 0{,}025$, $ar v = 0{,}25$, raggio 1,075). L'accordo che R1 apre attorno all'ascoltatore è anche quello che R2 avvicina. Su questo materiale non si vede quale regola produca che cosa. Diversa da 5/12-3, che chiede una misura comune degli effetti: qui il punto è che il materiale mescola le cause. Basta una frase con la correlazione. Oppure servono due accordi con la stessa tensione e dinamica diversa (le bb. 5 e 9 lo sono quasi: $t = 0{,}1$, $ar v$ 0,375 e 0,875) e il testo li usa come prova di R2.
 
-4. **Il ±30° non è nella formula.** "Ho quindi scelto di favorire il palcoscenico frontale, il settore fra i canali anteriori sinistro e destro a ±30° (ITU-R BS.2051)." Il settore non compare nell'operazione: in `attract_to_front` `stage_deg` "only sets the sector reported in the log". Il testo non dà il risultato. I numeri del caso di studio: le posizioni dentro ±30° passano da 9 su 48 a 18 su 48. Entra nel settore solo chi stava entro 54,8°. L'accordo consonante delle bb. 1 e 12, il più semplice del brano, resta appena fuori (31,4° e −33,9°). Un valutatore chiederà perché citare una norma per un settore che la regola non usa e il testo non misura. Diversa da 4/12-2 (due parole per "davanti"): qui manca il legame fra il fine dichiarato e l'operazione. Basta una frase con i due numeri (9 e 18 su 48). Oppure si lega $k$ al settore, per esempio scegliendo $k$ perché la metà delle posizioni stia dentro ±30°.
+4. **"Ogni posizione dietro appartiene a uno degli accordi più dissonanti" vale con un taglio alla mediana.** La b. 6 (Sol minore con settima, $t = 0{,}225$, settima su dodici per tensione) mette la viola a −104,3°, dietro. È "uno degli accordi più dissonanti" solo se si chiama così tutta la metà più tesa. Il lettore capisce una soglia; il dato è una divisione in due metà. Vicina a 10/12-5 (il retro dipende dalla classe di altezza prima che dalla tensione), che però riguarda il §4.4. Qui basta cambiare le parole: "la metà più tesa del brano", e nominare la b. 6.
 
-5. **$k = 1{,}5$ sta appena sotto la soglia dell'eccezione.** "Ho scelto $k = 1{,}5$. Il motore abbassa $k$ solo se una voce del picco di tensione uscisse dal retro." Al picco (b. 10) la viola passa da −124,5° a −94,8°: resta dietro per 4,8°. Ho rifatto il conto con la formula: la viola arriva a −90° con $k \approx 1{,}74$. L'eccezione quindi non è scattata, e questo risponde in parte alla 4/12-6. Ma il margine è stretto: con $k = 1{,}8$ il picco avrebbe perso una voce dietro e il motore avrebbe abbassato $k$. Il lettore non sa se 1,5 viene prima del caso di studio o dopo. Basta una frase: "nel caso di studio l'eccezione non scatta; scatterebbe sopra $k \approx 1{,}7$". E una riga su come è stato scelto 1,5.
+5. **Il "33° in mediana" non si ritrova.** "Il prezzo si paga dentro gli accordi, dove gli angoli fra le voci cambiano di 33° in mediana." Con la misura più semplice (variazione assoluta dell'angolo fra ogni coppia di voci, 6 coppie per 12 battute, 72 valori) ottengo 29,6°. Il numero del testo può venire da un'altra misura, o dalle sole coppie che cambiano. Il testo deve dire come si misura.
 
-**Che cosa regge.** La formula del testo è quella del codice (`_attracted`), riga per riga: lato, raggio orizzontale e altezza restano davvero uguali (controllato sulle 48 posizioni; le differenze sono all'ultima cifra). Il capoverso sui tentativi è la parte più forte del paragrafo e forse del capitolo. Dice che cosa ogni calibrazione rompeva, con un numero (la correlazione da 0,95 a 0,21), e chiude con un'idea che regge l'intera tesi: "Una calibrazione non è neutra: è un'altra regola". La distinzione fra trasformazioni del segnale (Gerzon, Kronlachner) e trasformazione dei metadati è chiara. Ma il paragrafo descrive l'intenzione della curva meglio del suo effetto: le obiezioni 1–4 vengono tutte da conti che il testo non fa.
+6. **La sincronizzazione è descritta, non provata.** Il paragrafo spiega con cura il MIDI Time Code, i due fotogrammi di ritardo compensati e l'orologio proprio del motore. Ma il caso di studio è omoritmico, con un attacco ogni 4 s: un errore di due fotogrammi (circa 80 ms a 25 fps) qui non si sente e non si misura. "Rilanciare la pipeline sulla stessa partitura dà la stessa linea del tempo" riguarda il file delle posizioni, non la riproduzione in Nuendo. O si dice che la sincronia è un requisito tecnico non messo alla prova da questo caso, o si dà una misura (scarto fra attacco audio e aggiornamento ADM-OSC in una registrazione).
 
-**Una domanda per la discussione.** Nella b. 3 la calibrazione porta davanti il violino II che R1 aveva messo dietro. Lo spazio che ha ascoltato, e che il capitolo chiama composto, è quello delle regole o quello calibrato? Se è quello calibrato, perché il §4.4 descrive le regole come se il loro significato arrivasse all'ascolto?
+**Che cosa regge.** I numeri del paragrafo sono giusti, tranne il 33° che chiede una definizione. Il capoverso "Il renderer tiene solo la metà alta" è il più onesto del paragrafo: dice che cosa si perde (24 posizioni su 48, i tre Re della b. 1 che diventano un punto) e propone una via in L1. Le bb. 9 e 10 sono un esempio ben scelto: stesso registro, tensione opposta. Il paragrafo mostra però soprattutto la geometria. Le obiezioni 1–3 vengono tutte dal materiale di prova, non dalle regole: un secondo brano, anche breve e non scritto per la pipeline, ne chiuderebbe tre.
+
+**Una domanda per la discussione.** Le bb. 3 e 11 hanno la stessa figura vista dall'alto, due ottave più in alto. All'ascolto le ha riconosciute come lo stesso accordo nello spazio? E se sì, era lo spazio o l'armonia a farglielo riconoscere?
 
 ## Verifica delle citazioni
 
