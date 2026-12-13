@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 655 voci; citata 78, da-leggere 488, letta 87, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 658 voci; citata 78, da-leggere 486, letta 92, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -82,6 +82,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Gonzalez 2010
 - cap. 5: Goodchild 2022
 - cap. 5: Harvey 1981
+- cap. 5: Hořínka 2023
 - cap. 5: Huron 1989
 - cap. 5: James 2015
 - cap. 5: Kritikos 2019
@@ -148,7 +149,6 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Sandler 2017
 - cap. 7: Schubert 2022
 - cap. 7: Touizrar 2026
-- cap. 7: Trojan 2023
 - cap. 7: Walstijn 2014
 - cap. 7: Witek 2021
 
