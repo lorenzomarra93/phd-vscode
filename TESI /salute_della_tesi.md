@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-12)
+## Controlli automatici (2026-12-13)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,12 +17,13 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 633 voci; citata 78, da-leggere 470, letta 83, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 655 voci; citata 78, da-leggere 488, letta 87, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 1: Ahrens 2010
 - cap. 1: Deutsch 2007
+- cap. 1: Lim 2023
 - cap. 1: Marentakis 2011
 - cap. 1: Schwab 2013
 - cap. 1: Silva 2026
@@ -44,6 +45,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Sazdov 2024
 - cap. 2: Schinkel-Bielefeld 2013
 - cap. 2: Scott 2016
+- cap. 2: Silva 2026
 - cap. 2: Skains 2002
 - cap. 2: Vries 1993
 - cap. 2: Wanderley 2003
@@ -102,13 +104,17 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Valkenburg 2001
 - cap. 5: Zölzer 2006
 - cap. 6: Abel 2023
+- cap. 6: Andrade 2026
 - cap. 6: Bryan-Kinns 2022
 - cap. 6: Eckel 2020
 - cap. 6: Giannini 2022
 - cap. 6: Gillies 2020
 - cap. 6: Guastavino 2022
 - cap. 6: Lavandier 2014
+- cap. 6: Majdak 2025
 - cap. 6: Piao 2026
+- cap. 6: Piquet 2023
+- cap. 6: Pérez 2024
 - cap. 6: Rubio-Vargas 2023
 - cap. 6: Saue 2018
 - cap. 6: Schlecht 2021
@@ -129,8 +135,10 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Guastavino 2013
 - cap. 7: Guastavino 2022
 - cap. 7: Guastavino 2025
+- cap. 7: Guo 2025
 - cap. 7: Lartillot 2016
 - cap. 7: Lartillot 2017
+- cap. 7: Lim 2023
 - cap. 7: Martin 2023
 - cap. 7: Molter 2020
 - cap. 7: Moore 2024
@@ -140,6 +148,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Sandler 2017
 - cap. 7: Schubert 2022
 - cap. 7: Touizrar 2026
+- cap. 7: Trojan 2023
 - cap. 7: Walstijn 2014
 - cap. 7: Witek 2021
 
@@ -151,27 +160,27 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 12 dicembre 2026: §4.6 (Banco di prova: dodici accordi per quartetto d'archi), secondo giro. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7; 6 dic: §4.8–4.9; 7 dic: apertura e §4.1; 8 dic: §4.2; 9 dic: §4.3; 10 dic: §4.4; 11 dic: §4.5). Oggi ho rifatto i conti del paragrafo sui dati del caso di studio (`ADM RESEARCH/08_paper_i3da_2026/test 2 accordi/test2_44_descriptors.csv`, `test2_44_raw.csv`, `test2_44_calibrated.csv`). Domani: §4.7.*
+*Lettura del 13 dicembre 2026: §4.7 (Dalla posizione al rapporto), secondo giro. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7; 6 dic: §4.8–4.9; 7 dic: apertura e §4.1; 8 dic: §4.2; 9 dic: §4.3; 10 dic: §4.4; 11 dic: §4.5; 12 dic: §4.6). Ho confrontato il paragrafo con la nota di lavoro del 5 novembre (`ADM RESEARCH/08_paper_i3da_2026/R1 nuova/note_R1.md`) e ho ricalcolato gli esempi con `r1_lib.py` (funzione `fan`, pesi del paper), senza modificare nulla.*
 
-**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 è identico a quello della versione dell'11 dicembre (`versioni/2026-12-11_Tesi_Lorenzo_Marra.md`). Restano aperte le 53 obiezioni dal 1 all'11 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non ripeto quelle già fatte sul §4.6: la nota tenuta che viaggia (5/12-1), il registro prima del taglio di $z$ (5/12-2), la classifica degli effetti senza misura comune (5/12-3), la pratica artistica (1/12-3), L2 scritto conoscendo L1 (3/12-6); né quelle dell'11 dicembre sulla calibrazione, che il §4.6 riassume. Ho controllato i numeri che il paragrafo dà: 24 posizioni su 48 sotto il piano, tutte le voci delle bb. 1–4; la quinta vuota che sale di 1,20 per tre ottave; il 19 % e il 38 % entro ±30°; i tre accordi più tesi (bb. 4, 7, 10) che tengono voci dietro dopo la calibrazione. Tornano.
+**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 è identico a quello della versione del 12 dicembre (`versioni/2026-12-12_Tesi_Lorenzo_Marra.md`). Restano aperte le 59 obiezioni dal 1 al 12 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non ripeto quelle già fatte sul §4.7: la formula che fa passare le voci dall'altro lato (5/12-4), la tabella 4.3 sul materiale sbagliato (5/12-5), la nota tenuta che viaggia (5/12-1), R1 che resta per una ragione di calendario (1/12-2), e la mancanza di ascolto (1/12-4).
 
 **Le obiezioni più serie**
 
-1. **Le figure sono nove, non dodici.** "La pipeline trasforma i dodici accordi in dodici figure tridimensionali diverse." Tre battute ripetono un'altra battuta in un'altra ottava: la b. 11 è la b. 3 due ottave sopra (stesse classi di altezza, stessa tensione 0,358), la b. 9 è la b. 5 due ottave sopra, la b. 12 è la b. 1 tre ottave sopra. Viste dall'alto le tre coppie sono identiche, angolo per angolo (per esempio −16,3°, −101,2°, 5,0°, 47,5° nelle bb. 3 e 11). Le figure diverse sono dodici solo se si contano altezza e raggio. Le ripetizioni servono a provare R3, ed è una buona scelta. Ma il testo non le dichiara, e le percentuali del paragrafo (24 su 48 sotto il piano, dal 19 % al 38 % entro ±30°, il 33° in mediana) contano due volte tre accordi. Basta dirlo: nove accordi diversi, tre ripresi all'ottava come controllo di R3.
+1. **I posti fissi in ordine di partitura sono una disposizione da palco.** "Ogni strumento ha un posto fisso, in ordine di partitura: −30°, −10°, +10°, +30°." Il §4.1 critica la via che iscrive lo spazio a mano; qui metà dell'angolo viene da una convenzione di disposizione, non dal suono. E il lato su cui una dissonanza va dietro dipende da chi la suona: la stessa settima di dominante con il Fa al violino I manda il Fa a −143° (dietro a sinistra); con il Fa alla viola lo manda a +123° (dietro a destra), mentre il Re del violino I resta a −40°. Stesso accordo, stesse note, scena specchiata. Nella nota di lavoro le 24 assegnazioni dei posti sono provate solo sulla media di $x$, non sulla figura. In un'orchestra per film, con decine di parti, chi decide i posti?
 
-2. **Nel caso di studio registro e tempo sono la stessa cosa.** "Lungo il brano la scena sale con il registro." L'altezza media degli accordi cresce quasi sempre con il numero di battuta: da 51,8 (b. 1) a 87,8 (b. 12), correlazione 0,96 con la battuta. Il risultato quindi non separa R3 da un andamento del brano nel tempo: qualunque regola che alzasse la scena con il tempo darebbe la stessa figura. Un valutatore che compone noterà anche gli estremi. Nella b. 12 il violino I tiene un Re7 (MIDI 98) e la viola un Re6 (86), in una partitura "per quartetto d'archi" realizzata con campioni. È un insieme di stimoli, legittimo, ma il registro si muove come nessun quartetto lo muoverebbe. Basta dirlo nel paragrafo. Oppure si aggiunge una permutazione delle battute (stessi accordi, altro ordine) e si mostra che la scena segue il registro e non la battuta.
+2. **L'esempio della settima di dominante tace la quarta voce.** "Il Fa va dietro, il Si di lato, il Re quasi non si muove." Con la formula del testo il Sol, la fondamentale al violoncello, va a +67°: quasi come il Si (−72°). Il lettore capisce che la regola sposta le note "tese" e lascia ferme le altre; in realtà la fondamentale si sposta quasi quanto la sensibile, perché fa una seconda con il Fa (peso 0,7). È il prezzo "un urto spinge entrambe le voci", ma l'esempio è scelto in modo da non mostrarlo. Basta dare i quattro angoli (−143°, −72°, +20°, +67°), come fa la nota di lavoro.
 
-3. **Tensione e dinamica vanno insieme, quindi R1 e R2 agiscono sugli stessi accordi.** "Le regole restano distinte anche nel risultato." Nel caso di studio gli accordi più tesi sono anche i più forti: correlazione 0,41 fra $t$ e $ar v$ (b. 4: $t = 0{,}633$, $ar v = 0{,}875$, raggio 0,887, il più vicino; b. 1: $t = 0{,}025$, $ar v = 0{,}25$, raggio 1,075). L'accordo che R1 apre attorno all'ascoltatore è anche quello che R2 avvicina. Su questo materiale non si vede quale regola produca che cosa. Diversa da 5/12-3, che chiede una misura comune degli effetti: qui il punto è che il materiale mescola le cause. Basta una frase con la correlazione. Oppure servono due accordi con la stessa tensione e dinamica diversa (le bb. 5 e 9 lo sono quasi: $t = 0{,}1$, $ar v$ 0,375 e 0,875) e il testo li usa come prova di R2.
+3. **Manca un prezzo che la nota di lavoro elenca.** Il paragrafo dà quattro costi; `note_R1.md` ne dà cinque. Il quinto: "L'altezza resta irrisolta: 35 posizioni su 52 sotto il piano (36 oggi)". La formula di $z_i$ lo spiega: $(d_i - t)$ ha somma zero in ogni accordo, quindi la regola nuova sposta le voci in su e in giù attorno all'altezza decisa da R3, senza risolvere il problema del §4.6 (24 posizioni su 48 sotto il piano). Un valutatore che legge "Una proposta" dopo il §4.6 si chiede subito se la R1 relazionale risolve anche la quota. Il testo deve dire di no.
 
-4. **"Ogni posizione dietro appartiene a uno degli accordi più dissonanti" vale con un taglio alla mediana.** La b. 6 (Sol minore con settima, $t = 0{,}225$, settima su dodici per tensione) mette la viola a −104,3°, dietro. È "uno degli accordi più dissonanti" solo se si chiama così tutta la metà più tesa. Il lettore capisce una soglia; il dato è una divisione in due metà. Vicina a 10/12-5 (il retro dipende dalla classe di altezza prima che dalla tensione), che però riguarda il §4.4. Qui basta cambiare le parole: "la metà più tesa del brano", e nominare la b. 6.
+4. **Il paragrafo è più debole delle sue prove.** La tabella 4.3 poggia su un estratto di tredici accordi. La nota di lavoro ha di più: altri due brani (media di $x$ da −0,17 a −0,03, e in uno le voci dietro in accordi consonanti scendono da 11 a 0), le 24 assegnazioni dei posti (media di $x$ fra −0,02 e +0,02), i pesi di Huron 1994 (3 voci dietro, le stesse battute). Il testo non ne usa nessuna, così un risultato provato in quattro modi sembra provato in uno. Diversa da 5/12-5, che chiede di ricalcolare la tabella sui dodici accordi: qui le prove esistono già. Attenzione: i pesi di Huron vanno verificati sull'articolo prima di citarli (la nota li prende dal pacchetto R `incon`).
 
-5. **Il "33° in mediana" non si ritrova.** "Il prezzo si paga dentro gli accordi, dove gli angoli fra le voci cambiano di 33° in mediana." Con la misura più semplice (variazione assoluta dell'angolo fra ogni coppia di voci, 6 coppie per 12 battute, 72 valori) ottengo 29,6°. Il numero del testo può venire da un'altra misura, o dalle sole coppie che cambiano. Il testo deve dire come si misura.
+5. **"Settima" e "forma" non sono definite.** "Le coppie a semitono o a settima distano in media 22°." Nei pesi del paper la settima maggiore è la classe 1 (peso 1) e la settima minore la classe 2 (peso 0,7). Mettere insieme semitono e settima minore come "note che si urtano" è una scelta del modello, non dell'armonia tonale, dove la settima minore della dominante non è un urto come il semitono. Il lettore deve sapere quali classi entrano nella riga. Allo stesso modo "Forme diverse su 13 accordi: 13 contro 9" non dice quando due forme sono uguali (dalla nota: stessi angoli, per esempio bb. 11, 13 e 15).
 
-6. **La sincronizzazione è descritta, non provata.** Il paragrafo spiega con cura il MIDI Time Code, i due fotogrammi di ritardo compensati e l'orologio proprio del motore. Ma il caso di studio è omoritmico, con un attacco ogni 4 s: un errore di due fotogrammi (circa 80 ms a 25 fps) qui non si sente e non si misura. "Rilanciare la pipeline sulla stessa partitura dà la stessa linea del tempo" riguarda il file delle posizioni, non la riproduzione in Nuendo. O si dice che la sincronia è un requisito tecnico non messo alla prova da questo caso, o si dà una misura (scarto fra attacco audio e aggiornamento ADM-OSC in una registrazione).
+6. **La generalizzazione finale copre anche R2 e R3?** "Una regola che dà un posto a ogni suono preso da solo non può rappresentare un carattere che nasce dal rapporto fra i suoni." Detto così è vero per definizione, ed è provato su una regola sola. R3 dà l'altezza dal registro medio dell'accordo, R2 la distanza dalla dinamica media: anche questi sono valori presi da soli, ma registro e dinamica non sono caratteri di rapporto. Se la diagnosi "va oltre R1", il testo deve dire dove si ferma: solo i caratteri relazionali (tensione, fusione, timbro relativo) chiedono regole relazionali. Altrimenti il ponte verso il cap. 5 sembra coprire tutte e tre le regole, e il §4.9 ("Che cosa resta") dovrebbe dirlo.
 
-**Che cosa regge.** I numeri del paragrafo sono giusti, tranne il 33° che chiede una definizione. Il capoverso "Il renderer tiene solo la metà alta" è il più onesto del paragrafo: dice che cosa si perde (24 posizioni su 48, i tre Re della b. 1 che diventano un punto) e propone una via in L1. Le bb. 9 e 10 sono un esempio ben scelto: stesso registro, tensione opposta. Il paragrafo mostra però soprattutto la geometria. Le obiezioni 1–3 vengono tutte dal materiale di prova, non dalle regole: un secondo brano, anche breve e non scritto per la pipeline, ne chiuderebbe tre.
+**Che cosa regge.** La diagnosi è la parte più forte del capitolo, e i numeri tornano: 22° e 87°, le 13 voci dietro (10 in accordi consonanti), la media di $x$ da −0,53 a +0,16, da 0 a 17 voci dietro, e tutta la tabella 4.3 coincidono con la nota di lavoro. Gli angoli della settima di dominante e del Do maggiore escono uguali dalla formula del testo. La frase "L'invarianza alla trasposizione e l'assenza di cambi di lato vengono dalla costruzione, non sono una scoperta" è la più onesta del paragrafo. Le obiezioni 2–5 si chiudono con poche righe prese dalla nota di lavoro; la 1 è una domanda di fondo per il cap. 5.
 
-**Una domanda per la discussione.** Le bb. 3 e 11 hanno la stessa figura vista dall'alto, due ottave più in alto. All'ascolto le ha riconosciute come lo stesso accordo nello spazio? E se sì, era lo spazio o l'armonia a farglielo riconoscere?
+**Una domanda per la discussione.** In un cue per orchestra la dissonanza passa dal clarinetto all'oboe, che siedono su due lati diversi. Con la R1 relazionale la scena cambia lato. Lo vuole? E se no, i posti li sceglie il compositore, la regola o il palco?
 
 ## Verifica delle citazioni
 
