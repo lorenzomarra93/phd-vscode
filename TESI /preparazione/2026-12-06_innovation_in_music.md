@@ -105,10 +105,10 @@ Da domani (14 dic) è la scadenza più vicina: 22 giorni. La pagina della call n
 
 Per la mossa C (la soglia fra uno e molti, "the edge of the audible"), dalla mappa del cap. 5 di stasera (`TESI /mappe/cap5_mappa.md`, "Che cosa è cambiato dal 6 dicembre"):
 - Bregman e Pinker 1978 (`bregman1978auditory`): fusione simultanea e raggruppamento in successione competono; gli attacchi sincroni favoriscono la fusione (abstract). È la radice del risultato della P1.
-- Lembke et al. 2017 (`lembke2017acoustical`): fusione in diadi e triadi, il passo fra la coppia (Sandell 1995) e l'orchestra (McAdams et al. 2022). Nota in preparazione stasera.
+- Lembke et al. 2017 (`lembke2017acoustical`): fusione in diadi e triadi, il passo fra la coppia (Sandell 1995) e l'orchestra (McAdams et al. 2022). Nota `ADM RESEARCH/06_bibliography/literature_notes/lembke2017acoustical.md`.
 - Komachi 2026 (`komachi2026takemitsu`, nota `ADM RESEARCH/06_bibliography/literature_notes/komachi2026takemitsu.md`): tesi practice-based sul "timbro spaziale" di Takemitsu. Chiama la fusione in sala "timbral coalescence" (p. 162) e dice come si separa (p. 163). Nomina accordo e contraddizione fra timbro e posizione (p. 40) ma rifiuta la regola (p. 100). Per un valutatore di questa comunità è il confronto più vicino; un abstract che rivendica il segno della regola deve sapere che esiste.
 Per la mossa A o B (lo spazio deciso prima del mix, il mapping):
-- Morrison 2024 (`morrison2024timbre`, aperto): lo spazio del timbro come metafora entrata negli strumenti di composizione e negli standard (MPEG-7). Utile per dire che anche un mapping da descrittori eredita una geometria scelta da qualcun altro. Nota in preparazione stasera.
+- Morrison 2024 (`morrison2024timbre`, aperto): lo spazio del timbro come metafora entrata negli strumenti di composizione e negli standard (MPEG-7). Utile per dire che anche un mapping da descrittori eredita una geometria scelta da qualcun altro. Solo abstract: il testo su Sage è dietro un controllo anti-bot.
 - Czedik-Eysenberg e Reuter 2025 (non in `tesi.bib`, senza DOI; controllata stasera sul PDF, DAS|DAGA 2025, pp. 171–173): la *sharpness* segue la brillantezza meglio del centroide (0,73 contro 0,63), ma con altezze diverse vince la f0 (0,785). Per chi parla di descrittori a un pubblico di produttori è un dato concreto.
 - Tian et al. 2025 (`tian2025assessing`): le reti neurali danno guadagni marginali sui giudizi di somiglianza timbrica, gli MFCC restano competitivi. Utile se l'abstract tocca l'IA ("adaptive systems").
 
