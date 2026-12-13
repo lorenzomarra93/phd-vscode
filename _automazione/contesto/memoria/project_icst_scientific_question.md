@@ -36,3 +36,11 @@ Titolo discusso il 16 nov (§50): proposta di Lorenzo "Il ruolo artistico dell a
 - Priorità: ascolto con 6–8 persone (disegno di Hanna, per AES); schizzi con registro (per OS e tesi); D3 con misura oggettiva rE/rV al posto di tre sale.
 - Aggiunta consigliata: 2–3 compositori ICST usano lo strumento, con registro e intervista.
 - Analisi di brani esistenti in parcheggio.
+**13 dic, se resta solo la domanda compositiva (§134, NON deciso):** studio del processo in prima persona con termine di confronto.
+- Per ogni passaggio: versione a mano prima dell'analisi → proposta grezza → versione finale con il registro → diario → registrazione dello schermo + stimulated recall.
+- Tre letture: decisioni (conteggi), risultati (versione a mano contro finale; correlazione timbro–spazio), ragioni (codifica dei motivi).
+- Lettura esterna alla cieca da parte di 3–4 compositori.
+- Riferimenti: Donin e Theureau 2007, Collins 2005, Cherry e Latulipe 2014 (CSI).
+- Con questa domanda AES è la sede più debole; meglio OS, JNMR e tesi.
+**13 dic, gerarchia delle domande (§135, parere NON deciso):** la compositiva è la principale; la percettiva le serve (piccola, miniature di Hanna, 6–8 ascoltatori) e dà la mappa dei materiali. Nel tempo viene prima l'ascolto. AES = percettiva + strumento; OS e tesi = compositiva.
+- 13 dic: letti 6 articoli di Ghisi/Agostini (bach, cage, dada, TENOR 2016–2020): nessuna valutazione, genere "articolo che presenta uno strumento"; CMJ 2015 e JNMR 2017 a pagamento. Note: literature_notes/ghisi_agostini_papers.md, ICST §139.

@@ -1,5 +1,5 @@
-"""Methodology document for the ICST study (11 December 2026), written for Hanna (ICST, auditory perception).
-Build: "<root>/.venv/bin/python" crea_documento.py  ->  Study_design_timbre_space_ICST_2026-12-11.docx
+"""Methodology document for the ICST study (11 December 2026; miniatures chosen 13 December 2026), written for Hanna (ICST, auditory perception).
+Build: "<root>/.venv/bin/python" crea_documento.py  ->  Study_design_timbre_space_ICST_2026-12-13.docx
 Markup in the text: **bold**, *italic*, [[to confirm]] (yellow highlight)."""
 import re
 from pathlib import Path
@@ -13,7 +13,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 HERE = Path(__file__).parent
-OUT = HERE / "Study_design_timbre_space_ICST_2026-12-11.docx"
+OUT = HERE / "Study_design_timbre_space_ICST_2026-12-13.docx"
 INK = RGBColor(0x1F, 0x2A, 0x44)
 MID = RGBColor(0x5A, 0x64, 0x78)
 FONT = "Calibri"
@@ -178,7 +178,7 @@ def box(lines):
 def footer_page_numbers(section):
     par = section.footer.paragraphs[0]
     par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = par.add_run("Marra · Study design, ICST · draft of 11 December 2026 · page ")
+    r = par.add_run("Marra · Study design, ICST · draft of 13 December 2026 · page ")
     r.font.size, r.font.color.rgb = Pt(8.5), MID
     r2 = par.add_run()
     for kind, txt in (("begin", None), (None, "PAGE"), ("end", None)):
@@ -198,7 +198,7 @@ P("**Lorenzo Marra**", after=0)
 P("PhD candidate, Conservatorio di Musica “Arrigo Pedrollo”, Vicenza", size=10, color=MID, after=0)
 P("Visiting researcher, Institute for Computer Music and Sound Technology (ICST), Zurich University of the Arts, "
   "2 November 2026 – 29 January 2027", size=10, color=MID, after=0)
-P("Draft for discussion at ICST, 11 December 2026. Items in [[yellow]] are still to be confirmed.", size=10, color=MID, after=12)
+P("Draft for discussion at ICST, 13 December 2026. Items in [[yellow]] are still to be confirmed.", size=10, color=MID, after=12)
 
 box([
     "**In brief.** I am composing a short electroacoustic piece with a tool that reads the timbre of the sounds and proposes "
@@ -424,12 +424,28 @@ CAPTION("Figure 1. One miniature in its three versions: illustrative curves comp
         "(sensitivity 0.55). B: angle between the two sounds, from a base separation of 120°. *r* is the correlation "
         "between similarity and closeness. In this example all three versions move at the same mean speed, about 15° "
         "per second.")
-P("**Colour miniatures.** One sound passes back and forth between the spectrum of the other sound and a distant "
-  "spectrum, by spectral interpolation with a logged parameter. Pitches stay fixed and attacks are soft and not "
-  "synchronised, so rhythm does not compete. **Rhythm miniatures.** Two short percussive sounds of similar colour at fixed "
-  "pitches; the pattern moves between striking together, alternating and independent, at a constant density. In the base "
-  "automation the two sounds sit 120° apart (−60° and +60°). Joining and separating use the same time constant (0.5 s), "
-  "so that agreement and contradiction stay symmetric. Appendix B lists the four miniatures.")
+P("**Colour miniatures.** Pitches stay fixed, and attacks are soft and not synchronised, so rhythm does not compete. "
+  "In C1 (tonal and dark) sound A is a sustained harmonic tone near 220 Hz with weak upper partials; sound B sits about a "
+  "major third higher and moves, by spectral interpolation with a logged parameter, between the spectral envelope of A "
+  "and a bright envelope with a formant near 3 kHz. Both stay above 200 Hz, where localisation is reliable. Because "
+  "spectral overlap also depends on pitch (Section 4.2), C1 mixes colour and register to some degree. C2 (noisy and "
+  "bright) removes this confound: sound A is band-limited noise centred near 2.5 kHz, and the band of sound B moves "
+  "between 2.5 kHz and about 300 Hz. Noise has no pitch, so in C2 the overlap changes with colour alone.")
+P("**Rhythm miniatures.** Two short percussive sounds of similar colour, at a constant density. The measure reads the "
+  "last 0.5 s, so both miniatures use at least four strikes per second. In R1 (tonal, written) the sounds are short "
+  "low-pass-gate strikes from the ICST Serge system at two close pitches (for example D4 and F4), about four strikes "
+  "per second each; I write the pattern by hand so that it moves three times between striking together, alternating "
+  "and independent. In R2 (noisy, a process) two bright noise ticks of about 20 ms repeat at 8.0 and 8.1 strikes per "
+  "second. The phase between them drifts by itself, from together to alternating and back, once every 10 s: three "
+  "cycles in 30 s, so the miniature ends in its initial state. In the base automation the two sounds sit 120° apart "
+  "(−60° and +60°). Joining and separating use the same time constant (0.5 s), so that agreement and contradiction "
+  "stay symmetric. Appendix B lists the four miniatures.")
+P("**Why these four.** Each measure is tested at two opposite poles, tonal and dark against noisy and bright. If the "
+  "relation is heard in both C1 and C2, it does not depend on pitch; if it is heard in both R1 and R2, it does not depend "
+  "on whether the rhythm is written or produced by a process. The rhythm miniatures also cover sounds in succession: "
+  "when the two sounds alternate, their similarity is low, and in agreement the rule moves them apart, which is the "
+  "condition in which position separates auditory streams (Middlebrooks & Onsan, 2012). Colour cannot be tested in "
+  "succession, because spectral overlap compares only simultaneous moments.")
 P("**Why two sounds.** With two sounds the separation is (1 − λ)·*D* in both signs, so agreement and contradiction move "
   "the sounds by comparable amounts. In a group, contradiction links every dissimilar pair and draws the group together "
   "(Section 4.3), and listeners could identify it by the amount of movement alone. Two sounds give the relation its best "
@@ -555,6 +571,7 @@ bullets([
     "Would you keep the per-listener criterion, or analyse the answers with a mixed-effects model?",
     "Is it acceptable to state the criterion and to give feedback in the practice trials?",
     "Are 30-second stimuli with one replay a reasonable choice?",
+    "Do two pairs for each measure, at opposite poles, say enough about which sounds carry the relation?",
     "How would you check level and loudness at the listening position?",
     "Which ZHdK ethics or consent procedure applies?",
     "Is there ICST work on comparable tests that I should build on?",
@@ -640,12 +657,18 @@ P("Now that you know what changes between the versions, does anything from Parts
 # ---------------------------------------------------------------- appendix B
 H("Appendix B. The four miniatures")
 TABLE(["Miniature", "Measure", "What changes", "What stays fixed"], [
-    ["C1", "Spectral overlap", "One sound passes between the spectrum of the other and a distant spectrum, three times "
-     "in 30 s, at irregular intervals", "Pitches, soft attacks, no shared rhythm, loudness"],
-    ["C2", "Spectral overlap", "As C1, with a different pair of spectra [[to choose]]", "As C1"],
-    ["R1", "Rhythmic coincidence", "Two short percussive sounds move between striking together, alternating and "
-     "independent", "Colour (similar), pitches, density of strikes"],
-    ["R2", "Rhythmic coincidence", "As R1, with a different pattern and tempo [[to choose]]", "As R1"],
+    ["C1", "Spectral overlap", "Tonal and dark. A: sustained harmonic tone near 220 Hz, weak upper partials. B: about a "
+     "major third higher, moves between the spectral envelope of A and a bright envelope (formant near 3 kHz), three "
+     "times in 30 s, at irregular intervals", "Pitches, soft attacks, no shared rhythm, loudness"],
+    ["C2", "Spectral overlap", "Noisy and bright. A: noise band centred near 2.5 kHz. B: noise band moving between 2.5 kHz "
+     "and about 300 Hz, three times in 30 s, at irregular intervals",
+     "No pitch (controls the pitch dependence of C1), soft attacks, no shared rhythm, loudness"],
+    ["R1", "Rhythmic coincidence", "Tonal, written. Two low-pass-gate strikes (ICST Serge) at close pitches, about four "
+     "per second; the written pattern moves three times between striking together, alternating and independent",
+     "Colour (similar), pitches, density of strikes"],
+    ["R2", "Rhythmic coincidence", "Noisy, a process. Two bright noise ticks (about 20 ms) at 8.0 and 8.1 per second; the "
+     "phase drifts from together to alternating and back every 10 s, three cycles in 30 s",
+     "Colour (similar), density of strikes"],
 ], [2.2, 3.2, 6.6, 4.4], first_col_bold=True)
 CAPTION("Table B1. Each miniature exists in three versions (agreement, contradiction, control); base positions −60° and "
         "+60° at ear height; joining and separating time 0.5 s; sensitivity set so that the similarity crosses the "

@@ -44,3 +44,20 @@ Note in `06_bibliography/literature_notes/`.
 - coincidenza → distanza: v3e, per l'ascolto;
 - intervallo → passo: per il brano;
 - fase → angolo: in parcheggio.
+
+**13 dic 2026: miniature scelte e Word aggiornato** (ICST_Zurich §137, §140): `Study_design_timbre_space_ICST_2026-12-13.docx`.
+- C1: tonale e scuro, armonico a 220 Hz contro B una terza sopra che va verso una formante a 3 kHz.
+- C2: rumore a 2,5 kHz contro una banda che va da 2,5 kHz a 300 Hz; senza altezza.
+- R1: colpi del gate passa-basso del Serge, re4/fa4, 4 al secondo, schema scritto.
+- R2: tick di rumore a 8,0 e 8,1 al secondo, sfasamento con ciclo di 10 s.
+- Domanda nuova per Hanna in §12.
+- Ancora NON inviato.
+
+**Piano di Lorenzo per il 14 dic 2026:** scrivere per Hanna un documento breve che spieghi ricerca e metodologia, con domande semplici. Il Word di 14 pagine fa da base, non da documento da mandare. Struttura proposta (NON decisa), 2–3 pagine:
+1. la ricerca in un paragrafo, con le due domande (la compositiva principale, la percettiva al suo servizio);
+2. che cosa fa lo strumento e la regola con il segno;
+3. P1 in tre righe;
+4. le miniature, una tabella;
+5. il ciclo degli schizzi;
+6. 5–6 domande semplici.
+Alla ripresa chiedere se parte da questa struttura.

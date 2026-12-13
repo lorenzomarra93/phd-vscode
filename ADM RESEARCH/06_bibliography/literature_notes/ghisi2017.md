@@ -44,3 +44,11 @@ Nessuna regola fra descrittori e spazio: lo spazio è scelto per ogni brano. I r
 
 ## Bibliografia utile da inseguire
 Reynolds 1987 (boids); Favory 2007 (unità semiotiche temporali); Kramer 2016 (ironia in musica); Schell 2014; Sadai 1992; Lachenmann 2004 (aura).
+
+## Metodo e validazione (riletto il 13 dicembre 2026)
+- **§1.3 "A disclaimer" (p. 12):** la tesi "is neither a musicological nor a scientific thesis". Lo scopo "is not to methodically investigate the intricacies of a musical posture, but rather to express my choices and motivate the beliefs which led me to make them". Gli algoritmi sono descritti "only with the goal to assess their influence in a musical context—and primarily in my own work".
+- **Ambito:** gli strumenti (dada compresa) sono "for my own, very personal, purposes, and do not aspire to universality"; ogni considerazione "is, hence, strictly personal". L'eccezione sono bach e cage, pensate per una comunità più larga.
+- **La validazione è il giudizio del compositore dentro la pratica:** lo strumento è "both as a discovery 'playground' and as a validation environment".
+- **Prove:** i brani come casi (patch, materiali, scelte), non ascolti né utenti.
+- **Unico punto in cui chiede una verifica esterna:** le rappresentazioni nello spazio latente andrebbero valutate "in conjunction with techniques borrowed from psychoacoustics and gestalt psychology" (cap. 6); dichiarato come lavoro futuro.
+- **Per il mio studio:** Ghisi è il precedente della posizione in prima persona e dichiarata come tale. Il mio disegno va oltre in due punti: la traccia delle decisioni (registro, versione a mano prima) e una lettura esterna (miniature, ascolto alla cieca).

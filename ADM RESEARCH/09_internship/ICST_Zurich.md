@@ -2700,3 +2700,125 @@ Il workshop precedente di Copenaghen e i suoi interventi sono in `TESI /preparaz
 - In parcheggio: analisi di brani esistenti (i compositori avvicinano già i suoni simili?) per la tesi, non per ora.
 
 **Divisione delle sedi.** AES Spatial: strumento, regola e ascolto con più persone. Organised Sound e tesi: registro, schizzi, compositori.
+
+## 134. Solo la domanda compositiva: il metodo (13 dicembre 2026, proposta NON decisa)
+
+Lorenzo chiede quale sia il metodo giusto se si tiene solo la domanda *che cosa cambia nel comporre quando l'analisi entra nelle decisioni?*
+
+**Risposta: uno studio del processo in prima persona, con un termine di confronto.** Per sapere che cosa cambia serve una versione senza analisi da confrontare con quella con l'analisi.
+
+**Il ciclo, per ogni passaggio di 30–60 s, 6–9 passaggi nei tre schizzi:**
+1. Versione a mano, scritta prima di vedere l'analisi e salvata con la data.
+2. Si apre l'analisi; la regola propone. La proposta grezza viene salvata.
+3. Versione finale. Ogni proposta finisce nel registro: tenuta, corretta, rovesciata o scartata, con il motivo M1–M6.
+4. Cinque minuti di diario subito dopo.
+5. Registrazione dello schermo della sessione. Per 2–3 momenti chiave, commento a posteriori guardando la registrazione (*stimulated recall*).
+
+**Tre letture dei dati:**
+- **Le decisioni:** conteggi del registro per schizzo e nel tempo. La fiducia nella regola cresce o cala?
+- **I risultati:** quanto la versione finale si allontana da quella a mano. La correlazione fra distanza di timbro e distanza nello spazio si confronta fra versione a mano e versione finale: è una traccia oggettiva di che cosa ha cambiato l'analisi.
+- **Le ragioni:** si codificano i motivi e il diario. Le categorie sono quelle chiuse M1–M6, più le nuove che emergono.
+
+**Controlli:**
+- La versione a mano viene sempre prima.
+- Il protocollo è datato (v1.0, già fatto).
+- I commit automatici del repo fanno da traccia d'archivio.
+- Va dichiarato che l'autore è anche il soggetto dello studio (riflessività).
+- Lettura esterna: 3–4 compositori ascoltano alla cieca le versioni a mano e finale di alcuni passaggi e descrivono le differenze. È un giudizio esperto, non una prova percettiva.
+- Facoltativo, per la trasferibilità: 2–3 compositori ICST usano lo strumento, con registro, intervista e Creativity Support Index.
+
+**Riferimenti verificati il 13 dic (non in `tesi.bib`):**
+- Donin e Theureau 2007, *Theoretical and methodological issues related to long term creative cognition: the case of musical composition*, Cognition, Technology & Work, DOI 10.1007/s10111-007-0082-z. Usano interviste situate e la ricostruzione del processo su *Voi(rex)* di Leroux, fatto con software.
+- Collins 2005, *A synthesis process model of creative thinking in music composition*, Psychology of Music 33(2): 193–216. Segue il processo attraverso le versioni salvate.
+- Cherry e Latulipe 2014, *Quantifying the Creativity Support of Digital Tools through the Creativity Support Index*, ACM TOCHI 21(4), DOI 10.1145/2617588.
+
+Il protocollo v1.0 (§89.2) contiene già i punti 1 e 3 e l'ascolto alla cieca. Mancano il fare, il commento sulle registrazioni e la misura fra versioni.
+
+**Conseguenza per le sedi:** con la sola domanda compositiva, Organised Sound, JNMR e la tesi sono più adatte di AES. AES resta possibile come strumento più studio del processo, ma è più debole.
+
+## 135. Le due domande: quale conta di più (13 dicembre 2026, parere, NON deciso)
+
+Parere dato: tenere entrambe, ma non alla pari.
+- **La domanda compositiva è la principale.** È quella che solo un compositore può fare. È quella che regge la tesi nel conservatorio, e il 16 novembre Lorenzo ha scelto l'impianto guidato dalla pratica.
+- **La domanda percettiva è al servizio della prima.** Il paper stesso dice che la percezione è "il materiale e il limite del codice": se un rapporto non si sente, non è disponibile al compositore. Va tenuta piccola e mirata, con le miniature di Hanna e 6–8 ascoltatori. La risposta ("per quali suoni") diventa la mappa delle possibilità con cui si compone.
+- **L'ordine nel tempo è inverso.** Prima l'ascolto, a gennaio, perché dice su quali materiali ha senso la regola; poi il ciclo degli schizzi lo usa.
+- **Sedi:** AES prende la parte percettiva più lo strumento; Organised Sound e la tesi prendono la parte compositiva, con la percettiva come premessa.
+
+## 136. Le miniature coprono la domanda percettiva? (13 dicembre 2026, parere)
+
+**Sì, per la parte "si sente".** La Parte 2 del disegno (§130.7) confronta accordo, contraddizione e controllo spostato; il controllo tiene il movimento e toglie il legame con i suoni. Ha criteri fissati prima: 8/12 per ascoltatore, 6–8 ascoltatori. P1 copre già il raggruppamento dei suoni simultanei e va finita (T21–T48).
+
+**Solo in parte per "per quali suoni".** Le miniature sono quattro: due coppie per il colore in comune (C1, C2) e due per la coincidenza ritmica (R1, R2). La risposta arriva quindi solo al livello "colore o ritmo", e non separa il tipo di materiale dalla singola coppia.
+
+Due ritocchi a costo quasi nullo:
+1. **Scegliere C2 e R2**, ancora in giallo, con materiali opposti a C1 e R1: tonale e scuro contro rumoroso e brillante. Così "per quali suoni" ha due poli per ogni rapporto.
+2. **Verificare che almeno una miniatura abbia i suoni in successione**, non solo sovrapposti, perché è lì che P1 ha spostato lo studio.
+
+**Nota:** la Parte 3 (regola contro mano, alla cieca) serve anche alla domanda compositiva (§134, lettura esterna). Una sola sessione copre così entrambe le domande.
+
+## 137. Proposta per C1, C2, R1, R2 (13 dicembre 2026, NON decisa)
+
+Vincoli dal disegno (§130.7, Appendice B): due suoni, 30 s, tre passaggi irregolari, si chiude nello stato iniziale.
+- Colore: altezze fisse, attacchi morbidi, niente ritmo in comune.
+- Ritmo: colore simile, densità costante; la finestra della misura è di 0,5 s, quindi servono almeno 4 colpi al secondo.
+- Criterio: le coppie stanno ai due poli, tonale e scuro contro rumoroso e brillante.
+
+**C1, colore tonale e scuro.**
+- A è un suono armonico tenuto, intorno a 220 Hz, con armonici che calano presto (Otto armonici).
+- B sta circa una terza sopra e va col Morph dallo spettro di A a uno spettro brillante, con una formante verso 3 kHz.
+- Il registro resta sopra i 200 Hz (attesa A2).
+- Limite: la misura dipende anche dall'altezza.
+
+**C2, colore rumoroso e brillante.**
+- A è rumore in banda intorno a 2,5 kHz, con attacco morbido.
+- La banda di B va da 2,5 kHz a circa 300 Hz e torna.
+- Il rumore non ha altezza, quindi C2 controlla il limite di C1: qui la sovrapposizione cambia solo con il colore.
+
+**R1, ritmo tonale e scritto.**
+- Due colpi brevi e scuri, il "bongo" del gate passa-basso del Serge ICST, su due altezze vicine (per esempio re4 e fa4), circa 4 colpi al secondo.
+- Lo schema è scritto a mano e passa tre volte fra insieme, alternati e indipendenti.
+
+**R2, ritmo rumoroso e veloce, per sfasamento.**
+- Due tick di rumore brillante, di circa 20 ms.
+- Uno va a 8,0 colpi al secondo, l'altro a 8,1: la coincidenza va e viene da sola con un ciclo di 10 s, tre cicli in 30 s, e la miniatura si chiude nello stato iniziale.
+- È un processo, non uno schema scritto (sfasamento alla Reich).
+
+**Correzione di §136, punto 2:** il caso dei suoni in successione è già dentro R. Quando i suoni sono alternati, la regola in accordo li separa, ed è la separazione dei flussi per posizione. Per il colore la successione non si può fare: la misura confronta solo momenti simultanei.
+
+## 138. Ghisi validava? (13 dicembre 2026)
+
+No, non in senso scientifico, e lo dichiara: la tesi del 2017 "is neither a musicological nor a scientific thesis" (§1.3). Gli strumenti sono personali e senza pretesa di universalità. La validazione è il suo giudizio di compositore, con lo strumento come "playground" e "validation environment", e le prove sono i brani descritti come casi. Chiede una verifica psicoacustica solo per lo spazio latente, come lavoro futuro. Dettagli e citazioni in `06_bibliography/literature_notes/ghisi2017.md`.
+
+Per lo studio ICST: Ghisi legittima la prima persona; il registro, la versione a mano prima, le miniature e l'ascolto alla cieca sono il passo in più. Gli articoli su bach e dada (CMJ, JNMR) non li ho ricontrollati: da verificare prima di dire come li valuta.
+
+## 139. Gli articoli di Ghisi e Agostini, letti (13 dicembre 2026)
+
+Letti per intero:
+- JIM 2012 (bach);
+- ICMC 2014 (cage);
+- TENOR 2016 (sintesi concatenativa simbolica);
+- TENOR 2018 (dada);
+- TENOR 2020 (timeshaping);
+- Einbond et al. 2014.
+
+Non disponibili: CMJ 2015 e JNMR 2016/17, a pagamento.
+
+**In nessuno c'è una valutazione.** Sono articoli che presentano uno strumento: moduli ed esempi, confronto con altri software, lavori futuri (fra cui "thorough testing" e l'esperienza d'uso, per dada). La validazione è implicita: diffusione, documentazione, insegnamento a Ginevra, uso nei brani. dada è dichiarata "very personal".
+
+Nota completa in `06_bibliography/literature_notes/ghisi_agostini_papers.md`.
+
+Conseguenza: lo strumento ICST potrebbe uscire anche come articolo di questo genere, a TENOR o ICMC. Le domande dello studio chiedono però il registro e le miniature.
+
+## 140. Documento per Hanna aggiornato con le miniature (13 dicembre 2026)
+
+Nuovo file `ICST Zurich/metodologia_2026-12-11/Study_design_timbre_space_ICST_2026-12-13.docx`. Il generatore `crea_documento.py` è stato aggiornato; la versione dell'11, conservata, non aveva modifiche a mano.
+
+**Cosa cambia:**
+- §7.4: i paragrafi sulle miniature di colore e di ritmo descrivono C1, C2, R1, R2 come nel §137, con un paragrafo nuovo, "Why these four" (due poli per misura; C2 toglie la dipendenza dall'altezza; R2 è un processo; la successione è coperta da R).
+- Appendice B: tolti i "to choose".
+- §12: una domanda in più per Hanna (due coppie ai due poli bastano a dire quali suoni portano il rapporto?).
+- Data della bozza: 13 dicembre.
+
+Restano in giallo: il congelamento il 14 dicembre, l'ordine 3, i 70 dB(A), la sala, l'archivio, la procedura etica e le date.
+
+Restano da allineare al disegno nuovo: la mail §T e la scheda `studio_dati/ascolto/scheda_ascolto_bozza_2026-12-11.md`.
