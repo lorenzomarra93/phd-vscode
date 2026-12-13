@@ -97,6 +97,29 @@ Sul lato tecnico:
 - **C. Sulla soglia fra uno e molti** (la vecchia B): resta valida per "the edge of the audible", ma solo se Copenaghen non la prende. Formato possibile: listening session con le versioni regola / mano / caso dello stesso schizzo (GR-Motion, §120).
 - **Da decidere (Lorenzo):** che cosa va a Copenaghen (lunedì) decide che cosa resta qui. Se Copenaghen prende "uno o molti", qui vanno A o B; A e B si possono anche unire in un solo abstract (il bordo fra partitura e mix, detto con il lessico del mapping).
 
+## Aggiornamento del 13 dicembre (giro della sera)
+
+Da domani (14 dic) è la scadenza più vicina: 22 giorni. La pagina della call non è stata riaperta stasera (riletta l'11 e il 12 dic: invariata, EasyChair `inmusic27`, 300–500 parole, 4 gennaio 2027).
+
+### Fonti di `tesi.bib` entrate dopo l'11 dic, utili alla call
+
+Per la mossa C (la soglia fra uno e molti, "the edge of the audible"), dalla mappa del cap. 5 di stasera (`TESI /mappe/cap5_mappa.md`, "Che cosa è cambiato dal 6 dicembre"):
+- Bregman e Pinker 1978 (`bregman1978auditory`): fusione simultanea e raggruppamento in successione competono; gli attacchi sincroni favoriscono la fusione (abstract). È la radice del risultato della P1.
+- Lembke et al. 2017 (`lembke2017acoustical`): fusione in diadi e triadi, il passo fra la coppia (Sandell 1995) e l'orchestra (McAdams et al. 2022). Nota in preparazione stasera.
+- Komachi 2026 (`komachi2026takemitsu`, nota `ADM RESEARCH/06_bibliography/literature_notes/komachi2026takemitsu.md`): tesi practice-based sul "timbro spaziale" di Takemitsu. Chiama la fusione in sala "timbral coalescence" (p. 162) e dice come si separa (p. 163). Nomina accordo e contraddizione fra timbro e posizione (p. 40) ma rifiuta la regola (p. 100). Per un valutatore di questa comunità è il confronto più vicino; un abstract che rivendica il segno della regola deve sapere che esiste.
+Per la mossa A o B (lo spazio deciso prima del mix, il mapping):
+- Morrison 2024 (`morrison2024timbre`, aperto): lo spazio del timbro come metafora entrata negli strumenti di composizione e negli standard (MPEG-7). Utile per dire che anche un mapping da descrittori eredita una geometria scelta da qualcun altro. Nota in preparazione stasera.
+- Czedik-Eysenberg e Reuter 2025 (non in `tesi.bib`, senza DOI; controllata stasera sul PDF, DAS|DAGA 2025, pp. 171–173): la *sharpness* segue la brillantezza meglio del centroide (0,73 contro 0,63), ma con altezze diverse vince la f0 (0,785). Per chi parla di descrittori a un pubblico di produttori è un dato concreto.
+- Tian et al. 2025 (`tian2025assessing`): le reti neurali danno guadagni marginali sui giudizi di somiglianza timbrica, gli MFCC restano competitivi. Utile se l'abstract tocca l'IA ("adaptive systems").
+
+### Stato
+
+Nessun commit di Lorenzo dopo l'8 dic; nessun abstract nel repository. Le due call di domani (Copenaghen, MaMI) decidono che cosa resta qui (vedi "Da decidere" sopra).
+
+### Altre scadenze viste stasera
+
+- **AES International Conference on Spatial and Immersive Audio 2027** (1–3 set 2027, Huddersfield): la pagina del convegno ora dice "Call for Submissions Now Open", ma più sotto ancora "Call for Submissions Opens December 2026". La pagina dei contributi su aes.org risponde 403 a uno strumento automatico: le scadenze vanno lette nel browser. Per riferimento, nell'edizione 2023 (stessa sede) i paper completi scadevano il 3 aprile 2023. È la "sede principale" per il progetto ICST (`ADM RESEARCH/convegni_2026_2027.md`).
+
 ## 7. Prossime scadenze
 
 - 13 dic: ARE 2027 (solo con un'opera pronta). 14 dic: Copenaghen e MaMI (file del 4 e del 5 dic).

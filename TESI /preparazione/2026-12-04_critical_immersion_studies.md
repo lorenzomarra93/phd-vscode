@@ -166,6 +166,12 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
   8. Ora: **lunedì 14 dicembre, ore 12 CET** (Zurigo è nello stesso fuso). Meglio domenica sera, poi controllare che la mail sia partita.
 - **Scadenza successiva:** *Innovation in Music 2027*, **4 gennaio 2027**, abstract di 300–500 parole su EasyChair (`inmusic27`). Pagina controllata stasera: invariata, nessuna proroga, date del convegno ancora "to be confirmed". File `2026-12-06_innovation_in_music.md`.
 
+## Aggiornamento del 13 dicembre (giro della sera, vigilia della scadenza)
+
+- **Call riletta stasera** (Research Catalogue): invariata. "Submission deadline: Monday, December 14, 2026, 12pm CET"; "Abstract length: 200 words"; bio "max. 100 words"; "info (at) spaes.org"; notifica il 14 gennaio 2027. Nessuna proroga.
+- **Stato:** oggi nessun commit di Lorenzo (solo l'agente e la copia Word). Nel repository non ci sono né l'abstract né la bio. Restano le **12 ore di domani mattina**: la lista di controllo del 12 dic vale così com'è.
+- **Una fonte in più per la mossa sull'immersione come relazione** (entrata stasera, cap. 5, in lettura): Komachi 2026, tesi practice-based di Goldsmiths sul "spatial timbre" di Takemitsu al padiglione Steel di Expo '70 (`komachi2026takemitsu`, aperta). Nell'abstract timbro e distribuzione nello spazio "are shaped together, rather than treated as separate parameters". Utile solo se l'abstract nomina il rapporto fra timbro e spazio; non serve citarla in 200 parole.
+
 ## 7. Prossime scadenze (per i giri successivi)
 
 - *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.

@@ -112,3 +112,10 @@ Qui è il punto debole: **il pilota del cap. 3 non c'è ancora**. Che cosa esist
   5. Aprire il modulo domenica; conservare la mail di conferma.
   6. Scadenza lunedì 14 dicembre, ora non indicata: mandare domenica 13. Dubbi a MaMIConference@nyu.edu.
   7. Copenaghen chiude prima: lunedì 14 alle 12 CET.
+
+## Aggiornamento del 13 dicembre (giro della sera, vigilia della scadenza)
+
+- La pagina NYU non è stata riaperta stasera (riletta ieri sera: scadenza "Monday, December 14, 2026" senza ora né fuso). Oggi nessun commit di Lorenzo, nessun abstract nel repository e nessuna decisione su B, C o rinuncia.
+- Se si manda: la scadenza più sicura resta stanotte o domani mattina; il modulo è la pagina Google Apps Script indicata il 12 dic, i dubbi a MaMIConference@nyu.edu. Copenaghen chiude prima (domani alle 12 CET).
+- Se si rinuncia: nessuna azione. La prossima sede per il cap. 3 resta *The Sounds of Cinema* (15 mar 2027).
+
