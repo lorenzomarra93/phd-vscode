@@ -2675,3 +2675,28 @@ Parere dato: sì. Tre cautele:
 La pagina AES della call risponde 403 a WebFetch: scadenze e formati da leggere nel browser.
 Edizione precedente: 2023 a Huddersfield, con il tema "Spatial sound design and music composition".
 Il workshop precedente di Copenaghen e i suoi interventi sono in `TESI /preparazione/2026-12-04_critical_immersion_studies.md` §8.
+
+## 133. La domanda è rilevante? Il metodo è giusto? (13 dicembre 2026, parere, NON deciso)
+
+**Stato trovato nei file.** Il registro delle decisioni ha solo l'intestazione; il diario è vuoto. P1 è ferma a 20 prove su 48, con un solo ascoltatore (l'autore). Il disegno d'ascolto per Hanna (§130) non è inviato. Nei file non c'è traccia di sale prenotate.
+
+**Parere sulla domanda.**
+- È rilevante. La lacuna regge: gli strumenti ignorano il suono che spostano, e i precedenti (Kim-Boyle, Normandeau, Schumacher, Lee) partono dal singolo suono, non dai rapporti fra suoni.
+- Dentro la domanda centrale convivono però due domande: una percettiva (il rapporto si sente? per quali suoni?) e una compositiva (che cosa cambia nel comporre?). Vanno dichiarate come due parti, ciascuna con il suo metodo.
+- P1 ha già dato una risposta di peso alla prima: fra suoni simultanei lo spazio non cambia i gruppi. Va tenuta come risultato, non come incidente.
+- D3, la portabilità fra tre sale, è troppo per sei settimane.
+
+**Parere sul metodo.**
+- L'impianto è giusto: guidato dalla pratica, con ascolti mirati.
+- Oggi è sbilanciato. L'unico dato viene dall'autore, che ha anche disegnato gli stimoli, e la parte guidata dalla pratica non ha ancora dati. Un revisore AES scarterebbe il primo; un revisore di Organised Sound chiederebbe il secondo.
+
+**Priorità proposte.**
+1. Ascolto con 6–8 persone sul disegno di Hanna: è il cuore del paper AES.
+2. Schizzi con il registro compilato: è il cuore della tesi e di Organised Sound.
+3. D3 con una misura oggettiva sui tre impianti (vettori rE/rV, mappe di loudness direzionale) al posto dell'ascolto in tre sale.
+
+**Altri modi.**
+- Consigliato: 2–3 compositori dell'ICST usano lo strumento per 30–45 minuti sui propri suoni, con le loro decisioni registrate e una breve intervista. Il sapere non resta di una sola persona, ed è la prova di trasferibilità che manca.
+- In parcheggio: analisi di brani esistenti (i compositori avvicinano già i suoni simili?) per la tesi, non per ora.
+
+**Divisione delle sedi.** AES Spatial: strumento, regola e ascolto con più persone. Organised Sound e tesi: registro, schizzi, compositori.

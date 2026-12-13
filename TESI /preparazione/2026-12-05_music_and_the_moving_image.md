@@ -59,3 +59,25 @@ Qui è il punto debole: **il pilota del cap. 3 non c'è ancora**. Che cosa esist
 - Yacavone 2012, *Spaces, Gaps, and Levels: From the Diegetic to the Aesthetic in Film Theory*, *Music, Sound, and the Moving Image* 6(1): 21–37 (fascicolo e pagine dalla nota 2 di Penner 2017), DOI 10.3828/msmi.2012.4 (trovato con `cerca`, chiuso). Discute Stilwell e Winters: utile per D1 e D4.
 - Richardson, Pääkkölä e Qvick 2021, *Sensing Time and Space through the Soundtracks of Interstellar and Arrival*, *Oxford Handbook*, DOI 10.1093/oxfordhb/9780190853617.013.24 (trovato con `cerca`, versione aperta su research.abo.fi). Spazio e tempo nelle colonne sonore di due film recenti: candidato per il corpus e per §3.5.
 - Garwood 2016, *Vinyl Noise and Narrative in CD-Era Indiewood*, capitolo del manuale Palgrave, DOI 10.1057/978-1-137-51680-0_17 (aperto, eprints Glasgow).
+
+## 8. Invio (13 dic 2026, sera)
+
+- **Modulo:** https://script.google.com/a/macros/nyu.edu/s/AKfycbwxLPXRLgOxXSkiTcGf0dcJ2LlWb83TlIUUnRx0qalSMP4XBNb4hW2gUQWDXl1ruSiD0A/exec. È un'app Google Apps Script e i campi da qui non si leggono: forse chiede il login Google.
+- **Scadenza:** lunedì 14 dicembre 2026, senza ora.
+- **Cosa si manda:** abstract di massimo 250 parole. La bio non è richiesta. Arriva una mail di conferma.
+- **Abstract scelto da Lorenzo:** lo stesso di Critical Immersion, versione finale nel §16 di `2026-12-04_critical_immersion_studies.md`. Titolo: *More is not closer: immersion as a narrative choice in film*.
+
+## 9. Abstract accademico per MaMI (13 dic 2026, sera)
+
+Richiesta di Lorenzo: per MaMI un abstract più accademico, non in forma di critica; senso e obiettivo invariati. Rimessi la musica non diegetica e i riferimenti (Idrovo e Pauletto 2019; Kerins 2011; Høier 2014). Titolo proposto: *More is not closer: immersion as a dramaturgical variable in film sound and music*.
+
+**Abstract MaMI** (242 parole):
+
+Since the introduction of object-based formats such as Dolby Atmos, research on film sound has mostly described spatial design in terms of realism and presence. The immersive point-of-audition places each sound where its source sits in the story world (Idrovo and Pauletto 2019), while studies of surround practice discuss when sound may leave the screen without drawing attention away from the film (Kerins 2011; Høier 2014). In this framework, the degree of immersion tends to follow the capabilities of the format rather than the needs of the narrative. This paper approaches immersion as a dramaturgical variable. Frontal and surrounding presentations are treated as positions on a continuum, each with its own narrative function, so that a film can widen its sonic space at one moment and narrow it at another. Film music offers a particularly clear case: since non-diegetic music has no source in the story world, realism cannot justify its spatial position, which therefore always carries expressive meaning. Through the analysis of selected films, I examine how changes in the degree of immersion relate to the narrative structure and visual concept of each film. From the perspective of a film composer, I argue that spatial design is most effective when it is conceived together with the film's concept, rather than added at the final mix. The paper aims to offer composers and sound designers a narrative and visual criterion for deciding when a film calls for envelopment and when for distance.
+
+**Titolo SCELTO per MaMI (13 dic):** *Between the Screen and the Room: Immersion as Dramaturgy in Film Soundtracks*
+
+
+## 10. INVIATO (13 dic 2026)
+
+Abstract accademico inviato dal modulo. Controllare che sia arrivata la mail di conferma.

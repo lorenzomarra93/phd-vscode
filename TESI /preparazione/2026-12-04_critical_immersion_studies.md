@@ -228,3 +228,8 @@ Thank you for considering my proposal.
 Best regards,
 Lorenzo Marra
 Conservatorio di Vicenza
+
+
+## 18. INVIATO (13 dic 2026)
+
+Lorenzo ha inviato la mail a info@spaes.org. Notifica attesa il 14 gennaio 2027.
