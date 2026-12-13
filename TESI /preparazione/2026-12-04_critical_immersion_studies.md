@@ -82,3 +82,89 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
 
 - *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.
 - *Innovation in Music 2027* (4 gen 2027, abstract di 300–500 parole): file preparato il 6 dic sera, `2026-12-06_innovation_in_music.md`.
+
+## 8. Edizioni precedenti (verifica del 13 dic 2026)
+
+Fonte: pagina del Sound Studies Lab, https://artsandculturalstudies.ku.dk/research/sound-studies-lab/calendar/2026/towards-critical-immersion-studies/
+
+- Il simposio di settembre 2027 è la **prima edizione vera**. Prima c'è stato solo il workshop di un giorno *Towards Critical Immersion Studies*, il 18 maggio 2026, su Zoom e in presenza alla TU Berlin. La pagina lo chiama "first step towards a larger follow-up symposium".
+- Il formato era questo: ascolti di 8–12 minuti, interventi brevi di 15–20 minuti, discussione.
+- **Interventi del 18 maggio:**
+  - Schrimshaw (Sheffield), *Ambience and Immersion in the Domestic Sphere*;
+  - Weinzierl (TU Berlin, Audio Communication Group), *Acoustic Immersion - Understanding and Measurement Concepts*;
+  - Waldock (Liverpool), *Rethinking Immersion Through Everyday Sonic Practices*;
+  - McKinnon (Wellington), *Ecologising Immersion*;
+  - McArthur (Londra), *immersion: how to feel like you feel when you don't feel*;
+  - Sharma (Berlino, spæs), *Resonant Presences and Future Spatiality: Sculptural Sound and Critical Immersion Studies for Hybrid Sonic Societies*.
+- **Atti, registrazioni, volumi:** nessuno menzionato.
+- **Cosa conta per l'abstract:** l'unico intervento tecnico e di misura è quello di Weinzierl. Una proposta che porta dati d'ascolto (P1) occupa quindi uno spazio quasi vuoto, ma va scritta nel registro critico degli altri.
+
+## 9. Un lavoro nuovo, estetico e critico: tre temi (13 dic 2026, NON deciso)
+
+Richiesta di Lorenzo: un lavoro nuovo, non P1 né "uno o molti", che nella tesi diventi la parte estetica e critica. Il paper ICST va ad AES Spatial (ICST_Zurich §132).
+
+1. **Filone 1, *Broken Promises*: la musica da film che non entra nella sala.**
+   - Atmos promette di avvolgere lo spettatore, ma la musica resta davanti e larga. Dewey et al. 2024 lo dicono per le abitudini dello stereo; Kerins e Høier lo descrivono per il surround.
+   - Il motivo non è tecnico. La musica dietro lo spettatore rompe il confine fra diegetico e non diegetico (Stilwell): diventa un posto nel mondo del film invece di un commento.
+   - Tesi da sostenere: la non immersione della musica da film è una scelta estetica e narrativa, non un ritardo da colmare. La domanda per il compositore è quando rompere quel patto.
+   - Nella tesi diventa la cornice critica dei capitoli sul film (cap. 3). È il tema più centrale, ma si sovrappone a MaMI (stesso giorno): se si sceglie questo, MaMI va lasciata o presa da un'altra parte.
+2. **Filone 4, *Mundane and Material*: l'immersione in cuffia come infrastruttura.**
+   - Con Apple Music e i film Atmos sul telefono, l'opera arriva come cluster DD+ JOC rifatti dal renderer binaurale di Apple, che ignora le distanze decise nel mix. Lo spazio composto viene riscritto dalla piattaforma.
+   - Tesi da sostenere: chi compone lo spazio quando l'immersione è un'impostazione predefinita del telefono?
+   - Aggancio diretto al caveat psicoacustico e al renderer-agnostico della pipeline (cap. 4), e alla critica del controllo del compositore di `lewis2025editorial`.
+   - Materiali già pronti: memoria `reference_apple_spatial_audio`, note in `ADM RESEARCH/PhD Tesis/note_apple_spatial_audio.md`.
+3. **Filone 5, *Polycrisis*: l'opera Salento.**
+   - Immergere il pubblico negli ulivi morti e negli incendi aiuta a orientarsi o fa da fuga e spettacolo?
+   - Formato possibile: listening session.
+   - Rischio: l'opera è spostata all'estate 2027 e sta fuori dal nucleo della tesi; apre un altro fronte.
+
+Consiglio dato: la 1 se MaMI si lascia, la 2 se MaMI si manda. La 3 no.
+
+## 10. SCELTO il filone 1: ricerca e bozza di abstract (13 dic 2026)
+
+Idea di Lorenzo, nelle sue parole riassunte: immersione e non immersione in un film devono essere fatti estetici e narrativi. Si dà sempre per scontato che le tecniche debbano crescere (formati più grandi, più diffusori, più realismo). Ma il cinema altera il reale, dal surreale all'iperreale, e lo distorce proprio per entrare nella dimensione narrativa ed emotiva. Spesso lo spazio non aggiunge niente al film, o peggio rovina l'attenzione. Per questo la dimensione spaziale dovrebbe nascere con l'idea e la struttura del film.
+
+**Studi trovati (ricerca web del 13 dic):**
+- **Idrovo e Pauletto 2019**, *immersive point-of-audition* (su *Gravity*). La sua tesi di dottorato (York 2021) è *Immersive Continuity: Long Takes, 3-D Sound, and the Impression of Reality in the Cinema of Alfonso Cuarón*: https://etheses.whiterose.ac.uk/29274. C'è anche Idrovo 2025, *Dolby Atmos: A Breakthrough in Cinema Sound?*, IJSIM 8(1): 120–137, DOI 10.60543/ijsim.v8i1.9014. È la posizione **opposta**: Atmos al servizio della presenza e dell'impressione di realtà, con la musica collocata secondo le fonti nel mondo del film. Titolo esatto e rivista dell'articolo del 2019 da verificare (MUSE 732644).
+- **Harry Burson** (UIC), conferenza *Sensations of Ubiquity: The Immersive Sound of Dolby Atmos* (Innis College, Toronto). Con Atmos si passa dal realismo mimetico a una sensazione travolgente e indistinta. È la critica più vicina, ma solo l'abstract di una conferenza.
+- **Høier 2014** (in `tesi.bib`): *exit sign effect* (Holman), il surround che porta l'attenzione fuori dallo schermo.
+- **Kerins 2011** (in `tesi.bib`): *ultrafield*, spazio sonoro e visivo che coincidono.
+- **Dewey et al. 2024** (in `tesi.bib`): la pratica descritta dai professionisti.
+- **Altman 1992, *Sound Space*** (in *Sound Theory/Sound Practice*): nel primo sonoro lo *scale matching* (scala del suono uguale a quella dell'immagine) fu abbandonato a favore dell'intelligibilità. È il precedente storico: il realismo spaziale ha già perso una volta contro la narrazione. Da leggere prima di citarlo.
+- **Chion, *Audio-Vision***, capitolo "The real and the rendered": il suono del film rende la sensazione, non riproduce il reale.
+- Minori: *Sonic space and echoes of the flesh* (su *Gravity*, MSMI 14(2), 2020, Macquarie); una tesi magistrale Aalto 2020 (Atmos dannoso per il cinema meditativo).
+
+**Lacuna:** nessuno usa la musica *non diegetica* come caso limite. Non ha una fonte nel mondo del film, quindi per lei la logica della posizione "giusta" non vale, e ogni scelta spaziale è espressiva. Nessuno propone inoltre il grado di immersione come variabile drammaturgica decisa con il concept del film.
+
+**Bozza di abstract** (199 parole, inglese; NON inviata):
+
+Immersive formats such as Dolby Atmos come with a promise: more loudspeakers and more height make a film more real. Research on 3-D film sound shares it, placing each sound where its source sits in the story world (Idrovo and Pauletto 2019). Film music exposes the limit of this logic. Non-diegetic music has no source in the story world, so no position can be correct for it. Any place the mixer gives the score is an expressive decision, and practice mostly keeps the music in front, because sound that leaves the screen pulls attention away from the film. I argue that this restraint is no delay for better technology to fix. Cinema alters reality, from the surreal to the hyperreal, and immersion is one degree of that alteration: a film can contract its space as well as open it. For composers the question is not how much space a film can use, but when its concept asks for envelopment and when it asks for distance. Drawing on Altman's history of scale matching, Chion's notion of rendering and listening analyses of two films, I propose to treat the degree of immersion as a dramaturgical variable, decided with the film's concept.
+
+
+## 11. Versione 2 per l'invio (13 dic 2026, sera)
+
+Decisioni di Lorenzo:
+- nessun film citato per ora;
+- formato: relazione;
+- parla anche da compositore;
+- **lo stesso abstract va anche a MaMI** ("vediamo che succede");
+- bio ripresa da quella ZHdK/I3DA.
+
+Titolo proposto: *Music without a place: immersion as a narrative choice in film*
+
+**Abstract v2** (198 parole):
+
+Immersive formats such as Dolby Atmos come with a promise: more loudspeakers and more height make a film more real. Research on 3-D film sound shares it, placing each sound where its source sits in the story world (Idrovo and Pauletto 2019). Film music exposes the limit of this logic. Non-diegetic music has no source there, so no position can be correct for it. Any place the mixer gives the score is an expressive decision, and practice mostly keeps the music in front, because sound that leaves the screen pulls attention away from the film. I argue that this restraint is no delay for better technology to fix. Cinema alters reality, from the surreal to the hyperreal, and immersion is one degree of that alteration: a film can contract its space as well as open it. For a composer the question is not how much space a film can use, but when its concept asks for envelopment and when for distance. Drawing on Altman's history of scale matching, Chion's notion of rendering and my practice as a film composer, I propose to treat immersion as a dramaturgical variable, planned with the film's concept, not added in the mix.
+
+**Bio** (97 parole):
+
+Lorenzo Marra is a composer and doctoral researcher at the Conservatorio di Vicenza, where he studies space as a compositional parameter in music for film. He holds an MA in Film Music and a BA in Applied Electronic Music from the Conservatorio G.B. Martini in Bologna. He has composed for films and documentaries produced by Rai Cinema and Palomar, and for installations presented at ArtCity Bologna. With the trio Lo Stato Brado he scores silent films live. In 2026–27 he is a visiting researcher at ICST, Zurich University of the Arts, and at the University of Greenwich.
+
+
+## 12. Revisione da revisore e versione 3 (13 dic 2026, sera)
+
+Richiesta di Lorenzo: scrittura più umana e vicina alla sua, obiettivo chiaro. Problemi della v2 letti da revisore: obiettivo solo in fondo e vago; la musica non diegetica sembrava la tesi intera invece che il caso che la dimostra; frasi compresse ("no delay for better technology to fix"); "practice mostly keeps the music in front" senza appoggio; il "da compositore" ridotto a un inciso. La v3 usa le frasi di Lorenzo (formati più grandi, alterare il reale, non aggiunge niente o distrae, lo spazio con il concept e la struttura del film), mette la tesi a metà ("In this paper I argue") e chiude con che cosa propone.
+
+**Abstract v3** (199 parole):
+
+Every new cinema format promises more: more loudspeakers, sound from above, and a film that feels more real. Research on immersive film sound often shares this idea of progress and places each sound where its source would be in the story world (Idrovo and Pauletto 2019). Yet cinema has always altered reality, from the surreal to the hyperreal, because distortion is how a film reaches its narrative and emotional core. In this paper I argue that immersion should be a narrative and aesthetic decision, not a technical upgrade. Film music makes this clear. A score has no source in the story world, so no position in the room is the right one: every placement is a choice about meaning. Mixers tend to be cautious with it, because sound that leaves the screen often adds nothing and can pull attention away from the film. Drawing on my work as a film composer, on Altman's history of scale matching and on Chion's idea of rendering, I propose to plan the degree of immersion with the film's concept and structure from the start, so that a film opens its space where the story needs it and closes it where it does not.

@@ -2660,3 +2660,18 @@ Richiesta di Lorenzo: c'è qualcosa per l'ICST o per la tesi? Letto il sommario 
 - **Wanke 2026:** Orchidea e Somax2 come prosecuzione dello spettralismo (solo abstract), per §2.3.
 - Minori: *Black Box Music* (Grill et al.), COMACROB e TEAL con Disklavier (per il Klavierautomat, solo abstract), microfono sferico di Rosiński, recensione di *Art of Sound* (Knight-Hill e Margetson).
 Fonti in `ICST Zurich/bibliography.md`.
+
+## 132. Due paper in due registri: Copenaghen e AES Spatial 2027 (13 dicembre 2026, proposta NON decisa)
+
+Idea di Lorenzo:
+- un paper critico ed estetico per *Critical Immersion Studies* (Copenaghen, 14–16 set 2027; abstract entro il 14 dic, ore 12), che nella tesi diventa la parte estetica e critica;
+- il paper ICST (strumento, regola 1, P1) va all'AES International Conference on Spatial and Immersive Audio 2027 (Huddersfield).
+
+Parere dato: sì. Tre cautele:
+1. **Non dividere lo stesso risultato.** P1 serve a Copenaghen solo come spunto. Il paper critico deve sostenere una tesi sua: la promessa dell'immersione ("ogni suono al suo posto") contro quello che l'ascolto restituisce (rapporti, non conteggi). Comporre rapporti invece di posizioni è la risposta.
+2. **Copenaghen non ha atti.** Il testo scritto ha bisogno di una rivista dopo il convegno: Organised Sound o *Sound Studies*, dove ha pubblicato Schrimshaw.
+3. **Innovation in Music (4 gen) diventa superflua** se AES è la sede principale per ICST: meglio lasciarla.
+
+La pagina AES della call risponde 403 a WebFetch: scadenze e formati da leggere nel browser.
+Edizione precedente: 2023 a Huddersfield, con il tema "Spatial sound design and music composition".
+Il workshop precedente di Copenaghen e i suoi interventi sono in `TESI /preparazione/2026-12-04_critical_immersion_studies.md` §8.
