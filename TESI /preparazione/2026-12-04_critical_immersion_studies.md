@@ -168,3 +168,63 @@ Richiesta di Lorenzo: scrittura più umana e vicina alla sua, obiettivo chiaro. 
 **Abstract v3** (199 parole):
 
 Every new cinema format promises more: more loudspeakers, sound from above, and a film that feels more real. Research on immersive film sound often shares this idea of progress and places each sound where its source would be in the story world (Idrovo and Pauletto 2019). Yet cinema has always altered reality, from the surreal to the hyperreal, because distortion is how a film reaches its narrative and emotional core. In this paper I argue that immersion should be a narrative and aesthetic decision, not a technical upgrade. Film music makes this clear. A score has no source in the story world, so no position in the room is the right one: every placement is a choice about meaning. Mixers tend to be cautious with it, because sound that leaves the screen often adds nothing and can pull attention away from the film. Drawing on my work as a film composer, on Altman's history of scale matching and on Chion's idea of rendering, I propose to plan the degree of immersion with the film's concept and structure from the start, so that a film opens its space where the story needs it and closes it where it does not.
+
+
+## 13. Versione 4, breve (13 dic 2026, sera)
+
+Scelte di Lorenzo: titolo *More is not closer: immersion as a narrative choice in film*; abstract più corto, centrato sull'immersione come valore drammaturgico e scelta compositiva e narrativa, non necessità estetica. Tolte le citazioni (Idrovo, Altman, Chion) per brevità.
+
+**Abstract v4:**
+
+Every new cinema format promises more: more loudspeakers, sound from above, a film that feels more real. Behind this promise lies the idea that immersion is an aesthetic necessity, a level every film should reach. In this paper I argue the opposite: immersion is a dramaturgical value, and how much of it a film uses is a compositional and narrative choice. Cinema has always altered reality to reach its emotional core, and space can be bent too. A film can open its sound around the audience or close it onto the screen, and both moves can tell the story. Film music shows this most clearly: a score has no source in the story world, so every position it takes is a decision about meaning. Drawing on my work as a film composer, I propose to plan immersion with the film's concept and structure, as part of its dramaturgy rather than as a last layer of the mix.
+
+
+## 14. Versione 5 (13 dic 2026, sera)
+
+Aggiunte di Lorenzo: ascolto frontale e a 360 gradi sono entrambi immersione; lo spazio è una dimensione dinamica, non una necessità estetica né l'uso di tutti i diffusori; non si riproduce il reale; serve un criterio narrativo e visivo che l'audio immersivo accompagni.
+
+**Abstract v5:**
+
+Every new cinema format promises more: more loudspeakers, sound from above, a film that feels more real. Behind this promise lies the idea that immersion grows with the number of channels, and that every film should use all of them. In this paper I argue that immersion is a dramaturgical value, not an aesthetic necessity. A sound held on the screen can draw an audience into a film as much as a sound that surrounds it: frontal and 360-degree listening are both forms of immersion. Space is therefore a dynamic dimension of the film, one that can open and close as the story moves. Cinema does not reproduce reality; it alters it to reach its emotional core, and immersive sound should do so too. Film music shows this most clearly: a score has no source in the story world, so every position it takes is a decision about meaning. Drawing on my work as a film composer, I propose to look for a narrative and visual criterion that decides when and how far the sound opens, so that immersive audio follows what the film tells and shows.
+
+
+## 15. Versione 6: testo italiano di Lorenzo tradotto (13 dic 2026, sera)
+
+Lorenzo ha scritto una sua versione in italiano, con la struttura della v2 e una chiusa nuova (analisi di film specifici; lo spazio funziona quando è già nella forma concettuale dell'opera). Tradotta e portata a 200 parole; corretti la chiusa ("propongo di… e che…"), il trattino e due affermazioni assolute ("distoglie" → "can draw"; "viene mantenuta" → "tend to keep").
+
+**Abstract v6** (inglese, 200 parole):
+
+Immersive formats such as Dolby Atmos carry a promise: more loudspeakers and more height make a film more realistic. Research on three-dimensional film sound supports this view, placing each sound where its source sits in the story world (Idrovo and Pauletto 2019). Film music, however, exposes the limits of this logic. Non-diegetic music has no source there, so no position can be called "correct". Any position the mixer gives the score is an expressive choice; in practice, mixers tend to keep the music in front, because sound that leaves the screen can draw attention away from the film. This restraint, I argue, is not a limit that technology will overcome. Cinema alters reality, from the surreal to the hyperreal, and immersion is one form of this alteration: a film can widen its space as well as narrow it. For composers, the question is not how much space a film can use, but when its concept calls for envelopment and when for distance. Through the analysis of specific films, I propose to treat the degree of immersion as a dramaturgical variable, and suggest that space works in film music when it is part of the film's concept from the start.
+
+
+## 16. VERSIONE FINALE (13 dic 2026, sera)
+
+Lorenzo ha tagliato la parte centrale sulla musica non diegetica. Aggiunto solo "Yet" come passaggio. Pronta per Critical Immersion (mail a info@spaes.org entro le 12 del 14 dic) e MaMI (modulo online). Bio: §11.
+
+**More is not closer: immersion as a narrative choice in film**
+
+Immersive formats such as Dolby Atmos carry a promise: more loudspeakers and more height make a film more realistic. Research on three-dimensional film sound supports this view, placing each sound where its source sits in the story world (Idrovo and Pauletto 2019). Yet cinema alters reality, from the surreal to the hyperreal, and immersion is one form of this alteration: a film can widen its space as well as narrow it. For composers, the question is not how much space a film can use, but when its concept calls for envelopment and when for distance. Through the analysis of specific films, I propose to treat the degree of immersion as a dramaturgical variable, and suggest that space works in film music when it is part of the film's concept from the start.
+
+
+## 17. Mail per Critical Immersion (pronta, NON inviata)
+
+A: info@spaes.org
+Oggetto: Critical Immersion Studies – paper proposal (Broken Promises of Immersion)
+
+Dear Holger Schulze, dear Gerriet Krishna Sharma,
+
+I would like to propose a paper presentation (15–20 minutes) for Critical Immersion Studies, within the strand Broken Promises of Immersion. Please find the title, abstract and a short bio below.
+
+Title: More is not closer: immersion as a narrative choice in film
+
+Abstract:
+Immersive formats such as Dolby Atmos carry a promise: more loudspeakers and more height make a film more realistic. Research on three-dimensional film sound supports this view, placing each sound where its source sits in the story world (Idrovo and Pauletto 2019). Yet cinema alters reality, from the surreal to the hyperreal, and immersion is one form of this alteration: a film can widen its space as well as narrow it. For composers, the question is not how much space a film can use, but when its concept calls for envelopment and when for distance. Through the analysis of specific films, I propose to treat the degree of immersion as a dramaturgical variable, and suggest that space works in film music when it is part of the film's concept from the start.
+
+Bio:
+Lorenzo Marra is a composer and doctoral researcher at the Conservatorio di Vicenza, where he studies space as a compositional parameter in music for film. He holds an MA in Film Music and a BA in Applied Electronic Music from the Conservatorio G.B. Martini in Bologna. He has composed for films and documentaries produced by Rai Cinema and Palomar, and for installations presented at ArtCity Bologna. With the trio Lo Stato Brado he scores silent films live. In 2026–27 he is a visiting researcher at ICST, Zurich University of the Arts, and at the University of Greenwich.
+
+Thank you for considering my proposal.
+
+Best regards,
+Lorenzo Marra
+Conservatorio di Vicenza
