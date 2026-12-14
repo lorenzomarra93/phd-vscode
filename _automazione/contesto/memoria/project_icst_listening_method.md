@@ -61,3 +61,14 @@ Note in `06_bibliography/literature_notes/`.
 5. il ciclo degli schizzi;
 6. 5–6 domande semplici.
 Alla ripresa chiedere se parte da questa struttura.
+
+**14 dic 2026: NOTA BREVE PER HANNA SCRITTA (NON inviata).** Hanna = **Järveläinen**, confermato da Lorenzo. `metodologia_2026-12-11/Note_for_Hanna_timbre_space_listening_2026-12-14.docx` + `.pdf`, 5 pagine (lunghezza scelta da Lorenzo), generatore `crea_nota_hanna.py`. Mail di accompagnamento in `mail_risposte_ToroPerez_EN.md` §U (sostituisce §T); diario in ICST_Zurich §141.
+- Novità:
+  - la risposta giusta per versione;
+  - il presupposto "somiglianza misurata = somiglianza sentita", con un controllo nel pilota (ascolto senza movimento, si segna quando i suoni sembrano più simili);
+  - gli ascoltatori che conoscono l'ipotesi vengono annotati;
+  - reclutamento per esperienza spaziale;
+  - dati aperti;
+  - una domanda sulla risposta continua.
+- Letti: Järveläinen & Larrieux 2023 (N = 30, cursore continuo, controllo Noise, modello bayesiano) e Marentakis et al. 2016 (falsi allarmi 10–40 %, la formazione musicale non conta). Note in literature_notes `jarvelainen2023.md` e `marentakis2016.md`.
+- **Alla ripresa chiedere:** se la nota e la mail §U sono partite; la risposta di Hanna sulle domande 1–3; la data del pilota, entro il 23 dic.

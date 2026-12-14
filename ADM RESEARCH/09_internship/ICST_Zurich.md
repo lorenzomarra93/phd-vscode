@@ -2822,3 +2822,33 @@ Nuovo file `ICST Zurich/metodologia_2026-12-11/Study_design_timbre_space_ICST_20
 Restano in giallo: il congelamento il 14 dicembre, l'ordine 3, i 70 dB(A), la sala, l'archivio, la procedura etica e le date.
 
 Restano da allineare al disegno nuovo: la mail §T e la scheda `studio_dati/ascolto/scheda_ascolto_bozza_2026-12-11.md`.
+
+## 141. Nota breve per Hanna Järveläinen (14 dicembre 2026, bozza NON inviata)
+
+Richiesta di Lorenzo: un documento per Hanna, scritto con cura, controllato più volte, pensando a come lo legge lei, con la letteratura sulla validazione per ascolto. Lunghezza scelta da Lorenzo: 4–5 pagine. Confermato da Lorenzo: Hanna è **Hanna Järveläinen**.
+
+**File:** `ICST Zurich/metodologia_2026-12-11/Note_for_Hanna_timbre_space_listening_2026-12-14.docx` + `.pdf` (5 pagine, inglese), generatore `crea_nota_hanna.py` (venv della radice). Il Word di 14 pagine del 13 dic resta il disegno completo, da mandare solo se lei lo chiede.
+
+**Struttura:** titolo "Can listeners hear space follow timbre?"; riquadro In brief; 1 che cosa voglio sapere (esempio dei due suoni a una terza = C1, ripreso nella sezione 5; domanda compositiva principale, percettiva al suo servizio); 2 lo strumento (due misure, regola con segno, θ = (1 − λ)·D, figura 1); 3 P1 in due paragrafi; 4 risposta al suo suggerimento con/senza (controllo spostato di 15 s; il con/senza resta come Parte 3); 5 la sessione (Tabelle 1–2, ascoltatori, compito, precedenti, criteri, calendario); 6 sei domande; 7 riferimenti.
+
+**Novità rispetto al Word del 13 dic (dalla lettura "da Hanna"):**
+- detta la risposta giusta per versione (closer/apart/no clear relation);
+- dichiarato il presupposto che gli ascoltatori sentano la somiglianza misurata come somiglianza; **controllo nel pilota**: ascolto senza movimento, l'ascoltatore segna quando i suoni sembrano più simili; se non segue la misura, la miniatura si rifà. Diventa la domanda 2 per Hanna;
+- ascoltatori che conoscono l'ipotesi dalla presentazione del 10 nov: annotato per ciascuno;
+- reclutamento per esperienza spaziale, non per formazione musicale (Marentakis et al. 2016, Danieli et al. 2021);
+- pubblicazione di stimoli, risposte e codice;
+- domanda 3 nuova: risposta continua (come il cursore del suo studio SMC 2023) invece della classificazione.
+
+**Letteratura letta oggi:**
+- Järveläinen & Larrieux 2023 (SMC, letto per intero): N = 30 studenti (19 con formazione musicale), cursore continuo a pedale, controllo "Noise" che segue l'ampiezza ma non il contenuto (analogo al nostro controllo spostato), regressione funzionale bayesiana (INLA), intervista con due domande, dati e codice su Zenodo.
+- Keynote DAFx 2023 di Järveläinen: valutazione che consideri l'utente finale anche in contesti multisensoriali, ecologici o creativi.
+- Marentakis, Griffiths, McAdams 2016 (ACM TAP 14(1), letto): falsi allarmi 10–40 % nel rilevare spostamenti in un brano a quattro voci; nessun effetto della formazione musicale; l'attenzione conta.
+- Danieli, Witek, Haworth 2021 (JNMR 50(3), solo abstract, pagina bloccata).
+
+Mail di accompagnamento in `mail_risposte_ToroPerez_EN.md` §U, sostituisce §T. Restano in giallo: congelamento "this week", ordine 3, 70 dB(A), date delle sessioni.
+
+## 142. Paper LaTeX v4 (14 dicembre 2026)
+
+Richiesta di Lorenzo: aggiornare il paper LaTeX timbre-space sulla base degli aggiornamenti, senza cancellare le vecchie copie. Nuovi file in `ICST Zurich/paper_latex/`: `timbre_space_v4_2026-12-14.tex`, `_clean.tex`, `references_v4.bib` (copia di `references_v2.bib` più sette voci: madaghiele2026, marentakis2016, danieli2021, jarvelainen2023, wendt2017, catena2025ems, cadman2025), PDF di 16 pagine (versione pulita 15). Si compila con `tectonic`, nessuna citazione mancante. Le versioni v3, v2 e del 24 novembre restano intatte.
+
+Cosa cambia: elenco nel registro del paper markdown, "14 dicembre (2)". In breve: due misure e la regola di *Timbre and Space 3* al posto delle quattro qualità e della formula della v1.2; gerarchia delle domande; sezione nuova sullo studio d'ascolto, allineata alla nota per Hanna; protocollo aggiornato. Macro `\tbc{}` per il giallo. Il corpo di `paper_spazio_timbro.md` resta da allineare.

@@ -921,3 +921,18 @@ Contesto: `ICST_Zurich.md` §130. Destinataria: probabilmente Hanna Järveläine
 >
 > Best,
 > Lorenzo
+
+## U. Mail a Hanna con la nota breve (14 dicembre 2026, bozza NON inviata, sostituisce §T)
+
+Allegato: `ICST Zurich/metodologia_2026-12-11/Note_for_Hanna_timbre_space_listening_2026-12-14.pdf`. Contesto: `ICST_Zurich.md` §141.
+
+> Dear Hanna,
+>
+> Thank you for asking about my method and for suggesting a comparison with and without the analysis. I have written a short note (five pages, attached) on what I want to find out and how I would test it by listening in January.
+>
+> In short, I would keep your idea but make all versions move, so that only the link between the movement and the sounds changes. The note ends with six questions, and your view on the first three would help most before a pilot with one or two listeners next week.
+>
+> Could we meet for half an hour before the break?
+>
+> Best,
+> Lorenzo

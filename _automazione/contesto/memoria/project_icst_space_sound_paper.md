@@ -128,3 +128,11 @@ paper canonico ICST Zurich/paper_spazio_timbro.md, dal 19 ott asse "uno o molti"
 
 **24 nov 2026, versione LaTeX in inglese** (richiesta di Lorenzo: breve, semplice, obiettivo + metodo + lavori correlati, senza risultati): `ICST Zurich/paper_latex/timbre_space_outline.tex` + `references.bib` + PDF di 6 pagine (Lorenzo: 6 pagine vanno bene), compilazione con `tectonic` (installato in /opt/homebrew/bin; pdflatex assente). Mappa 2×2 dei lavori correlati (chi decide × ogni suono/rapporti), ciclo di lavoro, tabella delle regole. Fonti nuove: Gatti & Fiorini 2025 (Somax2), Lee 2026 (Timbre 2026), Wolstanholme et al. 2023, Candy 2006. ICST_Zurich §71. Da verificare: Kim-Boyle 2008 titolo, Schacher 2014 pagine, Gatti & Fiorini e Wolstanholme per intero.
 **24 nov, letti per intero Wolstanholme 2023, Gatti & Fiorini 2025, Lee 2026** (note in literature_notes). Gatti & Fiorini hanno già la metafora della regola 2 (tonale contratto, rumore espanso) e regole esplicite: la novità della ricerca è il rapporto fra suoni + peso con segno (contraddizione) + registro delle correzioni, non "usare regole". Paper LaTeX: versione da studio con riquadri di citazioni letterali (`timbre_space_outline.tex`, 9 pp.) e versione pulita (`timbre_space_outline_clean.tex`, 7 pp.). ICST_Zurich §72.
+
+**14 dic 2026, versione LaTeX 4.** File: `paper_latex/timbre_space_v4_2026-12-14.tex` + `_clean.tex` + `references_v4.bib`. PDF di 16 pagine (pulita 15). v3, v2 e outline intatte.
+- Due misure e la regola di *Timbre and Space 3* (finestra g, legame λ, separazione (1−λ)D) al posto della formula v1.2.
+- Domanda compositiva principale, percettiva al suo servizio.
+- §6 nuova: studio d'ascolto allineato alla nota per Hanna. Fonti nuove: Madaghiele 2026, Marentakis 2016, Danieli 2021, Järveläinen & Larrieux 2023, Wendt 2017, Catena EMS25, Cadman 2025.
+- Macro `\tbc{}` per il giallo.
+- Il corpo di `paper_spazio_timbro.md` (§3, §4.4, §4.7) NON è ancora allineato: c'è solo la riga nel registro.
+- ICST_Zurich §142.
