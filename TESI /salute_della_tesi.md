@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 702 voci; citata 78, da-leggere 524, letta 98, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 710 voci; citata 78, da-leggere 528, letta 102, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -27,6 +27,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Marentakis 2011
 - cap. 1: Schwab 2013
 - cap. 1: Silva 2026
+- cap. 2: Bates 2009
 - cap. 2: Bech 2026
 - cap. 2: Bresson 2015
 - cap. 2: Costa 2026
@@ -40,10 +41,12 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Music 2025
 - cap. 2: Peters 2010
 - cap. 2: Pomberger 2011
+- cap. 2: Robusté 2014
 - cap. 2: Roma 2021
 - cap. 2: Saario 2025
 - cap. 2: Sazdov 2024
 - cap. 2: Schinkel-Bielefeld 2013
+- cap. 2: Schwarz 2021
 - cap. 2: Scott 2016
 - cap. 2: Silva 2026
 - cap. 2: Skains 2002
@@ -65,6 +68,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Moore 2024
 - cap. 3: Schlecht 2021
 - cap. 3: Sena 2026
+- cap. 5: Bates 2009
 - cap. 5: Best 2004
 - cap. 5: Bonin 2020
 - cap. 5: Boutard 2023
@@ -75,6 +79,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Chowning 1971
 - cap. 5: Czedik-Eysenberg 2025
 - cap. 5: Douglas 2017
+- cap. 5: Einbond 2021
 - cap. 5: Einbond 2023
 - cap. 5: Eno 1976
 - cap. 5: Ernst 2014
