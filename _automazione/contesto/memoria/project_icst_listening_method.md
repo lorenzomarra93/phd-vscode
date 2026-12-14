@@ -77,3 +77,6 @@ Alla ripresa chiedere se parte da questa struttura.
 - Commentato in una copia: `…_commenti_2026-12-14.docx`, 7 commenti. ICST_Zurich §143.
 - Domande proposte: principale compositiva; 1 percettiva; 2 forma, esplorativa.
 - Alla ripresa chiedere quali commenti ha accolto.
+- 14 dic, pomeriggio: Lorenzo ha adottato l'introduzione riscritta (con ritocchi suoi). Aggiunto nel suo documento il capitolo Related Work con la Figura 1 (mappa 2×2). Le domande di ricerca sono ancora da scrivere (richiesta interrotta). ICST_Zurich §143.2.
+
+- 14 dic, Documento ICST metodologia.docx (file di Lorenzo, lo modifica a mano; chiudere Word prima di scriverci, il 14 dic un suo salvataggio ha cancellato un inserimento): Related Work + Fig. 1 con citazioni verificate sui testi (Smalley p. 36, Barrett p. 317, Perez Gonzalez "fixed constraint rules", Catena & Frisk movements/placements/occupancy, Frisk & Schacher tolto dalla figura); capitolo Audio Descriptors parafrasato da Ghisi 2017 p. 26 (livelli basso/medio/alto + globale/istantaneo) e Gatti & Fiorini 2025 §2.2. Restano le domande di ricerca. ICST_Zurich §143.2–143.3.

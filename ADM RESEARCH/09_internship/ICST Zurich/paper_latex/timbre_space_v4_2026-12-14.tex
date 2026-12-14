@@ -112,7 +112,7 @@ These works share one logic: something about each sound decides where that sound
 
 \subsection{Relations between sounds: heard and described, rarely written}
 
-For Smalley, similar sounds that sit close to each other form a ``behavioural space'' \citep{smalley2007}. \citet{barrett2002} argues that relations between sound objects count more than their positions, and \citet{kendall2008} treat perceptual grouping as compositional material. \citet{catena2024} propose to think space in movement, location and occupation instead of coordinates, so that a piece can travel between loudspeaker layouts; they still describe one sound at a time. \citet{cross2023} notates the spatial shape of sounds on staves parallel to the frequency staff, and calls it a grouping when frequency, width and height rise together; spectrum and space sit on the same page, but neither derives from the other, and the grouping is always a reinforcement, never a contradiction. Automatic mixing does compare tracks and pans them so that they do not mask each other \citep{perezgonzalez2010}, but its rules are hidden and aim at separation; fusion is not among its goals. The closest precedent for a rule with a sign does not concern space. In the multi-agent looper of \citet{madaghiele2026}, each rule joins a measure of comparison (rhythmic or timbral similarity and the overlap of frequency bands, among nineteen), a threshold and a coefficient that rewards either similarity or dissimilarity; a segment enters the track whose rules it satisfies best, compared with the sum of what the other tracks play. The sign is there, but it decides whether a sound enters a loop, not where it sounds, and the tracks keep fixed places in the stereo image.
+For \citet[p.~36]{smalley2007}, spectromorphological similarity, together with proximity, ties sounds into a shared zone and behaviour. \citet[p.~317]{barrett2002} argues that relations between spatial objects count more than their positions, and \citet{kendall2008} treat perceptual grouping as compositional material. \citet{catena2024} propose to think space in movements, placements and occupancy instead of coordinates, so that a piece can travel between loudspeaker layouts; they still describe one sound at a time. \citet{cross2023} notates the spatial shape of sounds on staves parallel to the frequency staff, and calls it a grouping when frequency, width and height rise together; spectrum and space sit on the same page, but neither derives from the other, and the grouping is always a reinforcement, never a contradiction. Automatic mixing does compare tracks, placing them across the stereo field by fixed constraint rules \citep{perezgonzalez2010}, but those rules aim at separation; fusion is not among its goals. The closest precedent for a rule with a sign does not concern space. In the multi-agent looper of \citet{madaghiele2026}, each rule joins a measure of comparison (rhythmic or timbral similarity and the overlap of frequency bands, among nineteen), a threshold and a coefficient that rewards either similarity or dissimilarity; a segment enters the track whose rules it satisfies, compared with the sum of what the other tracks play. The sign is there, but it decides whether a sound enters a loop, not where it sounds, and the tracks keep fixed places in the stereo image.
 
 Perception research sets the limits of what space can do. Listeners group sounds that share timbre and start together into one object; for simultaneous sounds spatial separation is often a weak cue \citep{bregman1990}. Recent work points in this direction. When listeners estimate how many voices speak at once, their estimates hardly change whether the sources are spread in azimuth, elevation or distance, and do not depend on how well each listener localises; what counts is how much of the time-frequency plane the mixture covers \citep{pilaszanovich2026}. A recent review concludes that fusion comes before perceptual attributes, position included, and that the room changes fusion itself \citep{siedenburg2026}. The sound also decides where it is heard: a sharp attack fixes the place of an event, and bright sounds seem higher than dark ones \citep{kendall2010}.
 
@@ -129,7 +129,7 @@ Perception research sets the limits of what space can do. Listeners group sounds
 
 \subsection{The view from ICST, and who controls space}
 
-ICST has developed Ambisonics tools since 2005 \citep{icst}. Its Reaper tools Ambi Motion Map and Kristall Motion Map generate trajectories from geometric shapes, independently of the sound they move \citep{icstmotionmap,icstkristall}. Swarm algorithms create movement through self-organisation, again without listening to the sound \citep{schacher2014}, and a symbolic notation lets composers write space for performers \citep{ellberger2016}. From workshops on spatial listening, \citet{frisk2025} conclude that shared spatial experience is above all relational. Other projects go from space to timbre: Gottfried's \emph{Fluoresce} uses wave field synthesis to produce timbre \citep{carpentier2016}, and in the ACTOR project \emph{Space as Timbre} an instrumental ensemble imitates the timbre of sounds rendered in different spaces \citep{actor2024}.
+ICST has developed Ambisonics tools since 2005 \citep{icst}. Its Reaper tools Ambi Motion Map and Kristall Motion Map generate trajectories from geometric shapes, independently of the sound they move \citep{icstmotionmap,icstkristall}. Swarm algorithms create movement through self-organisation, again without listening to the sound \citep{schacher2014}, and a symbolic notation lets composers write space for performers \citep{ellberger2016}. From workshops on spatial listening, \citet{frisk2025} conclude that shared spatial experience is above all relational, a relation between listener, sound and place. Other projects go from space to timbre: Gottfried's \emph{Fluoresce} uses wave field synthesis to produce timbre \citep{carpentier2016}, and in the ACTOR project \emph{Space as Timbre} an instrumental ensemble imitates the timbre of sounds rendered in different spaces \citep{actor2024}.
 
 The 2025 issue of \emph{Organised Sound} on spatial music moves the debate from how to make spatial audio to who makes it, where and for whom. It concludes that space can no longer be treated as a musical parameter, a compositional technique or an engineering problem \citep{lewis2025}, and \citet{romero2025} asks for spatial experiences that emerge from the interaction of composer, material and listener rather than from total control. This is the most direct objection to a study that writes space as a parameter. Section~\ref{sec:approach} gives my answer.
 
@@ -141,25 +141,25 @@ Figure~\ref{fig:map} places these works on two axes. This study sits in the uppe
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-  quad/.style={draw=mid, fill=soft, rounded corners=3pt, minimum width=7.35cm, minimum height=3.15cm},
+  quad/.style={draw=mid, fill=soft, rounded corners=3pt, minimum width=7.35cm, minimum height=3.4cm},
   lab/.style={font=\footnotesize, align=left, text width=6.85cm, anchor=north west},
   axl/.style={font=\small\bfseries, text=ink}
 ]
-\node[quad] (tl) at (0,3.35) {};
-\node[quad] (tr) at (7.6,3.35) {};
+\node[quad] (tl) at (0,3.6) {};
+\node[quad] (tr) at (7.6,3.6) {};
 \node[quad] (bl) at (0,0) {};
 \node[quad, fill=white] (br) at (7.6,0) {};
 \node[lab] at ($(tl.north west)+(0.2,-0.12)$) {\textbf{Each sound $\rightarrow$ its own position}\\[1pt]
 \emph{Inside one sound:} Topper et al.\ 2002; Normandeau 2009; Kim-Boyle 2008; Wolstanholme et al.\ 2023; Riera Robust\'e 2018; James 2015.\\
 \emph{Descriptors move sources:} Einbond \& Schwarz 2010; Einbond 2017; Barrett 2016; MapSPAT; Gatti \& Fiorini 2025; Boulez, \emph{R\'epons}; adaptive effects};
 \node[lab] at ($(tr.north west)+(0.2,-0.12)$) {\textbf{Relations between sounds $\rightarrow$ space}\\[1pt]
-Automatic mixing (Perez Gonzalez \& Reiss 2010): hidden rules, separation only};
+Automatic mixing (Perez Gonzalez \& Reiss 2010): fixed rules, separation only};
 \node[draw=accent, line width=1pt, fill=white, rounded corners=3pt, font=\footnotesize, align=center, text width=6.5cm]
   at ($(tr.south)+(0,0.8)$) {\textcolor{accent}{\textbf{This study}}: one rule on relations, agreement or contradiction, every correction logged};
 \node[lab] at ($(bl.north west)+(0.2,-0.12)$) {\textbf{One sound at a time}\\[1pt]
-Point panning in a DAW; ICST Motion Maps (geometry); Hagan 2017 (texture without trajectories); Catena \& Frisk 2024; Cross 2023 (notation); Ellberger et al.\ 2016; Lee 2026};
+Point panning in a DAW; ICST Motion Maps (geometry); Hagan 2017 (texture without trajectories); Catena \& Frisk 2024 (movement, placement, occupancy); Cross 2023 (notation); Ellberger et al.\ 2016; Lee 2026};
 \node[lab] at ($(br.north west)+(0.2,-0.12)$) {\textbf{Relations, by ear}\\[1pt]
-Smalley 2007 (behavioural space); Barrett 2002; Kendall \& Ardila 2008; Nystr\"om 2017 (spatial texture); Frisk \& Schacher 2025};
+Smalley 2007 (behavioural space); Barrett 2002; Kendall \& Ardila 2008; Nystr\"om 2017 (spatial texture)};
 \node[axl, below=0.12cm of bl] {Space follows the features of each sound};
 \node[axl, below=0.12cm of br] {Space follows relations between sounds};
 \node[axl, rotate=90, anchor=south, align=center] at ($(tl.west)+(-0.12,0)$) {Analysis\\decides};
