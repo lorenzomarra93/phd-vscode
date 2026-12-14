@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-13)
+## Controlli automatici (2026-12-14)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 678 voci; citata 78, da-leggere 504, letta 94, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 702 voci; citata 78, da-leggere 524, letta 98, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -49,6 +49,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Skains 2002
 - cap. 2: Vries 1993
 - cap. 2: Wanderley 2003
+- cap. 2: Warusfel 2023
 - cap. 2: Zotter 2014
 - cap. 3: Altman 1992
 - cap. 3: Boutard 2023
@@ -163,27 +164,27 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 13 dicembre 2026: §4.7 (Dalla posizione al rapporto), secondo giro. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo (1 dic: tutto il capitolo; 3 dic: §4.2–4.3; 4 dic: §4.4–4.5; 5 dic: §4.6–4.7; 6 dic: §4.8–4.9; 7 dic: apertura e §4.1; 8 dic: §4.2; 9 dic: §4.3; 10 dic: §4.4; 11 dic: §4.5; 12 dic: §4.6). Ho confrontato il paragrafo con la nota di lavoro del 5 novembre (`ADM RESEARCH/08_paper_i3da_2026/R1 nuova/note_R1.md`) e ho ricalcolato gli esempi con `r1_lib.py` (funzione `fan`, pesi del paper), senza modificare nulla.*
+*Lettura del 14 dicembre 2026: §4.8 (Limiti), secondo giro (il primo è del 6 dicembre, con due obiezioni). Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo. Scelgo il §4.8 perché è il paragrafo con meno obiezioni nel file delle risposte (2, contro le 13 del §4.4). Non ripeto 1/12-4 (nessun ascolto) né 6/12-4 (R2 sotto la soglia del renderer).*
 
-**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 è identico a quello della versione del 12 dicembre (`versioni/2026-12-12_Tesi_Lorenzo_Marra.md`). Restano aperte le 59 obiezioni dal 1 al 12 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`. Non ripeto quelle già fatte sul §4.7: la formula che fa passare le voci dall'altro lato (5/12-4), la tabella 4.3 sul materiale sbagliato (5/12-5), la nota tenuta che viaggia (5/12-1), R1 che resta per una ragione di calendario (1/12-2), e la mancanza di ascolto (1/12-4).
+**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 è identico a quello della versione del 13 dicembre (`versioni/2026-12-13_Tesi_Lorenzo_Marra.md`). Restano aperte le 65 obiezioni dal 1 al 13 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
 
 **Le obiezioni più serie**
 
-1. **I posti fissi in ordine di partitura sono una disposizione da palco.** "Ogni strumento ha un posto fisso, in ordine di partitura: −30°, −10°, +10°, +30°." Il §4.1 critica la via che iscrive lo spazio a mano; qui metà dell'angolo viene da una convenzione di disposizione, non dal suono. E il lato su cui una dissonanza va dietro dipende da chi la suona: la stessa settima di dominante con il Fa al violino I manda il Fa a −143° (dietro a sinistra); con il Fa alla viola lo manda a +123° (dietro a destra), mentre il Re del violino I resta a −40°. Stesso accordo, stesse note, scena specchiata. Nella nota di lavoro le 24 assegnazioni dei posti sono provate solo sulla media di $x$, non sulla figura. In un'orchestra per film, con decine di parti, chi decide i posti?
+1. **I limiti non dicono quando la risposta sarebbe "no".** Il §4.1 chiede se i caratteri di una partitura possono guidare la posizione delle voci; il §4.9 risponde "sì". Il §4.8 elenca sei limiti, ma nessuno dice quale risultato avrebbe smentito quella risposta. È l'obiezione di Croft a chi chiama ricerca la composizione: "If the answer to your ‘research question’ is always (trivially) ‘yes’, then there’s no research going on" (Croft 2015, p. 7; nota `literature_notes/croft2015composition.md`). Un limite serio dice a che cosa la prova non arriva *e* che cosa l'avrebbe fatta fallire: per esempio, accordi consonanti che vanno dietro in più di una tonalità su due, o una versione a mano che nessuno distingue da quella per regole.
 
-2. **L'esempio della settima di dominante tace la quarta voce.** "Il Fa va dietro, il Si di lato, il Re quasi non si muove." Con la formula del testo il Sol, la fondamentale al violoncello, va a +67°: quasi come il Si (−72°). Il lettore capisce che la regola sposta le note "tese" e lascia ferme le altre; in realtà la fondamentale si sposta quasi quanto la sensibile, perché fa una seconda con il Fa (peso 0,7). È il prezzo "un urto spinge entrambe le voci", ma l'esempio è scelto in modo da non mostrarlo. Basta dare i quattro angoli (−143°, −72°, +20°, +67°), come fa la nota di lavoro.
+2. **Manca il limite più grande per la musica applicata: una voce, un oggetto.** "Ogni voce corrisponde a un oggetto ADM" (§4.4) è possibile perché il quartetto è fatto di campioni, con uno stem pulito per voce. In una registrazione d'orchestra per il film gli stem sono per sezione, con rientri fra i microfoni, e una voce della partitura non ha un segnale proprio. Il §4.8 dice che il banco di prova è "realizzato con campioni", ma non ne trae la conseguenza: il motore, così com'è, non si applica alla produzione che la tesi vuole cambiare (§1.1). Va detto qui, non lasciato al lettore.
 
-3. **Manca un prezzo che la nota di lavoro elenca.** Il paragrafo dà quattro costi; `note_R1.md` ne dà cinque. Il quinto: "L'altezza resta irrisolta: 35 posizioni su 52 sotto il piano (36 oggi)". La formula di $z_i$ lo spiega: $(d_i - t)$ ha somma zero in ogni accordo, quindi la regola nuova sposta le voci in su e in giù attorno all'altezza decisa da R3, senza risolvere il problema del §4.6 (24 posizioni su 48 sotto il piano). Un valutatore che legge "Una proposta" dopo il §4.6 si chiede subito se la R1 relazionale risolve anche la quota. Il testo deve dire di no.
+3. **La calibrazione frontale diventa una toppa per il renderer.** "Questo indebolisce proprio il contrasto più forte di R1 [...] ed è una delle ragioni della calibrazione frontale." Il §4.5 presenta la calibrazione come una regola musicale che "guarda tutto il brano"; qui risulta anche una correzione per l'impianto. Se le ragioni sono due, il testo deve dire quale pesa di più, perché la risposta cambia il senso della calibrazione: regola di L1 o adattamento al renderer (il livello che il §4.2 voleva tenere fuori dal motore; vedi 8/12-3).
 
-4. **Il paragrafo è più debole delle sue prove.** La tabella 4.3 poggia su un estratto di tredici accordi. La nota di lavoro ha di più: altri due brani (media di $x$ da −0,17 a −0,03, e in uno le voci dietro in accordi consonanti scendono da 11 a 0), le 24 assegnazioni dei posti (media di $x$ fra −0,02 e +0,02), i pesi di Huron 1994 (3 voci dietro, le stesse battute). Il testo non ne usa nessuna, così un risultato provato in quattro modi sembra provato in uno. Diversa da 5/12-5, che chiede di ricalcolare la tabella sui dodici accordi: qui le prove esistono già. Attenzione: i pesi di Huron vanno verificati sull'articolo prima di citarli (la nota li prende dal pacchetto R `incon`).
+4. **Il rimedio indicato cambia contesto invece di rispondere.** "Impianti con più altoparlanti [...] rendono la direzione molto meglio [...]: è uno dei motivi per cui il lavoro del capitolo 5 si svolge nelle sale dell'ICST." Ma il bersaglio della tesi è il cinema e la casa, cioè il 7.1.4 o meno, e la cuffia. Spostarsi su una cupola risolve il limite per la musica da concerto, non per la musica applicata. Il limite resta aperto proprio nel caso che interessa, e il paragrafo deve dirlo.
 
-5. **"Settima" e "forma" non sono definite.** "Le coppie a semitono o a settima distano in media 22°." Nei pesi del paper la settima maggiore è la classe 1 (peso 1) e la settima minore la classe 2 (peso 0,7). Mettere insieme semitono e settima minore come "note che si urtano" è una scelta del modello, non dell'armonia tonale, dove la settima minore della dominante non è un urto come il semitono. Il lettore deve sapere quali classi entrano nella riga. Allo stesso modo "Forme diverse su 13 accordi: 13 contro 9" non dice quando due forme sono uguali (dalla nota: stessi angoli, per esempio bb. 11, 13 e 15).
+5. **La correzione per la tonalità è proposta ma non provata.** "Se l'origine del cerchio diventasse un parametro di L1, per esempio con la tonica davanti, la scena seguirebbe la tonica." Il calcolo delle dodici trasposizioni esiste già; quello con l'origine sulla tonica costa poco e dice subito se la dipendenza sparisce. Senza il numero, la frase è una promessa. In più, molti cue di film sono modali o senza centro tonale: lì "la tonica davanti" non ha un oggetto, e il limite andrebbe detto per quella musica.
 
-6. **La generalizzazione finale copre anche R2 e R3?** "Una regola che dà un posto a ogni suono preso da solo non può rappresentare un carattere che nasce dal rapporto fra i suoni." Detto così è vero per definizione, ed è provato su una regola sola. R3 dà l'altezza dal registro medio dell'accordo, R2 la distanza dalla dinamica media: anche questi sono valori presi da soli, ma registro e dinamica non sono caratteri di rapporto. Se la diagnosi "va oltre R1", il testo deve dire dove si ferma: solo i caratteri relazionali (tensione, fusione, timbro relativo) chiedono regole relazionali. Altrimenti il ponte verso il cap. 5 sembra coprire tutte e tre le regole, e il §4.9 ("Che cosa resta") dovrebbe dirlo.
+6. **Il rinvio dello spazio alla sala è anche una scelta d'autore, non solo un difetto della filiera.** Il §4.8 e il §4.9 leggono lo spazio deciso tardi come un problema. La tradizione acusmatica lo ha scelto: al BEAST alcune decisioni "are deferred at least until the performance situation is known. The ‘finished’ work is necessarily in some sense not quite finished" (Wilson e Harrison 2010, pp. 245–246; nota `literature_notes/wilson2010rethinking.md`). Un valutatore del settore chiederà perché la tesi vuole chiudere prima ciò che altri lasciano aperto di proposito. Il limite da dichiarare: il motore toglie al fonico e alla sala un margine che in certi repertori è un valore.
 
-**Che cosa regge.** La diagnosi è la parte più forte del capitolo, e i numeri tornano: 22° e 87°, le 13 voci dietro (10 in accordi consonanti), la media di $x$ da −0,53 a +0,16, da 0 a 17 voci dietro, e tutta la tabella 4.3 coincidono con la nota di lavoro. Gli angoli della settima di dominante e del Do maggiore escono uguali dalla formula del testo. La frase "L'invarianza alla trasposizione e l'assenza di cambi di lato vengono dalla costruzione, non sono una scoperta" è la più onesta del paragrafo. Le obiezioni 2–5 si chiudono con poche righe prese dalla nota di lavoro; la 1 è una domanda di fondo per il cap. 5.
+**Che cosa regge.** Il paragrafo è onesto e preciso dove dà numeri: la media di $x$ fra $-0{,}36$ e $+0{,}15$ nelle dodici tonalità, il cluster dietro in due tonalità e in nessuna in quattro. Separare la fragilità della distanza (R2) da quella della direzione (R1) è giusto. "L'analisi è stretta" indica con chiarezza il passaggio al cap. 5 (dall'accordo al suono, dalla notazione all'audio). Il paragrafo non nasconde il limite più scomodo, l'assenza di ascolto: lo mette per primo.
 
-**Una domanda per la discussione.** In un cue per orchestra la dissonanza passa dal clarinetto all'oboe, che siedono su due lati diversi. Con la R1 relazionale la scena cambia lato. Lo vuole? E se no, i posti li sceglie il compositore, la regola o il palco?
+**Una domanda per la discussione.** Il suo motore ha bisogno di uno stem per ogni voce della partitura. In una sessione d'orchestra per un film quegli stem non esistono. Che cosa legge allora il motore: la partitura con stem per sezione, l'audio della sezione, o un'orchestra campionata accanto a quella vera?
 
 ## Verifica delle citazioni
 
