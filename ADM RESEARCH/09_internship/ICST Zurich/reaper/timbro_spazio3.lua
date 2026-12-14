@@ -7,6 +7,9 @@
 --     di ritmo = correlazione degli inviluppi (insieme 1, indipendenti 0,5, alternati verso 0), con Regola, Forza,
 --     Sensibilita', Finestra, Unione e Separazione propri; Regola del ritmo automatizzabile come quella del gruppo.
 --     Con il modulo 1 spento anche il solo ritmo parte dalle curve presenti sull'encoder.
+--   v3f (14 dic): il modulo 3 diventa TEMPORAL PROXIMITY (vicinanza temporale degli eventi, relativa alla densita'
+--     locale con tetto assoluto di 1 s) al posto della correlazione degli inviluppi; la Finestra diventa Memoria
+--     (di default 1,5 s). Calcolo in pipeline/timbro_spazio3.py; serve rifare l'analisi (salva gli eventi).
 --   v3d (8 dic, notte): descrittore 7 "inviluppo" (attacco istantaneo, Rilascio regolabile nel pannello): sul colpo
 --     il suono va da una parte, nella coda torna. Con l'inviluppo su un asse il passo della griglia scende a 0,01 s.
 --     Memoria condivisa ridisposta (7 descrittori per punto; sovrapposizioni e carrier non si accavallano piu').
@@ -27,8 +30,8 @@
 -- Convenzione ICST: X destra, Y fronte, Z alto; parametro dell'encoder 0..1 = coordinata -1..+1.
 
 local PYTHON       = "/Users/lorenzomarra/Desktop/PHD - VScode/ADM RESEARCH/.venv/bin/python"
-local VERSIONE     = "2026-12-08-v3e"
-local VERSIONE_AN  = "2026-12-08-v3d-analisi"
+local VERSIONE     = "2026-12-14-v3f"
+local VERSIONE_AN  = "2026-12-14-v3f-analisi"   -- v3f: l'analisi salva anche gli eventi (EV)
 local PANEL_NAME   = "timbro e spazio 3"
 local ENCODER_NAME = "ambiencoder"
 local GMEM         = "ICST_timbro_spazio3"
@@ -860,10 +863,10 @@ local msg = {
       forza2 * 100, sens, clamp(sens - 0.25, 0, 1), clamp(sens + 0.25, 0, 1), unione, separaz,
       segui and ((carrier_auto and "dall'automazione" or "fisso") .. " (valori usati: " .. table.concat(usati, ", ") .. ")"
         .. string.format(", ritardo massimo %.1f s", ritardo / 1000)) or "spento")) or "Modulo 2: spento.",
-  m3 and ((regola3_auto and string.format("Modulo 3 (ritmo): regola dall'automazione da %+.2f a %+.2f", reg3_min, reg3_max)
-      or string.format("Modulo 3 (ritmo): regola %+.2f", regola3))
-    .. string.format(", forza %.0f %%, sensibilita' %.2f (molti %.2f, uno %.2f), finestra %.2f s, unione %.2f s, separazione %.2f s.",
-      forza3 * 100, sens3, clamp(sens3 - 0.25, 0, 1), clamp(sens3 + 0.25, 0, 1), fin3, unione3, separaz3)) or "Modulo 3 (ritmo): spento.",
+  m3 and ((regola3_auto and string.format("Modulo 3 (vicinanza temporale): regola dall'automazione da %+.2f a %+.2f", reg3_min, reg3_max)
+      or string.format("Modulo 3 (vicinanza temporale): regola %+.2f", regola3))
+    .. string.format(", forza %.0f %%, sensibilita' %.2f (molti %.2f, uno %.2f), memoria %.2f s, unione %.2f s, separazione %.2f s.",
+      forza3 * 100, sens3, clamp(sens3 - 0.25, 0, 1), clamp(sens3 + 0.25, 0, 1), fin3, unione3, separaz3)) or "Modulo 3 (vicinanza temporale): spento.",
   solo_gruppo and string.format("Scarto di gruppo e ritmo dalle curve di partenza: medio %.3f, massimo %.3f (unita' della scena).", s2_med, s2_max)
     or string.format("Scarto del modulo 1 dall'automazione: medio %.3f, massimo %.3f. Scarto di gruppo e ritmo: medio %.3f, massimo %.3f (unita' della scena).",
     s1_med, s1_max, s2_med, s2_max),

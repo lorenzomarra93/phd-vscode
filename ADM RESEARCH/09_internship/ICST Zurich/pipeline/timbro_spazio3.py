@@ -43,10 +43,16 @@ APPLICA:
      Carrier acceso: ogni suono va verso il carrier di L (con L = 1 lo raggiunge), inseguendo la sua posizione
         di tau secondi fa: tau = Ritardo (1 - g) in accordo, Ritardo g in contraddizione. Il carrier non si
         sposta. Al cambio di carrier si passa dal vecchio al nuovo nel tempo di Unione.
-  Modulo 3 (v3e, ritmo), dopo il modulo 2 e indipendente dalla sovrapposizione spettrale. Somiglianza di ritmo
-     di ogni coppia = correlazione degli inviluppi E (200 al secondo) sulla Finestra che guarda solo il passato,
-     riportata a 0..1: (r + 1) / 2. Colpiscono insieme -> 1, indipendenti -> 0,5, si alternano -> verso 0.
-     Dove una delle due tracce e' ferma (deviazione sotto RIT_SOGLIA) si tiene l'ultimo valore. Poi come il
+  Modulo 3 (v3f, 14 dic: TEMPORAL PROXIMITY, vicinanza temporale; sostituisce la correlazione degli inviluppi
+     della v3e), dopo il modulo 2 e indipendente dalla sovrapposizione spettrale. Per ogni coppia e ogni istante:
+     per ogni evento delle due tracce negli ultimi Memoria secondi (la Finestra del pannello) si prende la distanza
+     dall'evento piu' vicino dell'altra traccia, nei due versi. La distanza si divide per meta' dell'intervallo
+     tipico fra gli eventi DENTRO ciascuna traccia (mediana locale), con un tetto assoluto TETTO: entro T_INSIEME
+     (35 ms) vale 1, a meta' fra due eventi (o oltre TETTO) vale 0, in mezzo lineare; poi la media. Non presuppone
+     cicli: si rapporta alla densita' locale. Un evento conta T_INSIEME dopo il suo inizio (il compagno simultaneo
+     ha il tempo di arrivare). Se in memoria una delle due tracce non ha eventi si tiene l'ultimo valore. Gli eventi
+     sono quelli del rilevatore della v1.2, salvati nell'analisi (EV). Prototipo e confronto:
+     prototipo_vicinanza_temporale_2026-12-14/. Poi come il
      modulo 2 senza carrier: finestra Molti/Uno attorno alla Sensibilita' del ritmo, Regola del ritmo (+ chi
      colpisce insieme si unisce, - chi si alterna si unisce), tempi di Unione e Separazione, ognuno verso la
      media pesata degli altri. uscita = P2 + Forza3 (P3 - P2).
@@ -64,14 +70,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import timbro_spazio as v1  # noqa: E402
 import somiglianza as sm  # noqa: E402
 
-VERSIONE = "2026-12-08-v3e"
+VERSIONE = "2026-12-14-v3f"
 FPS = 20.0
 LISCIO_S = 0.15            # lisciatura causale dei descrittori (modulo 1)
 GATE_DB = 45.0             # silenzio della traccia (come la v1.2)
 GATE_COPPIA_DB = 50.0      # silenzio per la sovrapposizione (come differenza_spettro.py)
 DIN_FINESTRA_S = 0.10
 ENV_FPS = 200.0            # inviluppo (v3d): 200 valori al secondo su finestre di 5 ms
-RIT_SOGLIA = 0.03          # modulo 3: sotto questa deviazione dell'inviluppo (0..1) nella finestra la traccia e' ferma
+RIT_SOGLIA = 0.03          # (v3e, non piu' usato dal modulo 3) deviazione minima dell'inviluppo
+T_INSIEME = 0.035          # v3f: eventi piu' vicini di cosi' sono simultanei (vicinanza 1)
+TETTO = 1.0                # v3f: tetto assoluto della meta' intervallo: oltre 1 s due eventi non sono mai vicini
 FINESTRA_DENS = 3.0
 LARGHEZZA = 0.5            # finestra Molti/Uno attorno alla Sensibilita'
 MIN_DIST = 0.05            # sotto questa distanza dal centro un posto non ha direzione
@@ -121,6 +129,41 @@ def misura_ritmo(ea, eb, n):
     ok = (va > RIT_SOGLIA ** 2) & (vb > RIT_SOGLIA ** 2) & (m >= max(2, n // 2))
     r = np.where(ok, cov / np.sqrt(np.maximum(va * vb, 1e-12)), np.nan)
     return np.where(ok, np.clip((r + 1) / 2, 0, 1), np.nan), ok
+
+
+def vicinanza_temporale(ea, eb, t, memoria):
+    """Modulo 3 (v3f): temporal proximity di due tracce sugli istanti t, guardando solo il passato.
+    ea, eb: istanti degli eventi (s). Restituisce valori 0..1, NaN dove non si puo' dire (da tenere)."""
+    ea = np.sort(np.asarray(ea, dtype=float))
+    eb = np.sort(np.asarray(eb, dtype=float))
+    out = np.full(len(t), np.nan)
+    if len(ea) == 0 or len(eb) == 0:
+        return out
+
+    def vicini(x, y):
+        """Per ogni x, distanza dall'elemento piu' vicino di y (ordinato, non vuoto)."""
+        i = np.searchsorted(y, x)
+        sx = np.abs(x - y[np.clip(i - 1, 0, len(y) - 1)])
+        dx = np.abs(y[np.clip(i, 0, len(y) - 1)] - x)
+        return np.minimum(sx, dx)
+
+    for k, tk in enumerate(t):
+        tc = tk - T_INSIEME
+        A = ea[: np.searchsorted(ea, tc, side="right")]
+        B = eb[: np.searchsorted(eb, tc, side="right")]
+        if len(A) == 0 or len(B) == 0:
+            continue
+        Am = A[A > tc - memoria]
+        Bm = B[B > tc - memoria]
+        if len(Am) == 0 or len(Bm) == 0:
+            continue
+        d = np.concatenate([vicini(Am, B), vicini(Bm, A)])
+        ioi = np.concatenate([np.diff(A[A > tc - 2 * memoria]), np.diff(B[B > tc - 2 * memoria])])
+        ioi = ioi[ioi > T_INSIEME]
+        meta = float(np.clip(np.median(ioi) / 2, T_INSIEME + 1e-3, TETTO)) if len(ioi) else TETTO
+        r = np.where(d <= T_INSIEME, 1.0, np.clip(1 - (d - T_INSIEME) / (meta - T_INSIEME), 0, 1))
+        out[k] = float(r.mean())
+    return out
 
 
 def insegui(e, dt, rilascio_s):
@@ -265,7 +308,7 @@ def analizza_traccia(x, sr, hop):
 
 
 def cmd_analizza(a):
-    Qs, Ps, Ls, Es, Fn = [], [], [], [], None
+    Qs, Ps, Ls, Es, EVs, Fn = [], [], [], [], [], None
     sr0 = None
     for k, w in enumerate(a.tracce, start=1):
         x, sr = v1.carica(w)
@@ -283,6 +326,7 @@ def cmd_analizza(a):
             Q, p, liv = analizza_traccia(x, sr, hop)
             print(f"traccia {k}: {Q.shape[0]} fotogrammi, armonici {int(np.isfinite(Q[:, 6]).sum())}")
         Es.append(livello_fine(x, sr))
+        EVs.append(a.t0 + np.array([s / sr for s, _, _ in v1.eventi(x, sr)]) if np.max(np.abs(x)) > 0 else np.zeros(0))
         Qs.append(Q)
         Ps.append(p)
         Ls.append(liv)
@@ -294,7 +338,10 @@ def cmd_analizza(a):
     FE = min(len(e) for e in Es)
     E = np.stack([e[:FE] for e in Es]).astype(np.float32)
     tE = a.t0 + np.arange(FE) / ENV_FPS
-    np.savez_compressed(a.uscita, t=t, Q=Q, P=P, L=L, E=E, tE=tE, versione=VERSIONE)
+    EV = np.full((len(EVs), max(1, max(len(e) for e in EVs))), np.nan)     # v3f: eventi per la vicinanza temporale
+    for k, e in enumerate(EVs):
+        EV[k, :len(e)] = e
+    np.savez_compressed(a.uscita, t=t, Q=Q, P=P, L=L, E=E, tE=tE, EV=EV, versione=VERSIONE)
     print(f"analisi {VERSIONE}: {len(Qs)} tracce, {Fn} fotogrammi ({Fn / FPS:.1f} s)")
 
 
@@ -540,7 +587,7 @@ def cmd_applica(a):
         LEG = np.zeros((G, N))
         F = P1.copy()
 
-    # MODULO 3 (v3e): ritmo, sulle posizioni uscite dal modulo 2
+    # MODULO 3 (v3f): vicinanza temporale degli eventi, sulle posizioni uscite dal modulo 2
     F = np.clip(F, -1, 1)
     F[:, :, 2] = np.maximum(F[:, :, 2], 0.0)
     P2u = F.copy()
@@ -549,16 +596,17 @@ def cmd_applica(a):
     R3 = leggi_curva(a.regola3_csv, t, a.regola3, -1, 1)
     molti3 = float(np.clip(a.sensibilita3 - LARGHEZZA / 2, 0, 1))
     uno3 = float(np.clip(a.sensibilita3 + LARGHEZZA / 2, 0, 1))
-    if "E" in an.files:
-        Ea, tE = an["E"].astype(float), an["tE"]
-        nwin = max(4, int(round(a.finestra3 * ENV_FPS)))
+    if "EV" in an.files:
+        EVa = an["EV"]
+        memoria = max(0.05, a.finestra3)
         for p_, (i, j) in enumerate(zip(I, J)):
-            sr_, ok_ = misura_ritmo(Ea[i], Ea[j], nwin)
-            v = tieni(sr_, ok_)
+            ei, ej = EVa[i][np.isfinite(EVa[i])], EVa[j][np.isfinite(EVa[j])]
+            v_ = vicinanza_temporale(ei, ej, t, memoria)
+            v = tieni(v_, np.isfinite(v_))
             if np.isfinite(v).any():
-                RT[:, p_] = np.clip(np.interp(t, tE, v), 0, 1)
+                RT[:, p_] = np.clip(v, 0, 1)
     elif a.mod3:
-        print("ERRORE: l'analisi non contiene gli inviluppi (analisi vecchia): rifai l'analisi", file=sys.stderr)
+        print("ERRORE: l'analisi non contiene gli eventi (analisi precedente alla v3f): rifai l'analisi", file=sys.stderr)
         sys.exit(2)
     if a.mod3:
         if uno3 > molti3 + 1e-6:
@@ -643,19 +691,19 @@ def cmd_applica(a):
     else:
         print("modulo 2: spento")
     if a.mod3:
-        print(f"modulo 3 (ritmo): regola {'curva da %+.2f a %+.2f' % (R3.min(), R3.max()) if a.regola3_csv else '%+.2f' % R3[0]}, "
-              f"forza {a.forza3:.2f}, molti {molti3:.2f}, uno {uno3:.2f}, finestra {a.finestra3:g} s, "
+        print(f"modulo 3 (vicinanza temporale): regola {'curva da %+.2f a %+.2f' % (R3.min(), R3.max()) if a.regola3_csv else '%+.2f' % R3[0]}, "
+              f"forza {a.forza3:.2f}, molti {molti3:.2f}, uno {uno3:.2f}, memoria {a.finestra3:g} s, tetto {TETTO:g} s, "
               f"unione {a.unione3:g} s, separazione {a.separazione3:g} s")
         rr = RT[np.isfinite(RT)]
         if rr.size:
-            print(f"ritmo delle coppie (0 si alternano, 0,5 indipendenti, 1 insieme): min {rr.min():.2f}, "
+            print(f"vicinanza temporale delle coppie (1 insieme, 0 a meta' fra due eventi): min {rr.min():.2f}, "
                   f"mediana {np.median(rr):.2f}, max {rr.max():.2f}")
         else:
-            print("NOTA: nessuna coppia ha un ritmo misurabile (tracce ferme o silenziose): il modulo 3 non sposta niente.")
-        print("legame di ritmo per suono (medio/massimo): " + "; ".join(f"{k + 1}: {LEGR[:, k].mean():.2f}/{LEGR[:, k].max():.2f}" for k in range(N)))
+            print("NOTA: nessuna coppia ha eventi in comune nella memoria (tracce ferme o silenziose): il modulo 3 non sposta niente.")
+        print("legame di vicinanza temporale per suono (medio/massimo): " + "; ".join(f"{k + 1}: {LEGR[:, k].mean():.2f}/{LEGR[:, k].max():.2f}" for k in range(N)))
         print("scarto del modulo 3 per suono (medio/massimo): " + "; ".join(f"{k + 1}: {d3[:, k].mean():.3f}/{d3[:, k].max():.3f}" for k in range(N)))
     else:
-        print("modulo 3 (ritmo): spento")
+        print("modulo 3 (vicinanza temporale): spento")
 
 
 def main():
@@ -699,7 +747,7 @@ def main():
     p.add_argument("--sensibilita3", type=float, default=0.5)
     p.add_argument("--unione3", type=float, default=0.3)
     p.add_argument("--separazione3", type=float, default=0.3)
-    p.add_argument("--finestra3", type=float, default=0.5, help="finestra del confronto degli inviluppi (s)")
+    p.add_argument("--finestra3", type=float, default=1.5, help="memoria della vicinanza temporale (s), v3f")
     a = ap.parse_args()
     a.forza1 = float(np.clip(a.forza1, 0, 1))
     a.forza2 = float(np.clip(a.forza2, 0, 1))

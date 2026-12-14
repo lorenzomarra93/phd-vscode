@@ -137,17 +137,18 @@ Il gruppo si scioglie fino ai posti dati dal singolo suono, non oltre: la regola
 - il legame medio;
 - il suono più legato.
 
-## Fascia in mezzo: ritmo (modulo 3, v3e)
+## Fascia in mezzo: vicinanza temporale (modulo 3, v3f, 14 dicembre)
 
-Il ritmo è un modulo a sé, **indipendente dalla sovrapposizione spettrale**: guarda solo come colpiscono i suoni. Viene dopo il gruppo (catena: singolo suono → gruppo → ritmo) e funziona anche da solo.
+Il modulo 3 è a sé, **indipendente dalla sovrapposizione spettrale**: guarda solo quando avvengono gli eventi dei suoni. Viene dopo il gruppo (catena: singolo suono → gruppo → vicinanza temporale) e funziona anche da solo. Il 14 dicembre la misura è cambiata: la *temporal proximity* (vicinanza temporale) sostituisce la correlazione degli inviluppi della v3e, su decisione di Lorenzo dopo il prototipo in `../prototipo_vicinanza_temporale_2026-12-14/`. La v3e è archiviata in `../archivio/timbro_spazio3_v3e_prima_della_v3f_2026-12-14/`.
 
-- **Misura.** Per ogni coppia, la correlazione dei due inviluppi (quelli a 200 al secondo dell'analisi) sulla **Finestra** che guarda solo il passato, riportata a 0…1: **1 = colpiscono insieme, 0,5 = indipendenti, verso 0 = si alternano** (su colpi sintetici: insieme 1,00, alternati 0,28, indipendenti 0,51). Dove una delle due tracce è ferma o in silenzio si tiene l'ultimo valore.
-- **Regola** (−1…+1, automatizzabile come quella del gruppo): + accordo = chi colpisce insieme si unisce, chi si alterna resta separato (due ritmi in dialogo); − contraddizione = chi si alterna si unisce (l'alternanza diventa una linea sola), chi colpisce insieme si separa.
-- **Forza**, **Sensibilità** (centro della finestra Molti/Uno, ±0,25, di default 0,5), **Unione** e **Separazione** (di default 0,3 s, più corti del gruppo perché il ritmo cambia in fretta): come nel gruppo.
-- **Finestra** (0,05…5 s, di default 0,5): quanto passato guarda il confronto. Corta = reagisce colpo per colpo ma è nervosa; lunga = stabile ma in ritardo di circa metà finestra.
-- Niente carrier: ognuno va verso chi ha un ritmo simile (grappoli).
+- **Misura.** Per ogni coppia e ogni istante: per ogni evento delle due tracce negli ultimi secondi di **Memoria** si prende la distanza dall'evento più vicino dell'altra traccia, nei due versi. La distanza si confronta con metà dell'intervallo tipico fra gli eventi *dentro* ciascuna traccia: **entro 35 ms vale 1 (insieme), a metà fra due eventi vale 0, in mezzo lineare**; poi la media. Non presuppone cicli: si rapporta alla densità locale, quindi vale anche per gesti acusmatici liberi. **Tetto assoluto di 1 s**: in un brano rado due eventi a più di 1 s non sono mai vicini. Un evento conta 35 ms dopo il suo inizio (il compagno simultaneo ha il tempo di arrivare). Se in memoria una delle due tracce non ha eventi si tiene l'ultimo valore. Su eventi sintetici a 4 al secondo: insieme 1,00, alternati 0,00, indipendenti 0,57; in un brano rado (un evento ogni 4 s) un ritardo di 0,5 s vale 0,52 e uno di 1,2 s vale 0.
+- **Eventi.** Quelli del rilevatore della v1.2 (attacchi ed entrate), salvati nell'analisi: con la v3f l'analisi si rifà da sola la prima volta. Sopra le code lunghe delle risonanze qualche attacco può sfuggire.
+- **Regola** (−1…+1, automatizzabile come quella del gruppo): + accordo = eventi vicini nel tempo → suoni vicini nello spazio, eventi lontani → suoni separati; − contraddizione = gli eventi lontani (alternanza, hoquetus) si uniscono in un punto, l'unisono ritmico si apre nella sala.
+- **Forza**, **Sensibilità** (centro della finestra Molti/Uno, ±0,25, di default 0,5), **Unione** e **Separazione** (di default 0,3 s): come nel gruppo.
+- **Memoria** (era *Finestra*; 0,05…5 s, **di default 1,5 s**): quanto passato guarda la misura. Nei progetti già aperti il cursore resta al valore salvato (0,5 s): portalo a 1,5 s.
+- Niente carrier: ognuno va verso chi ha eventi vicini ai suoi (grappoli).
 - Con il modulo 1 spento anche il solo ritmo parte dalle curve presenti sull'encoder, come il gruppo.
-- Nella tabella, la colonna **ritmo** dà il valore con il carrier o con la riga selezionata; nella fascia c'è il legame di ritmo medio dell'istante.
+- Nella tabella, la colonna **vicin.** dà il valore con il carrier o con la riga selezionata; nella fascia c'è il legame di ritmo medio dell'istante.
 - Il pannello è più alto (890 px): se lo vedi tagliato, allarga la finestra.
 
 ## Destra: spazio
@@ -172,7 +173,7 @@ L'anello nero triplo indica il carrier. Dopo un Preview compare la scritta *prev
 
 `timbro_spazio3_analisi/registro/registro.csv` tiene una riga per calcolo, con tutti i controlli e gli scarti dei due moduli. Accanto c'è la copia del risultato di quel calcolo (`AAAA-MM-GG_hhmmss_risultato.csv`). Il risultato ha, per ogni suono: X/Y/Z finali, X/Y/Z dopo il singolo suono, legame e i sette descrittori, più la somiglianza di ogni coppia.
 
-## Prova con il REAPER simulato (8 dicembre)
+## Prova con il REAPER simulato (8 dicembre; ripetuta il 14 dicembre sulla v3f: 63 su 63)
 
 Quattro suoni di `suoni_prova/eventi_2026-11-26`, selezione 2–26 s: **63 verifiche su 63** (19 dell'8 dicembre, più 22 della sera: caso «tutti al centro», partenza dalle curve dell'encoder, tasti Preview/WRITE, elevazione mai sotto l'ascoltatore, asse spento, brillantezza sempre riferita; più 11 dell'inviluppo v3d: passo 0,01 s, formula, colpo in un passo, coda non più veloce del rilascio, rilascio più lungo = coda più lunga senza rifare l'analisi, memoria condivisa, registro, ritorno a 0,05 s senza inviluppo; più 11 del ritmo v3e: misura su colpi sintetici, valori fra 0 e 1, il ritmo lega e sposta con il gruppo spento, Forza 0, contraddizione, Regola automatizzata, solo ritmo dalle curve dell'encoder, memoria condivisa, registro).
 - Preview non scrive niente e mette il risultato nel pannello; da Actions vale come WRITE.

@@ -321,22 +321,17 @@ if __name__ == "__main__":
     prova = subprocess.run([str(ICST.parents[1] / ".venv/bin/python"), "-c", (
         "import sys; sys.path.insert(0, %r)\n" % str(ICST / "pipeline") +
         "import numpy as np, timbro_spazio3 as ts\n"
-        "t = np.arange(0, 4, 1 / 200)\n"
-        "def c(p, f):\n"
-        "    e = np.zeros_like(t)\n"
-        "    for x in np.arange(f, 4, p):\n"
-        "        m = t >= x; e[m] = np.maximum(e[m], 0.9 * np.exp(-(t[m] - x) / 0.08))\n"
-        "    return e\n"
-        "a = c(0.25, 0)\n"
-        "print(*[round(float(np.nanmedian(ts.misura_ritmo(a, b, 100)[0][200:])), 3) for b in (c(0.25, 0), c(0.25, 0.125), c(0.31, 0.05))])\n")],
+        "t = np.arange(0, 4, 0.01)\n"
+        "a = np.arange(0, 4, 0.25)\n"
+        "print(*[round(float(np.nanmedian(ts.vicinanza_temporale(a, b, t, 1.5)[150:])), 3) for b in (a, a + 0.125, np.arange(0.05, 4, 0.31))])\n")],
         capture_output=True, text=True)
     try:
         r_ins, r_alt, r_ind = (float(v) for v in prova.stdout.split())
     except ValueError:
         print(prova.stderr)
         r_ins = r_alt = r_ind = -1
-    esito(f"misura del ritmo: insieme {r_ins:.2f}, alternati {r_alt:.2f}, indipendenti {r_ind:.2f}",
-          r_ins > 0.95 and 0 <= r_alt < 0.4 and 0.4 < r_ind < 0.6)
+    esito(f"vicinanza temporale (v3f): insieme {r_ins:.2f}, alternati {r_alt:.2f}, indipendenti {r_ind:.2f}",
+          r_ins > 0.95 and 0 <= r_alt < 0.1 and 0.15 < r_ind < 0.85)
     g = P.lancia(SCRIPT, pan(modo=1, m2=0, ax=0, ay=7, az=-2, m3=1, regola3=1.0), sel=SEL, ntracce=NT,
                  titolo="25. ritmo acceso (accordo), gruppo spento, inviluppo sul fronte")
     R, B = leggi("risultato.csv"), leggi("base_campionata.csv")
@@ -348,7 +343,7 @@ if __name__ == "__main__":
     lgr = max(np.nanmax(colonne(R, f"legr{k}")) for k in range(1, 5))
     mov = max(np.abs(colonne(R, f"{a}{k}") - colonne(R, f"{a}1_{k}"))[m].max() for a in "xyz" for k in range(1, 5))
     esito(f"il ritmo lega (legame massimo {lgr:.2f}) e sposta (max {mov:.3f}) con il gruppo spento", lgr > 0.05 and mov > 0.01)
-    esito("console: modulo 3 con la sua regola", any("Modulo 3 (ritmo): regola +1.00" in str(v) for v in g.CONSOLE.values()))
+    esito("console: modulo 3 con la sua regola", any("Modulo 3 (vicinanza temporale): regola +1.00" in str(v) for v in g.CONSOLE.values()))
     N_, NP_ = int(P.gmem[1]), int(P.gmem[2])
     gq = 401
     er = abs(P.gmem[840000 + gq * 28 + 0] - (float(R[gq]["r1_2"]) if R[gq]["r1_2"] else -1))
@@ -367,17 +362,17 @@ if __name__ == "__main__":
     Rc = leggi("risultato.csv")
     # in contraddizione si legano le coppie con ritmo basso: legame atteso piu' alto dove il ritmo e' sotto Molti
     esito("contraddizione: si legano le coppie che non colpiscono insieme",
-          any("Modulo 3 (ritmo): regola -1.00" in str(v) for v in g.CONSOLE.values())
+          any("Modulo 3 (vicinanza temporale): regola -1.00" in str(v) for v in g.CONSOLE.values())
           and max(np.nanmax(colonne(Rc, f"legr{k}")) for k in range(1, 5)) > 0.05)
     P.envs["Regole|0|33"] = [(2.0, -1.0, 0, 0), (26.0, 1.0, 0, 0)]
     g = P.lancia(SCRIPT, pan(modo=0, m2=0, ax=0, ay=7, az=-2, m3=1), sel=SEL, ntracce=NT, titolo="28. Regola del ritmo automatizzata")
-    esito("Regola del ritmo letta come curva", any("Modulo 3 (ritmo): regola dall'automazione" in str(v) for v in g.CONSOLE.values())
+    esito("Regola del ritmo letta come curva", any("Modulo 3 (vicinanza temporale): regola dall'automazione" in str(v) for v in g.CONSOLE.values())
           and (CART / "regola3.csv").exists())
     del P.envs["Regole|0|33"]
     g = P.lancia(SCRIPT, pan(modo=0, m1=0, m2=0, m3=1), sel=SEL, ntracce=NT, titolo="29. solo il ritmo, modulo 1 spento")
     esito("solo il ritmo: parte dalle curve sull'encoder", any("Partenza di gruppo e ritmo (modulo 1 spento)" in str(v) for v in g.CONSOLE.values()))
     g = P.lancia(SCRIPT, pan(modo=0, m2=1, m3=0), sel=SEL, ntracce=NT, titolo="30. ritmo spento: il gruppo come prima")
-    esito("ritmo spento: console 'Modulo 3 (ritmo): spento'", any("Modulo 3 (ritmo): spento" in str(v) for v in g.CONSOLE.values()))
+    esito("ritmo spento: console 'Modulo 3 (vicinanza temporale): spento'", any("Modulo 3 (vicinanza temporale): spento" in str(v) for v in g.CONSOLE.values()))
 
     print("\nRIASSUNTO:", sum(c for _, c in ok_tutti), "di", len(ok_tutti), "verifiche passate")
     for n, c in ok_tutti:
