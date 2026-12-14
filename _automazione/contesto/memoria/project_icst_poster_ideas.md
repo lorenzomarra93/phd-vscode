@@ -19,3 +19,5 @@ metadata:
 **Mappa 2×2 dei lavori correlati, versione autonoma (24 nov):** `ICST Zurich/figure/related_work_map/`, uguale alla figura 1 del paper ma senza ICST Motion Maps, Boulez e il riquadro "This project" (richiesta di Lorenzo); la figura nel paper non è cambiata. ICST_Zurich.md §74.
 
 **Versione ridotta su Miro (24 nov):** nel frame 3 del board ICST Zurich, elementi modificabili raggruppati, sei stadi senza salienza, senza rendering, senza la corsia del compositore; blu/arancio/viola come il board. Link https://miro.com/app/board/uXjVHhC34uA=/?moveToWidget=3458764691466752535 ; ICST_Zurich.md §75.
+
+**Schema su Miro aggiornato (14 dic):** frame 3, testi allineati alla v3f (spectral overlap + temporal proximity, una regola con il segno, compositore al posto di Extent). Il connettore non toglie il grassetto di un riquadro (data-font-weight resta bold).

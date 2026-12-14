@@ -136,3 +136,6 @@ paper canonico ICST Zurich/paper_spazio_timbro.md, dal 19 ott asse "uno o molti"
 - Macro `\tbc{}` per il giallo.
 - Il corpo di `paper_spazio_timbro.md` (§3, §4.4, §4.7) NON è ancora allineato: c'è solo la riga nel registro.
 - ICST_Zurich §142.
+
+
+**14 dic 2026, LaTeX v5:** `paper_latex/timbre_space_v5_2026-12-14.tex` (+ _clean; 17/16 pp.), v4 intatta. Temporal proximity al posto della rhythmic coincidence ovunque; Fig. 2 = schema del metodo in sei stadi (come il board Miro, TikZ); Fig. 4 = temporal proximity in cinque pannelli (`figure/temporal_proximity_scheme/`, calcolata con il codice dello strumento v3f, P = 0,72 a t = 3 s). Restano vecchi la nota per Hanna e il corpo di paper_spazio_timbro.md. ICST_Zurich.md §143.7.
