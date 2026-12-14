@@ -72,3 +72,43 @@ Lette per intero dopo la mappa: Saladin 2017 (nota `literature_notes/saladin2017
 ## Per la prossima mappa del cap. 6
 
 Controllare se Huang 2026 dice davvero ciò che il titolo promette. Leggere Blesser e Salter 2006 almeno nei capitoli sull'architettura aurale (non aperto). Aggiungere i DOI alle tre voci senza DOI elencate sopra.
+
+---
+
+## Che cosa è cambiato dal 7 dicembre (giro della sera, 14 dicembre 2026)
+
+*Seconda mappa del cap. 6 (rotazione: dopo il 5 del 13 dic). Lavoro dell'agente, non testo della tesi. Grafo rifatto su tutta `tesi.bib` prima delle voci di stasera: 710 voci, 643 risolte su OpenAlex (600 con l'identificativo in `tesi.bib`, 43 risolte dal DOI), 2.208 citazioni interne. Le 43 voci risolte dal DOI sono quasi tutte voci `citata` del cap. 4 senza campo `openalex` (Smalley 1997 e 2007, Barrett 2002, Wishart, Bregman, Kendall 1995): senza di loro il grafo del 7 dic le vedeva come testi esterni.*
+
+**Lo stato.** Il cap. 6 è passato da 62 a 133 voci prima di stasera (71 aggiunte dall'8 al 14 dic), e a 149 dopo stasera (125 `da-leggere`, 23 `letta`, 1 `citata`). Le citazioni interne che toccano il capitolo sono 508. I nodi più citati dalle voci del capitolo restano due testi di Smalley (15 e 14 archi), poi Drever 2002 (12), Fraisse, Giannini e Guastavino 2022, Westerkamp 2002 e Voegelin 2010 (10), Blesser e Salter 2006 e Barrett 2002 (9). Barrett 2002 (`barrett_spatiomusical`) è la voce del capitolo più citata da tutta `tesi.bib` (23 archi).
+
+**I filoni, contati.** Ho assegnato 114 voci ai sei filoni del 7 dic (F1 il luogo che risuona, 19; F2 il luogo impresso nello spettro, 11; F3 paesaggio sonoro e ascolto, 29; F4 installazioni nello spazio pubblico, 25; F5 la sala nella percezione, 3; F6 lo spazio audiovisivo, 27) e contato gli archi fra filoni:
+
+| da \ a | F1 | F2 | F3 | F4 | F5 | F6 |
+|---|---|---|---|---|---|---|
+| F1 | 7 | 2 | 11 | 0 | 0 | 1 |
+| F2 | 1 | 3 | 3 | 1 | 0 | 0 |
+| F3 | 1 | 3 | 37 | 2 | 0 | 0 |
+| F4 | 1 | 2 | 13 | 50 | 0 | 3 |
+| F5 | 0 | 0 | 0 | 0 | 1 | 0 |
+| F6 | 0 | 0 | 4 | 0 | 0 | 9 |
+
+Che cosa dice la tabella:
+- **F3 e F4 sono i soli filoni densi** (37 e 50 archi interni), e F4 cita F3 (13 archi: il gruppo Fraisse cita Augoyard, Ouzounian, Robson, Voegelin). Il paesaggio sonoro è diventato il centro di gravità del capitolo, anche perché è il campo con più letteratura.
+- **Il luogo impresso nello spettro (F2) è piccolo e regge su un testo solo.** Quasi tutti gli archi in entrata vanno a Barrett 2002 (da Tuite 2025, Balighi 2025 e 2026, Gottfried 2026, Rossi e Faria 2025, Rubio-Vargas e Sefchovich 2023). È la sezione §6.2 che la tesi vuole occupare, e la letteratura ha un solo appoggio d'autore.
+- **La sala nella percezione (F5) è isolata dal resto del capitolo**: zero archi con gli altri filoni. David 2014, Thilakan 2025 e Jacobsen 2026 citano solo voci del cap. 5. Il ponte fra cap. 5 e cap. 6 lo deve costruire la tesi.
+- **Lo spazio audiovisivo (F6) non cita mai F1, F2 e F5.** Riceve solo da F4 (Xiao, Piao e Cui 2026 citano Garro 2012 e Worthy 2026; Eck 2017 cita Kane 2014) e cita F3 solo con Martin 2013 (paesaggio nel film: Drever, Truax, Westerkamp) e con Garro 2012 (Emmerson 1986). Fuori dal capitolo, le voci di F6 citano Smalley (spettromorfologia, space-form), Wishart e Kerins 2011; nessuna cita Barrett 2002, Blesser e Salter, una risposta all'impulso o un testo di convoluzione. Alais e Burr 2004 è citato solo da voci di percezione (Kolarik 2015, McArthur 2017, Quackenbush 2021), mai da chi compone per l'immagine.
+
+**La lacuna, detta meglio.** Il 7 dic la mappa diceva "isole che non si toccano". Con 149 voci si può dire con precisione dove manca il ponte: fra F2 (il luogo che entra nel timbro) e F6 (l'immagine con un fronte) non c'è nessun arco, in nessuna direzione, e F5 (la percezione della sala) non è collegato a nessuno dei due. Il §6.3–6.4 sta esattamente in quel punto. La conferma viene dal campo stesso: l'editoriale del numero di *Organised Sound* del 2026 sulla composizione audiovisiva elettroacustica (Chiaramonte 2026, `chiaramonte2026editorial`, letto stasera) organizza il campo intorno a sincronia, mapping e "interferenza intermediale" fra media pari (p. 389); a giudicare dalle sintesi dell'editoriale, la composizione con lo spazio dei canali compare solo in Perego (uno dei diciassette contributi tematici) e, fuori dal tema, in Conway e Tsabary (p. 391); il luogo misurato in nessuno. Con Harris, l'editoriale ammette che "compositional practice has been under-theorised in favour of reception" (p. 390): la stessa diagnosi del cap. 2.
+
+**Voci entrate stasera** (15, il tetto, tutte con `aggiungi`):
+- *Filone 6, lo spazio audiovisivo:* Chiaramonte 2026, editoriale (`chiaramonte2026editorial`, letto) e articolo sull'interferenza intermediale (`chiaramonte2026intermedial`); Kamp 2025, la musica spazializzata in VR, citante di Garro 2012 (`kamp2025spatializing`); Aguiar 2016, tesi sulla composizione elettroacustica audiovisiva con immagini in movimento e impianto multicanale (`aguiar2016estrategias`): è il solo testo trovato che unisce schermo e spazio dei canali.
+- *Cornice (§6.1):* Born 2013, introduzione a *Music, Sound and Space* (`born2013introduction`); Vande Gorne 2024, spazio e musica acusmatica (`gorne2024space`; utile anche al paper ICST, §2.5); Sterne 2003 (`sterne2003audible`); Kahn 1999 (`kahn1999noise`); Cox 2011 (`cox2011beyond`); Kim-Cohen 2009 (`kimcohen2009blink`); Licht 2009 (`licht2009sound`).
+- *Filone 3 e 4, i testi esterni più citati dal capitolo e assenti:* Truax 2000, *Acoustic Communication* (citato da 9 voci, `truax2000acoustic`); Truax 2002, generi del paesaggio sonoro (8, `truax2002genres`); Norman 1996 (5, `norman1996real`); Lacey 2016, *Sonic Placemaking* (5, `lacey2016sonic`).
+- Dalla coda di riserva (§11.3, bibliografia di Chiaramonte 2026): Coulter 2010, l'accoppiamento dei media (`coulter2010electroacoustic`).
+
+**Ancora fuori.**
+- Senza DOI in OpenAlex: Schafer 1977/1993 (citato da 15 voci del capitolo, il testo esterno più citato), Schaeffer 1966 (8), LaBelle 2010 *Acoustic Territories* (6), Farina 2000 sulla misura delle risposte all'impulso con lo sweep (6; è il testo tecnico che manca al §6.2), Schroeder 1962 (4), Ouzounian 2008 (tesi), ISO 3382-1. Servono la libreria Zotero di Lorenzo o i libri.
+- Con DOI, rimandati per il tetto: Goodman 2009, *Sonic Warfare*; Klein 2009, *Site-Sounds* (*Organised Sound*); Lacey 2016, *Sonic Rupture*; Steele, Bild e Guastavino 2022; Born 2013 nei capitoli (si è aggiunta solo l'introduzione); dal numero di *Organised Sound* 2026, Hartono e Carroll e Ferguson (aperti), Didiot-Cook (chiuso).
+- Proposta per la prossima mappa: aggiungere il campo `openalex` alle voci `citata` che hanno il DOI ma non l'identificativo, così il grafo le vede senza un passaggio in più.
+
+**Per la prossima mappa del cap. 6.** Leggere Aguiar 2016 (aperto, in portoghese) e almeno un articolo del numero di *Organised Sound* 2026 con lo spazio (Perego 2026 è già in `tesi.bib`). Cercare un testo che leghi la percezione della sala (F5) a una pratica compositiva: oggi non c'è.

@@ -124,3 +124,45 @@ Nessun commit di Lorenzo dopo l'8 dic; nessun abstract nel repository. Le due ca
 
 - 13 dic: ARE 2027 (solo con un'opera pronta). 14 dic: Copenaghen e MaMI (file del 4 e del 5 dic).
 - 15 gen 2027: *Organised Sound* 32/3 *Art and Craft* (Klavierautomat, se pronto). 24/31 gen: NIME 2027.
+
+## Aggiornamento del 14 dic sera
+
+Da oggi è la scadenza più vicina: **21 giorni** (lunedì 4 gennaio 2027). Copenaghen e MaMI sono scadute oggi senza traccia di invio nel repository (vedi la chiusura nei due file), quindi nessuna delle mosse di qui è ancora "presa" da un'altra sede.
+
+### La call, riletta stasera (inmusicconference.com)
+
+- **Nessuna proroga e nessun cambiamento.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform" (https://easychair.org/conferences/?conf=inmusic27); notifica "31 January 2027"; convegno 11–13 giugno 2027, Falmouth University. Resta "(All dates to be confirmed, subject to change)".
+- **Residui del 2026 ancora sul sito:** la sezione Venue dice ancora Aalborg University; la scadenza del capitolo compare sia come "27 July 2026" sia come "26 July 2027"; le iscrizioni rimandano ancora a InMusic26. Le domande per info@innovationinmusic.uk restano quelle dell'11 dic.
+
+### Fonti entrate oggi, collegate alle mosse (A, B, C dell'11 dic)
+
+Quattro sono in `tesi.bib` con nota letta oggi; due hanno la nota ma **non hanno ancora una voce in `tesi.bib`** (vanno aggiunte con `aggiungi` prima di citarle).
+
+- **`catena2026intention`** (Catena 2026, atti EMS25, letta; nota `ADM RESEARCH/06_bibliography/literature_notes/catena2026intention.md`).
+  - Mossa C: gli ascoltatori sentono "sound-then-space" (p. 12) e distinguono movimento e immersione, non le traiettorie (p. 13). Appoggia l'idea che la soglia fra uno e molti sia una differenza di categoria, non di coordinate.
+  - Mossa B: "exploiting listeners’ reception to achieve their musical goal may be more fruitful than focusing on perceptually inaccessible technological tools" (p. 14). Una regola va giudicata da ciò che arriva all'ascolto.
+  - Formato (listening session regola / mano / caso): il suo metodo scrive prima l'intenzione del compositore e poi conta quante risposte libere la ritrovano (pp. 3–4). È un modello semplice per la sessione.
+- **`stavropoulos2007multi`** (Stavropoulos 2007, letta; nota `.../stavropoulos2007multi.md`).
+  - Mossa A: il 5.1 "was developed to accommodate the particular needs of the film industry and not those of electroacoustic composition" (p. 252). Il formato di produzione non è neutro per chi compone lo spazio.
+  - Mossa C: la stessa materia granulare è tessitura se distribuita in modo stabile, gesto se percorre una traiettoria (p. 253, parafrasi); "Timbre is constructed in space" (p. 254). È la soglia uno / molti detta da un compositore.
+- **`kang2024artistic`** (Kang 2024, *Musica/Tecnologia*, letta; nota `.../kang2024artistic.md`).
+  - Mossa A: "Every single sound that goes into the timeline on your score must have its physical location or a spatial behavior" (p. 32). Lo spazio come decisione di partitura, non di mix.
+  - Mossa B: "Mapping between musical parameters and spatial parameters can also be implemented in this platform. By doing so, one does not think of the music and space separately but together." (p. 43). Un'apertura solo accennata: la regola di Lorenzo è il passo che Kang non fa.
+  - Uscita ADM verso renderer diversi: lo stesso brano reso in VBAP invece che in WFS "the spatial images are therefore not experienced exactly the same" (p. 31). Limite da dire, accanto a Mason 2016.
+- **`oliveira2022trigger`** (De Oliveira e Padovani 2022, *Revista Vórtex*, `da-leggere`, nessuna nota).
+  - Mossa B: quattro paradigmi dell'ascolto automatico (map, trigger, score, procedure), anche per spazializzare. Lessico utile accanto a Hunt et al. 2003, ma va letto prima di usarlo.
+- **Einbond, Bresson, Schwarz e Carpentier 2021** (ICMC 2021, pp. 148–153; nota `.../einbond2021instrumental.md`, chiave della nota `einbond2021instrumental`, **assente da `tesi.bib`**).
+  - Mossa B, come contrasto: spazializzare "not by artificial symbolic processes, but to root it in natural acoustic phenomena" (p. 148), con loudness e centroide fra i descrittori (p. 151), gli stessi di *timbro e spazio* v2. E: "there is no objective “ground truth” against which to judge the accuracy of the matches" (p. 151). Il registro delle correzioni (tenuto / corretto / rovesciato) è una risposta a questo limite.
+- **Bates 2009** (tesi di dottorato, Trinity College Dublin; nota `.../bates2009composition.md`, chiave della nota `bates2009composition`, **assente da `tesi.bib`**).
+  - Mossa B: sui flocking "it is the algorithm and not the composer which dictates the movement of sound through space" (p. 7). Precedente di spazio delegato a un algoritmo, ma non ricavato da partitura o rapporti fra suoni.
+  - Mossa A, il limite: fuori centro la localizzazione cade sull'altoparlante più vicino "irrespective of the spatialization technique" (pp. 83–84). La posizione scritta dalla regola non è quella sentita da tutti.
+  - Mossa C, "the edge of the audible": oltre circa 16 rotazioni al secondo il movimento diventa "a diffuse and vibrating spatial quality" (Karman, citato a p. 29). Una soglia percettiva di movimento, utile come esempio.
+
+### Altre scadenze controllate stasera
+
+- **AES International Conference on Spatial and Immersive Audio 2027** (Huddersfield, 1–3 set 2027): **scadenza non trovata.** La pagina del convegno (spatial2027.aes.org) dice ancora sia "Call for Submissions Now Open" sia "Call for Submissions Opens December 2026", senza date; la pagina dei contributi su aes.org dà ancora 403 (anche via aes2.org, che rimanda lì); le pagine AFMG e sponsorship AES danno solo date e sede (1–3 set 2027), senza scadenze; nessuna call in PDF trovata. Nessun file creato. Da leggere nel browser.
+- Entro il 13 gennaio in `ADM RESEARCH/convegni_2026_2027.md` restano solo NYCEMF 2027 (31 dic 2026, servono opere finite) e MAXIS 2027 (21 dic 2026, fuori tema). *Organised Sound* 32/3 è il 15 gennaio, appena fuori.
+
+### Stato
+
+Nessun commit di Lorenzo dopo l'8 dic, nessun abstract nel repository. Domanda aperta per lui, ora più semplice: dopo Copenaghen e MaMI, questa call prende A, B o C (o A+B come un solo abstract)?

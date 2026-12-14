@@ -176,3 +176,7 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
 
 - *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.
 - *Innovation in Music 2027* (4 gen 2027, abstract di 300–500 parole): file preparato il 6 dic sera, `2026-12-06_innovation_in_music.md`.
+
+## Chiusura (14 dicembre, sera)
+
+Scaduta il 14 dic alle 12 CET; nel repository nessuna traccia di invio (da ieri sera solo commit dell'agente e delle copie Word, nessun abstract né bio, nessuna modifica non salvata). Se Lorenzo ha mandato la mail, conviene annotarlo qui con la data; notifica attesa il 14 gennaio 2027.
