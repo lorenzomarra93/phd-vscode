@@ -72,3 +72,8 @@ Alla ripresa chiedere se parte da questa struttura.
   - una domanda sulla risposta continua.
 - Letti: Järveläinen & Larrieux 2023 (N = 30, cursore continuo, controllo Noise, modello bayesiano) e Marentakis et al. 2016 (falsi allarmi 10–40 %, la formazione musicale non conta). Note in literature_notes `jarvelainen2023.md` e `marentakis2016.md`.
 - **Alla ripresa chiedere:** se la nota e la mail §U sono partite; la risposta di Hanna sulle domande 1–3; la data del pilota, entro il 23 dic.
+
+**14 dic 2026, documento di metodologia scritto da Lorenzo:** `metodologia_2026-12-11/Documento ICST metodologia.docx`, per ora titolo e introduzione.
+- Commentato in una copia: `…_commenti_2026-12-14.docx`, 7 commenti. ICST_Zurich §143.
+- Domande proposte: principale compositiva; 1 percettiva; 2 forma, esplorativa.
+- Alla ripresa chiedere quali commenti ha accolto.

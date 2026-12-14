@@ -2852,3 +2852,16 @@ Mail di accompagnamento in `mail_risposte_ToroPerez_EN.md` §U, sostituisce §T.
 Richiesta di Lorenzo: aggiornare il paper LaTeX timbre-space sulla base degli aggiornamenti, senza cancellare le vecchie copie. Nuovi file in `ICST Zurich/paper_latex/`: `timbre_space_v4_2026-12-14.tex`, `_clean.tex`, `references_v4.bib` (copia di `references_v2.bib` più sette voci: madaghiele2026, marentakis2016, danieli2021, jarvelainen2023, wendt2017, catena2025ems, cadman2025), PDF di 16 pagine (versione pulita 15). Si compila con `tectonic`, nessuna citazione mancante. Le versioni v3, v2 e del 24 novembre restano intatte.
 
 Cosa cambia: elenco nel registro del paper markdown, "14 dicembre (2)". In breve: due misure e la regola di *Timbre and Space 3* al posto delle quattro qualità e della formula della v1.2; gerarchia delle domande; sezione nuova sullo studio d'ascolto, allineata alla nota per Hanna; protocollo aggiornato. Macro `\tbc{}` per il giallo. Il corpo di `paper_spazio_timbro.md` resta da allineare.
+
+## 143. Commenti all'introduzione del documento di metodologia di Lorenzo (14 dicembre 2026)
+
+Lorenzo scrive da solo `metodologia_2026-12-11/Documento ICST metodologia.docx` (per ora titolo e introduzione in cinque paragrafi). Ha chiesto un parere sull'introduzione e sulle domande generali, con commenti nel documento. Commenti in una copia: `Documento ICST metodologia_commenti_2026-12-14.docx` (7 commenti in italiano, riscritture proposte in inglese); l'originale non è stato toccato.
+
+**Sintesi del parere:**
+- struttura a imbuto: problema e conseguenza, poi lacuna, mossa, domande, ipotesi;
+- aprire con il problema, non con una domanda sì/no che ripete il titolo;
+- citazioni nei due filoni; "we notice a gap in existing works where…" si legge al contrario; scegliere fra I e we;
+- il paragrafo 3 deve dire che cosa si misura (sovrapposizione, coincidenza) e il segno (accordo/contraddizione), che oggi manca;
+- nel paragrafo 4 tre domande mescolate; "enhances the relation" è circolare (la regola lega lo spazio alla morfologia per costruzione); la forma va dichiarata esplorativa; refuso "end";
+- domande proposte: principale compositiva ("to what extent… and what changes in composing"), sotto-domanda 1 percettiva, sotto-domanda 2 sulla forma (peso della regola nel tempo, accumulazione/rarefazione), ciascuna con la sua prova;
+- l'ipotesi va resa osservabile (registro, versione a mano contro finale); eventualmente una frase su P1.
