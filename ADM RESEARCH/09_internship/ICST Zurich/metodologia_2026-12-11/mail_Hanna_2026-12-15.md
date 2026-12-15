@@ -1,8 +1,31 @@
 # Mail a Hanna, bozza (15 dic 2026, NON inviata)
 
-Allegato: Documento ICST metodologia_v2_2026-12-15.docx (meglio in PDF)
+Versione 2 (15 dic): riscritta da Lorenzo in italiano, tradotta in inglese. Tolte le domande puntate e la richiesta d'incontro; le domande restano nella sezione 5.6 del documento.
+
+Allegato: Documento ICST metodologia_v5_2026-12-15.docx (meglio in PDF)
 
 Subject: Listening test for my spatial tool: your feedback
+
+Hi Hanna,
+
+I hope you are well. I am Lorenzo Marra, the PhD student visiting ICST.
+
+Thank you again for suggesting a listening test to validate my work. I think it is a good direction, because it can show whether listeners perceive what the research proposes.
+
+In recent weeks I have been working on a tool in REAPER that places sounds in space with the ICST AmbiPlugins. Testing it on different sound materials, I focused on two measures of the relation between two sounds: spectral overlap (how much timbre they share) and temporal proximity (how close in time their events are). A rule turns this relation into a distance in space, and I can also set its sign: similar sounds can be brought together (agreement) or moved apart (contradiction).
+
+What is new compared to existing work is that the tool places sounds according to their relation to each other, rather than mapping the descriptors of each single sound. The test could show whether this relational approach produces an audible result.
+
+I attach a short document that presents the research, the tool and a proposal for the test (section 5). This is the first time I have designed a test with participants, so I am very open to suggestions.
+
+Any feedback, on the test or on the research itself, would help me a lot.
+
+Thank you very much,
+Lorenzo Marra
+
+---
+
+## Versione 1 (15 dic, sostituita)
 
 Hi Hanna,
 
