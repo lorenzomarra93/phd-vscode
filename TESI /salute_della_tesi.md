@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 752 voci; citata 78, da-leggere 565, letta 107, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 760 voci; citata 78, da-leggere 569, letta 111, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -70,10 +70,13 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Knox 2021
 - cap. 3: Leonard 2018
 - cap. 3: Martin 2023
+- cap. 3: Moiseiev 2026
 - cap. 3: Moore 2024
 - cap. 3: Moženko 2023
+- cap. 3: Ringerud 2024
 - cap. 3: Schlecht 2021
 - cap. 3: Sena 2026
+- cap. 3: Tranås 2017
 - cap. 5: Barrett 2010
 - cap. 5: Bates 2009
 - cap. 5: Best 2004
