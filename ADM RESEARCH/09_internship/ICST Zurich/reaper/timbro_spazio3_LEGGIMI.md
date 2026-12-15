@@ -12,6 +12,8 @@ automazione  →  SINGOLO SUONO (sinistra)  →  GRUPPO (centro)  →  encoder
 - **Gruppo.** È la regola 1 del *Legame variabile* v2.1, estesa fino a 8 suoni. In accordo (+) chi si somiglia si unisce. In contraddizione (−) chi si somiglia resta lontano, cioè si uniscono i diversi.
 - **Spazio** (destra): il panner 3D. **Sorgenti** (sotto): la tabella.
 
+**15 dicembre 2026, pannello N1.** Il pannello è in inglese (*Timbre and Space 3*), nero e grigio chiaro (stile scelto fra le proposte in `../gui_timbre_space3_2026-12-15/`). Al centro le due misure di gruppo, *Spectral overlap* e *Temporal proximity*, ciascuna con la sua casella *active*; il *Carrier* è nella fascia sotto e funziona con Spectral overlap; la vista *Single sound* è un cubo vero (proiezione ortogonale). Cursori, memoria condivisa e comandi sono gli stessi: lo script e i progetti salvati non cambiano. Nomi dei file invariati. Copia del pannello precedente in `../archivio/timbro_spazio3_pannello_v3f_2026-12-15_prima_gui_N1.jsfx`.
+
 Tenuta minima e Transizione non ci sono più. I descrittori sono continui, quindi non ci sono stati da tenere né passaggi fra uno stato e l'altro.
 
 ## File
