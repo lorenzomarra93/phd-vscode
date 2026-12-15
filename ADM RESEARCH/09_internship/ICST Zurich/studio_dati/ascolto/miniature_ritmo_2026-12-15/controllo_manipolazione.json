@@ -1,0 +1,56 @@
+{
+  "R1": {
+    "agreement": {
+      "r": 0.95,
+      "speed_deg_s": 19.6,
+      "mean_angle": 56.2
+    },
+    "contradiction": {
+      "r": -0.95,
+      "speed_deg_s": 19.6,
+      "mean_angle": 63.8
+    },
+    "control": {
+      "r": 0.07,
+      "speed_deg_s": 19.6,
+      "mean_angle": 56.2
+    },
+    "speed_spread_pct": 0.0,
+    "opening_gap_deg": 7.6,
+    "pass": true,
+    "events_found": {
+      "A": 120,
+      "B": 112,
+      "written_A": 120,
+      "written_B": 117
+    },
+    "audio": "preview (the real tracks come from the Serge)"
+  },
+  "R2": {
+    "agreement": {
+      "r": 0.96,
+      "speed_deg_s": 16.4,
+      "mean_angle": 58.8
+    },
+    "contradiction": {
+      "r": -0.96,
+      "speed_deg_s": 16.4,
+      "mean_angle": 61.2
+    },
+    "control": {
+      "r": 0.04,
+      "speed_deg_s": 14.7,
+      "mean_angle": 59.6
+    },
+    "speed_spread_pct": 10.4,
+    "opening_gap_deg": 2.4,
+    "pass": true,
+    "events_found": {
+      "A": 149,
+      "B": 149,
+      "written_A": 149,
+      "written_B": 149
+    },
+    "audio": "final audio"
+  }
+}
