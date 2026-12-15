@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-14)
+## Controlli automatici (2026-12-15)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,16 +17,20 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 728 voci; citata 78, da-leggere 545, letta 103, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 752 voci; citata 78, da-leggere 565, letta 107, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 1: Ahrens 2010
+- cap. 1: Cesar 2018
 - cap. 1: Deutsch 2007
 - cap. 1: Lim 2023
 - cap. 1: Marentakis 2011
+- cap. 1: Moženko 2023
 - cap. 1: Schwab 2013
 - cap. 1: Silva 2026
+- cap. 1: Torcoli 2019
+- cap. 1: Väänänen 2020
 - cap. 2: Bates 2009
 - cap. 2: Bech 2026
 - cap. 2: Bresson 2015
@@ -63,9 +67,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Ferdeghini 2025
 - cap. 3: Fontana 2025
 - cap. 3: Greene 2016
+- cap. 3: Knox 2021
 - cap. 3: Leonard 2018
 - cap. 3: Martin 2023
 - cap. 3: Moore 2024
+- cap. 3: Moženko 2023
 - cap. 3: Schlecht 2021
 - cap. 3: Sena 2026
 - cap. 5: Barrett 2010
@@ -120,6 +126,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Andrade 2026
 - cap. 6: Bryan-Kinns 2022
 - cap. 6: Eckel 2020
+- cap. 6: Frieler 2015
 - cap. 6: Giannini 2022
 - cap. 6: Gillies 2020
 - cap. 6: Guastavino 2022
@@ -141,6 +148,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Dean 2016
 - cap. 7: Filippi 2025
 - cap. 7: Fontana 2025
+- cap. 7: Francombe 2024
 - cap. 7: Frieler 2026
 - cap. 7: Gathering 2026
 - cap. 7: Giannini 2024
@@ -159,6 +167,8 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Sander 2022
 - cap. 7: Sandler 2017
 - cap. 7: Schubert 2022
+- cap. 7: Sena 2022
+- cap. 7: Torcoli 2019
 - cap. 7: Touizrar 2026
 - cap. 7: Walstijn 2014
 - cap. 7: Witek 2021
@@ -171,27 +181,27 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 14 dicembre 2026: §4.8 (Limiti), secondo giro (il primo è del 6 dicembre, con due obiezioni). Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Fino al 31 dicembre la lettura è quotidiana e ruota sui paragrafi del capitolo 4, l'unico con testo. Scelgo il §4.8 perché è il paragrafo con meno obiezioni nel file delle risposte (2, contro le 13 del §4.4). Non ripeto 1/12-4 (nessun ascolto) né 6/12-4 (R2 sotto la soglia del renderer).*
+*Lettura del 15 dicembre 2026: l'apertura del capitolo 4 (nota iniziale, i due capoversi sulle battute 9 e 10, riquadro "Opera e materiali collegati") e l'ultimo capoverso del §4.9 ("Due domande restano aperte"). Sono le sole parti del capitolo che nessuna lettura precedente ha discusso: il §4.9 è stato letto il 6 dicembre sui primi due capoversi, l'apertura mai. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Non ripeto 1/12-4 (nessun ascolto), 3/12-6 (L2 scritto conoscendo L1), 6/12-1 (il cluster va dietro solo in Re) né 1/12-3 (dov'è la pratica), che toccano anche l'apertura.*
 
-**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 è identico a quello della versione del 13 dicembre (`versioni/2026-12-13_Tesi_Lorenzo_Marra.md`). Restano aperte le 65 obiezioni dal 1 al 13 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
+**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 è identico a quello della versione del 14 dicembre (`versioni/2026-12-14_Tesi_Lorenzo_Marra.md`). Restano aperte le 71 obiezioni dal 1 al 14 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
 
 **Le obiezioni più serie**
 
-1. **I limiti non dicono quando la risposta sarebbe "no".** Il §4.1 chiede se i caratteri di una partitura possono guidare la posizione delle voci; il §4.9 risponde "sì". Il §4.8 elenca sei limiti, ma nessuno dice quale risultato avrebbe smentito quella risposta. È l'obiezione di Croft a chi chiama ricerca la composizione: "If the answer to your ‘research question’ is always (trivially) ‘yes’, then there’s no research going on" (Croft 2015, p. 7; nota `literature_notes/croft2015composition.md`). Un limite serio dice a che cosa la prova non arriva *e* che cosa l'avrebbe fatta fallire: per esempio, accordi consonanti che vanno dietro in più di una tonalità su due, o una versione a mano che nessuno distingue da quella per regole.
+1. **"Nessuno ha disegnato queste posizioni" (apertura, secondo capoverso; ripreso nel §4.9, primo capoverso).** È vero posizione per posizione, ma il §4.5 racconta che la regola è stata rifatta guardando la scena: "Arrivare a questa forma ha richiesto diversi tentativi", la compressione è stata scartata perché la correlazione fra dinamica e distanza scendeva "da 0,95 a 0,21", la rotazione di 42° perché "voci di accordi consonanti finivano dietro"; $k = 1{,}5$ è una scelta. Il disegno a mano non sparisce: sale di un livello, dalla posizione alla regola, e si fa ancora guardando il risultato. Un valutatore lo leggerà come una frase a effetto che il capitolo stesso smentisce. Basta dirlo: "nessuno ha disegnato queste posizioni una per una; ho disegnato, e corretto, la regola che le produce".
 
-2. **Manca il limite più grande per la musica applicata: una voce, un oggetto.** "Ogni voce corrisponde a un oggetto ADM" (§4.4) è possibile perché il quartetto è fatto di campioni, con uno stem pulito per voce. In una registrazione d'orchestra per il film gli stem sono per sezione, con rientri fra i microfoni, e una voce della partitura non ha un segnale proprio. Il §4.8 dice che il banco di prova è "realizzato con campioni", ma non ne trae la conseguenza: il motore, così com'è, non si applica alla produzione che la tesi vuole cambiare (§1.1). Va detto qui, non lasciato al lettore.
+2. **L'apertura descrive un ascolto che il capitolo non ha fatto (primo capoverso).** "Le quattro voci stanno davanti all'ascoltatore [...] vanno dietro" è una frase percettiva, ma il riquadro dice "ascolto in binaurale" e il §4.8 "I risultati descrivono una geometria, non un ascolto". In binaurale con una HRTF non individuale la distinzione più fragile è proprio quella fra davanti e dietro, cioè l'unico contrasto su cui l'apertura costruisce il suo esempio. Non è l'obiezione generale 1/12-4: è la prima frase del capitolo, quella che il lettore ricorda. "Il motore le mette davanti" costa due parole e toglie la promessa.
 
-3. **La calibrazione frontale diventa una toppa per il renderer.** "Questo indebolisce proprio il contrasto più forte di R1 [...] ed è una delle ragioni della calibrazione frontale." Il §4.5 presenta la calibrazione come una regola musicale che "guarda tutto il brano"; qui risulta anche una correzione per l'impianto. Se le ragioni sono due, il testo deve dire quale pesa di più, perché la risposta cambia il senso della calibrazione: regola di L1 o adattamento al renderer (il livello che il §4.2 voleva tenere fuori dal motore; vedi 8/12-3).
+3. **Gli estratti non si sentono (riquadro "Opera e materiali collegati").** I due estratti sono video muti (`score_video_test2_44_raw_3d_silent.mp4`, `..._continuous_silent.mp4`) e il punto delle bb. 9–10 è ancora "*minuto da segnare*". In una tesi practice-led il riquadro è la prova che un valutatore apre per primo. Serve almeno un render binaurale delle bb. 9–10 (anche di pochi secondi) accanto al video, con la scena e il suono sincronizzati, e il minuto segnato. Senza, la commissione vede le posizioni ma non può giudicare se l'accordo "davanti" e il cluster "dietro" fanno musica diversa.
 
-4. **Il rimedio indicato cambia contesto invece di rispondere.** "Impianti con più altoparlanti [...] rendono la direzione molto meglio [...]: è uno dei motivi per cui il lavoro del capitolo 5 si svolge nelle sale dell'ICST." Ma il bersaglio della tesi è il cinema e la casa, cioè il 7.1.4 o meno, e la cuffia. Spostarsi su una cupola risolve il limite per la musica da concerto, non per la musica applicata. Il limite resta aperto proprio nel caso che interessa, e il paragrafo deve dirlo.
+4. **Che cosa è nuovo rispetto all'articolo I3DA (nota iniziale).** La nota dice che i §4.2–4.6 "riprendono l'articolo in forma più ampia" e che "il §4.7 è inedito". Nel testo finale la nota sparirà, ma la commissione chiederà lo stesso: quale parte del capitolo è contributo della tesi e quale è già pubblicata (Marra 2026, che non è ancora in `tesi.bib`, come segna già il file delle risposte). Il §4.7 è la sola parte nuova, ma il §4.9 lo usa solo come passaggio al capitolo 5. Il capitolo deve dichiarare il riuso dell'articolo (con la citazione) e dire in una frase che cosa aggiunge: il §4.7, le dodici trasposizioni del §4.8, la discussione della calibrazione. La parte "scritta con Claude" va nella dichiarazione sull'uso dell'IA, non nel capitolo.
 
-5. **La correzione per la tonalità è proposta ma non provata.** "Se l'origine del cerchio diventasse un parametro di L1, per esempio con la tonica davanti, la scena seguirebbe la tonica." Il calcolo delle dodici trasposizioni esiste già; quello con l'origine sulla tonica costa poco e dice subito se la dipendenza sparisce. Senza il numero, la frase è una promessa. In più, molti cue di film sono modali o senza centro tonale: lì "la tonica davanti" non ha un oggetto, e il limite andrebbe detto per quella musica.
+5. **La calibrazione non può portare forma: non vede l'ordine (§4.9, terzo capoverso; frase-tesi).** "La memoria della posizione e la calibrazione sono le sole parti del motore che guardano oltre l'accordo presente. Se lo spazio porta una forma propria [...] la porta lì." Ma la calibrazione del §4.5 usa solo $E$, "l'angolo massimo che il brano raggiunge su quel lato": se si mescolano i dodici accordi, $E$ non cambia e ogni accordo finisce nello stesso posto. Una regola che non distingue un ordine da un altro non può portare una forma nel tempo. La memoria della posizione agisce solo nelle pause (§4.4, "Le pause"). Lo stesso Lorenzo, provando la v2.2, ha scritto che l'unico effetto è "avvicinarsi o allontanarsi dal centro del gruppo" e che per la forma serve qualcosa di più sostanziale (log ICST §122, proposta NON decisa). La frase-tesi ("porta forma propria quando [...] le regole hanno memoria e calibrazione sull'intero brano") poggia su questa stessa affermazione. Il §4.9 deve dire che memoria e calibrazione sono *stato*, non ancora forma, e che una forma chiede regole che dipendono dal tempo (inizio, culmine, chiusura: McDonald 2026 sulle funzioni di forma come indizi udibili).
 
-6. **Il rinvio dello spazio alla sala è anche una scelta d'autore, non solo un difetto della filiera.** Il §4.8 e il §4.9 leggono lo spazio deciso tardi come un problema. La tradizione acusmatica lo ha scelto: al BEAST alcune decisioni "are deferred at least until the performance situation is known. The ‘finished’ work is necessarily in some sense not quite finished" (Wilson e Harrison 2010, pp. 245–246; nota `literature_notes/wilson2010rethinking.md`). Un valutatore del settore chiederà perché la tesi vuole chiudere prima ciò che altri lasciano aperto di proposito. Il limite da dichiarare: il motore toglie al fonico e alla sala un margine che in certi repertori è un valore.
+6. **Le due domande vanno ai capitoli sbagliati (§4.9, terzo capoverso).** La seconda domanda, se lo spazio porta forma propria, va al capitolo 7, che è la discussione: lì non si fa nuova pratica. Il lavoro che risponde, le funzioni di forma dalle figure di Sciarrino, sta nel log ICST (§120–122) ed è materiale del capitolo 5. Il capitolo 6 ("Dallo spazio al suono") non riceve niente dal capitolo 4, benché sia il rovescio della sua domanda (qui il suono dà lo spazio; lì lo spazio dà il suono). Un valutatore chiederà dove si prova davvero che lo spazio porta forma, e perché il capitolo 6 non nasce dal 4.
 
-**Che cosa regge.** Il paragrafo è onesto e preciso dove dà numeri: la media di $x$ fra $-0{,}36$ e $+0{,}15$ nelle dodici tonalità, il cluster dietro in due tonalità e in nessuna in quattro. Separare la fragilità della distanza (R2) da quella della direzione (R1) è giusto. "L'analisi è stretta" indica con chiarezza il passaggio al cap. 5 (dall'accordo al suono, dalla notazione all'audio). Il paragrafo non nasconde il limite più scomodo, l'assenza di ascolto: lo mette per primo.
+**Che cosa regge.** L'apertura funziona come apertura: un caso concreto, due battute, un contrasto chiaro, nessuna anticipazione astratta. Il riquadro dà percorsi precisi del codice e dei materiali, e "Non eseguita dal vivo" è detto senza giri di parole. Il §4.9 chiude con domande, non con promesse, e lega ognuna a un paragrafo preciso (§4.7; §4.4 e §4.5): il lettore sa da dove nascono.
 
-**Una domanda per la discussione.** Il suo motore ha bisogno di uno stem per ogni voce della partitura. In una sessione d'orchestra per un film quegli stem non esistono. Che cosa legge allora il motore: la partitura con stem per sezione, l'audio della sezione, o un'orchestra campionata accanto a quella vera?
+**Una domanda per la discussione.** Se mescolo l'ordine dei dodici accordi, il suo motore mette ogni accordo nello stesso posto di prima. In che senso, allora, lo spazio di questo brano ha una forma diversa da quella della successione degli accordi?
 
 ## Verifica delle citazioni
 
