@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Method schema in six stages, after the Miro board "ICST Zurich" (15 Dec 2026).
+     Render: Chrome headless, see render.sh in this folder. -->
+<style>
+  :root {
+    --ink: #1f1f1f;
+    --blue: #6f8fdc; --blue-fill: #eef3fc; --blue-inner: #c8d7f4;
+    --blue5: #b9c9ee; --blue5-fill: #edf1fa;
+    --orange: #f0a35a; --orange-fill: #fdf3e9; --orange-inner: #f6d2a8; --orange-num: #a65a1e;
+    --violet: #8a7be0; --violet-fill: #eceafb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink);
+         width: 640px; padding: 14px 10px 14px 6px; }
+  .row { display: flex; align-items: center; }
+  .num { flex: 0 0 34px; height: 34px; border: 1.6px solid var(--ink); border-radius: 50%;
+         display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+         margin: 0 20px 0 10px; background: #fff; }
+  .num.orange { border-color: var(--orange-num); color: var(--orange-num); }
+  .stage { flex: 1; border: 1.6px solid var(--blue); background: var(--blue-fill); border-radius: 8px;
+           padding: 8px 10px 10px 10px; }
+  .stage.s5 { border-color: var(--blue5); background: var(--blue5-fill); }
+  .stage.rule { border-color: var(--orange); background: var(--orange-fill); }
+  .stage.enc { border-color: var(--violet); background: var(--violet-fill); }
+  .title { font-size: 13.5px; line-height: 1.35; }
+  .title b { font-weight: 700; }
+  .title .sep { margin: 0 6px; }
+  .inner { display: flex; gap: 14px; margin-top: 9px; align-items: center; }
+  .box { flex: 1; background: #fff; border: 1.4px solid var(--blue-inner); border-radius: 6px;
+         text-align: center; font-size: 12px; line-height: 1.45; padding: 8px 6px 9px; }
+  .rule .box { border-color: var(--orange-inner); }
+  .box b { font-weight: 700; }
+  .arrow-v { height: 26px; margin-left: calc(10px + 34px + 20px); position: relative; }
+  .arrow-v::before { content: ""; position: absolute; left: 50%; top: 0; height: 19px;
+                     border-left: 2px solid var(--ink); transform: translateX(-1px); }
+  .arrow-v::after { content: ""; position: absolute; left: 50%; bottom: 1px; transform: translateX(-5px);
+                    border-left: 5px solid transparent; border-right: 5px solid transparent;
+                    border-top: 8px solid var(--ink); }
+  .arrow-h { flex: 0 0 14px; position: relative; height: 10px; margin: 0 -14px; z-index: 1; width: 14px; }
+  .arrow-h::before { content: ""; position: absolute; left: 0; right: 6px; top: 4px; border-top: 2px solid var(--ink); }
+  .arrow-h::after { content: ""; position: absolute; right: 0; top: 0; border-top: 5px solid transparent;
+                    border-bottom: 5px solid transparent; border-left: 8px solid var(--ink); }
+</style>
+</head>
+<body>
+<div id="fig">
+
+  <div class="row">
+    <div class="num">1</div>
+    <div class="stage"><div class="title"><b>Sources</b><span class="sep">|</span>audio signals, one dry mono track per sound</div></div>
+  </div>
+  <div class="arrow-v"></div>
+
+  <div class="row">
+    <div class="num">2</div>
+    <div class="stage">
+      <div class="title"><b>Audio analysis</b><span class="sep">|</span>low-level features of each sound</div>
+      <div class="inner">
+        <div class="box"><b>Temporal</b><br>events (attacks, entries)<br>loudness envelope (5 ms)</div>
+        <div class="box"><b>Spectral</b><br>energy in 24 critical bands<br>brightness, noisiness</div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-v"></div>
+
+  <div class="row">
+    <div class="num">3</div>
+    <div class="stage">
+      <div class="title"><b>Relations between sounds</b><span class="sep">|</span>mid-level, one value per pair at every moment</div>
+      <div class="inner">
+        <div class="box"><b>Spectral overlap</b> (colour)<br>shared energy across the 24 bands</div>
+        <div class="box"><b>Temporal proximity</b> (time)<br>how close in time their events fall</div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-v"></div>
+
+  <div class="row">
+    <div class="num orange">4</div>
+    <div class="stage rule">
+      <div class="title"><b>Rule<span class="sep">|</span>similarity becomes distance, with a sign set by the composer</b></div>
+      <div class="inner">
+        <div class="box"><b>Agreement (+)</b><br>alike together, different apart</div>
+        <div class="box"><b>Contradiction (&minus;)</b><br>alike apart, different together</div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-v"></div>
+
+  <div class="row">
+    <div class="num">5</div>
+    <div class="stage s5">
+      <div class="title"><b>Relations in space</b><span class="sep">|</span>the proposal: states, not trajectories</div>
+      <div class="inner">
+        <div class="box"><b>Distance</b><br>together or apart, over time</div>
+        <div class="arrow-h"></div>
+        <div class="box"><b>Composer</b><br>keeps, corrects or reverses it</div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-v"></div>
+
+  <div class="row">
+    <div class="num">6</div>
+    <div class="stage enc">
+      <div class="title"><b>Ambisonic encoding</b><span class="sep">|</span><br>ICST AmbiEncoder X, Y, Z, written as automation curves in REAPER</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

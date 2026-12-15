@@ -1,0 +1,11 @@
+% Standalone version of the method schema (minimal style), for the Word document.
+% Compile: tectonic method_schema_minimal.tex ; then pdftoppm -png -r 300 -singlefile method_schema_minimal.pdf method_schema_minimal
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\input{method_schema_tikz.tex}
+\end{document}

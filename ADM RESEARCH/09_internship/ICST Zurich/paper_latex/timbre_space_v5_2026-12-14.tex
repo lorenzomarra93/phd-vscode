@@ -1,4 +1,6 @@
 % Timbre Analysis as a Tool for Composing Immersive Space
+% 15 December 2026: Figure 2 (method schema) redrawn in a minimal style, from ../figure/method_schema/method_schema_tikz.tex;
+% the previous file is in ../archivio/timbre_space_v5_2026-12-14_prima_schema_minimal.tex.
 % Version 5, ICST Zurich, 14 December 2026 (evening): version 4 with temporal proximity (tool v3f) in place of
 % rhythmic coincidence, its figure (figure/temporal_proximity_scheme/) and the method schema of the Miro board ICST Zurich.
 % Version 4 (timbre_space_v4_2026-12-14.tex) is kept unchanged.
@@ -206,40 +208,8 @@ The rule needs one number for each pair of sounds at each moment. The tool offer
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[
-  font=\footnotesize, text=ink,
-  stage/.style={draw=ink, fill=soft, rounded corners=3pt, align=left, text width=3.85cm, minimum height=1.05cm, anchor=west, inner sep=4pt},
-  spec/.style={draw=bright, fill=bright!10, rounded corners=3pt, align=left, text width=5.15cm, minimum height=1.05cm, anchor=west, inner sep=4pt},
-  temp/.style={draw=dark, fill=dark!8, rounded corners=3pt, align=left, text width=5.15cm, minimum height=1.05cm, anchor=west, inner sep=4pt},
-  wide/.style={draw=ink, fill=white, rounded corners=3pt, align=left, text width=11.05cm, minimum height=1.05cm, anchor=west, inner sep=4pt},
-  hum/.style={draw=accent, fill=white, line width=0.9pt, rounded corners=3pt, align=left, text width=5.15cm, minimum height=1.05cm, anchor=west, inner sep=4pt},
-  arr/.style={-{Stealth[length=4pt]}, ink, thick},
-  lev/.style={font=\scriptsize\itshape, text=mid}
-]
-\def\ys{1.5}
-\node[stage] (s1) at (0,0)        {\textbf{1 Sources}\\ {\scriptsize dry mono tracks}};
-\node[stage] (s2) at (0,-\ys)     {\textbf{2 Audio analysis}\\ {\scriptsize low-level, each sound}};
-\node[stage] (s3) at (0,-2*\ys)   {\textbf{3 Relations}\\ {\scriptsize mid-level, one value per pair}};
-\node[stage] (s4) at (0,-3*\ys)   {\textbf{4 Rule}\\ {\scriptsize similarity becomes distance}};
-\node[stage] (s5) at (0,-4*\ys)   {\textbf{5 Relations in space}};
-\node[stage] (s6) at (0,-5*\ys)   {\textbf{6 Ambisonic encoding}};
-
-\node[wide] (w1) at (4.55,0)      {Each sound on its own track in Reaper, with base positions written by the composer.};
-\node[spec] (a2) at (4.55,-\ys)   {\textbf{Spectral:} energy in 24 critical bands, brightness, noisiness};
-\node[temp] (b2) at (10.45,-\ys)  {\textbf{Temporal:} events (attacks, entries), loudness envelope (5~ms)};
-\node[spec] (a3) at (4.55,-2*\ys) {\textbf{Spectral overlap} (colour): energy shared across the 24 bands};
-\node[temp] (b3) at (10.45,-2*\ys){\textbf{Temporal proximity} (time): how close in time their events fall};
-\node[wide] (w4) at (4.55,-3*\ys) {Sign set by the composer. \textbf{Agreement} ($+$): alike together, different apart. \textbf{Contradiction} ($-$): alike apart, different together.};
-\node[wide, text width=5.15cm] (a5) at (4.55,-4*\ys) {\textbf{Distance:} together or apart, over time};
-\node[hum] (b5) at (10.45,-4*\ys) {\textbf{Composer:} keeps, corrects or reverses it};
-\node[wide] (w6) at (4.55,-5*\ys) {ICST AmbiEncoder X, Y, Z, written as automation curves in Reaper.};
-
-\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6} \draw[arr] (s\i.south) -- (s\j.north);
-\draw[arr] (a2.south) -- (a3.north);
-\draw[arr] (b2.south) -- (b3.north);
-\draw[arr] (a5.east) -- (b5.west);
-\end{tikzpicture}
-\caption{The method in six stages. Stage 2 describes each sound by low-level features; stage 3 turns them into two mid-level relations, one value per pair of sounds at every moment, the only input of the rule. The composer listens to every proposal (red) before it becomes automation.}
+\input{../figure/method_schema/method_schema_tikz.tex}
+\caption{The method. The analysis describes each sound by low-level features; the relations turn them into two mid-level measures, one value per pair of sounds at every moment, the only input of the rule. The composer listens to every proposal before it becomes automation.}
 \label{fig:method}
 \end{figure}
 

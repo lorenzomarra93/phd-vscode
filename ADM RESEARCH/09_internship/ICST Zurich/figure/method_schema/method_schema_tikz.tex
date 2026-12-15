@@ -1,0 +1,29 @@
+% Method schema, minimal style (15 Dec 2026), arrows without labels (labelled version: method_schema_tikz_con_etichette.tex). Used by the paper (\input) and by method_schema_minimal.tex.
+% Needs: tikz with libraries arrows.meta and positioning.
+\begin{tikzpicture}[
+  msbox/.style={draw, rounded corners=3pt, line width=0.6pt, fill=white, text width=13.4cm, align=center,
+              inner xsep=6pt, inner ysep=5pt, minimum height=1.05cm},
+  msarr/.style={-{Straight Barb[length=3.2pt, width=7pt]}, line width=0.9pt},
+  node distance=0.6cm
+]
+\node[msbox] (src) {{\large Sources}\\[1pt]
+  {\small one dry mono track per sound, with base positions written by the composer}};
+\node[msbox, below=of src] (ana) {{\large Audio analysis \textit{(low-level, each sound)}}\\[1pt]
+  {\small temporal: events (attacks, entries), loudness envelope (5~ms)\\
+   spectral: energy in 24 critical bands, brightness, noisiness}};
+\node[msbox, below=of ana] (rel) {{\large Relations between sounds \textit{(mid-level, one value per pair)}}\\[1pt]
+  {\small spectral overlap (colour) \ $\cdot$ \ temporal proximity (time)}};
+\node[msbox, below=of rel] (rule) {{\large Rule \textit{(sign set by the composer)}}\\[1pt]
+  {\small agreement ($+$): alike together, different apart\\
+   contradiction ($-$): alike apart, different together}};
+\node[msbox, below=of rule] (spa) {{\large Relations in space}\\[1pt]
+  {\small distance over time: states, not trajectories\\
+   the composer keeps, corrects or reverses each proposal}};
+\node[msbox, below=of spa] (enc) {{\large Ambisonic encoding \textit{(ICST AmbiEncoder)}}\\[1pt]
+  {\small $X$, $Y$, $Z$ written as automation curves in Reaper}};
+\draw[msarr] (src) -- (ana);
+\draw[msarr] (ana) -- (rel);
+\draw[msarr] (rel) -- (rule);
+\draw[msarr] (rule) -- (spa);
+\draw[msarr] (spa) -- (enc);
+\end{tikzpicture}

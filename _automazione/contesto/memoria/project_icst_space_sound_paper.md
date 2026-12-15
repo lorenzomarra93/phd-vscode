@@ -139,3 +139,11 @@ paper canonico ICST Zurich/paper_spazio_timbro.md, dal 19 ott asse "uno o molti"
 
 
 **14 dic 2026, LaTeX v5:** `paper_latex/timbre_space_v5_2026-12-14.tex` (+ _clean; 17/16 pp.), v4 intatta. Temporal proximity al posto della rhythmic coincidence ovunque; Fig. 2 = schema del metodo in sei stadi (come il board Miro, TikZ); Fig. 4 = temporal proximity in cinque pannelli (`figure/temporal_proximity_scheme/`, calcolata con il codice dello strumento v3f, P = 0,72 a t = 3 s). Restano vecchi la nota per Hanna e il corpo di paper_spazio_timbro.md. ICST_Zurich.md §143.7.
+
+**15 dic 2026, corpo di `paper_spazio_timbro.md` allineato alla v5** (richiesta di Lorenzo). Copia prima in `archivio/paper_spazio_timbro_2026-12-15_prima_allineamento_v5.md`. D1 = pratica, D2 = udibilità, D3 = sale; §4.4 con le due misure e la regola λ; §4.7 con lo studio d'ascolto completo; giallo della v5 tra parentesi quadre. Resta vecchia solo la nota per Hanna. ICST_Zurich.md §144.
+
+**15 dic, schema del metodo come figura:** `ICST Zurich/figure/method_schema/` (HTML → PNG con Chrome headless, `render.sh`), inserito come Figura 2 nel Word di metodologia (§4.2). Per rifare figure senza matplotlib né LibreOffice sulla macchina: HTML + Chrome headless funziona bene. ICST_Zurich §144.1.
+- 15 dic: Figura 2 del Word di metodologia rifatta come forme native di Word (`figure/method_schema/word_shapes.py`, gruppo wpg con immagine di riserva). Controllo visivo dei .docx: Word via osascript (file in ~/Library/Containers/com.microsoft.Word/Data/Documents/, salva come PDF); Quick Look sfasa i gruppi di forme, LibreOffice assente.
+- 15 dic: Lorenzo preferisce schemi in stile minimal (bianco, bordo nero sottile, frecce con etichette grigie, niente numeri), come lo schema pipeline I3DA. Schema del metodo: `figure/method_schema/method_schema_tikz.tex` (v5 e standalone) + `word_shapes_minimal.py` per il Word (Academico non ha λ né segno meno). ICST_Zurich §144.3.
+- 15 dic: nel LaTeX tolte le etichette sulle frecce dello schema (Lorenzo); il Word le ha ancora. ICST_Zurich §144.4.
+- 15 dic: analisi della temporal proximity (ICST_Zurich §145, NON deciso): controllo spostato 15 s su miniature ritmiche periodiche (10 s) = mezza contraddizione (r −0,57/−0,65); proposte: miniature non periodiche, aggancio di fase come secondo valore, A-B a scelta forzata, domanda "una linea o due?".
