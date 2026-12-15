@@ -1,6 +1,6 @@
 # Annotazioni Zotero di Lorenzo
 
-Esportate il 2026-12-14 22:41: 41 annotazioni su 6 testi. Sono le sue letture: trattale come fonti primarie per le note di lettura.
+Esportate il 2026-12-15 10:30: 41 annotazioni su 6 testi. Sono le sue letture: trattale come fonti primarie per le note di lettura.
 
 ## "Music Across Music: Towards a Corpus-Based Interactive Computer-Aided Composition"
 chiave Zotero: `S455QNSX`
