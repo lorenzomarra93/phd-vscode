@@ -212,3 +212,14 @@ Controllate stasera solo sulle pagine aperte.
 - **NIME 2027** (nime2027.org/call/papers, aperta): tema "Sensorial Symbiosis", 21-25 giugno 2027 a Parigi. Titoli, abstract e autori entro il **24 gennaio 2027**; paper finali entro il **31 gennaio 2027**; esiti il 19 marzo 2027; tutte le scadenze alle 23:59 AoE. Paper fra 2.000 e 6.000 parole. Invio su CMT, che secondo la pagina **apre il 21 dicembre 2026** (il file dei convegni, al 3 dic, lo dava aperto dal 4 dic: vale la pagina di stasera). "There will be no extensions."
 
 Ricerche di stasera: 2 WebSearch, 6 WebFetch (2 pagine in 403).
+
+## Aggiornamento del 16 dicembre (giro della sera)
+
+Mancano **19 giorni** (lunedì 4 gennaio 2027).
+
+- **La call, riletta stasera (inmusicconference.com): nulla è cambiato.** "The abstracts submission deadline will be 04 January 2027"; 300-500 parole su EasyChair `inmusic27`; notifica il 31 gennaio; convegno 11-13 giugno 2027, Falmouth. Nessun avviso di proroga; resta "(All dates to be confirmed, subject to change)". Restano anche i residui del 2026 (Venue ad Aalborg, doppia data del capitolo, 27 luglio 2026 contro 26 luglio 2027).
+- **Fonti entrate oggi in `tesi.bib`** (campo `aggiunta = {2026-12-16}`, tutte `da-leggere`, descritte dall'abstract):
+  - Mossa A (lo spazio prima del mix, il pubblico della produzione): `lawrence2019producing` (formati, strumenti e flussi del mix immersivo, con i canali in altezza), `gray2026creating` (Atmos e 360 Reality Audio in ogni fase della produzione), `bourbon2026creative` (micro-decisioni di ripresa e mix in Atmos, lette come *sensemaking*: vicino al registro delle decisioni), `herre2015mpegb` (MPEG-H, la scena a oggetti indipendente dall'impianto, accanto a `mason2016requirements`).
+  - Mossa B (il mapping, gli strumenti): `mathew2017design` (tesi IRCAM sulle interfacce degli strumenti 3D, a partire dalle pratiche) e `gelineck2015haptic` (interfacce di mix 3D che fanno collocare i suoni a mano).
+  - Mossa C (la soglia fra uno e molti): `micheyl2013temporal` (incoerenza temporale e inarmonicità facilitano ciascuna la segregazione) e `krishnan2014segregating` (segregazione per coerenza temporale). Sono la base del risultato della P1: con attacchi sincroni lo spazio non divide.
+- **Nuovo file:** `TESI /preparazione/2026-12-16_organised_sound_art_and_craft.md`. La sua mossa A (il mestiere fra regola e mano) tocca lo stesso nodo della mossa A di qui: va deciso che cosa va dove.

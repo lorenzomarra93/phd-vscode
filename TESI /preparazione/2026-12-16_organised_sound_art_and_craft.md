@@ -1,0 +1,110 @@
+# Preparazione: *Organised Sound* 32/3, *Art and Craft in Electroacoustic Music* (scadenza 15 gennaio 2027)
+
+*Lavoro dell'agente del giro della sera, 16 dicembre 2026. Non è un abstract.*
+
+*Materiali per Lorenzo. La call è stata letta stasera sul post originale; i vincoli vengono dalla pagina delle istruzioni di Cambridge University Press. Le fonti di `tesi.bib` sono indicate con la chiave. Mancano 30 giorni. Si tratta di un articolo completo, non di un abstract: è la differenza principale rispetto a Innovation in Music (4 gen).*
+
+## 1. La call
+
+Fonte: post di Leigh Landy sulla lista CEC-Conference, 12 gennaio 2026, https://groups.google.com/g/cec-conference/c/R9o-XRhyVYs (letto stasera). Citazioni esatte dal post.
+
+- **Numero:** "Call for Submissions – Volume 32, Number 3"; "Thematic Issue Title: Art and Craft in Electroacoustic Music"; "Date of Publication: December 2027"; "Publisher: Cambridge University Press".
+- **Coordinatori:** "Manuella Blackburn (m.bla...@keele.ac.uk) and Adam Stanovic (a.sta...@lcc.arts.ac.uk)". Gli indirizzi sono mascherati sulla pagina.
+- **Scadenza:** "Deadline for submission: 15 January 2027".
+- **La domanda centrale:** "This raises a key question: how might we understand the relationship between art and craft within electroacoustic practice?"
+- **Il compositore come artigiano:** "What happens when we consider the electroacoustic practitioner not only as composer, artist, or researcher, but also as a maker whose practice is situated, process-driven, embodied, and material?"
+- **Automazione e maestria** (il passo più vicino al lavoro di Lorenzo): "If systems can now automate musical decisions and generate sonic materials, how do we discern the roles of artistic vision and craft knowledge? Which forms of artisanal skill persist, adapt, or disappear - and where might mastery now reside: in human agency, in system design, or within their entanglement?"
+- **Due definizioni citate dalla call:** il mestiere come "an approach, an attitude or habit of action" (Adamson, 2019: 4); la maestria come "being at ease with all the tools available" (Belkin, 2018). La call chiede: "how does the electroacoustic musician position their creativity alongside - or in tension with - tools that promise efficiency yet may threaten the visibility of human making?"
+- **Lo studio:** "The electroacoustic studio has been described as an ecology of physical and virtual implements mediating skill and knowledge (Radford, 2015: 11). How does this ecology evolve today?"
+- **Le istituzioni:** "Academic institutions, research centres, and community studios function as contemporary guilds that organise knowledge, transmit technique, and legitimise particular modes of practice."
+- **Il lavoro visibile:** "What labours constitute electroacoustic craft today, and how might they be understood, shared, or obscured? [...] What forms of craft remain visible—and which remain mysterious?"
+- **Argomenti** (elenco della call, scelti quelli vicini alla tesi): "Hand-made versus automated/generated audio"; "The electroacoustic studio as workshop: prototyping, experimentation, finishing"; "Tools, implements, and DIY ethics: from Max and SuperCollider to circuit bending"; "Contemporary “guilds”: universities, labs, communities, online networks"; "Aesthetics of craftsmanship: evaluation, refinement, finesse, time investment"; "Craft in the age of AI: augmentation, automation, and resistance".
+- **Tipi di contributo:** "We invite theoretical, historical, ethnographic, artistic, and practice-based submissions". Sono benvenuti anche testi fuori tema ma vicini alla rivista.
+- **Avvertenza della rivista, da tenere presente:** "Organised Sound seeks issue-driven submissions relevant to the journal’s readership. It does not seek artists’ statements or work/project descriptions without an underlying central question and broad contextualisation."
+- **Riferimenti dati dalla call** (non verificati stasera, non in `tesi.bib`): Adamson 2019, *Thinking through craft*; Belkin 2018, *Musical composition: Craft and art*; Kurlinkus 2014, *Computers and Composition* 33; Patel 2024, *Craft as a Creative Industry*; Radford 2015, atti EMS Sheffield; Ratten 2022 (nel testo della call scritto "Rattan"). Radford 2015 non risulta su OpenAlex con `cerca`.
+
+## 2. Vincoli
+
+Dalla pagina *Preparing your materials* di Cambridge (https://www.cambridge.org/core/journals/organised-sound/information/author-instructions/preparing-your-materials, letta stasera):
+
+- **Lunghezza:** "Papers should not normally exceed 7,000 words excluding header information, abstract (ca. 200 words) and references."
+- **Citazioni:** autore-data fra parentesi nel testo; DOI nei riferimenti quando ci sono. Ortografia britannica.
+- **File:** nome "OS" più sei lettere del cognome, `.doc` (`.docx` da Mac). Figure in file separati `eps` o `tif`.
+- **Esempi:** audio in `.m4a`, video in `.m4v`; nessun limite di durata indicato. I permessi per immagini, suoni e video spettano all'autore.
+- **Invio:** ScholarOne, https://mc.manuscriptcentral.com/organised-sound.
+- **Revisione:** "Papers are reviewed by at least two referees." La pagina non parla di anonimizzazione.
+- **Licenza:** CC-BY di default.
+- **Date:** invio entro il 15 gennaio 2027; uscita del numero a dicembre 2027; gli articoli accettati escono prima online (FirstView). Domande generali all'indirizzo della rivista (mascherato, dominio dmu.ac.uk), non ai coordinatori.
+- **Calendario reale:** il 4–24 gennaio è il periodo dello studio ICST nelle sale (`_automazione/contesto/memoria/project_icst_plan_dec_jan.md`); il 4 gennaio scade Innovation in Music. Un articolo di 7.000 parole in 30 giorni, con le feste in mezzo, è possibile solo partendo da un testo che esiste già.
+
+## 3. Chi cura il numero e che cosa ha scritto (fonti verificate)
+
+Tutte trovate stasera con `accademico.py cerca`; nessuna è in `tesi.bib` (controllato con `"c'e"`).
+
+**Manuella Blackburn** (Keele, dall'indirizzo della call; è anche nell'International Editorial Board della rivista).
+- Blackburn 2011, "The Visual Sound-Shapes of Spectromorphology: an illustrative guide to composition", *Organised Sound*, DOI 10.1017/s1355771810000385 (71 citazioni su OpenAlex; nessuna versione aperta nota). Dall'abstract: la spettromorfologia di Smalley come vocabolario condiviso per l'analisi, la notazione, la composizione e la didattica.
+- Blackburn 2026, "Composing interruptions: A visual sound-shape view", *Organised Sound*, DOI 10.1017/s1355771826101587 (aperto). Dall'abstract: una tipologia delle interruzioni nella musica acusmatica, ricavata dalla pratica; un modello in tre parti (ciò che c'era, l'interruzione, la ripresa); "visual sound shapes" come rappresentazione.
+- Blackburn 2011, "Importing the Sonic Souvenir: issues of cross-cultural composition", atti EMS 2011, senza DOI (aperto su eprints.keele.ac.uk).
+- Blackburn 2021, "In Her Own Words: Practitioner Contribution 3", DOI 10.1017/9781108556491.019 (aperto).
+- Lettura dell'agente: Blackburn scrive di tecnica compositiva insegnabile, con un vocabolario e con figure. Un testo che mostra *come* si fa una scelta, con esempi, parla la sua lingua.
+
+**Adam Stanovic** (London College of Communication, UAL, dall'indirizzo della call). Su OpenAlex il nome compare sia come "Stanovic" sia come "Stanović": l'identità dell'autore è dedotta dal nome e dai temi, non controllata.
+- Stanović 2018, "Musical works, recordings and their digitizations: new philosophical types", *STM-SJM*, DOI 10.58698/stm-sjm.v99.33616 (aperto). Ontologia dell'opera registrata.
+- Milson e Stanovic 2022, "Austro-German Revivals: (Re)constructing Acoustic Recordings", DOI 10.5920/ausgerrev.fulltracks (aperto, UAL Research Online). Ricostruzione di registrazioni acustiche storiche.
+- Stanović 2020, "Composing the North: A Musical Study of Identity, Transformation, and Reflection", *Nordlit*, DOI 10.7557/13.5476 (aperto).
+- Dack, Spinks e Stanović 2020, *Sound art and music: philosophy, composition, performance*, senza DOI (chiuso).
+- Lettura dell'agente: Stanovic lavora su registrazione, ricostruzione e statuto dell'opera registrata. È l'interlocutore naturale per la frase di ottobre sul Klavierautomat ("la maestria passa dalle dita al microfono") e per il rapporto fra regola e realizzazione.
+
+**Redazione:** "Editor: Leigh Landy; Associate Editor: James Andean".
+
+**Un articolo recente della rivista sullo stesso tema** (non dei coordinatori): Brook 2026, "The Tensed Computer Improviser and the workmanship of risk", *Organised Sound*, DOI 10.1017/s1355771826101666 (aperto). Dall'abstract: usa i concetti di David Pye, "workmanship of certainty and workmanship of risk", per leggere uno strumento Max/FluCoMa che si allena su un piccolo corpus scelto dall'utente; gli errori dei dati piccoli diventano "tool-marks". È il precedente più vicino nella rivista: lessico del mestiere applicato a uno strumento costruito dal compositore. Non in `tesi.bib`.
+
+## 4. Fonti di `tesi.bib` utili
+
+- `mathew2017survey` (Mathew, Huot e Katz 2017, letta): 48 professionisti; traiettorie a figure fisse e lavoro a mano lento (p. 8, già verificata nel file di Innovation in Music). È il dato sul mestiere manuale dello spazio.
+- `dobos_spatial` (Dobos 2024, citata): lo spazio deciso nel mix, spesso senza un'idea musicale (p. 1). Il punto di partenza del cap. 4.
+- `rada2026immersive` (Rada, Mason e De Sena 2026, letta): i fonici di Atmos partono dal master stereo (p. 2); le "metadata policies" registrano posizioni, non il perché (pp. 9–10, lettura nostra). Il mestiere che resta invisibile, nella lingua della call.
+- `bourbon2026creative` (Bourbon, Pratt e Visser 2026, entrata oggi, `da-leggere`): esperimenti di ripresa in Atmos letti come *sensemaking*, sulle micro-decisioni. Vicino al registro delle decisioni; da leggere prima di citarlo.
+- `garcia2015towards` (Garcia, Bresson e Carpentier 2015, letta): "the temporal specification of spatial processes" come problema dei compositori (p. 151). Il lato degli strumenti.
+- `mcpherson2024mapping` (McPherson et al. 2024, `da-leggere`): il mapping come pratica tecnoscientifica e scelta culturale. Risponde alla domanda della call sulla maestria "in system design".
+- `robinson2025towards` (Robinson e Cooper 2025, `da-leggere`): strumenti a oggetti che decidono lo spazio insieme alle altre qualità del suono.
+- `tuite2025antiphonal` (Tuite 2025, letta): stessa registrazione in sei edifici; il marmo "fundamentally recompose[s] harmonic structures" (p. 16). Precedente pubblicato del disegno Klavierautomat (stessa esecuzione, cambia solo lo spazio).
+- `born1995rationalizing` (Born 1995, entrata oggi, `da-leggere`): l'IRCAM e l'istituzionalizzazione dell'avanguardia. È la voce per l'argomento "contemporary guilds" della call, se l'articolo parla dell'ICST come luogo di trasmissione.
+- `lewis2025editorial` (Lewis e Stavropoulos 2025, letta): lo spazio non più solo parametro o tecnica, ma atto "embodied, relational and even political" (p. 88). L'obiezione che un revisore di questa rivista può fare a una regola; va nominata.
+- Per il contesto della rivista: `smalley_spaceform` e `barrett_spatiomusical` (citate), `baalman2010spatial` (letta, *Organised Sound* 15(3)).
+
+## 5. I risultati di Lorenzo che rispondono alla call
+
+**a. Il Klavierautomat (la sede pensata in origine).**
+- Idea e proposte: `ADM RESEARCH/09_internship/ICST Zurich/Klavierautomat/idee_klavierautomat.md` (§1: "quando suona la macchina, la maestria passa dalle dita al microfono"; §4: proposte A, B, C); log `ADM RESEARCH/09_internship/ICST_Zurich.md` §34, §41 (**proposta NON decisa**), §43 (sedi, **proposta non decisa**), §118.
+- Nel file della tesi: `TESI /Tesi_Lorenzo_Marra.md`, Note di lavoro del cap. 4 (5 dic, §4.8–4.9, **proposta NON decisa**) e del cap. 6 (4 dic, §6.2 e §7.2, **proposta NON decisa**); decisione aperta 8. Le stesse righe compaiono dal 6 dic nelle copie di `TESI /versioni/` (per esempio `2026-12-06_Tesi_Lorenzo_Marra.md`).
+- Note di lettura: `ADM RESEARCH/06_bibliography/literature_notes/kocher2018.md`, `giannoutakis2026.md`, `ritsch2011.md`. Nessuna delle tre fonti è in `tesi.bib`.
+- **Stato:** niente registrato. La finestra 24 nov–11 dic è persa; il 4 dic il progetto è stato rimandato a gennaio (sessione corta 25–29 gen o residenza ICST 2027). Lo stesso file `idee_klavierautomat.md` (§1) giudica la scadenza del 15 gennaio "ormai fuori portata". Il §6 "Idee di Lorenzo" è vuoto.
+- **Il caso Disklavier di Vicenza** (`_automazione/contesto/memoria/project_disklavier_vicenza.md`): già registrato con gli studenti, 3 brani × 3 tecniche immersive. È **proposta NON decisa**, rimandata a gennaio su richiesta di Lorenzo; la memoria chiede di non riproporlo prima, salvo che lo riapra lui. Qui è solo segnalato.
+
+**b. La pipeline del cap. 4 letta come mestiere (materiale che esiste già).**
+- `TESI /Tesi_Lorenzo_Marra.md` §4.1: tre vie per lo spazio, manuale, generativa e per regole. È quasi alla lettera l'argomento "Hand-made versus automated/generated audio".
+- §4.2: i tre livelli L1 (progettare le regole), L2 (scrivere la partitura), L3 (eseguire); "la libertà sta in L1". E l'immagine della scultura: le regole come sbozzatura, il renderer come macchinetta di punti, la rifinitura a mano nella DAW. Risponde a "where might mastery now reside: in human agency, in system design".
+- Paper I3DA: `ADM RESEARCH/08_paper_i3da_2026/I3da_paper_Lorenzo_Marra_DEFINITIVO`; codice `ADM RESEARCH/03_parameter_space_mapping_pipeline/src/cre/paper_rules.py`.
+- Log ICST §25.C, "Sbozzatura e rifinitura: dove finiscono le regole" (27 set): confrontare l'ADM generato con quello rifinito per misurare dove corregge il compositore. Il log lo indicava già "per il paper Organised Sound". Era una proposta fra tre; la raccomandazione la metteva "sopra" la B.
+
+**c. *Timbro e spazio* e il registro delle correzioni (ICST).**
+- Log ICST §50 (16 nov, **proposta non decisa**): il registro delle correzioni come "il punto esatto in cui analisi e giudizio artistico si toccano"; tre forme di conoscenza (Nelson 2022, `nelson2022practice`): lo strumento come saper fare.
+- §119 e decisione §119.1 (6 dic): le regole restano automazioni in REAPER, ogni punto visibile e correggibile nelle corsie. Risponde a "tools that [...] may threaten the visibility of human making".
+- Curva di *Correzione* accanto a quella della regola (log, pipeline regola 1): "la curva di correzione è il registro delle correzioni".
+- **Stato dei dati:** `ADM RESEARCH/09_internship/ICST Zurich/studio_dati/registro/registro_decisioni.csv` contiene solo l'intestazione. Gli schizzi 7–20 dic non risultano nel repository (nessun commit di Lorenzo su `09_internship/` dopo l'8 dic). Senza voci nel registro, l'argomento sul mestiere resta un'ipotesi.
+- **Attenzione:** il paper ICST è destinato a *Organised Sound* 33/1 (15 mag 2027) secondo il log §43 e il file dei convegni. Due articoli nella stessa rivista a quattro mesi di distanza devono avere domande e dati diversi (lo dice già §43).
+
+**d. Funzioni di forma da Sciarrino** (§122, **proposta NON decisa**): figure di forma sopra la regola. Utile solo se l'articolo parla di come il compositore controlla la regola nel tempo.
+
+## 6. Mosse possibili (schema a punti, non abstract)
+
+- **A. Dove sta il mestiere quando lo spazio lo scrive una regola.** Partire dalle tre vie del §4.1 e dai livelli L1–L3 del §4.2. La domanda della call ("in human agency, in system design, or within their entanglement?") diventa: la maestria si sposta da L3 (il gesto a mano) a L1 (il progetto della regola) e alla rifinitura. Fonti: `mathew2017survey`, `dobos_spatial`, `rada2026immersive` per il mestiere manuale; `mcpherson2024mapping` per il mapping come scelta; Brook 2026 (da aggiungere) per il lessico di Pye. Pro: il testo del cap. 4 esiste. Contro: rischia di ripetere I3DA e di sembrare una descrizione di progetto, che la rivista non vuole; serve una domanda centrale e un contesto largo.
+- **B. Sbozzatura e rifinitura, misurate.** Il confronto fra scena generata e scena corretta (§25.C; curva di *Correzione*; §119) come documento del mestiere visibile. Pro: è il dato che la call chiede ("What forms of craft remain visible"). Contro: oggi il registro è vuoto; senza almeno uno schizzo corretto prima del 15 gennaio resta un'ipotesi. Si sovrappone al paper ICST per 33/1.
+- **C. Il Klavierautomat: dalle dita al microfono.** La tesi di ottobre. Pro: è la sede scelta il 5 nov e l'argomento parla a Stanovic (registrazione) e a Blackburn (tecnica). Contro: nessuna registrazione, sessione a fine gennaio; per il 15 gennaio non ci sono dati. Possibile solo come articolo teorico, che la rivista accetta ("theoretical, historical") ma che indebolisce il lato practice-based.
+- **D. Non inviare a 32/3.** Tenere *Organised Sound* per 33/1 (maggio) con il paper ICST, e lasciare il Klavierautomat a dopo la registrazione (NIME, SMC/ICMC 2027, IJPADM, come in §43). È la via che non apre un fronte nuovo durante lo studio di gennaio.
+- **Domande per Lorenzo:**
+  - 32/3 si fa davvero, con il Klavierautomat ancora da registrare?
+  - Se sì, con quale materiale: A (testo che c'è), B (dati da produrre entro gennaio) o C (teorico)?
+  - Come si dividono le mosse fra Innovation in Music (4 gen, mossa A di quel file: lo spazio prima del mix) e questa call? La mossa A di qui e la A di Falmouth toccano lo stesso nodo.
+  - Il paper ICST resta per 33/1?
