@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 798 voci; citata 78, da-leggere 601, letta 117, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 806 voci; citata 78, da-leggere 606, letta 120, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -75,6 +75,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Moore 2024
 - cap. 3: Moženko 2023
 - cap. 3: Ringerud 2024
+- cap. 3: Sazdov 2025
 - cap. 3: Schlecht 2021
 - cap. 3: Sena 2026
 - cap. 3: Tranås 2017
@@ -176,8 +177,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Molter 2020
 - cap. 7: Moore 2024
 - cap. 7: Nyström 2018
+- cap. 7: Pereira 2026
+- cap. 7: Qiao 2024
 - cap. 7: Sander 2022
 - cap. 7: Sandler 2017
+- cap. 7: Sazdov 2025
 - cap. 7: Schubert 2022
 - cap. 7: Sena 2022
 - cap. 7: SpatDIF 2012
