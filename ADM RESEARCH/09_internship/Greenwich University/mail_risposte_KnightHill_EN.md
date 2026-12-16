@@ -780,3 +780,68 @@ Paragrafi che cambiano rispetto alla §12bis:
 
 > Dear colleagues at FLAS, could you let me know how and when I will receive my university account
 > and the visiting student pass?
+
+### 12quater. Versione di Lorenzo (16 dicembre) — Emma con mail separata
+
+Scelta di Lorenzo: Emma non in copia, le scrive a parte per l'iscrizione al Listening Lab. Corretti
+punti mancanti, *informations*, il calco sull'alloggio; rimessa la riga per FLAS (account + pass).
+
+> Dear Andrew,
+>
+> Thank you for your message and for the warm welcome. I am looking forward to it too.
+>
+> I would be glad to present my research and creative work at one of the Listening Labs, and to
+> take part in the Loudspeaker Orchestra programmes if the schedule allows. I tried to fill in the
+> Expression of Interest form you sent in September, but it requires a Greenwich login, which I do
+> not have yet. As you suggested, I am writing to Emma about the Listening Lab registration.
+>
+> I will come to London directly from Zurich, where my research period at ICST ends on 29 January.
+> I will confirm my travel plans and arrival details as soon as they are settled, by mid-January at
+> the latest.
+>
+> I would be interested to know more about Otto Iivari's work. Perhaps I could write to him and
+> exchange ideas.
+>
+> This month I am looking for accommodation in London. I have a few contacts, and I hope to find
+> something soon.
+>
+> Dear colleagues at FLAS, could you let me know how and when I will receive my university account
+> and the visiting student pass?
+>
+> Best wishes,
+> Lorenzo
+
+Mail a Emma (destinataria E.M.Margetson@greenwich.ac.uk, oggetto «Listening Labs 2026-27 –
+Expression of Interest»):
+
+> Dear Emma,
+>
+> Andrew suggested I contact you about the Listening Labs. I would like to present my research and
+> creative work during my visit to the Centre (1 February – 30 April 2027), but I cannot open the
+> Expression of Interest form without a Greenwich login. Could you register my interest, or let me
+> know what information you need from me?
+>
+> If possible, I would prefer the session on 10 March, so that I can present work developed at the
+> Centre.
+>
+> Best wishes,
+> Lorenzo
+
+### 12quinquies. Mail a Emma, slot fra marzo e aprile (16 dicembre)
+
+Richiesta di Lorenzo: uno slot generico fra marzo e aprile. Il calendario pubblicato (mail del
+28 set) arriva solo al 10 marzo, e ad aprile non c'è niente; formulazione aperta a sessioni non
+ancora annunciate.
+
+> Dear Emma,
+>
+> Andrew suggested I contact you about the Listening Labs. I would like to present my research and
+> creative work during my visit to the Centre (1 February – 30 April 2027), but I cannot open the
+> Expression of Interest form without a Greenwich login. Could you register my interest, or let me
+> know what information you need from me?
+>
+> If possible, I would prefer a slot in March or April, so that I can present work developed at
+> the Centre.
+>
+> Best wishes,
+> Lorenzo
