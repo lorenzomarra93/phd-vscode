@@ -688,3 +688,95 @@ di quello per l'email affiliata, niente riga sul 31 maggio. Frase troncata nell'
 >
 > Best regards,
 > Lorenzo
+
+## 12. Risposta alla mail di Andrew del 14 dicembre 2026 (16 dicembre 2026)
+
+Mail di Andrew (14 dic, FLAS-PGResearch e Sound-Image@greenwich.ac.uk in copia): ci aspettiamo a
+febbraio; dopo la sessione con Otto Iivari ti invitiamo a presentare ricerca e lavoro creativo a un
+**Listening Lab** e, se i calendari lo permettono, nei programmi della **Loudspeaker Orchestra**;
+chiede di confermare **viaggio e dettagli d'arrivo** appena definiti.
+
+Da mandare in **rispondi a tutti** (FLAS e il Centre restano in copia). Le due righe tra parentesi
+sono facoltative: l'alloggio all'università (vedi `alloggio_londra.md`, mail prevista entro metà
+dicembre) e il videomaker per il lavoro audiovisivo (richiesta in sospeso dal 26 ottobre).
+Lorenzo manda la mail da sé: Claude non invia.
+
+> Dear Andrew,
+>
+> Thank you for your message and for the warm welcome. I am looking forward to it too.
+>
+> I would be glad to present my research and creative work at one of the Listening Labs, and to
+> take part in the Loudspeaker Orchestra programmes if the schedule allows. Please let me know
+> which dates might work, so that I can prepare the material in time.
+>
+> I will come to London directly from Zurich, where my research period at ICST ends on 29 January.
+> I will confirm my travel plans and arrival details as soon as they are settled, by mid-January at
+> the latest.
+>
+> [Optional, accommodation: One question in the meantime: could a visiting student have a room in
+> university accommodation from 1 February to 30 April? If FLAS or the accommodation office could
+> advise, that would be very helpful.]
+>
+> [Optional, video: During the visit I would also like to work on an audiovisual piece. If a
+> filmmaker or video artist at the Centre might be interested in a collaboration, I would be happy
+> to be put in touch.]
+>
+> Best wishes,
+> Lorenzo
+
+### 12bis. Versione di Lorenzo, corretta con le aggiunte (16 dicembre)
+
+Aggiunte dopo un controllo della casella: (1) la mail di Andrew del **28 settembre** («Fw: Listening
+Labs 2026-27») contiene il **modulo Expression of Interest** (https://forms.cloud.microsoft/e/geMWxQBdTA,
+assegnazione a scorrimento) e il calendario: nel periodo di Lorenzo ci sono solo **10 febbraio** e
+**10 marzo 2027**, 13–14, Spatial Audio Lab KW006, 45' + discussione, registrati per YouTube. Nessuna
+traccia che il modulo sia stato compilato. (2) **FLAS non ha mai risposto** alla domanda del 26
+settembre sul visiting student pass. (3) La riga sull'alloggio diventa una domanda.
+Correzioni: *informations* → *ideas* (information non ha plurale), punti mancanti, *In this month
+I'm searching the accommodation* → *I am currently looking for accommodation*.
+
+> Dear Andrew,
+>
+> Thank you for your message and for the warm welcome. I am looking forward to it too.
+>
+> I would be glad to present my research and creative work at one of the Listening Labs, and to
+> take part in the Loudspeaker Orchestra programmes if the schedule allows. I will fill in the
+> Expression of Interest form you sent in September. If possible, I would prefer the session on
+> 10 March, so that I can present work developed at the Centre.
+>
+> I will come to London directly from Zurich, where my research period at ICST ends on 29 January.
+> I will confirm my travel plans and arrival details as soon as they are settled, by mid-January at
+> the latest.
+>
+> I would also like to know more about Otto Iivari's work. Would it be all right if I wrote to him
+> to exchange ideas?
+>
+> I am currently looking for accommodation in London. I have a few contacts, but if the university
+> could offer a room for visiting students from 1 February to 30 April, or advise on short-term
+> options, that would be very helpful.
+>
+> Dear colleagues at FLAS, could you let me know how and when I will receive the visiting student
+> pass?
+>
+> Best wishes,
+> Lorenzo
+
+### 12ter. Il modulo chiede l'account Greenwich (16 dicembre)
+
+Il modulo EOI è un Microsoft Form riservato agli account @gre.ac.uk, e Lorenzo non ha ancora un
+account (nella casella non ci sono credenziali). La mail di Andrew del 28 settembre prevede già
+il caso: *«If you are unable to access the form please do reach out to my colleague Emma
+Margetson»*. Quindi: **Emma in copia** (E.M.Margetson@greenwich.ac.uk) e il paragrafo sul
+Listening Lab cambia; a FLAS si chiede anche l'account.
+
+Paragrafi che cambiano rispetto alla §12bis:
+
+> I would be glad to present my research and creative work at one of the Listening Labs, and to
+> take part in the Loudspeaker Orchestra programmes if the schedule allows. I tried to fill in the
+> Expression of Interest form you sent in September, but it requires a Greenwich login, which I do
+> not have yet. As you suggested, I am copying Emma. Emma, could you register my interest, or let
+> me know what information you need from me? If possible, I would prefer the session on 10 March,
+> so that I can present work developed at the Centre.
+
+> Dear colleagues at FLAS, could you let me know how and when I will receive my university account
+> and the visiting student pass?
