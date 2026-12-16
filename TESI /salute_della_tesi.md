@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-15)
+## Controlli automatici (2026-12-16)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 775 voci; citata 78, da-leggere 582, letta 113, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 798 voci; citata 78, da-leggere 601, letta 117, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -27,6 +27,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Lim 2023
 - cap. 1: Marentakis 2011
 - cap. 1: Moženko 2023
+- cap. 1: Pratt 2026
 - cap. 1: Schwab 2013
 - cap. 1: Silva 2026
 - cap. 1: Torcoli 2019
@@ -80,6 +81,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Barrett 2010
 - cap. 5: Bates 2009
 - cap. 5: Best 2004
+- cap. 5: Bey 1997
 - cap. 5: Bonin 2020
 - cap. 5: Boutard 2023
 - cap. 5: Bregman 2004
@@ -89,9 +91,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Chowning 1971
 - cap. 5: Clarke 1990
 - cap. 5: Czedik-Eysenberg 2025
+- cap. 5: Depalle 2021
 - cap. 5: Douglas 2017
 - cap. 5: Einbond 2021
 - cap. 5: Einbond 2023
+- cap. 5: Elhilali 2014
 - cap. 5: Eno 1976
 - cap. 5: Ernst 2014
 - cap. 5: Fairhurst 2014
@@ -100,12 +104,15 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Giannini 2024
 - cap. 5: Gonzalez 2010
 - cap. 5: Goodchild 2022
+- cap. 5: Hamilton 2013
 - cap. 5: Harvey 1981
 - cap. 5: Hořínka 2023
 - cap. 5: Huron 1989
 - cap. 5: James 2015
+- cap. 5: Kay 2026
 - cap. 5: Kritikos 2019
 - cap. 5: Lavandier 2014
+- cap. 5: Lee 2027
 - cap. 5: Levine 2017
 - cap. 5: London 2026
 - cap. 5: Lund 2025
@@ -189,27 +196,25 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 15 dicembre 2026: l'apertura del capitolo 4 (nota iniziale, i due capoversi sulle battute 9 e 10, riquadro "Opera e materiali collegati") e l'ultimo capoverso del §4.9 ("Due domande restano aperte"). Sono le sole parti del capitolo che nessuna lettura precedente ha discusso: il §4.9 è stato letto il 6 dicembre sui primi due capoversi, l'apertura mai. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Non ripeto 1/12-4 (nessun ascolto), 3/12-6 (L2 scritto conoscendo L1), 6/12-1 (il cluster va dietro solo in Re) né 1/12-3 (dov'è la pratica), che toccano anche l'apertura.*
+*Lettura del 16 dicembre 2026: un taglio nuovo, l'uso delle fonti in tutto il capitolo 4 (prosa dei §4.1–4.9) e l'elenco "Riferimenti del capitolo" confrontato con `TESI /bibliografia/tesi.bib`. Perché: tutti i paragrafi sono stati letti almeno due volte (1 dic: tutto il capitolo; 3–6 dic: primo giro; 7–15 dic: secondo giro, dall'apertura e §4.1 fino all'apertura e §4.9), mentre nessuna lettura del valutatore ha guardato le fonti come argomento. La Verifica delle citazioni qui sotto controlla se ogni fonte dice la frase che la cita; qui chiedo un'altra cosa: che cosa fanno le fonti per la tesi, quali mancano, e se il capitolo ha assorbito quello che la verifica ha trovato. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Non ripeto 7/12-1 (Fux), 7/12-2 (i precedenti che ricavano lo spazio dal suono), 8/12-2 (Pärt), 3/12-1 (i pesi della tabella 4.1 senza misura percettiva), 4/12-1 (la calibrazione giustificata con la percezione) né 15/12-4 (Marra 2026 e il riuso dell'articolo).*
 
-**Obiezioni precedenti risolte.** Nessuna: il testo del capitolo 4 è identico a quello della versione del 14 dicembre (`versioni/2026-12-14_Tesi_Lorenzo_Marra.md`). Restano aperte le 71 obiezioni dal 1 al 14 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
+**Obiezioni precedenti risolte.** Nessuna. La prosa del capitolo 4 è identica a quella della versione del 15 dicembre (`versioni/2026-12-15_Tesi_Lorenzo_Marra.md`): cambiano solo tre righe della Scheda di lavoro (le note del 15 dic sul valutatore, sulle risposte e sulle fonti). Restano aperte le 77 obiezioni dal 1 al 15 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
 
 **Le obiezioni più serie**
 
-1. **"Nessuno ha disegnato queste posizioni" (apertura, secondo capoverso; ripreso nel §4.9, primo capoverso).** È vero posizione per posizione, ma il §4.5 racconta che la regola è stata rifatta guardando la scena: "Arrivare a questa forma ha richiesto diversi tentativi", la compressione è stata scartata perché la correlazione fra dinamica e distanza scendeva "da 0,95 a 0,21", la rotazione di 42° perché "voci di accordi consonanti finivano dietro"; $k = 1{,}5$ è una scelta. Il disegno a mano non sparisce: sale di un livello, dalla posizione alla regola, e si fa ancora guardando il risultato. Un valutatore lo leggerà come una frase a effetto che il capitolo stesso smentisce. Basta dirlo: "nessuno ha disegnato queste posizioni una per una; ho disegnato, e corretto, la regola che le produce".
+1. **Il capoverso che colloca il lavoro poggia su fonti che non dicono quello che il testo fa loro dire (§4.1, quinto e sesto capoverso).** "Stockhausen e Brant usavano annotazioni e piante della sala": nessuna fonte. "Più tardi sono arrivate le partiture animate (Hope 2017)": l'abstract di Hope parla del movimento della notazione, non dello spazio della sala (Verifica, 5 e 9 dic). "Merlier (2018) ricostruisce questa tensione fra notazione e spazio lungo decenni di pratica elettroacustica": Merlier analizza i software di spazializzazione a partire dai suoi vent'anni di lavoro, non ricostruisce una storia (Verifica, 8 dic). "Condivide la premessa dell'approccio *speaker agnostic* descritto da Catena e Frisk (2024): le posizioni si scrivono come metadati ADM": Catena e Frisk ottengono l'agnosticismo con Ambisonics, senza metadati ADM (Verifica, 4 dic). Dei sei nomi del capoverso sull'iscrizione, solo Ellberger et al. reggono per intero. È il capoverso che dice contro chi si misura il contributo: un valutatore lo leggerà per primo e troverà la genealogia più debole del capitolo. Non è la 7/12-2 (i precedenti che mancano): qui i precedenti ci sono, ma citati male.
 
-2. **L'apertura descrive un ascolto che il capitolo non ha fatto (primo capoverso).** "Le quattro voci stanno davanti all'ascoltatore [...] vanno dietro" è una frase percettiva, ma il riquadro dice "ascolto in binaurale" e il §4.8 "I risultati descrivono una geometria, non un ascolto". In binaurale con una HRTF non individuale la distinzione più fragile è proprio quella fra davanti e dietro, cioè l'unico contrasto su cui l'apertura costruisce il suo esempio. Non è l'obiezione generale 1/12-4: è la prima frase del capitolo, quella che il lettore ricorda. "Il motore le mette davanti" costa due parole e toglie la promessa.
+2. **Un quarto delle fonti è citato di seconda mano senza dirlo (§4.1, §4.5, §4.8).** Mills 1958 è confermato solo su Truax (manuale in linea) e sull'abstract; Blauert 1997 solo su Schacher 2018 e Baalman 2008 (il PDF del repository non è il libro); Gerzon e Barton 1992 su Kronlachner 2014 e Zotter e Frank 2019; Xenakis 1966 su Santana; Maconie 2005 su Goddard 2023; Grisey 2000 su Cross 2018; Murail 2005 non è stato letto da nessuno (cinque tentativi). Sono 7 voci su 26, e fra loro ci sono le due premesse percettive della calibrazione ("L'udito distingue meglio le direzioni davanti a sé (Mills 1958)"; "le immagini fantasma sono più stabili fra i due altoparlanti frontali (Ratliff 1974; Blauert 1997)", §4.5). In una tesi di dottorato la regola è semplice: si cita quello che si è letto, con "cit. in" quando serve. Oggi il testo non lo fa mai, e chi controlla una sola di queste voci perde fiducia nelle altre.
 
-3. **Gli estratti non si sentono (riquadro "Opera e materiali collegati").** I due estratti sono video muti (`score_video_test2_44_raw_3d_silent.mp4`, `..._continuous_silent.mp4`) e il punto delle bb. 9–10 è ancora "*minuto da segnare*". In una tesi practice-led il riquadro è la prova che un valutatore apre per primo. Serve almeno un render binaurale delle bb. 9–10 (anche di pochi secondi) accanto al video, con la scena e il suono sincronizzati, e il minuto segnato. Senza, la commissione vede le posizioni ma non può giudicare se l'accordo "davanti" e il cluster "dietro" fanno musica diversa.
+3. **Mancano le fonti della composizione spaziale e della musica applicata, che pure sono in `tesi.bib` (§4.1, primo e quinto capoverso; §4.9).** La genealogia del §4.1 è quella delle *formule* (Fux, Xenakis, Stockhausen, gli spettrali, Pärt), non quella dello *spazio* in musica. Non compaiono Smalley 2007 (*Space-form*, in `tesi.bib` come `citata`), Harley (quattro voci, fra cui `harley1998spatiality`, ancora `da-leggere`), Baalman 2010 sulle tecniche di composizione spaziale (`baalman2010spatial`, `da-leggere`, che il capitolo cita per la WFS con lo stesso nome e anno). Per la musica applicata il capitolo ha solo una frase: "Nella musica per film questo ritardo è la regola [...] come mostra il capitolo 3", che rinvia a un capitolo senza testo e si appoggia su Dobos 2024, un preprint sulla produzione musicale in generale. In `tesi.bib` ci sono Chion 1994, Dewey 2024 (140 professionisti del mix Atmos), Langkjær 2010, Kniaz 2019. Una commissione di composizione per la musica applicata chiederà dove il capitolo dialoga con il suo campo. Non è la 6/12-5 (la conclusione non torna alla musica applicata): qui manca la base, non la chiusa.
 
-4. **Che cosa è nuovo rispetto all'articolo I3DA (nota iniziale).** La nota dice che i §4.2–4.6 "riprendono l'articolo in forma più ampia" e che "il §4.7 è inedito". Nel testo finale la nota sparirà, ma la commissione chiederà lo stesso: quale parte del capitolo è contributo della tesi e quale è già pubblicata (Marra 2026, che non è ancora in `tesi.bib`, come segna già il file delle risposte). Il §4.7 è la sola parte nuova, ma il §4.9 lo usa solo come passaggio al capitolo 5. Il capitolo deve dichiarare il riuso dell'articolo (con la citazione) e dire in una frase che cosa aggiunge: il §4.7, le dodici trasposizioni del §4.8, la discussione della calibrazione. La parte "scritta con Claude" va nella dichiarazione sull'uso dell'IA, non nel capitolo.
+4. **Il comportamento del renderer è affermato senza fonte, e decide che cosa diventano R2 e R3 (§4.4, "L'uscita"; §4.6, primo capoverso; §4.8, "La distanza è la più fragile").** "Il renderer Dolby Atmos non mette oggetti sotto il piano orizzontale"; "un renderer senza modello di distanza lo traduce in un cambio di panning"; "ascoltata in cuffia attraverso il downmix binaurale". Nessuna documentazione Dolby, nessun rinvio alla norma ITU del renderer ADM (BS.2127). Eppure da queste frasi dipendono il taglio di $z$ (24 posizioni su 48), il peso di R2 e tutto l'ascolto del capitolo. Il Renderer Dolby ha anche un'impostazione di distanza propria per il binaurale, oggetto per oggetto (*off*, *near*, *mid*, *far*): il capitolo non dice quale era attiva, e quindi non si sa se la "distanza" sentita in cuffia venisse da R2 o da quell'impostazione. Non è la 8/12-3 (il taglio di $z$ come vincolo nascosto) né la 6/12-4 (R2 sotto la soglia): è che il capitolo non documenta lo strumento con cui ha ascoltato.
 
-5. **La calibrazione non può portare forma: non vede l'ordine (§4.9, terzo capoverso; frase-tesi).** "La memoria della posizione e la calibrazione sono le sole parti del motore che guardano oltre l'accordo presente. Se lo spazio porta una forma propria [...] la porta lì." Ma la calibrazione del §4.5 usa solo $E$, "l'angolo massimo che il brano raggiunge su quel lato": se si mescolano i dodici accordi, $E$ non cambia e ogni accordo finisce nello stesso posto. Una regola che non distingue un ordine da un altro non può portare una forma nel tempo. La memoria della posizione agisce solo nelle pause (§4.4, "Le pause"). Lo stesso Lorenzo, provando la v2.2, ha scritto che l'unico effetto è "avvicinarsi o allontanarsi dal centro del gruppo" e che per la forma serve qualcosa di più sostanziale (log ICST §122, proposta NON decisa). La frase-tesi ("porta forma propria quando [...] le regole hanno memoria e calibrazione sull'intero brano") poggia su questa stessa affermazione. Il §4.9 deve dire che memoria e calibrazione sono *stato*, non ancora forma, e che una forma chiede regole che dipendono dal tempo (inizio, culmine, chiusura: McDonald 2026 sulle funzioni di forma come indizi udibili).
+5. **L'elenco dei "Riferimenti del capitolo" non ha assorbito la verifica (Riferimenti del capitolo).** L'ultima frase dice "Voci complete in `i3da conference /Score_Driven…/references.bib`, da riportare nella bibliografia generale", ma 25 voci su 26 sono già in `tesi.bib` dal 9 dicembre: la riga è vecchia. Murail 2005, mai letto, è ancora in elenco; Kendall 2010, confermato il 9 dic come fonte migliore per i lati nel §4.8, non c'è; Kronlachner 2014 resta al posto di Zotter e Pomberger 2011 o di Zotter e Frank 2019 (Verifica, 5 e 8 dic); "Baalman 2010" corrisponde a due voci diverse. Le date di Fux 1971 e Xenakis 1992 sono quelle delle edizioni inglesi: "Il trattato di contrappunto di Fux ricavava voci intere [...] (Fux 1971)" si legge come un anacronismo; la forma attesa è Fux (1725/1971), e `tesi.bib` ha già la nota "Originally published 1725". Dodici giorni di verifica non sono entrati nel testo: il capitolo cita come il 1 dicembre.
 
-6. **Le due domande vanno ai capitoli sbagliati (§4.9, terzo capoverso).** La seconda domanda, se lo spazio porta forma propria, va al capitolo 7, che è la discussione: lì non si fa nuova pratica. Il lavoro che risponde, le funzioni di forma dalle figure di Sciarrino, sta nel log ICST (§120–122) ed è materiale del capitolo 5. Il capitolo 6 ("Dallo spazio al suono") non riceve niente dal capitolo 4, benché sia il rovescio della sua domanda (qui il suono dà lo spazio; lì lo spazio dà il suono). Un valutatore chiederà dove si prova davvero che lo spazio porta forma, e perché il capitolo 6 non nasce dal 4.
+**Che cosa regge.** Le fonti tecniche che portano il metodo sono lette e usate bene: Forte 1973 per classi di altezza e d'intervallo, Cuthbert e Ariza 2010 per music21, Zbyszyński et al. 2023 per ADM-OSC, ITU-R BS.2076 per gli oggetti, Ellberger et al. 2014 e 2015 per SSMN, Zotter e Frank 2019 per le cupole, tutte confermate sul testo. Il §4.5 fa la cosa giusta con la letteratura: mette la calibrazione accanto alla *forward dominance* e al *warping* e dice in una frase che cosa la distingue ("Quelle trasformazioni agiscono sul segnale e ignorano la musica"). La didascalia della tabella 4.1 dichiara che i pesi sono "una scelta compositiva (L1), non una misura percettiva": è il modo onesto di non coprire una scelta con una fonte. Il §4.8 dà una fonte a ogni limite che riguarda l'ascolto.
 
-**Che cosa regge.** L'apertura funziona come apertura: un caso concreto, due battute, un contrasto chiaro, nessuna anticipazione astratta. Il riquadro dà percorsi precisi del codice e dei materiali, e "Non eseguita dal vivo" è detto senza giri di parole. Il §4.9 chiude con domande, non con promesse, e lega ognuna a un paragrafo preciso (§4.7; §4.4 e §4.5): il lettore sa da dove nascono.
-
-**Una domanda per la discussione.** Se mescolo l'ordine dei dodici accordi, il suo motore mette ogni accordo nello stesso posto di prima. In che senso, allora, lo spazio di questo brano ha una forma diversa da quella della successione degli accordi?
+**Una domanda per la discussione.** Nel capitolo le fonti arrivano sempre dopo le decisioni: confermano un'idea, oppure la mettono in una storia. Quale testo, fra quelli che cita, le ha fatto cambiare una regola del motore, e come sarebbe stata quella regola senza averlo letto?
 
 ## Verifica delle citazioni
 
