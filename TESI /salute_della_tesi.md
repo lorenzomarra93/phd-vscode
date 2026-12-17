@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-16)
+## Controlli automatici (2026-12-17)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 834 voci; citata 78, da-leggere 632, letta 122, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 857 voci; citata 78, da-leggere 650, letta 127, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -27,6 +27,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Herzog 2013
 - cap. 1: Lim 2023
 - cap. 1: Marentakis 2011
+- cap. 1: Meneses 2025
 - cap. 1: Moženko 2023
 - cap. 1: Pratt 2026
 - cap. 1: Schwab 2013
@@ -141,11 +142,15 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Bryan-Kinns 2022
 - cap. 6: Eckel 2020
 - cap. 6: Frieler 2015
-- cap. 6: Giannini 2022
 - cap. 6: Gillies 2020
 - cap. 6: Guastavino 2022
+- cap. 6: He 2017
+- cap. 6: Herck 2024
 - cap. 6: Lavandier 2014
+- cap. 6: Lavandier 2024
 - cap. 6: Majdak 2025
+- cap. 6: Meneses 2025
+- cap. 6: O'Neill 2016
 - cap. 6: Piao 2026
 - cap. 6: Piquet 2023
 - cap. 6: Pérez 2024
@@ -154,11 +159,13 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Schlecht 2021
 - cap. 6: Wanderley 2021
 - cap. 6: Waterschoot 2025
+- cap. 6: Wright 2025
 - cap. 6: Östersjö 2025
 - cap. 7: Bonin 2020
 - cap. 7: Boutard 2019
 - cap. 7: Brookes 2017
 - cap. 7: Costa 2026
+- cap. 7: Davies 2018
 - cap. 7: Dean 2016
 - cap. 7: Filippi 2025
 - cap. 7: Fontana 2025
@@ -194,6 +201,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Valle 2009
 - cap. 7: Walstijn 2014
 - cap. 7: Witek 2021
+- cap. 7: Wright 2025
 
 **Segni di stile da rivedere** (KISS, niente anticipazioni, niente trattini lunghi):
 
@@ -203,25 +211,25 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 16 dicembre 2026: un taglio nuovo, l'uso delle fonti in tutto il capitolo 4 (prosa dei §4.1–4.9) e l'elenco "Riferimenti del capitolo" confrontato con `TESI /bibliografia/tesi.bib`. Perché: tutti i paragrafi sono stati letti almeno due volte (1 dic: tutto il capitolo; 3–6 dic: primo giro; 7–15 dic: secondo giro, dall'apertura e §4.1 fino all'apertura e §4.9), mentre nessuna lettura del valutatore ha guardato le fonti come argomento. La Verifica delle citazioni qui sotto controlla se ogni fonte dice la frase che la cita; qui chiedo un'altra cosa: che cosa fanno le fonti per la tesi, quali mancano, e se il capitolo ha assorbito quello che la verifica ha trovato. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Non ripeto 7/12-1 (Fux), 7/12-2 (i precedenti che ricavano lo spazio dal suono), 8/12-2 (Pärt), 3/12-1 (i pesi della tabella 4.1 senza misura percettiva), 4/12-1 (la calibrazione giustificata con la percezione) né 15/12-4 (Marra 2026 e il riuso dell'articolo).*
+*Lettura del 17 dicembre 2026: un taglio nuovo, la provenienza dei numeri e dei materiali del capitolo 4. Ho confrontato ogni numero dei §4.5–4.8 con i file da cui viene: `ADM RESEARCH/08_paper_i3da_2026/test 2 accordi/note_test2.md`, `I3da_paper_12_accordi (15 nov)/note_revisione_15nov.md` (tabella "Numeri del testo e da dove vengono"), le due versioni del paper (`backup paper 15 nov (prima del caso di studio 2)/main.tex` e `I3da_paper_12_accordi (15 nov)/main.tex`) e `calibrazione dopo R3/proposta_calibrazione.md`. Perché: i paragrafi sono stati letti due volte (1–15 dic) e le fonti esterne il 16 dic; nessuna lettura ha chiesto da quale materiale viene ciascun numero. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Non ripeto 3/12-6 (L2 scritto conoscendo L1), 5/12-5 (la tabella 4.3 sul materiale sbagliato), 13/12-4 (il §4.7 più debole delle sue prove), 15/12-4 (che cosa è nuovo rispetto all'articolo): due obiezioni di oggi portano a quelle elementi nuovi, e lo dico.*
 
-**Obiezioni precedenti risolte.** Nessuna. La prosa del capitolo 4 è identica a quella della versione del 15 dicembre (`versioni/2026-12-15_Tesi_Lorenzo_Marra.md`): cambiano solo tre righe della Scheda di lavoro (le note del 15 dic sul valutatore, sulle risposte e sulle fonti). Restano aperte le 77 obiezioni dal 1 al 15 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
+**Obiezioni precedenti risolte.** Nessuna. La prosa del capitolo 4 è identica a quella della versione del 16 dicembre (`versioni/2026-12-16_Tesi_Lorenzo_Marra.md`, confronto riga per riga dal titolo del capitolo alla Scheda di lavoro). Restano aperte le 82 obiezioni dal 1 al 16 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
 
 **Le obiezioni più serie**
 
-1. **Il capoverso che colloca il lavoro poggia su fonti che non dicono quello che il testo fa loro dire (§4.1, quinto e sesto capoverso).** "Stockhausen e Brant usavano annotazioni e piante della sala": nessuna fonte. "Più tardi sono arrivate le partiture animate (Hope 2017)": l'abstract di Hope parla del movimento della notazione, non dello spazio della sala (Verifica, 5 e 9 dic). "Merlier (2018) ricostruisce questa tensione fra notazione e spazio lungo decenni di pratica elettroacustica": Merlier analizza i software di spazializzazione a partire dai suoi vent'anni di lavoro, non ricostruisce una storia (Verifica, 8 dic). "Condivide la premessa dell'approccio *speaker agnostic* descritto da Catena e Frisk (2024): le posizioni si scrivono come metadati ADM": Catena e Frisk ottengono l'agnosticismo con Ambisonics, senza metadati ADM (Verifica, 4 dic). Dei sei nomi del capoverso sull'iscrizione, solo Ellberger et al. reggono per intero. È il capoverso che dice contro chi si misura il contributo: un valutatore lo leggerà per primo e troverà la genealogia più debole del capitolo. Non è la 7/12-2 (i precedenti che mancano): qui i precedenti ci sono, ma citati male.
+1. **Nel §4.5 i numeri della calibrazione vengono da un altro brano (§4.5, terzo capoverso).** "Spostare e comprimere la scena [...] rompeva R2: la correlazione fra dinamica e distanza scendeva da 0,95 a 0,21. Ruotarla di 42° rompeva R1 [...]. Una rotazione minima, entro ±30°, conservava le regole". Tutti e tre i numeri sono stati misurati il 3–5 novembre sull'estratto di tredici accordi del quartetto (52 posizioni, 39 a sinistra, baricentro a 42° dal davanti: `proposta_calibrazione.md`; paper prima del 15 nov, righe 863–871). La nota di revisione del 15 novembre li toglie dal paper proprio "perché valevano solo per il vecchio estratto". Nel capitolo stanno nel paragrafo che precede il §4.6, dove il caso di studio sono i dodici accordi (48 posizioni, 24 a sinistra e 24 a destra, media di $x$ −0,06): chi legge li attribuisce ai dodici accordi. Sui dodici accordi lo sbilanciamento che la rotazione di 42° doveva correggere non c'è. Il racconto dei tentativi può restare, ma deve dire su quale materiale sono stati fatti.
 
-2. **Un quarto delle fonti è citato di seconda mano senza dirlo (§4.1, §4.5, §4.8).** Mills 1958 è confermato solo su Truax (manuale in linea) e sull'abstract; Blauert 1997 solo su Schacher 2018 e Baalman 2008 (il PDF del repository non è il libro); Gerzon e Barton 1992 su Kronlachner 2014 e Zotter e Frank 2019; Xenakis 1966 su Santana; Maconie 2005 su Goddard 2023; Grisey 2000 su Cross 2018; Murail 2005 non è stato letto da nessuno (cinque tentativi). Sono 7 voci su 26, e fra loro ci sono le due premesse percettive della calibrazione ("L'udito distingue meglio le direzioni davanti a sé (Mills 1958)"; "le immagini fantasma sono più stabili fra i due altoparlanti frontali (Ratliff 1974; Blauert 1997)", §4.5). In una tesi di dottorato la regola è semplice: si cita quello che si è letto, con "cit. in" quando serve. Oggi il testo non lo fa mai, e chi controlla una sola di queste voci perde fiducia nelle altre.
+2. **Il capitolo ha avuto due casi di studio e ne racconta uno (§4.6; §4.7, "La diagnosi"; riquadro "Opera e materiali collegati").** Fino al 15 novembre il caso di studio del paper era "a 25-bar excerpt of thirteen homorhythmic chord events" da "an original string quartet composed for this work" (paper, righe 728–729; partitura Dorico `Quartetto archi i3da (nuova versione).dorico`). Il 15 novembre il paper è passato ai dodici accordi del test 2. Nel capitolo il quartetto compare solo come "un estratto di quartetto usato nelle prime prove (tredici accordi)" (§4.7), senza titolo né autore, e il riquadro elenca come opera solo i *Dodici accordi*. La Scheda di lavoro prevedeva invece "Banco di prova: i 12 accordi (Richter, Jóhannsson) e il quartetto". Per un dottorato di ricerca artistica è la scelta sbagliata da nascondere: il quartetto è l'unico brano composto come musica, i dodici accordi sono un test. La tabella 4.3 e il §4.7 poggiano proprio sul quartetto (questo è un elemento nuovo per 5/12-5 e 13/12-4: il "materiale sbagliato" della tabella è il primo caso di studio del paper).
 
-3. **Mancano le fonti della composizione spaziale e della musica applicata, che pure sono in `tesi.bib` (§4.1, primo e quinto capoverso; §4.9).** La genealogia del §4.1 è quella delle *formule* (Fux, Xenakis, Stockhausen, gli spettrali, Pärt), non quella dello *spazio* in musica. Non compaiono Smalley 2007 (*Space-form*, in `tesi.bib` come `citata`), Harley (quattro voci, fra cui `harley1998spatiality`, ancora `da-leggere`), Baalman 2010 sulle tecniche di composizione spaziale (`baalman2010spatial`, `da-leggere`, che il capitolo cita per la WFS con lo stesso nome e anno). Per la musica applicata il capitolo ha solo una frase: "Nella musica per film questo ritardo è la regola [...] come mostra il capitolo 3", che rinvia a un capitolo senza testo e si appoggia su Dobos 2024, un preprint sulla produzione musicale in generale. In `tesi.bib` ci sono Chion 1994, Dewey 2024 (140 professionisti del mix Atmos), Langkjær 2010, Kniaz 2019. Una commissione di composizione per la musica applicata chiederà dove il capitolo dialoga con il suo campo. Non è la 6/12-5 (la conclusione non torna alla musica applicata): qui manca la base, non la chiusa.
+3. **Chi ha scritto le note dei dodici accordi, e per che cosa (§4.2, ultimo capoverso; §4.6, primo capoverso; apertura).** Il capitolo dice "una regola che ho scritto prima di scrivere le note" e "nel caso di studio ho agito solo su L2, scrivendo la partitura". `note_test2.md` dice che gli accordi sono "in stile Richter e Jóhannsson, per vedere meglio l'effetto delle regole"; la partitura è prodotta da uno script (`genera_test2.py`, poi `genera_test2_44.py`) e la nota di revisione del 15 novembre chiedeva ancora a Lorenzo se "'written for this work' / 'We wrote the chords'" andasse bene come descrizione (punto 3, senza risposta nel repository). Sono due problemi. Il primo rafforza 3/12-6: L2 non è solo scritto conoscendo L1, è scritto *per mostrarlo* (gli accordi 9 e 11, 12 rifanno 5, 3 e 1 a ottave diverse, che è il controllo interno della pipeline: `note_test2.md`). Il secondo riguarda l'autorialità: se le note le ha scelte Lorenzo e lo script le trascrive, basta dirlo; se sono state proposte in una sessione di lavoro con l'IA, la dichiarazione sull'uso dell'IA (`TESI /dichiarazione_IA.md`) deve nominarlo, perché in questo capitolo L2 è l'atto compositivo.
 
-4. **Il comportamento del renderer è affermato senza fonte, e decide che cosa diventano R2 e R3 (§4.4, "L'uscita"; §4.6, primo capoverso; §4.8, "La distanza è la più fragile").** "Il renderer Dolby Atmos non mette oggetti sotto il piano orizzontale"; "un renderer senza modello di distanza lo traduce in un cambio di panning"; "ascoltata in cuffia attraverso il downmix binaurale". Nessuna documentazione Dolby, nessun rinvio alla norma ITU del renderer ADM (BS.2127). Eppure da queste frasi dipendono il taglio di $z$ (24 posizioni su 48), il peso di R2 e tutto l'ascolto del capitolo. Il Renderer Dolby ha anche un'impostazione di distanza propria per il binaurale, oggetto per oggetto (*off*, *near*, *mid*, *far*): il capitolo non dice quale era attiva, e quindi non si sa se la "distanza" sentita in cuffia venisse da R2 o da quell'impostazione. Non è la 8/12-3 (il taglio di $z$ come vincolo nascosto) né la 6/12-4 (R2 sotto la soglia): è che il capitolo non documenta lo strumento con cui ha ascoltato.
+4. **La nota iniziale data i numeri al 5 novembre, ma il caso di studio è successivo (nota iniziale; §4.6; §4.8).** "I numeri vengono tutti dall'articolo o dalle prove del 5 novembre 2026". I dodici accordi nascono il 6 novembre (4/2, un accordo ogni 8 s) e passano a 4/4 il 10 novembre (un accordo ogni 4 s, sei dinamiche, forcelle): i numeri del §4.6 e le dodici trasposizioni del §4.8 (media di $x$ da −0,36 a +0,15) vengono dai file `test2_44_*` rigenerati il 15 novembre. Le due versioni danno numeri vicini ma diversi (nel 4/2 la media di $x$ nelle dodici tonalità va da −0,37 a +0,16, `note_test2.md`), perché R2 scala anche $x$ con la dinamica. Il glissando "un sedicesimo di battuta a 60 battiti al minuto" (§4.4) vale solo in 4/4. Il capitolo deve dire quale versione usa, e la nota iniziale va corretta prima che sparisca.
 
-5. **L'elenco dei "Riferimenti del capitolo" non ha assorbito la verifica (Riferimenti del capitolo).** L'ultima frase dice "Voci complete in `i3da conference /Score_Driven…/references.bib`, da riportare nella bibliografia generale", ma 25 voci su 26 sono già in `tesi.bib` dal 9 dicembre: la riga è vecchia. Murail 2005, mai letto, è ancora in elenco; Kendall 2010, confermato il 9 dic come fonte migliore per i lati nel §4.8, non c'è; Kronlachner 2014 resta al posto di Zotter e Pomberger 2011 o di Zotter e Frank 2019 (Verifica, 5 e 8 dic); "Baalman 2010" corrisponde a due voci diverse. Le date di Fux 1971 e Xenakis 1992 sono quelle delle edizioni inglesi: "Il trattato di contrappunto di Fux ricavava voci intere [...] (Fux 1971)" si legge come un anacronismo; la forma attesa è Fux (1725/1971), e `tesi.bib` ha già la nota "Originally published 1725". Dodici giorni di verifica non sono entrati nel testo: il capitolo cita come il 1 dicembre.
+5. **La realizzazione sonora dei dodici accordi non è documentata (riquadro; §4.6, passo a; §4.8).** Il riquadro dice "Realizzazione con campioni in Nuendo 14, Renderer Dolby Atmos 7.1.4, ascolto in binaurale" e il §4.6 "Una realizzazione con campioni in Nuendo suona le quattro parti". La nota di revisione del 15 novembre chiedeva: "I 12 accordi sono passati in Nuendo con suono?" (punto 1) e scriveva nel paper "Nuendo can record the updates as object automation", non "are captured". Nel repository non trovo un audio dei dodici accordi: i video si chiamano `_silent`, e l'unica sessione Nuendo (`Nuendo session/i3da Nuendo Session.npr`) non dice quale brano contiene. Se l'ascolto in binaurale è stato fatto sul quartetto e non sui dodici accordi, l'apertura ("le quattro voci stanno davanti all'ascoltatore") e la 15/12-2 diventano più gravi: non c'è ascolto e forse non c'è suono.
 
-**Che cosa regge.** Le fonti tecniche che portano il metodo sono lette e usate bene: Forte 1973 per classi di altezza e d'intervallo, Cuthbert e Ariza 2010 per music21, Zbyszyński et al. 2023 per ADM-OSC, ITU-R BS.2076 per gli oggetti, Ellberger et al. 2014 e 2015 per SSMN, Zotter e Frank 2019 per le cupole, tutte confermate sul testo. Il §4.5 fa la cosa giusta con la letteratura: mette la calibrazione accanto alla *forward dominance* e al *warping* e dice in una frase che cosa la distingue ("Quelle trasformazioni agiscono sul segnale e ignorano la musica"). La didascalia della tabella 4.1 dichiara che i pesi sono "una scelta compositiva (L1), non una misura percettiva": è il modo onesto di non coprire una scelta con una fonte. Il §4.8 dà una fonte a ogni limite che riguarda l'ascolto.
+**Che cosa regge.** Il §4.6 è coerente con i suoi file: tutti i numeri che ho controllato (tensione 0,03–0,77, $\Delta z$ da −0,54 a +0,66, 24 posizioni su 48 sotto il piano, 19 % → 38 % entro ±30°, 33° in mediana, i tre Re della battuta 1, il La del violino II nelle bb. 1–3) compaiono nella tabella della nota di revisione con il file da cui vengono, e i descrittori dei dodici accordi tornano con la partitura di `note_test2.md` (b. 10: Si♭4, Sol♯5, Si5, La6, un cluster cromatico aperto). Il racconto dell'errore di `chordify` nel §4.3 è vero e documentato (la causa corretta il 6 novembre, non la cache). La catena dai file ai numeri esiste: manca solo nel testo.
 
-**Una domanda per la discussione.** Nel capitolo le fonti arrivano sempre dopo le decisioni: confermano un'idea, oppure la mettono in una storia. Quale testo, fra quelli che cita, le ha fatto cambiare una regola del motore, e come sarebbe stata quella regola senza averlo letto?
+**Una domanda per la discussione.** Lei ha cambiato caso di studio cinque giorni prima del convegno. Che cosa non funzionava nel quartetto, e che cosa dice di una regola il fatto che per mostrarla sia servito scrivere una partitura apposta?
 
 ## Verifica delle citazioni
 
