@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 857 voci; citata 78, da-leggere 650, letta 127, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 864 voci; citata 78, da-leggere 657, letta 127, scartata 2.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -52,6 +52,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Roma 2021
 - cap. 2: Saario 2025
 - cap. 2: Sazdov 2024
+- cap. 2: Schampaert 2017
 - cap. 2: Schinkel-Bielefeld 2013
 - cap. 2: Schwarz 2021
 - cap. 2: Scott 2016
@@ -155,6 +156,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Piquet 2023
 - cap. 6: Pérez 2024
 - cap. 6: Rubio-Vargas 2023
+- cap. 6: Saladin 2021
 - cap. 6: Saue 2018
 - cap. 6: Schlecht 2021
 - cap. 6: Wanderley 2021
@@ -186,12 +188,14 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Martin 2023
 - cap. 7: Molter 2020
 - cap. 7: Moore 2024
+- cap. 7: Noisternig 2017
 - cap. 7: Nyström 2018
 - cap. 7: Pereira 2026
 - cap. 7: Qiao 2024
 - cap. 7: Sander 2022
 - cap. 7: Sandler 2017
 - cap. 7: Sazdov 2025
+- cap. 7: Schmidt 2019
 - cap. 7: Schubert 2022
 - cap. 7: Sena 2022
 - cap. 7: SpatDIF 2012
