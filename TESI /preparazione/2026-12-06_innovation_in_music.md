@@ -51,7 +51,175 @@
 - **C. Formato.** Una *listening session* con le versioni regola / mano / caso dello stesso schizzo darebbe al pubblico l'ascolto del confronto; Falmouth deve dire quale impianto offre.
 - Domanda per Lorenzo: questa call va alla pipeline del cap. 4 (A), come deciso il 5 nov, oppure, dopo la scelta di Copenaghen, a "uno o molti" (B)? Le due cose non dovrebbero finire nella stessa sede.
 
+## Aggiornamento dell'11 dicembre (giro della sera)
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata nella sostanza.** Abstract di 300–500 parole su EasyChair (`inmusic27`) entro il **4 gennaio 2027**; notifica il 31 gennaio; relazioni di 15 minuti più 5 di domande; pochi posti per demo, performance, installazioni, listening session e workshop. Nessun avviso di proroga. Le date restano "to be confirmed, subject to change".
+- **Cose che il file non riportava:** chiusura delle iscrizioni il 31 maggio 2027; un terzo indirizzo, publications@innovationinmusic.uk, per il capitolo Routledge; gli argomenti sono dieci aree, fra cui anche sostenibilità, diversità e "life on or off the edge".
+- **Residui dell'edizione 2026, ancora sul sito:** quote in corone danesi (2800 DKK early bird, 3300 DKK), link delle iscrizioni verso InMusic26, viaggio e alberghi di Aalborg, e la doppia data del capitolo (27 luglio 2026 contro 26 luglio 2027, già segnata al §2). La pagina nomina anche tre keynote (Anna Lidell, Palle Dahlstedt, Marie Koldkjær Højlund); possono essere un residuo di Aalborg come le quote, quindi non vanno citati come keynote di Falmouth finché il sito non lo conferma. Domanda utile per info@innovationinmusic.uk insieme a quella sulla data del capitolo.
+
+### Fonti di `tesi.bib` entrate dopo il 6 dic, utili alla call
+
+Sul mapping (la regola come scelta leggibile):
+- `hunt2003importance` (Hunt, Wanderley e Paradis 2003, *JNMR*, entrata l'11 dic, `da-leggere`): il mapping uno a uno, uno a molti, molti a uno cambia lo strumento. È il lessico che questo pubblico conosce: la pipeline è un mapping dalla partitura (o dal rapporto fra suoni) ai metadati.
+- `mcpherson2024mapping` (McPherson, Morrison, Davison e Wanderley 2024, *JNMR*, entrata l'11 dic, `da-leggere`): il mapping come pratica tecnoscientifica, una scelta culturale e non solo tecnica.
+- `robinson2025towards` (Robinson e Cooper 2025, DIS '25, `da-leggere`, nota `ADM RESEARCH/06_bibliography/literature_notes/robinson2025.md` solo dall'abstract): lo spazio deciso dopo crea attriti; propongono strumenti a oggetti che lo decidono insieme alle altre qualità del suono. È il precedente più vicino alla mossa A dal lato del design di strumenti: va letto prima di scrivere "nessuno".
+- `pavia2026from` (Pavia 2026, SMC 2026, `letta`, nota `.../literature_notes/pavia2026.md`): una grammatica spaziale a quattro livelli, indipendente dalla resa; conta "when a parametric transformation acquires structural relevance within the musical discourse" (p. 123). Il suo strumento porta traiettorie in REAPER con script Lua (p. 125), come *timbro e spazio*, ma traduce traiettorie, non regole.
+
+Sull'immersivo e sulla pratica di produzione:
+- `rada2026immersive` (Rada, Mason e De Sena 2026, *JAES*, letta l'11 dic, nota `.../literature_notes/rada2026immersive.md`): 30 professionisti di Atmos; "many productions begin by adapting the stereo master rather than treating space as a primary musical parameter" (p. 2); le "metadata policies" dei mixer registrano posizioni e tag, non il perché (pp. 9–10; lettura nostra, non degli autori). È la voce più adatta al pubblico di Falmouth. Pagine del manoscritto accettato, da controllare sulla versione JAES.
+- `velotti2023immersivity` (Velotti 2023, letta l'11 dic, nota `.../literature_notes/velotti2023immersivity.md`): "immersive" usato alla leggera "risks being meaningless since its negation does not seem to change anything" (p. 142). Utile per stare sul tema "edge": l'immersione come soglia, non come stato.
+- `dewey2024practitioners`: già al §4; dall'11 dic ha una nota, **solo dall'abstract** (PDF bloccato).
+- `michael2026immersive` (Michael 2026, letta il 9 dic) e `agrawal2020defining` (Agrawal et al. 2020, *JAES*, letta l'8 dic): l'immersione non è una proprietà del sistema (Agrawal, p. 404). Le citazioni con pagina sono nel file di Copenaghen (aggiornamenti dell'8 e del 9 dic).
+
+Sul lato tecnico:
+- `mason2016requirements` (Mason et al. 2016, ORPHEUS D4.1, letta l'11 dic, nota `.../literature_notes/mason2016requirements.md`): ADM in BW64 anche per l'archivio; "The reproduction system itself should not be specified in the scene description" (p. 15). Appoggia l'uscita ADM della pipeline.
+- `schacher2010seven` (Schacher 2010, `da-leggere`): sette anni degli strumenti Ambisonics dell'ICST per Max. Dice da dove vengono gli strumenti su cui *timbro e spazio* si appoggia.
+- `moulson2024practical` (Moulson et al. 2024, *JAES*, `da-leggere`): produzione automatica di audio di nuova generazione per lo sport dal vivo. Un caso di regole automatiche nella produzione a oggetti, fuori dalla musica.
+- Da vedere solo se servono: `engeln2025spatial` (editing di traiettorie 3D), `lecomte2022spatbox` (un motore di traiettorie), `tom2020automatic` (mix spaziale automatico dal mascheramento).
+
+### I risultati di Lorenzo che rispondono alla call (dopo il 6 dic)
+
+- **Quattro livelli di un solo flusso di lavoro** (log `ADM RESEARCH/09_internship/ICST_Zurich.md` §110): suono, rapporti, piani, sala. La pipeline di I3DA (cap. 4) e *timbro e spazio* (ICST) diventano due ingressi della stessa architettura. Per una sessione di questa comunità è il quadro più chiaro.
+- **Le regole restano automazioni in REAPER** (§119, decisione §119.1): ogni decisione della regola è un punto visibile e correggibile nelle corsie, e l'automazione X/Y/Z si converte verso ADM-OSC e altri renderer. È detto nella lingua del pubblico di Falmouth (DAW, automazione, renderer).
+- **Plugin v2 semplice e primo uso** (§116–117): quattro descrittori (sovrapposizione spettrale, dinamica, centroide o f0, rumorosità), regola Distanza, carrier. Primi numeri dal registro `ICST Ambisonic Reaper Setup/timbro_spazio2_analisi/registro/registro_semplice.csv` (3 dic): con la sola sovrapposizione l'accordo passa da +0,06 a +0,24; con la sola dinamica da +0,10 a +0,48; con la sola rumorosità lo scarto è zero (§117).
+- **v2.2, la regola come curva** (§121): la regola si automatizza da accordo a contraddizione e viene applicata punto per punto (`regola.csv`). Nel REAPER simulato, con la curva da +1 a −1, il guadagno d'accordo va da +0,25 nel primo terzo a −0,13 nell'ultimo. Sono prove su dati di prova, non ascolti.
+- **GR-Motion per l'étude** (§120; `ADM RESEARCH/09_internship/ICST Zurich/GR-Motion/analisi_GR-Motion_2026-12-07.md`): quattro tracce nate già in rapporto dentro un granulatore. Materiale per una listening session.
+- **Funzioni di forma da Sciarrino** (§122, `ICST Zurich/funzioni_di_forma_sciarrino_2026-12-07.md`, proposta NON decisa): figure (accumulazione, moltiplicazione, little bang, trasformazione, finestra) sopra la regola. Se decisa e provata entro il 4 gennaio, è la parte nuova che il capitolo Routledge chiede.
+- **Paper ICST** (§117.2): `ICST Zurich/paper_latex/timbre_space_v3_2026-12-05.tex`, con l'abstract già passato per la guida di scrittura. P1 resta a 20 prove su 48.
+- **La lacuna del cap. 4** (`TESI /mappe/cap4_mappa.md`, "La lacuna che il capitolo occupa"): nella letteratura consultata nessuno ricava la posizione dalla tensione armonica scritta; chi genera lo spazio lo ricava da caratteri del suono, da vincoli o da comportamenti autonomi. La mappa chiede la formula prudente "nella letteratura consultata".
+
+### Mosse possibili, aggiornate (schema, non abstract; sostituisce il §6)
+
+- **A. Lo spazio come parametro di partenza, non come adattamento del master.** Il bordo è fra composizione e mix: Rada et al. 2026 e Dewey et al. 2024 mostrano che lo spazio parte dallo stereo; Robinson e Cooper 2025 chiedono strumenti che lo decidano prima. Risposta di Lorenzo: regole scritte che producono automazioni leggibili in REAPER e metadati ADM (cap. 4, §119). Parte nuova rispetto a I3DA: l'architettura a quattro livelli (§110) e la regola che viaggia nei metadati, non solo le posizioni (Mason 2016; le "metadata policies" di Rada).
+- **B. Il mapping come scelta compositiva leggibile.** Con il lessico di Hunt et al. 2003 e McPherson et al. 2024: la regola di *timbro e spazio* è un mapping dal rapporto fra suoni alla distanza, e con la v2.2 il compositore lo scrive nel tempo come una curva. Pavia 2026 dà il contrasto: traduce traiettorie, non regole. Rischio: i numeri vengono dal REAPER simulato; prima del 4 gennaio serve almeno uno schizzo ascoltato (piano dic–gen).
+- **C. Sulla soglia fra uno e molti** (la vecchia B): resta valida per "the edge of the audible", ma solo se Copenaghen non la prende. Formato possibile: listening session con le versioni regola / mano / caso dello stesso schizzo (GR-Motion, §120).
+- **Da decidere (Lorenzo):** che cosa va a Copenaghen (lunedì) decide che cosa resta qui. Se Copenaghen prende "uno o molti", qui vanno A o B; A e B si possono anche unire in un solo abstract (il bordo fra partitura e mix, detto con il lessico del mapping).
+
+## Aggiornamento del 13 dicembre (giro della sera)
+
+Da domani (14 dic) è la scadenza più vicina: 22 giorni. La pagina della call non è stata riaperta stasera (riletta l'11 e il 12 dic: invariata, EasyChair `inmusic27`, 300–500 parole, 4 gennaio 2027).
+
+### Fonti di `tesi.bib` entrate dopo l'11 dic, utili alla call
+
+Per la mossa C (la soglia fra uno e molti, "the edge of the audible"), dalla mappa del cap. 5 di stasera (`TESI /mappe/cap5_mappa.md`, "Che cosa è cambiato dal 6 dicembre"):
+- Bregman e Pinker 1978 (`bregman1978auditory`): fusione simultanea e raggruppamento in successione competono; gli attacchi sincroni favoriscono la fusione (abstract). È la radice del risultato della P1.
+- Lembke et al. 2017 (`lembke2017acoustical`): fusione in diadi e triadi, il passo fra la coppia (Sandell 1995) e l'orchestra (McAdams et al. 2022). Nota `ADM RESEARCH/06_bibliography/literature_notes/lembke2017acoustical.md`.
+- Komachi 2026 (`komachi2026takemitsu`, nota `ADM RESEARCH/06_bibliography/literature_notes/komachi2026takemitsu.md`): tesi practice-based sul "timbro spaziale" di Takemitsu. Chiama la fusione in sala "timbral coalescence" (p. 162) e dice come si separa (p. 163). Nomina accordo e contraddizione fra timbro e posizione (p. 40) ma rifiuta la regola (p. 100). Per un valutatore di questa comunità è il confronto più vicino; un abstract che rivendica il segno della regola deve sapere che esiste.
+Per la mossa A o B (lo spazio deciso prima del mix, il mapping):
+- Morrison 2024 (`morrison2024timbre`, aperto): lo spazio del timbro come metafora entrata negli strumenti di composizione e negli standard (MPEG-7). Utile per dire che anche un mapping da descrittori eredita una geometria scelta da qualcun altro. Solo abstract: il testo su Sage è dietro un controllo anti-bot.
+- Czedik-Eysenberg e Reuter 2025 (non in `tesi.bib`, senza DOI; controllata stasera sul PDF, DAS|DAGA 2025, pp. 171–173): la *sharpness* segue la brillantezza meglio del centroide (0,73 contro 0,63), ma con altezze diverse vince la f0 (0,785). Per chi parla di descrittori a un pubblico di produttori è un dato concreto.
+- Tian et al. 2025 (`tian2025assessing`): le reti neurali danno guadagni marginali sui giudizi di somiglianza timbrica, gli MFCC restano competitivi. Utile se l'abstract tocca l'IA ("adaptive systems").
+
+### Stato
+
+Nessun commit di Lorenzo dopo l'8 dic; nessun abstract nel repository. Le due call di domani (Copenaghen, MaMI) decidono che cosa resta qui (vedi "Da decidere" sopra).
+
+### Altre scadenze viste stasera
+
+- **AES International Conference on Spatial and Immersive Audio 2027** (1–3 set 2027, Huddersfield): la pagina del convegno ora dice "Call for Submissions Now Open", ma più sotto ancora "Call for Submissions Opens December 2026". La pagina dei contributi su aes.org risponde 403 a uno strumento automatico: le scadenze vanno lette nel browser. Per riferimento, nell'edizione 2023 (stessa sede) i paper completi scadevano il 3 aprile 2023. È la "sede principale" per il progetto ICST (`ADM RESEARCH/convegni_2026_2027.md`).
+
 ## 7. Prossime scadenze
 
 - 13 dic: ARE 2027 (solo con un'opera pronta). 14 dic: Copenaghen e MaMI (file del 4 e del 5 dic).
 - 15 gen 2027: *Organised Sound* 32/3 *Art and Craft* (Klavierautomat, se pronto). 24/31 gen: NIME 2027.
+
+## Aggiornamento del 14 dic sera
+
+Da oggi è la scadenza più vicina: **21 giorni** (lunedì 4 gennaio 2027). Copenaghen e MaMI sono scadute oggi senza traccia di invio nel repository (vedi la chiusura nei due file), quindi nessuna delle mosse di qui è ancora "presa" da un'altra sede.
+
+### La call, riletta stasera (inmusicconference.com)
+
+- **Nessuna proroga e nessun cambiamento.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform" (https://easychair.org/conferences/?conf=inmusic27); notifica "31 January 2027"; convegno 11–13 giugno 2027, Falmouth University. Resta "(All dates to be confirmed, subject to change)".
+- **Residui del 2026 ancora sul sito:** la sezione Venue dice ancora Aalborg University; la scadenza del capitolo compare sia come "27 July 2026" sia come "26 July 2027"; le iscrizioni rimandano ancora a InMusic26. Le domande per info@innovationinmusic.uk restano quelle dell'11 dic.
+
+### Fonti entrate oggi, collegate alle mosse (A, B, C dell'11 dic)
+
+Quattro sono in `tesi.bib` con nota letta oggi; due hanno la nota ma **non hanno ancora una voce in `tesi.bib`** (vanno aggiunte con `aggiungi` prima di citarle).
+
+- **`catena2026intention`** (Catena 2026, atti EMS25, letta; nota `ADM RESEARCH/06_bibliography/literature_notes/catena2026intention.md`).
+  - Mossa C: gli ascoltatori sentono "sound-then-space" (p. 12) e distinguono movimento e immersione, non le traiettorie (p. 13). Appoggia l'idea che la soglia fra uno e molti sia una differenza di categoria, non di coordinate.
+  - Mossa B: "exploiting listeners’ reception to achieve their musical goal may be more fruitful than focusing on perceptually inaccessible technological tools" (p. 14). Una regola va giudicata da ciò che arriva all'ascolto.
+  - Formato (listening session regola / mano / caso): il suo metodo scrive prima l'intenzione del compositore e poi conta quante risposte libere la ritrovano (pp. 3–4). È un modello semplice per la sessione.
+- **`stavropoulos2007multi`** (Stavropoulos 2007, letta; nota `.../stavropoulos2007multi.md`).
+  - Mossa A: il 5.1 "was developed to accommodate the particular needs of the film industry and not those of electroacoustic composition" (p. 252). Il formato di produzione non è neutro per chi compone lo spazio.
+  - Mossa C: la stessa materia granulare è tessitura se distribuita in modo stabile, gesto se percorre una traiettoria (p. 253, parafrasi); "Timbre is constructed in space" (p. 254). È la soglia uno / molti detta da un compositore.
+- **`kang2024artistic`** (Kang 2024, *Musica/Tecnologia*, letta; nota `.../kang2024artistic.md`).
+  - Mossa A: "Every single sound that goes into the timeline on your score must have its physical location or a spatial behavior" (p. 32). Lo spazio come decisione di partitura, non di mix.
+  - Mossa B: "Mapping between musical parameters and spatial parameters can also be implemented in this platform. By doing so, one does not think of the music and space separately but together." (p. 43). Un'apertura solo accennata: la regola di Lorenzo è il passo che Kang non fa.
+  - Uscita ADM verso renderer diversi: lo stesso brano reso in VBAP invece che in WFS "the spatial images are therefore not experienced exactly the same" (p. 31). Limite da dire, accanto a Mason 2016.
+- **`oliveira2022trigger`** (De Oliveira e Padovani 2022, *Revista Vórtex*, `da-leggere`, nessuna nota).
+  - Mossa B: quattro paradigmi dell'ascolto automatico (map, trigger, score, procedure), anche per spazializzare. Lessico utile accanto a Hunt et al. 2003, ma va letto prima di usarlo.
+- **Einbond, Bresson, Schwarz e Carpentier 2021** (ICMC 2021, pp. 148–153; nota `.../einbond2021instrumental.md`, chiave della nota `einbond2021instrumental`, **assente da `tesi.bib`**).
+  - Mossa B, come contrasto: spazializzare "not by artificial symbolic processes, but to root it in natural acoustic phenomena" (p. 148), con loudness e centroide fra i descrittori (p. 151), gli stessi di *timbro e spazio* v2. E: "there is no objective “ground truth” against which to judge the accuracy of the matches" (p. 151). Il registro delle correzioni (tenuto / corretto / rovesciato) è una risposta a questo limite.
+- **Bates 2009** (tesi di dottorato, Trinity College Dublin; nota `.../bates2009composition.md`, chiave della nota `bates2009composition`, **assente da `tesi.bib`**).
+  - Mossa B: sui flocking "it is the algorithm and not the composer which dictates the movement of sound through space" (p. 7). Precedente di spazio delegato a un algoritmo, ma non ricavato da partitura o rapporti fra suoni.
+  - Mossa A, il limite: fuori centro la localizzazione cade sull'altoparlante più vicino "irrespective of the spatialization technique" (pp. 83–84). La posizione scritta dalla regola non è quella sentita da tutti.
+  - Mossa C, "the edge of the audible": oltre circa 16 rotazioni al secondo il movimento diventa "a diffuse and vibrating spatial quality" (Karman, citato a p. 29). Una soglia percettiva di movimento, utile come esempio.
+
+### Altre scadenze controllate stasera
+
+- **AES International Conference on Spatial and Immersive Audio 2027** (Huddersfield, 1–3 set 2027): **scadenza non trovata.** La pagina del convegno (spatial2027.aes.org) dice ancora sia "Call for Submissions Now Open" sia "Call for Submissions Opens December 2026", senza date; la pagina dei contributi su aes.org dà ancora 403 (anche via aes2.org, che rimanda lì); le pagine AFMG e sponsorship AES danno solo date e sede (1–3 set 2027), senza scadenze; nessuna call in PDF trovata. Nessun file creato. Da leggere nel browser.
+- Entro il 13 gennaio in `ADM RESEARCH/convegni_2026_2027.md` restano solo NYCEMF 2027 (31 dic 2026, servono opere finite) e MAXIS 2027 (21 dic 2026, fuori tema). *Organised Sound* 32/3 è il 15 gennaio, appena fuori.
+
+### Stato
+
+Nessun commit di Lorenzo dopo l'8 dic, nessun abstract nel repository. Domanda aperta per lui, ora più semplice: dopo Copenaghen e MaMI, questa call prende A, B o C (o A+B come un solo abstract)?
+
+## Aggiornamento del 15 dicembre (sera)
+
+Mancano **20 giorni** (lunedì 4 gennaio 2027). Resta la scadenza più vicina nei prossimi 30 giorni.
+
+### La call, riletta stasera (inmusicconference.com)
+
+- **Nulla è cambiato.** Nessun avviso di proroga. La pagina dice ancora: "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform"; notifica "31 January 2027 – Authors notified of acceptance"; convegno l'11-13 giugno 2027 a Falmouth University. Resta "(All dates to be confirmed, subject to change)".
+- **Capitolo Routledge:** nessuna indicazione nuova. Il volume resta "in two volumes by Routledge", capitoli "between 4,000 - 6,000 words". La doppia data resta: "26 July 2027 – Deadline for submitting full chapters" nell'elenco delle date, "The chapter submission deadline is 27 July 2026" nel testo. Il caricamento del capitolo rimanda ancora alla sottomissione InMusic26 su EasyChair. Indirizzi: publications@innovationinmusic.uk e info@innovationinmusic.uk (la pagina ne riporta anche un terzo, info@musicinnovation.co.uk).
+- **Residui del 2026, invariati:** la sezione Venue nomina Aalborg University; quote in corone danesi; iscrizioni verso InMusic26; i tre keynote dell'11 dic. Le domande per gli organizzatori restano quelle dell'11 dic.
+
+### Fonti di `tesi.bib` entrate dopo il 14 dic sera, collegate alle mosse
+
+Entrate il 15 dic (campo `aggiunta`). Tutte `da-leggere`: la descrizione viene dall'abstract, non dal testo.
+
+- **`pike2021audio`** (Pike 2021, capitolo del volume *3D Audio* di Paterson e Lee). Mossa A, e il pubblico della call: è un capitolo del libro curato da uno dei membri del comitato internazionale. Tecniche 3D delle emittenti, audio a oggetti, ostacoli alla diffusione. Utile per parlare la lingua di questa comunità.
+- **`coleman2017object`** (Coleman et al. 2017, *JAES*). Mossa A: anche il riverbero diventa un oggetto con parametri, scritto nei metadati e reso dal renderer. Appoggia l'idea che la regola viaggi nei metadati insieme alle posizioni (accanto a `mason2016requirements`). Serve anche alla funzione F-F della §122 (la "finestra" con più riverbero), se Lorenzo la prova.
+- **`cobos2022overview`** (Cobos et al. 2022, *EURASIP JASMP*). Mossa B e voce "applications of AI or adaptive systems" della call: separa i metodi basati sui dati, che lavorano sullo spazio dentro i segnali, da quelli basati su modelli, che lo impongono con metadati. *Timbro e spazio* sta in mezzo: ricava lo spazio dai descrittori del suono e lo scrive come automazione e metadato. È un modo chiaro per posizionarsi.
+- **`williams2024camera`** (Williams, Francombe e Murphy 2024, *Applied Sciences*). Cautela per la mossa C e per ogni frase sull'immersione: un audio di alta gamma contro uno di base non dà differenze misurate nell'immersione. Va accanto a `agrawal2020defining` e `velotti2023immersivity`.
+- **`wenzel1993localization`**, **`oberem2020experiments`**, **`zielinski2022automatic`**. Solo per il formato (mossa C): se la listening session o la demo usa la cuffia, il davanti e il dietro sono la distinzione più fragile. Sono le tre fonti scelte oggi per l'obiezione 15/12-2.
+
+Dalle note di lettura del 15 dic:
+- **Ringerud 2024** (nota `ADM RESEARCH/06_bibliography/literature_notes/ringerud2024.md`, chiave della nota `ringerud2024`, **assente da `tesi.bib`**, senza DOI). Mossa A, la più adatta al pubblico di Falmouth: cinque fonici di Atmos musicale. "left and right is still the most important channels in an Atmos mix." (p. 90); dietro "just reverb" (p. 85). Nel suo mix, al controllo in binaurale gli elementi principali fuori da L-R "felt too different to the stereo reference" (p. 119) e tornano al loro posto. È lo stesso quadro di `rada2026immersive` e `dewey2024practitioners`, detto dagli studi. Va aggiunta con `aggiungi` prima di citarla.
+
+Non collegate, perché parlano di film, VR o percezione al cinema e non di produzione musicale: `potter2022relative`, `rogers2021sonic`, `langiulli2023effect` (estratti senza musica, p. 3), `coutrot2012influence`, `bouvrie2026sound`, `audissino2014film` e la nota su Tranås 2017 (`tranas2017unravelling`, assente da `tesi.bib`).
+
+### I risultati di Lorenzo
+
+Nessun cambiamento. Il log ICST si ferma alla §122 (7 dic, proposta NON decisa). Nessun commit di Lorenzo dopo l'8 dic su `ADM RESEARCH/09_internship/` o su `ADM RESEARCH/08_paper_i3da_2026/`. Paper ICST fermo a `ICST Zurich/paper_latex/timbre_space_v3_2026-12-05.tex`. Valgono i percorsi dell'aggiornamento dell'11 dic.
+
+### Mosse possibili, aggiornate (schema, non abstract)
+
+- **A. Lo spazio come parametro di partenza, non come adattamento del master.** I fonici tengono il peso in L-R e mettono dietro il riverbero (Ringerud 2024; `rada2026immersive`; `dewey2024practitioners`). Risposta: regole scritte che producono automazioni leggibili in REAPER e metadati ADM (cap. 4, ICST §119). Parte nuova rispetto a I3DA: quattro livelli (§110), regola e stanza nei metadati (`mason2016requirements`, `coleman2017object`). Pubblico: la comunità di `paterson2021audio` e `pike2021audio`.
+- **B. Il mapping come scelta compositiva leggibile.** Lessico di `hunt2003importance` e `mcpherson2024mapping`. Posizione fra spazio dai dati e spazio dai metadati (`cobos2022overview`). La v2.2 scrive la regola come curva (§121). Rischio invariato: numeri dal REAPER simulato, nessuno schizzo ascoltato nel repository.
+- **C. Sulla soglia fra uno e molti** ("the edge of the audible"). Listening session regola / mano / caso dagli stessi file (GR-Motion, §120). Cautele: niente frasi forti sull'immersione (`williams2024camera`); se in cuffia, il davanti e il dietro (`wenzel1993localization`).
+- **Da decidere (Lorenzo):** A, B, C, o A+B in un solo abstract. Nessuna sede concorrente ha preso "uno o molti" (Copenaghen e MaMI chiuse il 14 dic senza invio). *Organised Sound* 32/3 tratta il suono fatto a mano contro quello automatico: se va lì il Klavierautomat, qui resta la pipeline.
+
+### Altre scadenze vicine
+
+Controllate stasera solo sulle pagine aperte.
+
+- **AES International Conference on Spatial and Immersive Audio 2027** (spatial2027.aes.org, aperta): 1-3 settembre 2027, University of Huddersfield. La pagina dice ancora sia "Call for Submissions Now Open" sia "Call for Submissions Opens December 2026"; "Registration Opens March 2027". **Nessuna scadenza sulla pagina.** La pagina dei contributi (aes.org/contributions/2027-aes-international-conference-on-spatial-immersive-audio/) risponde 403, come il 13 e il 14 dic; anche un risultato di ricerca "Call for Submissions" su aes.org risponde 403. Una ricerca non trova la call 2027 indicizzata. Scadenza ancora da leggere nel browser.
+- ***Organised Sound* 32/3 "Art and Craft in Electroacoustic Music"** (post della call sulla lista cec-conference, aperto): scadenza "15 January 2027"; uscita dicembre 2027, Cambridge University Press; invio su ScholarOne secondo le Notes for Contributors. Coordinatori del numero: Manuella Blackburn e Adam Stanovic. Temi, in parafrasi: il suono fatto a mano contro quello automatico o generato, lo studio come laboratorio, il mestiere nell'età dell'IA. La pagina non dà un limite di parole. Mancano 31 giorni.
+- **NIME 2027** (nime2027.org/call/papers, aperta): tema "Sensorial Symbiosis", 21-25 giugno 2027 a Parigi. Titoli, abstract e autori entro il **24 gennaio 2027**; paper finali entro il **31 gennaio 2027**; esiti il 19 marzo 2027; tutte le scadenze alle 23:59 AoE. Paper fra 2.000 e 6.000 parole. Invio su CMT, che secondo la pagina **apre il 21 dicembre 2026** (il file dei convegni, al 3 dic, lo dava aperto dal 4 dic: vale la pagina di stasera). "There will be no extensions."
+
+Ricerche di stasera: 2 WebSearch, 6 WebFetch (2 pagine in 403).
+
+## Aggiornamento del 16 dicembre (giro della sera)
+
+Mancano **19 giorni** (lunedì 4 gennaio 2027).
+
+- **La call, riletta stasera (inmusicconference.com): nulla è cambiato.** "The abstracts submission deadline will be 04 January 2027"; 300-500 parole su EasyChair `inmusic27`; notifica il 31 gennaio; convegno 11-13 giugno 2027, Falmouth. Nessun avviso di proroga; resta "(All dates to be confirmed, subject to change)". Restano anche i residui del 2026 (Venue ad Aalborg, doppia data del capitolo, 27 luglio 2026 contro 26 luglio 2027).
+- **Fonti entrate oggi in `tesi.bib`** (campo `aggiunta = {2026-12-16}`, tutte `da-leggere`, descritte dall'abstract):
+  - Mossa A (lo spazio prima del mix, il pubblico della produzione): `lawrence2019producing` (formati, strumenti e flussi del mix immersivo, con i canali in altezza), `gray2026creating` (Atmos e 360 Reality Audio in ogni fase della produzione), `bourbon2026creative` (micro-decisioni di ripresa e mix in Atmos, lette come *sensemaking*: vicino al registro delle decisioni), `herre2015mpegb` (MPEG-H, la scena a oggetti indipendente dall'impianto, accanto a `mason2016requirements`).
+  - Mossa B (il mapping, gli strumenti): `mathew2017design` (tesi IRCAM sulle interfacce degli strumenti 3D, a partire dalle pratiche) e `gelineck2015haptic` (interfacce di mix 3D che fanno collocare i suoni a mano).
+  - Mossa C (la soglia fra uno e molti): `micheyl2013temporal` (incoerenza temporale e inarmonicità facilitano ciascuna la segregazione) e `krishnan2014segregating` (segregazione per coerenza temporale). Sono la base del risultato della P1: con attacchi sincroni lo spazio non divide.
+- **Nuovo file:** `TESI /preparazione/2026-12-16_organised_sound_art_and_craft.md`. La sua mossa A (il mestiere fra regola e mano) tocca lo stesso nodo della mossa A di qui: va deciso che cosa va dove.

@@ -15,6 +15,8 @@ related: ["[[peeters2011]]", "[[bernardes_tivlib]]", "[[librosa]]"]
 
 *Nota dell'agente (7 dic 2026, giro del pomeriggio, modulo B). Serve a §2.6 (gli strumenti: FluCoMa dentro Max) e a §5.2 (i descrittori). Il testo intero non era raggiungibile: questa nota riporta solo l'abstract. Prima di citare frasi o pagine nella tesi, leggere l'articolo.*
 
+*12 dic 2026: tentativo di lettura, copie bloccate (la scheda Pure di Huddersfield risponde 403 con verifica anti-robot Cloudflare; Unpaywall e Semantic Scholar indicano solo quella scheda, senza PDF; eprints.hud.ac.uk non contiene l'articolo; flucoma.org rimanda solo a MIT Press, che richiede verifica anti-robot). Nota lasciata sul solo abstract, status invariato.*
+
 ## In una frase
 Dall'abstract: gli autori presentano una raccolta di strumenti software per esplorare banche di suoni con il codice, dentro tre ambienti di programmazione creativa, e la usano come pratica musicale e come ricerca guidata dalla pratica.
 

@@ -78,6 +78,100 @@ Fonte: pagina della call su Research Catalogue (https://www.researchcatalogue.ne
 - **Una vigilanza:** la stessa mossa A ("uno o molti") è candidata anche per *Innovation in Music* (4 gen; file `2026-12-06_innovation_in_music.md`, mossa B). Se Copenaghen prende "uno o molti", Falmouth può prendere la pipeline del cap. 4.
 - **Prossimo passo, solo di Lorenzo:** scegliere A o B e scrivere le 200 parole; la bio di 100 si può riprendere da quella di I3DA (`i3da conference /`).
 
+## Aggiornamento del 7 dicembre (giro della sera)
+
+- **Call riletta stasera** (Research Catalogue): nessuna proroga e nessun avviso nuovo. "Submission deadline: Monday, December 14, 2026, 12pm CET"; 200 parole + bio di 100 a info (at) spaes.org; notifica il 14 gen 2027; atti o volumi non nominati.
+- **Stato:** nel log ICST l'abstract per Copenaghen non c'è ancora (ultime sezioni §120–122, tutte sul lavoro di oggi). Restano sette giorni, e il 14 dic è anche la scadenza di *Music and the Moving Image*.
+- **Novità di Lorenzo oggi che toccano la call:**
+  - *Funzioni di forma da Sciarrino* (log §122, proposta NON decisa; `ADM RESEARCH/09_internship/ICST Zurich/funzioni_di_forma_sciarrino_2026-12-07.md`). Per la mossa A è l'elemento più adatto al registro di questa call: Sciarrino dice che lo spazio della musica è "lo spazio mentale", non "lo spazio reale" (p. 60, verificata stasera sull'OCR). L'impianto immersivo promette lo spazio reale; il lavoro di Lorenzo usa lo spazio reale per costruire uno spazio di figure (accumulazione, moltiplicazione, little bang, finestra) che resta mentale. È un modo per dire "broken promise" senza ridurlo a un difetto tecnico.
+  - *Plugin v2.2, regola come curva* (§121): la regola cambia nel tempo da accordo a contraddizione, punto per punto, e ogni valore è scritto in `regola.csv`. Per la mossa B ("who is modelling whom") è la prova concreta: il modello non decide da solo, la curva è una scelta del compositore e resta leggibile.
+  - *GR-Motion* (§120): le quattro tracce dell'étude nascono già in rapporto dentro un solo granulatore. Utile solo se il contributo diventa una listening session (formato C).
+- **Fonti nuove in `tesi.bib` stasera** (mappa del cap. 6) adatte al pubblico di sound studies di Schulze: Voegelin 2010 (`voegelin2010listening`), LaBelle 2015 (`labelle2015background`), Ouzounian 2021, *Stereophonica* (`ouzounian2021stereophonica`), Blesser e Salter 2006 (`blesser2006spaces`). Tutte da leggere: per ora solo titolo e abstract.
+  - Robson et al. 2022 (`robson2022mediating`, abstract): gli artisti del suono situato trovano difficile "understanding their audience's experience". Per il filone 1 è un appoggio dall'interno della comunità: anche chi fa arte immersiva non sa che cosa arriva all'ascolto. È la stessa domanda del protocollo di ascolto ICST.
+  - Alais e Burr 2004 (`alais2004ventriloquist`, letto per intero, nota `literature_notes/alais2004.md`): la vista domina la localizzazione solo quando è precisa (p. 257). Serve solo se la proposta tocca l'immersione audiovisiva.
+- **Filone 3 (*Unsettling Immersion*, concetti come *ma*):** `cerca` trova una tesi di dottorato di Huddersfield, Akama 2015, *Exploring emptiness: an investigation of 'ma' and 'mu' in my sonic composition practice* (senza DOI, PDF aperto: https://eprints.hud.ac.uk/id/eprint/26619/). Non aperta, non in `tesi.bib`. La segnalo solo perché la call nomina *ma*: il lavoro di Lorenzo non tocca quel filone e non conviene forzarlo.
+- **Schema invariato:** A (la promessa della separazione, "uno o molti", ora con lo spazio mentale di Sciarrino) oppure B (chi modella chi, con la regola come curva). La scelta resta di Lorenzo.
+
+## Aggiornamento dell'8 dicembre (giro della sera)
+
+- **Stato:** nel log ICST l'abstract per Copenaghen non c'è ancora (ultima sezione §122, 7 dic). Restano **sei giorni** (lunedì 14 dic, ore 12 CET; 200 parole + bio di 100 a info (at) spaes.org). Oggi Lorenzo ha incontrato Johannes alle 14: se dall'incontro esce una decisione sulle funzioni di forma (§122), va nella mossa A.
+- **Cinque appoggi nuovi in `tesi.bib`** (mappa del cap. 7, stasera), adatti al registro della call perché vengono dal lato *empirico* che la critica umanistica di solito non cita:
+  - Agrawal et al. 2020 (`agrawal2020defining`, letta stasera, nota `literature_notes/agrawal2020.md`): l'immersione "is a psychological concept as opposed to being a property of the system or technology that facilitates an experience" (p. 404); l'idea che "increasing the number of channels and loudspeakers augments immersiveness, irrespective of the content" è "held by a minority in the literature" (p. 406); il sistema "is not the determining factor for every experience" (p. 411). Per il filone 1 è l'appoggio più diretto: la promessa immersiva confonde il sistema con lo stato di chi ascolta.
+  - Slater 2009 (`slater2009place`, letta stasera, nota `literature_notes/slater2009.md`): l'illusione di luogo sta nei limiti fissati dal sistema ("Immersion provides the boundaries within which PI can occur", sez. 3); l'illusione di plausibilità "does not require physical realism" (sez. 5) ed è "far more difficult to achieve than PI" (sez. 7); può esserci anche un'illusione di luogo solo uditiva (sez. 7). Detto per la mossa A (estensione nostra, Slater non parla di musica): l'impianto decide fin dove arriva il "luogo"; che lo spazio porti forma dipende da che cosa succede, cioè dalla composizione. Citare Slater per sezione: il testo letto è il manoscritto accettato, confrontato con PMC.
+  - Rumsey et al. 2005 (`rumsey2005relative`, abstract): nei giudizi sulla qualità della riproduzione multicanale il timbro pesa più dello spazio. Appoggia la mossa A ("rapporti, non posizioni").
+  - Sergi 2013 (`sergi2013knocking`, abstract): la promessa industriale di Atmos, "a 'completely new listening experience'". È la *broken promise* in forma di citazione, se la proposta tocca il cinema.
+  - Barrett e Crispino 2018 (`barrett2018impact`, abstract): la spazializzazione 3D e la comprensione dell'agire umano nella musica acusmatica. Barrett è una figura nota al pubblico di spæs; utile per il filone 2.
+- **Per la mossa B** ("who is modelling whom"): Merlier 2018 (letto stasera, nota `literature_notes/merlier2018.md`) dice che gli strumenti di spazializzazione registrano curve di gesto, non segni (p. 157), e chiede di "liberate space from any hardware contingencies" (p. 158). Il plugin v2.2 fa un passo oltre Merlier: la curva c'è, ma è la regola, scritta e leggibile (`regola.csv`), non il gesto del mouse.
+- **Schema invariato:** A (la promessa della separazione, "uno o molti", con lo spazio mentale di Sciarrino e ora Agrawal e Slater) oppure B (chi modella chi, con la regola come curva e Merlier come contrasto). La scelta e le 200 parole restano di Lorenzo.
+
+## Aggiornamento del 9 dicembre (giro della sera)
+
+- **Call riletta stasera** (Research Catalogue): nessuna proroga e nessun avviso. "Monday, December 14, 2026, 12pm CET"; abstract di 200 parole e bio di "max. 100 words" a info (at) spaes.org; notifica il 14 gennaio 2027; atti o volumi non nominati.
+- **Stato:** nel log ICST l'abstract non c'è ancora (ultima sezione §122, 7 dic; nessun commit di Lorenzo dopo l'8 dic). Restano **cinque giorni**, e lunedì scade anche *Music and the Moving Image*.
+- **Due testi letti stasera per intero, entrambi utili al filone 1 (*Broken Promises*):**
+  - Michael 2026 (`michael2026immersive`, nota `literature_notes/michael2026immersive.md`): "the term immersive often appears vague and ambiguous" (p. 131). Il formato frontale ha suono e visibilità migliori, ma "scored lowest for immersivity" (p. 137); l'ascolto "was not uniform across the space" (p. 141); con otto altoparlanti la sala sembra "more like a research setting than a traditional performance venue", e un ascoltatore propone di nasconderli (p. 147). Per Michael la chiarezza è "a practical precondition" dell'immersione (p. 148). Per la mossa A è un appoggio dall'interno della pratica immersiva: la promessa (essere avvolti) e la chiarezza tirano in direzioni opposte. Limite da sapere: l'immersione è misurata con una sola domanda, senza definirla.
+  - Peters, Marentakis e McAdams 2011 (`peters2011current`, nota `literature_notes/peters2011current.md`): per i compositori l'immersività è l'aspetto più importante (p. 21), ma nell'analisi "is unrelated [...] to any other presented aspect" (p. 22). Il 76 % considera l'impianto del concerto diverso da quello dello studio (p. 14). Lettura nostra, non degli autori: l'immersione è un desiderio staccato dalle proprietà tecniche. Per la mossa B: lo spazio si adatta in sala, a mano; la regola scritta di Lorenzo è un'alternativa leggibile a quell'adattamento.
+- **Dalla mappa del cap. 1 (stasera):** chi descrive la promessa immersiva del cinema (Kerins 2010, 18 citanti in `tesi.bib`; Sergi 2013) non cita mai gli strumenti con cui lo spazio si scrive, e viceversa (0 archi nelle due direzioni). Se l'abstract tocca il cinema, è un modo per dire che la promessa viene raccontata da chi non guarda gli strumenti. `TESI /mappe/cap1_mappa.md`.
+- **Fonte nuova per il registro di sound studies:** Kane 2014, *Sound Unseen* (`kane2014sound`, entrata stasera): la teoria del suono acusmatico, nota al pubblico di Schulze. Da leggere prima di citarla.
+- **Schema invariato:** A (la promessa della separazione, "uno o molti", ora anche con Michael 2026) oppure B (chi modella chi, con la regola come curva, Merlier 2018 e Peters 2011 come contrasto). La scelta e le 200 parole restano di Lorenzo.
+
+## Aggiornamento del 10 dicembre (giro della sera)
+
+- **Call riletta stasera** (Research Catalogue): invariata. "Monday, December 14, 2026, 12pm CET"; 200 parole più una bio di "max. 100 words" a info (at) spaes.org; notifica il 14 gennaio 2027.
+- **Stato:** nel log ICST l'abstract non c'è ancora (ultima sezione §122, 7 dic; nessun commit di Lorenzo dopo l'8 dic). Restano **quattro giorni**, di cui due nel fine settimana; lunedì scade anche *Music and the Moving Image* (file aggiornato stasera). Se manda tutti e due, conviene chiudere Copenaghen sabato 12 (200 parole, nessun dato nuovo da produrre) e lasciare la domenica a MaMI.
+- **Un appoggio nuovo per il filone 1, letto stamattina per intero:** Burson 2015, *The Audible Future: Dolby Atmos and the Immersive Sound of Contemporary Science Fiction* (tesi di master, Georgetown; **senza DOI, non in `tesi.bib`**; nota `ADM RESEARCH/06_bibliography/literature_notes/burson_thesis.md`). È la *broken promise* detta da dentro gli studi sul cinema: Atmos "forecloses possibilities for sonic experimentation by forcing strict adherence to current spatially based conventions for cinematic realism" (p. iii); il mix Atmos di *Guardians of the Galaxy* è "essentially a louder, more detailed version of the Dolby Digital soundtrack" (p. 48); e "every Atmos screening is formally unique depending on the speaker arrangement" (p. 41). Per la mossa A dà il lato industriale della promessa; per la mossa B dice che la precisione del formato "more tightly sutures the sound and image together" (p. 31), cioè che più controllo geometrico non vuol dire più libertà. Essendo una tesi di master, va citata come voce secondaria.
+- **Citazione controllata stasera sul testo** (verifica in `salute_della_tesi.md`): Lewis e Stavropoulos 2025, p. 88, esatta: "it must be understood as an embodied, relational and even political act". La critica di Loveless e Bhagat all'autorità del compositore è solo nel riassunto dell'editoriale (p. 87): se l'abstract la usa, va detto "come riassumono Lewis e Stavropoulos".
+- **Dalla mappa del cap. 4 (stasera, `TESI /mappe/cap4_mappa.md`):** fra i testi di `tesi.bib` chi misura la tensione musicale e chi genera lo spazio per regole non si citano mai (0 archi nelle due direzioni). Per la mossa B ("chi modella chi") è un dettaglio utile: i modelli che oggi muovono lo spazio leggono gesti, descrittori del suono o comportamenti autonomi, mai la scrittura musicale. La regola di Lorenzo legge la partitura (cap. 4) o il rapporto fra suoni (ICST): il modello è il compositore, scritto.
+- **Schema invariato:** A (la promessa della separazione, "uno o molti"; appoggi: P1 preliminare, Agrawal 2020, Michael 2026, ora Burson 2015) oppure B (chi modella chi; appoggi: Lewis e Stavropoulos 2025, Merlier 2018, Peters 2011, la mappa del cap. 4). La scelta e le 200 parole restano di Lorenzo.
+
+## Aggiornamento dell'11 dicembre (sera)
+
+- **Call riletta stasera** (Research Catalogue): invariata. "Monday, December 14, 2026, 12pm CET"; "200 words"; bio "max. 100 words"; info (at) spaes.org; notifica "January 14, 2027". Nessun avviso di proroga.
+- **Stato:** nessun commit di Lorenzo dopo l'8 dic; nel log ICST l'abstract non c'è (ultima sezione §122). È l'ultima sera utile prima del fine settimana: restano sabato, domenica e lunedì mattina.
+- **Letta oggi per intero, la più utile per il filone 1:** Velotti 2023 (`velotti2023immersivity`, nota `ADM RESEARCH/06_bibliography/literature_notes/velotti2023immersivity.md`). "Used loosely, however, “immersive” risks being meaningless since its negation does not seem to change anything" (p. 142); "It is true that in VR the frame has disappeared, but in a sense it persists: I am wearing a headset" (p. 148). Il criterio di Avedon (l'arte come incontro fra controllo e incontrollabile, p. 153) dà alla mossa B un'altra faccia: la regola scritta è il controllo, l'ascolto che la smentisce (P1) è l'incontrollabile. Questo collegamento è una lettura dell'agente, non di Velotti.
+- **Letta oggi per intero, per il filone 2 ("who is modelling whom"):** Rada, Mason e De Sena 2026 (`rada2026immersive`, nota `.../literature_notes/rada2026immersive.md`). Molte produzioni partono dal master stereo, "rather than treating space as a primary musical parameter" (p. 2); e "Dolby does not provide public technical documentation describing how its renderer derives binaural output from ADM file metadata" (p. 14). Quindi il modello che decide l'ascolto finale è il renderer, e nessuno lo vede. Pagine del manoscritto accettato: vanno controllate sulla versione JAES prima di citarle. Solo musica discografica.
+- **Note brevi di oggi:** Dewey, Moore e Lee 2024 ha ora una nota (`.../literature_notes/dewey2024practitioners.md`), ma **solo dall'abstract** (PDF bloccato): non citarla con pagine. Mason et al. 2016 (`mason2016requirements`, letta) chiede che "The reproduction system itself should not be specified in the scene description" (p. 15): è la promessa dell'indipendenza dall'impianto, scritta in un rapporto tecnico. Utile solo se la proposta parla di formato.
+- **Voci entrate oggi in `tesi.bib` utili alla call** (tutte `da-leggere`, note solo dall'abstract o dal campo `perche`):
+  - `mcpherson2024mapping` (McPherson, Morrison, Davison e Wanderley 2024, *JNMR*): il mapping come scelta culturale, non solo tecnica. Filone 2.
+  - `balighi2026embedding` (Balighi 2026, *Organised Sound*): un quadro etico per strumenti che incorporano sensori, mapping e modelli, con installazioni che ascoltano il pubblico. Filone 2.
+  - `barnard2023nightports` (Barnard, Martin e Slater 2023, I3DA): lo stesso concerto in tre versioni, in sala, ibrida e in cuffia. Filone 4 (l'immersione come infrastruttura che cambia).
+  - `carreiro2026espectador` (Carreiro e Opolski 2026): lo spettatore che si personalizza l'ascolto in streaming diventa co-mixer. Filone 4, se la proposta tocca le "bolle" personali.
+  - `matthews2019activating` (Matthews 2019, *Organised Sound*): la musica spaziale come pratica che insegna ad ascoltare. Filone 1, come voce a favore da discutere.
+  - `hultqvist2025sounds` (Hultqvist, Östersjö e Berg 2025): un audio paper. Serve solo come esempio del formato C.
+- **Lista di controllo per lunedì 14:**
+  1. Scegliere A o B (§6). Le 200 parole sono di Lorenzo.
+  2. Contare le parole: abstract al massimo 200, bio al massimo 100 (base: la bio di I3DA in `i3da conference /`).
+  3. Indicare il formato scelto fra i tre della call: relazione di 15–20 minuti, panel, contributo artistico.
+  4. Se l'abstract usa P1, dirlo preliminare (20 prove su 48).
+  5. Mandare per email a info (at) spaes.org, cioè info@spaes.org. La call non indica oggetto né formato del file: abstract e bio nel corpo della mail o in un allegato semplice, con nome, ente e contatto.
+  6. Entro **lunedì 14 dicembre, ore 12 CET** (a Zurigo è la stessa ora). Meglio domenica sera.
+  7. Lo stesso giorno scade *Music and the Moving Image* (file `2026-12-05_music_and_the_moving_image.md`).
+
+## Aggiornamento del 12 dicembre (giro della sera)
+
+- **Call riletta stasera** (Research Catalogue): aperta e invariata. "Monday, December 14, 2026, 12pm CET"; "200 words"; bio "max. 100 words"; info (at) spaes.org; notifica "January 14, 2027". Nessuna proroga. La pagina non chiede oggetto della mail né formato del file.
+- **Stato:** nessun commit di Lorenzo dopo l'8 dic. Nel log ICST l'abstract non c'è (ultima sezione §122, 7 dic). In `ADM RESEARCH/` nessun file nuovo con "abstract", "Copenhagen" o "spaes". Restano domenica 13 e lunedì mattina.
+- **Due domande aperte chiuse dal repository:**
+  - *Testi di Gerriet Krishna Sharma* (§3, "da cercare"): ce ne sono due in `tesi.bib`. Sharma, Zotter e Frank 2014 (`sharma2014orchestrating`, letta, nota `ADM RESEARCH/06_bibliography/literature_notes/sharma2014.md`): due brani per l'IKO come "exploratory works", con una domanda di ricerca artistica sulla sala. Sharma, Frank e Zotter 2019 (`sharma2019evaluation`, *Applied Sciences*, `da-leggere`). Se l'abstract nomina la sala o l'ascolto esplorativo, Sharma 2014 è il ponte con chi legge.
+  - *Bio "da quella di I3DA"* (agg. 6 e 11 dic): in `i3da conference /` non c'è una bio scritta. C'è solo la frase d'apertura del discorso (`Speech_I3DA2026_Lorenzo_Marra.md`, riga 27). La bio di 100 parole va scritta da capo.
+- **Ancora aperto:** le pagine di Rada et al. 2026 sono del manoscritto accettato (nota `rada2026immersive.md`). In un abstract di 200 parole basta citarlo senza pagina.
+- **Lista di controllo finale** (sostituisce quella dell'11 dic, stesse voci più precise):
+  1. Mossa scelta: A o B (§6). Testo di Lorenzo.
+  2. Abstract: al massimo 200 parole, titolo escluso. Contare con uno strumento, non a occhio.
+  3. Bio: al massimo 100 parole, in terza persona; da scrivere (vedi sopra). Dentro: ruolo al Conservatorio di Vicenza, visiting all'ICST di Zurigo, I3DA 2026.
+  4. Titolo della proposta.
+  5. Formato dichiarato: relazione di 15–20 minuti, panel o contributo artistico (listening session, performance lecture, sound lecture, audio paper).
+  6. P1 detto preliminare (20 prove su 48), se usato.
+  7. Mail a info@spaes.org. Oggetto suggerito, non richiesto: "Critical Immersion Studies: proposal, Marra". Abstract e bio nel corpo della mail; allegato PDF solo come copia. Nome, ente, indirizzo email in fondo.
+  8. Ora: **lunedì 14 dicembre, ore 12 CET** (Zurigo è nello stesso fuso). Meglio domenica sera, poi controllare che la mail sia partita.
+- **Scadenza successiva:** *Innovation in Music 2027*, **4 gennaio 2027**, abstract di 300–500 parole su EasyChair (`inmusic27`). Pagina controllata stasera: invariata, nessuna proroga, date del convegno ancora "to be confirmed". File `2026-12-06_innovation_in_music.md`.
+
+## Aggiornamento del 13 dicembre (giro della sera, vigilia della scadenza)
+
+- **Call riletta stasera** (Research Catalogue): invariata. "Submission deadline: Monday, December 14, 2026, 12pm CET"; "Abstract length: 200 words"; bio "max. 100 words"; "info (at) spaes.org"; notifica il 14 gennaio 2027. Nessuna proroga.
+- **Stato:** oggi nessun commit di Lorenzo (solo l'agente e la copia Word). Nel repository non ci sono né l'abstract né la bio. Restano le **12 ore di domani mattina**: la lista di controllo del 12 dic vale così com'è.
+- **Una fonte in più per la mossa sull'immersione come relazione** (entrata stasera, cap. 5, in lettura): Komachi 2026, tesi practice-based di Goldsmiths sul "spatial timbre" di Takemitsu al padiglione Steel di Expo '70 (`komachi2026takemitsu`, aperta). Nell'abstract timbro e distribuzione nello spazio "are shaped together, rather than treated as separate parameters". Utile solo se l'abstract nomina il rapporto fra timbro e spazio; non serve citarla in 200 parole.
+
 ## 7. Prossime scadenze (per i giri successivi)
 
 - *Music and the Moving Image* (14 dic, lo stesso giorno): file preparato il 5 dic sera.
@@ -233,3 +327,7 @@ Conservatorio di Vicenza
 ## 18. INVIATO (13 dic 2026)
 
 Lorenzo ha inviato la mail a info@spaes.org. Notifica attesa il 14 gennaio 2027.
+
+## Chiusura (14 dicembre, sera)
+
+La call è scaduta il 14 dicembre alle 12 CET. La mail risulta inviata il 13 dicembre (§18). Notifica attesa il 14 gennaio 2027.
