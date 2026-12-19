@@ -108,3 +108,5 @@ Tutte trovate stasera con `accademico.py cerca`; nessuna è in `tesi.bib` (contr
   - Se sì, con quale materiale: A (testo che c'è), B (dati da produrre entro gennaio) o C (teorico)?
   - Come si dividono le mosse fra Innovation in Music (4 gen, mossa A di quel file: lo spazio prima del mix) e questa call? La mossa A di qui e la A di Falmouth toccano lo stesso nodo.
   - Il paper ICST resta per 33/1?
+
+*19 dic 2026, sera:* nessuna novità sulla call (pagina non riaperta). Ora sono in `tesi.bib` Brook 2026 (`brook2026tensed`), Blackburn 2026 (`blackburn2026composing`), Giannoutakis e Kocher 2026 (`giannoutakis2026unconcealed`, letta) e Pilgrim et al. 2025 (`pilgrim2025memos`), dati qui come "da aggiungere" o assenti; per la mossa B (il registro come documento del mestiere) sono entrate il 19 dic `donin2007theoretical`, `collins2005synthesis` e `cherry2014quantifying` (ICST §134), e l'ICST §150 propone la scheda di diario base a mano / proposta / decisione come metodo della domanda compositiva.

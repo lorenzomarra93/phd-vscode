@@ -223,3 +223,60 @@ Mancano **19 giorni** (lunedì 4 gennaio 2027).
   - Mossa B (il mapping, gli strumenti): `mathew2017design` (tesi IRCAM sulle interfacce degli strumenti 3D, a partire dalle pratiche) e `gelineck2015haptic` (interfacce di mix 3D che fanno collocare i suoni a mano).
   - Mossa C (la soglia fra uno e molti): `micheyl2013temporal` (incoerenza temporale e inarmonicità facilitano ciascuna la segregazione) e `krishnan2014segregating` (segregazione per coerenza temporale). Sono la base del risultato della P1: con attacchi sincroni lo spazio non divide.
 - **Nuovo file:** `TESI /preparazione/2026-12-16_organised_sound_art_and_craft.md`. La sua mossa A (il mestiere fra regola e mano) tocca lo stesso nodo della mossa A di qui: va deciso che cosa va dove.
+
+## Aggiornamento del 19 dicembre (giro della sera)
+
+Mancano **16 giorni** (lunedì 4 gennaio 2027). Qui solo ciò che è nuovo dal 16 dic.
+
+**Correzione al file.** Gli aggiornamenti del 14 e del 15 dic dicono che Copenaghen e MaMI sono scadute "senza traccia di invio". Non è così: Lorenzo ha inviato i due abstract il 13 dic. Non cambia la divisione delle sedi: Copenaghen ha il lato critico ed estetico (ICST §132), MaMI il film. Nessuna mossa di qui va toccata per questo.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform" (https://easychair.org/conferences/?conf=inmusic27); notifica "31 January 2027"; convegno 11-13 giugno 2027, Falmouth University. Nessun avviso di proroga. Resta "(All dates to be confirmed, subject to change)".
+- Restano i residui del 2026 già segnati: Venue ad Aalborg, iscrizioni verso InMusic26, doppia data del capitolo (27 luglio 2026 contro 26 luglio 2027), keynote e concerti di Aalborg.
+
+### Il punto da decidere prima di tutto (ICST §132, 13 dic)
+
+Nel log ICST c'è un parere, **NON deciso**, che riguarda proprio questa call: se il paper ICST va ad AES Spatial 2027 (Huddersfield), "Innovation in Music (4 gen) diventa superflua [...]: meglio lasciarla". Il parere vale per il progetto ICST, non per la pipeline del cap. 4. Lo schema qui sotto tiene conto di questo.
+
+### Risultati di Lorenzo dal 14 dic (log `ADM RESEARCH/09_internship/ICST_Zurich.md`)
+
+- **Temporal proximity, deciso il 14 dic** (§143.4–143.5). La seconda misura di coppia non è più la correlazione degli inviluppi. Ogni evento cerca l'evento più vicino dell'altro suono: entro 35 ms vale 1, poi scende fino a 0 a metà dell'intervallo locale; tetto di 1 s, memoria di 1,5 s. Prototipo in `ADM RESEARCH/09_internship/ICST Zurich/prototipo_vicinanza_temporale_2026-12-14/`. Valori di prova: insieme 1,00, alternati 0,00, indipendenti 0,57. Funziona anche senza cicli, quindi per musica elettroacustica libera.
+- **Strumento v3f** (§143.5): `ICST Zurich/pipeline/timbro_spazio3.py` (funzione `vicinanza_temporale`), script e pannello in `ICST Zurich/reaper/`; 63 verifiche su 63 nel REAPER simulato. Pannello nuovo "N1", tutto in inglese (§147, `reaper/timbro_spazio3_pannello.jsfx`), **ancora da provare in REAPER**.
+- **Due misure di medio livello, un numero per coppia** (§143.3): spectral overlap e temporal proximity descrivono un rapporto fra due suoni, non un suono. Schema del metodo in sei stadi (§143.6, §144.3; `ICST Zurich/figure/method_schema/`). Per il pubblico di Falmouth è la frase che distingue lo strumento dalla mappa descrittore → posizione.
+- **Senso compositivo della vicinanza temporale** (§145, NON deciso): accordo = antifonia o hocket nello spazio; contraddizione = suoni alternati in un punto (ritmo risultante) o suoni sincroni divisi in due luoghi. Serve soprattutto con ritmi di processo (phasing, GR-Motion). Limite: un solo numero confonde alternato e indipendente.
+- **Miniature ritmiche non periodiche e compito A-B, ADOTTATI il 15 dic** (§146): `ICST Zurich/studio_dati/ascolto/miniature_ritmo_2026-12-15/`. Il controllo della manipolazione passa per R1 e R2 (r +0,95 / −0,95 / controllo +0,07 in R1; +0,96 / −0,96 / +0,04 in R2). Sono misure sugli stimoli, **non ascolti**.
+- **Studio d'ascolto con Hanna Järveläinen** (§141, §148–150). Proposta di Lorenzo (15 dic, NON decisa con lei): due passaggi dello stesso brano, uno armonico (spectral overlap) e uno ritmico (temporal proximity), ognuno in tre versioni: a mano, regola in accordo, regola in contraddizione. Confronto principale: accordo contro contraddizione. Documento: `ICST Zurich/metodologia_2026-12-11/Documento ICST metodologia_v2_2026-12-15.docx` e `proposta_validazione_Hanna_2026-12-15.md`; nota per Hanna `Note_for_Hanna_timbre_space_listening_2026-12-15.docx`. Punto debole dichiarato (§149): se le versioni hanno separazione media diversa, la chiarezza si spiega con la separazione e non con la regola; la domanda nuova è la coerenza.
+- **Incontro con Hanna, lunedì 21 dic** (§150–150.1): pagina `ICST Zurich/metodologia_2026-12-11/Meeting_Hanna_2026-12-21.md`. Una sola domanda d'ascolto; quattro domande a lei (compito, controllo della separazione e del movimento, sala ed etica, manuale). Calendario possibile: materiali congelati verso l'8 gennaio, pilota a metà gennaio, sessioni entro il 29. **Quindi al 4 gennaio non ci saranno dati d'ascolto.** L'esito del 21 dic dirà però quale disegno si può descrivere.
+- **Operazioni di forma** (§151, NON deciso; correzione di Lorenzo §151.1): cambio di partner, luoghi per famiglia di timbro e ritorno, cambio di segno sulla cesura. Lorenzo precisa: prima gli obiettivi del brano, poi le operazioni, il plugin solo se uno schizzo lo chiede.
+- **Paper ICST**: LaTeX v6 `ICST Zurich/paper_latex/timbre_space_v6_2026-12-15.tex` (19 pp.); corpo italiano `ICST Zurich/paper_spazio_timbro.md`, allineato alla v5 il 15 dic, con §4.7 sullo studio d'ascolto. Novità del 16 e 19 dic nel paper: gli atti dello Spatial Audio Gathering 2026 (Leeds) in §2.1, §2.4, §2.5 (nota `ICST Zurich/letteratura_SAG26_2026-12-16.md`) e Catena 2025 letto per intero in §2.5. Il paper indica come sede *Organised Sound* 33/1 (15 mag 2027).
+
+### Fonti di `tesi.bib` nuove dal 16 dic, utili qui
+
+Tutte `da-leggere` salvo dove detto; descritte dal titolo o dall'abstract.
+
+- `madaghiele2026personalising` (Madaghiele, Fasciani, Erdem 2026, *Organised Sound* 31(2), entrata l'11 dic, `letta in parte`; mai citata in questo file). Regola = misura + soglia + segno (somiglianza o dissomiglianza), ma decide in quale loop entra un suono, non dove sta. Precedente più vicino della regola con il segno (ICST §131). Mossa B.
+- `catena2025understanding` (Catena 2025, *Organised Sound* 30(2), **letta per intero il 19 dic**, nota `ADM RESEARCH/06_bibliography/literature_notes/organised_space.md`). L'associazione suono-spazio può essere attesa o smentita (p. 112); le relazioni fra oggetti nella forma sono lasciate a "further research" (p. 113). È la lacuna in cui sta la regola con il segno. Mosse B e C.
+- Mossa A (produzione, rendering, pubblico della call): `woodcock2018elicitation` (sapere esperto per rendere l'audio a oggetti su impianti diversi, *JAES*), `cieciura2023producing` (studio etnografico sulla produzione di esperienze a oggetti), `sugimoto2024specification` (canali, oggetti e scene negli standard), `herre2023mpeg` (MPEG-I), `sibilla2025spatial` (modelli di produzione dell'audio spaziale).
+- Mossa B (regole automatiche, mapping, strumenti): `reiss2018applications` (effetti cross-adaptive e mix automatico), `steinmetz2021automatic` (mix multitraccia automatico), `siedenburg2016comparison` (descrittori in MIR e in psicologia), `schnug2023sound` (*Sound Entities*, pratica di composizione spaziale, *CMJ*), `pocius2024developing` (modelli di spazializzazione per agenti d'improvvisazione).
+- Temporal proximity (mosse B e C): `elhilali2009temporal` e `christiansen2014assessing` (coerenza temporale e formazione dei flussi), accanto a `micheyl2013temporal` e `krishnan2014segregating` del 16 dic.
+- Metodo della domanda compositiva (se l'abstract dice come si valuta): `donin2007theoretical`, `collins2005synthesis`, `cherry2014quantifying` (le tre fonti dell'ICST §134, entrate il 19 dic), `frich2019mapping`, `cox2025beyond`. Per l'ascolto con pochi ascoltatori: `bech2006perceptual` (il manuale chiesto a Hanna), `valentinibotinhao2026direct`.
+- Cautela sull'immersione: `agrawal2022influence` (cambi di spazializzazione e immersione, *JAES*).
+
+**Fonte utile assente da `tesi.bib`:** Seddon 2026, "Adventures in spatial audio across three acousmatic works", atti SAG26, Leeds, pp. 113–118, DOI 10.5281/zenodo.21381974 (dal riferimento del paper ICST; non aggiunta stasera).
+
+### Mosse possibili, aggiornate (schema, non abstract)
+
+- **0. Prima decisione: inviare o no.** Se il progetto ICST va ad AES Spatial 2027 (parere §132, NON deciso), qui restano solo due vie: la pipeline del cap. 4 (mossa A) oppure niente. La call AES 2027 non ha ancora una scadenza pubblica (vedi sotto), quindi non si sa se Falmouth e Huddersfield si pestano i piedi.
+- **A. Lo spazio come parametro di partenza, non come adattamento del master.** Invariata (aggiornamento del 15 dic). Pubblico della produzione; in più `woodcock2018elicitation` e `cieciura2023producing` per dire come la regola arriva al renderer. È la via che non tocca il materiale ICST.
+- **B. Il mapping come rapporto fra due suoni, con il segno.** Rinforzata: due misure di coppia di medio livello (spectral overlap, temporal proximity), una regola con il segno, v3f costruita e verificata. Precedente da nominare: `madaghiele2026personalising`; lacuna detta da `catena2025understanding` (p. 113). Rischio: nessun ascolto prima del 4 gennaio; i numeri sono controlli sugli stimoli. Un abstract può dire "uno studio d'ascolto è previsto per gennaio 2027", non riportarne esiti.
+- **C. Sulla soglia: uno o due flussi, con il ritmo.** Nuova forma della vecchia C. La temporal proximity porta la soglia uno / molti sul tempo (hocket nello spazio contro ritmo risultante in un punto), dove la P1 ha detto di andare. Formato possibile: listening session con le miniature R1 e R2 in accordo e in contraddizione. Rischio: si sovrappone allo studio d'ascolto di gennaio e al paper ICST.
+- **Domande per Lorenzo:** (1) il parere del §132 vale ancora, cioè questa call si lascia o va alla pipeline del cap. 4? (2) se B o C, va bene anticipare a Falmouth materiale che il paper ICST porta a *Organised Sound* 33/1 o ad AES? (3) l'incontro del 21 dic con Hanna cambia che cosa si può promettere per giugno?
+
+### Altre scadenze controllate stasera
+
+- **AES Spatial and Immersive Audio 2027** (spatial2027.aes.org, aperta): 1-3 settembre 2027, University of Huddersfield. La pagina dice ancora sia "Call for Submissions Now Open" sia "Call for Submissions Opens December 2026". **Nessuna scadenza, nessun tema, nessun comitato sulla pagina.** La pagina dei contributi su aes.org dà ancora 403; due ricerche non trovano la call 2027. Nessun file creato.
+- **NYCEMF 2027** (nycemf.org, aperta): "The submission deadline for all works has been extended to **January 31, 2027**" (prima 31 dic). Accetta anche paper (Section II) e installazioni; fixed media fino a 16 canali, multicanale inviato prima come stereo; quota di circa 350 dollari se accettati. Servono opere finite.
+- **AIM-XR 2027** (workshop di IEEE VR, 27-28 feb 2027): oltre al Festival Track (21 gen 2027, 1-2 pp., non archiviato) c'è un **Technical Track con scadenza 23 dicembre 2026** (paper lunghi 4-6 pp. più riferimenti, corti 2-4 pp., atti IEEE Xplore). Il file dei convegni riporta solo il Festival Track.
+
+Pagine e ricerche di stasera: 7 WebFetch (2 in 403), 2 WebSearch.
