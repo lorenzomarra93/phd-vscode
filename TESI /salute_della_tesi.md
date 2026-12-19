@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-17)
+## Controlli automatici (2026-12-19)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,15 +17,17 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 864 voci; citata 78, da-leggere 657, letta 127, scartata 2.
+**Bibliografia** (`bibliografia/tesi.bib`): 905 voci; citata 78, da-leggere 681, letta 140, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 1: Ahrens 2010
 - cap. 1: Cesar 2018
 - cap. 1: Deutsch 2007
+- cap. 1: Glancy 2023
 - cap. 1: Herzog 2013
 - cap. 1: Lim 2023
+- cap. 1: Maffei 2021
 - cap. 1: Marentakis 2011
 - cap. 1: Meneses 2025
 - cap. 1: Moženko 2023
@@ -41,7 +43,6 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Czakon 2025
 - cap. 2: Francombe 2023
 - cap. 2: Frank 2019
-- cap. 2: Gathering 2026
 - cap. 2: Goodchild 2022
 - cap. 2: Huot 2019
 - cap. 2: Lossius 2013
@@ -104,6 +105,8 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Ernst 2014
 - cap. 5: Fairhurst 2014
 - cap. 5: Frank 2019
+- cap. 5: Fujinaga 2016
+- cap. 5: Gathering 2026
 - cap. 5: Gianferrara 2025
 - cap. 5: Giannini 2024
 - cap. 5: Gonzalez 2010
@@ -115,6 +118,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: James 2015
 - cap. 5: Järveläinen 2024
 - cap. 5: Kay 2026
+- cap. 5: Klinge-Strahl 2011
 - cap. 5: Kritikos 2019
 - cap. 5: Lavandier 2014
 - cap. 5: Lee 2027
@@ -151,6 +155,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Lavandier 2024
 - cap. 6: Majdak 2025
 - cap. 6: Meneses 2025
+- cap. 6: Murphy 2020
 - cap. 6: O'Neill 2016
 - cap. 6: Piao 2026
 - cap. 6: Piquet 2023
@@ -159,6 +164,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Saladin 2021
 - cap. 6: Saue 2018
 - cap. 6: Schlecht 2021
+- cap. 6: Schneiderwind 2022
 - cap. 6: Wanderley 2021
 - cap. 6: Waterschoot 2025
 - cap. 6: Wright 2025
@@ -173,7 +179,6 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Fontana 2025
 - cap. 7: Francombe 2024
 - cap. 7: Frieler 2026
-- cap. 7: Gathering 2026
 - cap. 7: Giannini 2024
 - cap. 7: Goodchild 2022
 - cap. 7: Griffiths 2016
@@ -215,25 +220,25 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 17 dicembre 2026: un taglio nuovo, la provenienza dei numeri e dei materiali del capitolo 4. Ho confrontato ogni numero dei §4.5–4.8 con i file da cui viene: `ADM RESEARCH/08_paper_i3da_2026/test 2 accordi/note_test2.md`, `I3da_paper_12_accordi (15 nov)/note_revisione_15nov.md` (tabella "Numeri del testo e da dove vengono"), le due versioni del paper (`backup paper 15 nov (prima del caso di studio 2)/main.tex` e `I3da_paper_12_accordi (15 nov)/main.tex`) e `calibrazione dopo R3/proposta_calibrazione.md`. Perché: i paragrafi sono stati letti due volte (1–15 dic) e le fonti esterne il 16 dic; nessuna lettura ha chiesto da quale materiale viene ciascun numero. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Non ripeto 3/12-6 (L2 scritto conoscendo L1), 5/12-5 (la tabella 4.3 sul materiale sbagliato), 13/12-4 (il §4.7 più debole delle sue prove), 15/12-4 (che cosa è nuovo rispetto all'articolo): due obiezioni di oggi portano a quelle elementi nuovi, e lo dico.*
+*Lettura del 19 dicembre 2026: un taglio nuovo, il rapporto fra il capitolo 4 e il capitolo 5 così come è diventato nel lavoro ICST più recente. Ho letto i §4.7 e §4.9 (con la domanda del §4.1 e l'ultimo capoverso del §4.2) accanto a `ADM RESEARCH/09_internship/ICST_Zurich.md` §106 (prova P1 con attacchi sincroni), §133–§135 (la domanda compositiva principale, la percettiva al suo servizio) e §149 (punti deboli), e alla scheda del capitolo 5 nel file della tesi. Perché è nuovo: i paragrafi sono stati letti in sequenza (1–15 dic), poi le fonti (16 dic) e la provenienza dei numeri (17 dic); nessuna lettura ha messo il capitolo 4 davanti al capitolo 5 di oggi. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Non ripeto 1/12-1 (la risposta vale per costruzione), 1/12-4 (nessun ascolto), 3/12-5 (la rifinitura non è misurata), 8/12-1 (L1 fermo), 13/12-6 (la generalizzazione copre R2 e R3?), 14/12-1 (nessun criterio di fallimento), 14/12-4 (il rimedio ICST cambia contesto), 15/12-6 (le domande vanno ai capitoli sbagliati): quattro obiezioni di oggi le toccano con elementi nuovi, e lo dico.*
 
-**Obiezioni precedenti risolte.** Nessuna. La prosa del capitolo 4 è identica a quella della versione del 16 dicembre (`versioni/2026-12-16_Tesi_Lorenzo_Marra.md`, confronto riga per riga dal titolo del capitolo alla Scheda di lavoro). Restano aperte le 82 obiezioni dal 1 al 16 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
+**Obiezioni precedenti risolte.** Nessuna, prosa identica al 17 dic. Confronto riga per riga fra il capitolo 4 di `versioni/2026-12-17_Tesi_Lorenzo_Marra.md` e quello del file attuale, dal titolo del capitolo alla Scheda di lavoro: nessuna differenza. Cambiano solo le note della Scheda di lavoro (tre righe dell'agente del 17 dic). Restano aperte le 87 obiezioni dal 1 al 17 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
 
 **Le obiezioni più serie**
 
-1. **Nel §4.5 i numeri della calibrazione vengono da un altro brano (§4.5, terzo capoverso).** "Spostare e comprimere la scena [...] rompeva R2: la correlazione fra dinamica e distanza scendeva da 0,95 a 0,21. Ruotarla di 42° rompeva R1 [...]. Una rotazione minima, entro ±30°, conservava le regole". Tutti e tre i numeri sono stati misurati il 3–5 novembre sull'estratto di tredici accordi del quartetto (52 posizioni, 39 a sinistra, baricentro a 42° dal davanti: `proposta_calibrazione.md`; paper prima del 15 nov, righe 863–871). La nota di revisione del 15 novembre li toglie dal paper proprio "perché valevano solo per il vecchio estratto". Nel capitolo stanno nel paragrafo che precede il §4.6, dove il caso di studio sono i dodici accordi (48 posizioni, 24 a sinistra e 24 a destra, media di $x$ −0,06): chi legge li attribuisce ai dodici accordi. Sui dodici accordi lo sbilanciamento che la rotazione di 42° doveva correggere non c'è. Il racconto dei tentativi può restare, ma deve dire su quale materiale sono stati fatti.
+1. **Il capitolo non ha una domanda compositiva, e non usa il metodo della tesi (§4.1, la domanda; §4.2, ultimo capoverso; §4.9, secondo capoverso).** La domanda è: "i caratteri musicali già contenuti in una partitura possono guidare la posizione e il movimento delle sue voci?". È una domanda di fattibilità su uno strumento. Il lavoro ICST ha deciso che la domanda principale è un'altra: "che cosa cambia nel comporre quando l'analisi entra nelle decisioni?" (§134–§135), e che per rispondere "serve una versione senza analisi da confrontare con quella con l'analisi". Il §4.9 fa proprio un'affermazione di questo tipo: "Il risultato conta meno per le singole posizioni che per il punto in cui sposta la decisione spaziale". Ma nel capitolo non c'è niente che la sostenga: nessuna versione a mano dei dodici accordi, nessun registro delle decisioni, nessun diario. Il §2.5 promette per tutta la tesi "registro delle decisioni, versioni regola/mano/caso, ascolto alla cieca"; il capitolo 4 non ne usa nessuno. Il §149, punto 2, segnala lo stesso difetto nel documento ICST ("La domanda principale [...] non ha un metodo"): qui c'è due volte. O il capitolo dichiara di essere lo strumento e non lo studio, o recupera un termine di confronto.
 
-2. **Il capitolo ha avuto due casi di studio e ne racconta uno (§4.6; §4.7, "La diagnosi"; riquadro "Opera e materiali collegati").** Fino al 15 novembre il caso di studio del paper era "a 25-bar excerpt of thirteen homorhythmic chord events" da "an original string quartet composed for this work" (paper, righe 728–729; partitura Dorico `Quartetto archi i3da (nuova versione).dorico`). Il 15 novembre il paper è passato ai dodici accordi del test 2. Nel capitolo il quartetto compare solo come "un estratto di quartetto usato nelle prime prove (tredici accordi)" (§4.7), senza titolo né autore, e il riquadro elenca come opera solo i *Dodici accordi*. La Scheda di lavoro prevedeva invece "Banco di prova: i 12 accordi (Richter, Jóhannsson) e il quartetto". Per un dottorato di ricerca artistica è la scelta sbagliata da nascondere: il quartetto è l'unico brano composto come musica, i dodici accordi sono un test. La tabella 4.3 e il §4.7 poggiano proprio sul quartetto (questo è un elemento nuovo per 5/12-5 e 13/12-4: il "materiale sbagliato" della tabella è il primo caso di studio del paper).
+2. **Il ponte verso il capitolo 5 cambia quattro cose insieme, quindi il capitolo 5 non può confermare la diagnosi (§4.7, ultimo capoverso; §4.9, terzo capoverso).** La diagnosi riguarda l'armonia: "Una regola che dà un posto a ogni suono preso da solo non può rappresentare un carattere che nasce dal rapporto fra i suoni". La domanda passata al capitolo 5 unisce due varianti: "quando la regola legge direttamente i rapporti fra i suoni, e quando i suoni non hanno una partitura". Nel capitolo 5 cambiano insieme la fonte (audio, non partitura), il carattere (colore in comune e sincronia, non tensione armonica), il materiale (suoni di sintesi, non un quartetto) e l'impianto (REAPER e ambisonica, non ADM e 7.1.4). Se il capitolo 5 funziona, non si saprà se è merito del rapporto. L'unica prova diretta della diagnosi è la R1 relazionale, e il §4.7 stesso dice che cosa manca: "per giudicare la regola serve un caso di studio che attraversi la tensione". Questo caso non è previsto né nel capitolo 4 né nelle sezioni del capitolo 5. Elemento nuovo per 13/12-6 e 15/12-6: il problema non è a quale capitolo va la domanda, ma che nessun capitolo la mette alla prova.
 
-3. **Chi ha scritto le note dei dodici accordi, e per che cosa (§4.2, ultimo capoverso; §4.6, primo capoverso; apertura).** Il capitolo dice "una regola che ho scritto prima di scrivere le note" e "nel caso di studio ho agito solo su L2, scrivendo la partitura". `note_test2.md` dice che gli accordi sono "in stile Richter e Jóhannsson, per vedere meglio l'effetto delle regole"; la partitura è prodotta da uno script (`genera_test2.py`, poi `genera_test2_44.py`) e la nota di revisione del 15 novembre chiedeva ancora a Lorenzo se "'written for this work' / 'We wrote the chords'" andasse bene come descrizione (punto 3, senza risposta nel repository). Sono due problemi. Il primo rafforza 3/12-6: L2 non è solo scritto conoscendo L1, è scritto *per mostrarlo* (gli accordi 9 e 11, 12 rifanno 5, 3 e 1 a ottave diverse, che è il controllo interno della pipeline: `note_test2.md`). Il secondo riguarda l'autorialità: se le note le ha scelte Lorenzo e lo script le trascrive, basta dirlo; se sono state proposte in una sessione di lavoro con l'IA, la dichiarazione sull'uso dell'IA (`TESI /dichiarazione_IA.md`) deve nominarlo, perché in questo capitolo L2 è l'atto compositivo.
+3. **"È la stessa conclusione da cui parte il lavoro all'ICST" racconta come conseguenza ciò che era parallelo (§4.7, primo e ultimo capoverso).** Il paragrafo si apre così: "Lo racconto qui per intero, perché porta al capitolo successivo". Il log ICST dice un'altra cronologia. Il 19 ottobre Lorenzo adotta l'asse "uno o molti", con una "mappa delle soglie per somiglianza" (§40): è già un rapporto fra suoni, due settimane prima della prova del 5 novembre. Il "vuoto" della ricerca ICST, "rapporti fra morfologie invece di valori", è scritto il 16 novembre (§51), dopo. Le due linee sono cresciute insieme e si sono incontrate. Va bene, ma va detto così: in una tesi practice-led il valutatore legge il racconto del processo come un dato, e un percorso ricostruito a posteriori indebolisce proprio la parte che dovrebbe mostrare come la pratica produce conoscenza.
 
-4. **La nota iniziale data i numeri al 5 novembre, ma il caso di studio è successivo (nota iniziale; §4.6; §4.8).** "I numeri vengono tutti dall'articolo o dalle prove del 5 novembre 2026". I dodici accordi nascono il 6 novembre (4/2, un accordo ogni 8 s) e passano a 4/4 il 10 novembre (un accordo ogni 4 s, sei dinamiche, forcelle): i numeri del §4.6 e le dodici trasposizioni del §4.8 (media di $x$ da −0,36 a +0,15) vengono dai file `test2_44_*` rigenerati il 15 novembre. Le due versioni danno numeri vicini ma diversi (nel 4/2 la media di $x$ nelle dodici tonalità va da −0,37 a +0,16, `note_test2.md`), perché R2 scala anche $x$ con la dinamica. Il glissando "un sedicesimo di battuta a 60 battiti al minuto" (§4.4) vale solo in 4/4. Il capitolo deve dire quale versione usa, e la nota iniziale va corretta prima che sparisca.
+4. **Il risultato più recente dell'autore mette in dubbio l'effetto su cui poggiano R1 e la diagnosi (§4.6, primo capoverso; §4.7, "La diagnosi"; §4.8).** Il caso di studio è "una partitura di dodici accordi omoritmici": quattro voci che attaccano insieme. La diagnosi lamenta che "L'accordo teso dovrebbe aprirsi, e invece le note che si urtano si toccano", e la R1 relazionale porta le coppie a semitono o settima a 133°. Tutto questo presuppone che allontanare due voci simultanee le faccia sentire separate. La prova P1 con attacchi sincroni (2 dic, §106) dice il contrario: "la sincronia fonde anche coppie ai lati opposti della stanza", e dopo 20 prove "la divisione non segue la disposizione", "lo spazio si sente come rapporto, non raggruppa". È un ascoltatore solo, su suoni di sintesi, a metà prova: non smentisce il capitolo. Ma il capitolo non può ignorarlo. Il §135 dice che "se un rapporto non si sente, non è disponibile al compositore". Elemento nuovo per 1/12-4: non manca solo l'ascolto, c'è un indizio contrario nei dati dell'autore, e riguarda il disegno del caso di studio (l'omoritmia), non solo la sua verifica.
 
-5. **La realizzazione sonora dei dodici accordi non è documentata (riquadro; §4.6, passo a; §4.8).** Il riquadro dice "Realizzazione con campioni in Nuendo 14, Renderer Dolby Atmos 7.1.4, ascolto in binaurale" e il §4.6 "Una realizzazione con campioni in Nuendo suona le quattro parti". La nota di revisione del 15 novembre chiedeva: "I 12 accordi sono passati in Nuendo con suono?" (punto 1) e scriveva nel paper "Nuendo can record the updates as object automation", non "are captured". Nel repository non trovo un audio dei dodici accordi: i video si chiamano `_silent`, e l'unica sessione Nuendo (`Nuendo session/i3da Nuendo Session.npr`) non dice quale brano contiene. Se l'ascolto in binaurale è stato fatto sul quartetto e non sui dodici accordi, l'apertura ("le quattro voci stanno davanti all'ascoltatore") e la 15/12-2 diventano più gravi: non c'è ascolto e forse non c'è suono.
+5. **Il "contraddire la regola" del capitolo 5 e della frase-tesi non ha radice nel capitolo 4 (§4.2, terzo e ultimo capoverso; §4.9, secondo capoverso).** La frase-tesi dice che lo spazio "porta forma propria quando il compositore può seguire o contraddire quelle regole"; l'ipotesi del capitolo 5 dice che "il compositore usa la regola anche contraddicendola". Nel capitolo 4 la parola "contraddire" non compare. L'unico spazio per scostarsi dalla regola è "La rifinitura a mano nella DAW, sul risultato", cioè dopo e fuori dalla regola. Eppure il segno del capitolo 5 (accordo o contraddizione) è esattamente un parametro di L1 messo in mano al compositore, cioè quello che il §4.2 chiama "lavoro futuro": "Esporre L1 al compositore [...] resta lavoro futuro". Il capitolo 4 prepara i rapporti, ma non prepara la scelta del compositore sulla regola, che oggi è il cuore della tesi. Elemento nuovo per 8/12-1 e 3/12-5: il legame esiste già nel lavoro ICST, manca solo nel testo.
 
-**Che cosa regge.** Il §4.6 è coerente con i suoi file: tutti i numeri che ho controllato (tensione 0,03–0,77, $\Delta z$ da −0,54 a +0,66, 24 posizioni su 48 sotto il piano, 19 % → 38 % entro ±30°, 33° in mediana, i tre Re della battuta 1, il La del violino II nelle bb. 1–3) compaiono nella tabella della nota di revisione con il file da cui vengono, e i descrittori dei dodici accordi tornano con la partitura di `note_test2.md` (b. 10: Si♭4, Sol♯5, Si5, La6, un cluster cromatico aperto). Il racconto dell'errore di `chordify` nel §4.3 è vero e documentato (la causa corretta il 6 novembre, non la cache). La catena dai file ai numeri esiste: manca solo nel testo.
+**Che cosa regge.** La diagnosi del §4.7 è il punto più forte del capitolo per un lettore del capitolo 5. È precisa (22° contro 87°, poi 133° contro 47°) e onesta sul prezzo: "L'invarianza alla trasposizione e l'assenza di cambi di lato vengono dalla costruzione, non sono una scoperta". Il passaggio dal valore al rapporto è davvero l'asse del capitolo 5, che lo dice con parole quasi uguali ("quando si leggono i rapporti fra i suoni e non i loro valori"). Il §4.8 anticipa bene la seconda svolta: "un'analisi dell'audio potrebbe prendere il posto della notazione. È la strada del capitolo 5". Il modello L1/L2/L3 regge anche per lo strumento ICST, dove la regola con il suo segno è L1 e i suoni sono L2. La struttura per arrivare al capitolo 5 c'è; manca la dichiarazione di che cosa il capitolo 4 dimostra e che cosa lascia da dimostrare.
 
-**Una domanda per la discussione.** Lei ha cambiato caso di studio cinque giorni prima del convegno. Che cosa non funzionava nel quartetto, e che cosa dice di una regola il fatto che per mostrarla sia servito scrivere una partitura apposta?
+**Una domanda per la discussione.** Il capitolo 4 chiede se una regola può guidare lo spazio; il capitolo 5 chiede che cosa cambia nel comporre. Perché la seconda domanda non vale anche per i dodici accordi, e che cosa avrebbe dovuto conservare del lavoro di novembre, una versione a mano, un registro, per poterle rispondere?
 
 ## Verifica delle citazioni
 
