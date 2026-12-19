@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 905 voci; citata 78, da-leggere 681, letta 140, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 912 voci; citata 78, da-leggere 688, letta 140, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -113,6 +113,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Goodchild 2022
 - cap. 5: Hamilton 2013
 - cap. 5: Harvey 1981
+- cap. 5: Hermes 2019
 - cap. 5: Hořínka 2023
 - cap. 5: Huron 1989
 - cap. 5: James 2015
@@ -137,6 +138,8 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Schubert 2006
 - cap. 5: Schütz 2024
 - cap. 5: Sciarrino 1998
+- cap. 5: Seddon 2021
+- cap. 5: Seddon 2026
 - cap. 5: Suied 2011
 - cap. 5: Topper 2002
 - cap. 5: Valkenburg 2001
@@ -150,9 +153,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Gillies 2020
 - cap. 6: Guastavino 2022
 - cap. 6: He 2017
+- cap. 6: Hendrickx 2015
 - cap. 6: Herck 2024
 - cap. 6: Lavandier 2014
 - cap. 6: Lavandier 2024
+- cap. 6: Maempel 2017
 - cap. 6: Majdak 2025
 - cap. 6: Meneses 2025
 - cap. 6: Murphy 2020
