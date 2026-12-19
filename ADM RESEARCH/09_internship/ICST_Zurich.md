@@ -2971,3 +2971,40 @@ Domanda di Lorenzo: rispetto ai paper studiati, la ricerca e la proposta metodol
   3. L'ipotesi del §1 ("not ... added at the end of the creative process") è quasi la frase di Normandeau 2009: va attribuita.
   4. Manca Madaghiele, Fasciani, Erdem 2026 (OS 31(2)): misura + soglia + segno ±1, per i loop. Precedente più vicino della regola con il segno; citarlo rafforza "none lets the composer choose ... in space".
   5. Compositore = autore della versione a = sperimentatore; due passaggi di un solo brano: dirlo come limite di uno studio esplorativo.
+
+## 150. Preparazione dell'incontro con Hanna del 21 dicembre: parere sulle proposte di GPT (19 dicembre 2026, parere di Claude, NON deciso)
+
+Fonti: quaderno di GPT `~/Downloads/ICST_Timbro_Spazio_Forma.md` (12 sezioni, i file audio e i progetti stanno solo nella libreria di ChatGPT) e appunti di Lorenzo in `ICST Zurich/metodologia_2026-12-11/Hanna meeting.docx` (tre domande: compositiva, percettiva, tecnologica; frase d'apertura "what changes in composing when I let the relation between two sounds guide their spatial distance").
+
+**Da GPT, da tenere:**
+- scegliere un solo esito per gennaio;
+- le versioni da confrontare devono cominciare e finire alla stessa apertura, altrimenti basta l'attacco per rispondere (nelle miniature ritmiche, una strategia basata sul solo attacco darebbe 10/12 risposte giuste: da verificare sui CSV);
+- media sulla griglia uguale, media pesata per energia diversa (S: 52,5° in accordo contro 46,5° in contraddizione): è lo stesso confondente del §149 punto 1;
+- la demo S (cambia solo il partner, la voce 1 si muove di 13° con M2 e di 0° con M1): mostra in un numero che lo strumento è relazionale;
+- consenso, dati e approvazione ZHdK prima del reclutamento;
+- la scheda di diario (base a mano, proposta, decisione: mantenere, correggere, invertire, scartare) come metodo della domanda compositiva.
+
+**Da lasciare fuori lunedì:** TRAME 0.1 (secondo strumento, mai aperto in REAPER), *Il posto del Mi* (brano scritto da GPT con suoni sintetici: in una ricerca practice-led il brano deve essere di Lorenzo; al massimo idee), cluster e memoria, Lock/Capture, il terzo protocollo sulla forma. "Uno o molti" con cinque aperture fisse è un test classico di fusione e separazione spaziale, non mette alla prova le misure né la regola: al massimo una taratura breve, da proporre a Hanna come domanda.
+
+**Proposta per lunedì:** una domanda percettiva, quella già nel PDF inviato (b accordo contro c contraddizione sui due passaggi, a come riferimento); tre domande a Hanna: (1) compito ed esito (scelta forzata sul segno o giudizio di coerenza/chiarezza), (2) come neutralizzare la separazione media e la quantità di movimento (controllo spostato nel tempo? aperture pesate per energia uguali?), (3) partecipanti, sala, etica e dati alla ZHdK; più la richiesta di un manuale (Bech & Zacharov 2006). La domanda compositiva resta la principale (decisione del 16 nov): non è "teorica", ha il suo metodo nel diario. Le sale vanno parcheggiate (Greenwich, tesi). Nei nomi: *temporal proximity*, non "rhythm symmetry"; evitare "verticale/orizzontale".
+
+Calendario possibile: materiali congelati entro ~8 gennaio, pilota a metà gennaio, sessioni entro il 29.
+
+**150.1 Pagina inglese per l'incontro (19 dicembre).** Claude Doc "Meeting with Hanna, 21 December" (https://claude.ai/artifact/KkoeNqBwjSbZ91k3xku266), copia in `ICST Zurich/metodologia_2026-12-11/Meeting_Hanna_2026-12-21.md`. Cinque parti: domanda di ricerca (compositiva, con il diario delle decisioni); strumento e due misure con il segno; una domanda d'ascolto (2 passaggi × a/b/c, confronto principale b contro c, confondente della separazione); quattro domande a Hanna (compito, controllo, sala/etica/partecipanti, manuale); calendario fino al 29 gennaio. Non contiene numeri non verificati (la demo S di GPT è rimasta fuori).
+
+## 151. Operazioni di forma proposte da GPT: quali servono alla composizione (19 dicembre 2026, parere di Claude, NON deciso)
+
+Fonte: quaderno di GPT, §6 (centro e apertura, partner), §7.2 (gruppi di TRAME), §8 (memoria, cluster, processi formali), §9 (*Il posto del Mi*).
+
+**Convincono:**
+1. **Cambio di partner** (§6): con quattro voci la regola lavora su 1–2 e 3–4, poi su 1–3 e 2–4. La regola locale resta la stessa e cambia chi si raggruppa con chi: è forma a livello di sezione, ed è orchestrazione. Costa zero, lo strumento lavora già a coppie. Si prova subito nello studio.
+2. **Luoghi per famiglia di timbro e ritorno** (§8, memoria): pochi posti fissi associati a una qualità sonora; quando una qualità torna, torna il suo posto, anche con un altro strumento. Coincide con la proposta del 3 dicembre "dal passo al luogo" (§109) e con l'associazione suono-spazio di Catena 2025. A mano, senza TRAME. Il gesto formale che ne nasce è la **disattesa** (§8, e l'idea, non il brano, di *Il posto del Mi*): il posto atteso resta vuoto, o lo occupa un'altra famiglia. Funziona solo se il posto è stato prima stabilito con ripetizioni.
+3. **Centro dal moto comune, apertura dal rapporto** (§6): l'apertura resta alla regola, il centro della coppia segue il gesto comune (si scuriscono insieme → la coppia va da una parte). Risponde alla diagnosi del 7 dicembre (la regola fissa le distanze, non il "dove") e rinforza la fusione per destino comune. Per ora a mano sul centro, senza toccare lo strumento.
+4. **Crescendo con espansione contro crescendo con contrazione** (§8): è l'accumulazione/rarefazione già decisa il 7 dicembre, con la logica accordo/contraddizione portata sulla forma. Variante di uno schizzo, non un'operazione nuova.
+5. **Cambio di segno sulla cesura**: accordo in una sezione, contraddizione nella successiva, con lo stesso materiale (cfr. §5.3 di GPT).
+
+**Non convincono:** rotazioni, specchi, retrogradi e inversioni di configurazioni (tema e variazione spaziale): geometria euclidea che l'ascolto segue poco (Catena 2025 p. 113, Schumacher 2022); canone e moto contrario con ritardo (già parcheggiati il 3 dicembre); separare fondamentale, parziali e rumore (è Normandeau 2009); Lock e Capture come funzioni di un nuovo strumento; TRAME in generale (piano dic–gen: strumento congelato).
+
+**Proposta di forma per lo studio (NON decisa):** I, due coppie in accordo, ogni famiglia stabilisce il suo posto; II, cambio di partner con la stessa regola; III, cambio di segno sulla cesura; IV, ritorno delle famiglie ai loro posti, con un posto lasciato vuoto o occupato dall'altra famiglia.
+
+**151.1 Correzione di Lorenzo (19 dicembre).** La scelta delle operazioni dipende dalla composizione e dai suoi obiettivi; che cosa implementare nel plugin viene di conseguenza. La forma in quattro sezioni del §151 resta solo un esempio. Ordine: obiettivi del brano (percorso dell'ascoltatore, materiali e numero di voci, ruolo dello spazio nella forma, durata e sala) → operazioni → plugin, solo quando uno schizzo lo chiede (voce nel blocco 10 del protocollo).
