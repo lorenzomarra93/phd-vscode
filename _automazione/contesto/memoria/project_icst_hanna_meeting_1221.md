@@ -14,3 +14,5 @@ Parere (NON deciso): presentare a Hanna una sola domanda percettiva, b accordo c
 **How to apply:** alla ripresa chiedere com'è andato l'incontro e che cosa ha scelto Hanna. Poi aggiornare [[project-icst-listening-method]] e [[project-icst-plan-dec-jan]].
 
 19 dic, dopo: pagina inglese per l'incontro scritta come Claude Doc "Meeting with Hanna, 21 December" (https://claude.ai/artifact/KkoeNqBwjSbZ91k3xku266) + copia `ICST Zurich/metodologia_2026-12-11/Meeting_Hanna_2026-12-21.md`; ICST_Zurich §150.1.
+
+20 dic: introduzione parlata di ~1 minuto (EN + IT) aggiunta come sezione "Opening" in fondo a Meeting_Hanna_2026-12-21.md; ICST_Zurich §150.3. Il Claude Doc non è aggiornato.

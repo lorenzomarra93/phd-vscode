@@ -56,3 +56,29 @@ One confound I know of: spatial separation alone makes two sounds more distinct.
 | By 29 January | Main sessions; rewrite one passage of the étude from the result |
 
 Later, outside this visit: how stable the spatial writing stays across playback systems and rooms, and spatial form over longer spans.
+
+## Opening (spoken, about one minute)
+
+Added 20 December 2026. Italian version for Lorenzo below.
+
+Thank you for your time. You have already seen the document, so I will keep it short.
+
+I am a composer, and my PhD is about space as a compositional parameter, mainly in music for film and moving image. Here at the ICST I am working on one question: what changes in composing when I let the relation between two sounds decide their distance in space?
+
+I built a tool in REAPER that works with the AmbiPlugins. It analyses two tracks and measures two things: how much spectrum they share at each moment, and how close in time their events fall. From these values it writes the distance between the two sounds as automation on the encoder. I choose the sign of the rule. In agreement, related sounds move closer. In contradiction, they move apart.
+
+The research is practice-led. The main answer comes from composing: I compare what I would do by hand, what the tool proposes, and what I finally keep. But I want to check one thing with listeners. If I spatialise the same passage in agreement and in contradiction, do people hear a difference, and does it go in the direction I predict?
+
+This is where I would like your advice: how to set up the task, and how to make sure that listeners respond to the relation and not just to how far apart the sounds are.
+
+### Italiano
+
+Grazie del tempo. Il documento l'hai già visto, quindi sarò breve.
+
+Sono compositore, e il mio dottorato riguarda lo spazio come parametro compositivo, soprattutto nella musica per film e per immagini. Qui all'ICST lavoro su una domanda: che cosa cambia nel comporre se lascio che il rapporto fra due suoni decida la loro distanza nello spazio?
+
+Ho costruito uno strumento in REAPER che lavora con gli AmbiPlugins. Analizza due tracce e misura due cose: quanto spettro hanno in comune in ogni momento e quanto sono vicini nel tempo i loro eventi. Da questi valori scrive la distanza fra i due suoni come automazione sull'encoder. Il segno della regola lo scelgo io: in accordo i suoni affini si avvicinano, in contraddizione si allontanano.
+
+La ricerca è practice-led. La risposta principale viene dal comporre: confronto quello che farei a mano, quello che propone lo strumento e quello che alla fine tengo. Però voglio verificare una cosa con gli ascoltatori: se spazializzo lo stesso passaggio in accordo e in contraddizione, le persone sentono una differenza, e va nella direzione che prevedo?
+
+Qui mi serve il tuo consiglio: come impostare il compito, e come essere sicuri che gli ascoltatori rispondano al rapporto fra i suoni e non solo a quanto sono lontani.
