@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-19)
+## Controlli automatici (2026-12-20)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,14 +17,16 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 920 voci; citata 78, da-leggere 694, letta 142, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 944 voci; citata 78, da-leggere 714, letta 146, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 1: Ahrens 2010
 - cap. 1: Cesar 2018
+- cap. 1: Cortez 2023
 - cap. 1: Deutsch 2007
 - cap. 1: Glancy 2023
+- cap. 1: Hamilton 2021
 - cap. 1: Herzog 2013
 - cap. 1: Lim 2023
 - cap. 1: Maffei 2021
@@ -71,6 +73,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Deutsch 2007
 - cap. 3: Ferdeghini 2025
 - cap. 3: Fontana 2025
+- cap. 3: Francombe 2019
 - cap. 3: Greene 2016
 - cap. 3: Knox 2021
 - cap. 3: Leonard 2018
@@ -78,6 +81,8 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Moiseiev 2026
 - cap. 3: Moore 2024
 - cap. 3: Moženko 2023
+- cap. 3: Paquier 2013
+- cap. 3: Paquier 2015
 - cap. 3: Ringerud 2024
 - cap. 3: Sazdov 2025
 - cap. 3: Schlecht 2021
@@ -135,6 +140,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Pastiadis 2014
 - cap. 5: Roma 2021
 - cap. 5: Sander 2022
+- cap. 5: Schaik 2003
 - cap. 5: Schubert 2006
 - cap. 5: Schütz 2024
 - cap. 5: Sciarrino 1998
@@ -153,7 +159,6 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Gillies 2020
 - cap. 6: Guastavino 2022
 - cap. 6: He 2017
-- cap. 6: Hendrickx 2015
 - cap. 6: Herck 2024
 - cap. 6: Lavandier 2014
 - cap. 6: Lavandier 2024
@@ -224,25 +229,23 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 19 dicembre 2026: un taglio nuovo, il rapporto fra il capitolo 4 e il capitolo 5 così come è diventato nel lavoro ICST più recente. Ho letto i §4.7 e §4.9 (con la domanda del §4.1 e l'ultimo capoverso del §4.2) accanto a `ADM RESEARCH/09_internship/ICST_Zurich.md` §106 (prova P1 con attacchi sincroni), §133–§135 (la domanda compositiva principale, la percettiva al suo servizio) e §149 (punti deboli), e alla scheda del capitolo 5 nel file della tesi. Perché è nuovo: i paragrafi sono stati letti in sequenza (1–15 dic), poi le fonti (16 dic) e la provenienza dei numeri (17 dic); nessuna lettura ha messo il capitolo 4 davanti al capitolo 5 di oggi. Lettura dell'agente nel ruolo di valutatore esterno di dottorato in composizione e ricerca artistica. Non ripeto 1/12-1 (la risposta vale per costruzione), 1/12-4 (nessun ascolto), 3/12-5 (la rifinitura non è misurata), 8/12-1 (L1 fermo), 13/12-6 (la generalizzazione copre R2 e R3?), 14/12-1 (nessun criterio di fallimento), 14/12-4 (il rimedio ICST cambia contesto), 15/12-6 (le domande vanno ai capitoli sbagliati): quattro obiezioni di oggi le toccano con elementi nuovi, e lo dico.*
+*Lettura del 20 dicembre 2026: un taglio nuovo, il lessico dello spazio. Ho riletto il capitolo 4 intero (prosa identica al 19 dic, confronto riga per riga con `versioni/2026-12-19_Tesi_Lorenzo_Marra.md`) come lo leggerebbe un analista della musica elettroacustica, con le categorie che Lorenzo ha ripreso da Catena 2025 rileggendolo per intero il 19 dic (Note di lavoro del cap. 7: oggetto sonoro spaziale con spaziomorfologia, funzione strutturale, direzionale, referenziale o secondaria, e associazione suono-spazio attesa o smentita, pp. 111–112) e con la spaziomorfologia di Smalley 2007. Perché è nuovo: i paragrafi sono stati letti in sequenza (1–15 dic), poi le fonti (16), la provenienza dei numeri (17), il capitolo 4 davanti al 5 (19); nessuna lettura ha chiesto che cosa fa lo spazio nel capitolo, oltre a dove sta. Non ripeto 16/12-3 (mancano Smalley e le fonti della composizione spaziale: qui il problema non è la citazione ma la categoria), 13/12-5 ("forma" non definita nel §4.7), 4/12-4 (l'altezza degli accordi tesi), 14/12-2 (una voce, un oggetto), 19/12-5 (il "contraddire" del cap. 5): due obiezioni di oggi le toccano con elementi nuovi, e lo dico.*
 
-**Obiezioni precedenti risolte.** Nessuna, prosa identica al 17 dic. Confronto riga per riga fra il capitolo 4 di `versioni/2026-12-17_Tesi_Lorenzo_Marra.md` e quello del file attuale, dal titolo del capitolo alla Scheda di lavoro: nessuna differenza. Cambiano solo le note della Scheda di lavoro (tre righe dell'agente del 17 dic). Restano aperte le 87 obiezioni dal 1 al 17 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`.
+**Obiezioni precedenti risolte.** Nessuna, prosa identica al 19 dic. Restano aperte le 92 obiezioni dal 1 al 19 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`; con quelle di oggi sono 96.
 
 **Le obiezioni più serie**
 
-1. **Il capitolo non ha una domanda compositiva, e non usa il metodo della tesi (§4.1, la domanda; §4.2, ultimo capoverso; §4.9, secondo capoverso).** La domanda è: "i caratteri musicali già contenuti in una partitura possono guidare la posizione e il movimento delle sue voci?". È una domanda di fattibilità su uno strumento. Il lavoro ICST ha deciso che la domanda principale è un'altra: "che cosa cambia nel comporre quando l'analisi entra nelle decisioni?" (§134–§135), e che per rispondere "serve una versione senza analisi da confrontare con quella con l'analisi". Il §4.9 fa proprio un'affermazione di questo tipo: "Il risultato conta meno per le singole posizioni che per il punto in cui sposta la decisione spaziale". Ma nel capitolo non c'è niente che la sostenga: nessuna versione a mano dei dodici accordi, nessun registro delle decisioni, nessun diario. Il §2.5 promette per tutta la tesi "registro delle decisioni, versioni regola/mano/caso, ascolto alla cieca"; il capitolo 4 non ne usa nessuno. Il §149, punto 2, segnala lo stesso difetto nel documento ICST ("La domanda principale [...] non ha un metodo"): qui c'è due volte. O il capitolo dichiara di essere lo strumento e non lo studio, o recupera un termine di confronto.
+1. **Il movimento è nella domanda, ma scompare dalla risposta (§4.1, la domanda; §4.4, "L'uscita"; §4.9, primo capoverso).** La domanda chiede se i caratteri della partitura "possono guidare la posizione e il movimento delle sue voci". La risposta del §4.9 dice: "possono guidare la posizione delle sue voci". Il movimento è caduto, e a ragione: nessuna regola lo produce. Fra un accordo e l'altro c'è un glissando in linea retta di 250 ms, una costante di L1 uguale per tutto il brano ("Anche la durata del glissando è una scelta di L1"); il La del violino II che "scivola" nelle bb. 1–3 è un effetto collaterale della R1, non un moto scritto. Per un analista dello spazio elettroacustico, dopo Smalley, lo spazio musicale è soprattutto moto e cambiamento: traiettorie, velocità, gesti. Il capitolo produce una successione di stati, dodici fotografie con una dissolvenza fissa. O la domanda perde "il movimento", o il capitolo dice che il moto è fuori dalla regola e perché.
 
-2. **Il ponte verso il capitolo 5 cambia quattro cose insieme, quindi il capitolo 5 non può confermare la diagnosi (§4.7, ultimo capoverso; §4.9, terzo capoverso).** La diagnosi riguarda l'armonia: "Una regola che dà un posto a ogni suono preso da solo non può rappresentare un carattere che nasce dal rapporto fra i suoni". La domanda passata al capitolo 5 unisce due varianti: "quando la regola legge direttamente i rapporti fra i suoni, e quando i suoni non hanno una partitura". Nel capitolo 5 cambiano insieme la fonte (audio, non partitura), il carattere (colore in comune e sincronia, non tensione armonica), il materiale (suoni di sintesi, non un quartetto) e l'impianto (REAPER e ambisonica, non ADM e 7.1.4). Se il capitolo 5 funziona, non si saprà se è merito del rapporto. L'unica prova diretta della diagnosi è la R1 relazionale, e il §4.7 stesso dice che cosa manca: "per giudicare la regola serve un caso di studio che attraversi la tensione". Questo caso non è previsto né nel capitolo 4 né nelle sezioni del capitolo 5. Elemento nuovo per 13/12-6 e 15/12-6: il problema non è a quale capitolo va la domanda, ma che nessun capitolo la mette alla prova.
+2. **Il capitolo dice dove sta lo spazio, non che cosa fa (§4.2, secondo capoverso; §4.6; §4.9, secondo capoverso).** Il §4.2 promette che "cambiare una regola cambia la drammaturgia spaziale di tutto il brano"; il §4.6 descrive il risultato in geometria (davanti, dietro, raggio, quota, 19 % e 38 % entro 30°). Fra le due cose manca una categoria. Nei termini di Catena 2025 che Lorenzo ha appena annotato, il retro della b. 10 ha una funzione strutturale (segna il punto più teso della forma), direzionale (porta l'ascolto altrove) o referenziale (il retro degli effetti e delle atmosfere, come nel surround da film)? Il capitolo non lo dice per nessun accordo. Così "drammaturgia" resta una parola, e il §4.9 ("il compositore progetta una volta il rapporto fra musica e spazio") non può essere discusso da chi analizza musica spaziale. Elemento nuovo per 16/12-3: anche citando Smalley, senza una funzione dello spazio il confronto con la letteratura non regge. Lorenzo stesso propone le quattro funzioni come codici del registro (19 dic): il capitolo 4 è il primo posto dove provarle.
 
-3. **"È la stessa conclusione da cui parte il lavoro all'ICST" racconta come conseguenza ciò che era parallelo (§4.7, primo e ultimo capoverso).** Il paragrafo si apre così: "Lo racconto qui per intero, perché porta al capitolo successivo". Il log ICST dice un'altra cronologia. Il 19 ottobre Lorenzo adotta l'asse "uno o molti", con una "mappa delle soglie per somiglianza" (§40): è già un rapporto fra suoni, due settimane prima della prova del 5 novembre. Il "vuoto" della ricerca ICST, "rapporti fra morfologie invece di valori", è scritto il 16 novembre (§51), dopo. Le due linee sono cresciute insieme e si sono incontrate. Va bene, ma va detto così: in una tesi practice-led il valutatore legge il racconto del processo come un dato, e un percorso ricostruito a posteriori indebolisce proprio la parte che dovrebbe mostrare come la pratica produce conoscenza.
+3. **"La tensione va dietro" è un'associazione suono-spazio, presentata come geometria (§4.4, R1; §4.6, "La tensione ha l'effetto più forte"; §4.7, "La diagnosi").** R1 manda le voci degli accordi tesi dietro l'ascoltatore, il §4.5 "riserva il retro alla tensione", la diagnosi del §4.7 dice che "L'accordo teso dovrebbe aprirsi". Sono scelte di senso: dissonanza = apertura = retro. Catena distingue un'associazione che il compositore conferma da una che smentisce. Qui non si sa quale sia. Nel cinema il retro ha una norma: musica e dialogo davanti, "surround speakers [...] for sound effects and atmospheres" (Manolas e Pauletto 2009, p. 42, nelle Note del cap. 3). Mandare dietro la musica più tesa rompe quella norma, e potrebbe essere proprio il punto; ma il capitolo non nomina la norma e tratta la corrispondenza come neutra ("È una scelta di L1"). Elemento nuovo per 4/12-4 e 19/12-5: il cap. 5 e la frase-tesi parlano di seguire o contraddire una regola; il cap. 4 ha già una regola con un senso preciso, e non dice se lo segue o lo rovescia.
 
-4. **Il risultato più recente dell'autore mette in dubbio l'effetto su cui poggiano R1 e la diagnosi (§4.6, primo capoverso; §4.7, "La diagnosi"; §4.8).** Il caso di studio è "una partitura di dodici accordi omoritmici": quattro voci che attaccano insieme. La diagnosi lamenta che "L'accordo teso dovrebbe aprirsi, e invece le note che si urtano si toccano", e la R1 relazionale porta le coppie a semitono o settima a 133°. Tutto questo presuppone che allontanare due voci simultanee le faccia sentire separate. La prova P1 con attacchi sincroni (2 dic, §106) dice il contrario: "la sincronia fonde anche coppie ai lati opposti della stanza", e dopo 20 prove "la divisione non segue la disposizione", "lo spazio si sente come rapporto, non raggruppa". È un ascoltatore solo, su suoni di sintesi, a metà prova: non smentisce il capitolo. Ma il capitolo non può ignorarlo. Il §135 dice che "se un rapporto non si sente, non è disponibile al compositore". Elemento nuovo per 1/12-4: non manca solo l'ascolto, c'è un indizio contrario nei dati dell'autore, e riguarda il disegno del caso di studio (l'omoritmia), non solo la sua verifica.
+4. **Qual è l'oggetto spaziale: l'accordo o la voce? (§4.4, primo capoverso; §4.6; §4.7, "La diagnosi" e tabella 4.3).** Il §4.4 dice: "L'unità spaziale è quindi l'accordo, non la voce singola". Ma gli oggetti ADM sono le voci, i risultati del §4.6 si raccontano per voce (il La del violino II, i tre Re della b. 1, "quattro voci che R1 aveva messo appena dietro il lato"), e la diagnosi del §4.7 misura distanze fra coppie di note. Un analista chiede quale sia l'oggetto sonoro spaziale che l'ascoltatore segue: una figura di quattro punti, o quattro linee che si muovono. Le due letture danno conclusioni diverse: se l'oggetto è l'accordo, la R1 relazionale che "spinge entrambe le voci" è coerente; se è la voce, la nota tenuta che viaggia è un difetto (è la contraddizione già segnalata in 5/12-1, che qui ha la sua radice). Il capitolo deve scegliere e dire quale oggetto ascoltare negli estratti.
 
-5. **Il "contraddire la regola" del capitolo 5 e della frase-tesi non ha radice nel capitolo 4 (§4.2, terzo e ultimo capoverso; §4.9, secondo capoverso).** La frase-tesi dice che lo spazio "porta forma propria quando il compositore può seguire o contraddire quelle regole"; l'ipotesi del capitolo 5 dice che "il compositore usa la regola anche contraddicendola". Nel capitolo 4 la parola "contraddire" non compare. L'unico spazio per scostarsi dalla regola è "La rifinitura a mano nella DAW, sul risultato", cioè dopo e fuori dalla regola. Eppure il segno del capitolo 5 (accordo o contraddizione) è esattamente un parametro di L1 messo in mano al compositore, cioè quello che il §4.2 chiama "lavoro futuro": "Esporre L1 al compositore [...] resta lavoro futuro". Il capitolo 4 prepara i rapporti, ma non prepara la scelta del compositore sulla regola, che oggi è il cuore della tesi. Elemento nuovo per 8/12-1 e 3/12-5: il legame esiste già nel lavoro ICST, manca solo nel testo.
+**Che cosa regge.** La R1 è un'associazione suono-spazio esplicita, scritta e calcolabile: è proprio ciò che Catena 2025 dice che manca all'analisi della spazializzazione, dove ogni compositore usa tecniche proprie e il legame fra suono e spazio resta implicito. Il §4.7 porta già il capitolo dal valore al rapporto, che è il passo da cui Catena dichiara il suo vuoto ("further research" sulle relazioni fra oggetti nella forma, p. 113, nella nota di Lorenzo). Il materiale per rispondere alle quattro obiezioni c'è: basta una riga per accordo che dica la funzione del suo spazio.
 
-**Che cosa regge.** La diagnosi del §4.7 è il punto più forte del capitolo per un lettore del capitolo 5. È precisa (22° contro 87°, poi 133° contro 47°) e onesta sul prezzo: "L'invarianza alla trasposizione e l'assenza di cambi di lato vengono dalla costruzione, non sono una scoperta". Il passaggio dal valore al rapporto è davvero l'asse del capitolo 5, che lo dice con parole quasi uguali ("quando si leggono i rapporti fra i suoni e non i loro valori"). Il §4.8 anticipa bene la seconda svolta: "un'analisi dell'audio potrebbe prendere il posto della notazione. È la strada del capitolo 5". Il modello L1/L2/L3 regge anche per lo strumento ICST, dove la regola con il suo segno è L1 e i suoni sono L2. La struttura per arrivare al capitolo 5 c'è; manca la dichiarazione di che cosa il capitolo 4 dimostra e che cosa lascia da dimostrare.
-
-**Una domanda per la discussione.** Il capitolo 4 chiede se una regola può guidare lo spazio; il capitolo 5 chiede che cosa cambia nel comporre. Perché la seconda domanda non vale anche per i dodici accordi, e che cosa avrebbe dovuto conservare del lavoro di novembre, una versione a mano, un registro, per poterle rispondere?
+**Una domanda per la discussione.** Alla b. 10 il cluster va tutto dietro. Che funzione ha quello spazio nella forma dei dodici accordi, e la sua regola conferma o smentisce ciò che un ascoltatore di cinema si aspetta dal retro, dove di solito la musica non va?
 
 ## Verifica delle citazioni
 
