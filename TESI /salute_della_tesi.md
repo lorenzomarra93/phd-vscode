@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 944 voci; citata 78, da-leggere 714, letta 146, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 947 voci; citata 78, da-leggere 711, letta 152, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -75,6 +75,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Fontana 2025
 - cap. 3: Francombe 2019
 - cap. 3: Greene 2016
+- cap. 3: Kerins 2015
 - cap. 3: Knox 2021
 - cap. 3: Leonard 2018
 - cap. 3: Martin 2023
@@ -134,6 +135,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: McAdams 1994
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
+- cap. 5: Mesík 2026
 - cap. 5: Narmour 2017
 - cap. 5: Nyström 2018
 - cap. 5: Opstal 2010
@@ -213,13 +215,14 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Schubert 2022
 - cap. 7: Sena 2022
 - cap. 7: SpatDIF 2012
-- cap. 7: Stewart 2020
 - cap. 7: Torcoli 2019
 - cap. 7: Touizrar 2026
 - cap. 7: Valle 2009
 - cap. 7: Walstijn 2014
+- cap. 7: Widdess 2021
 - cap. 7: Witek 2021
 - cap. 7: Wright 2025
+- cap. 7: Zhou 2025
 
 **Segni di stile da rivedere** (KISS, niente anticipazioni, niente trattini lunghi):
 
