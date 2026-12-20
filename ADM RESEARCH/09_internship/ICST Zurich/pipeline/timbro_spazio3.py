@@ -458,13 +458,55 @@ def cmd_applica(a):
     neutri = np.clip(lista(a.neutri, 3, 0.5), 0, 1)
     esc = np.clip(lista(a.escursioni, N, 0.5), 0, 1)
     P1 = B.copy()
+    # v3g (20 dic, sperimentale): calibrazione automatica e mappa polare. Spente = v3f identica.
+    #   auto_cal "comune": per ogni asse la calibrazione e' la mediana del descrittore nella selezione (tutti i suoni
+    #     insieme, solo mentre suonano) e l'escursione intera va dal 5o al 95o percentile; "suono": lo stesso, per suono.
+    #     Sull'Elevazione si parte dal 5o percentile (mai sotto l'ascoltatore).
+    #   polare: Sx/Dx = rotazione attorno all'ascoltatore (+ = orario, fino a az_max gradi), Dietro/Davanti =
+    #     distanza (+ = vicino, verso 0,15; - = lontano, verso 1), Elevazione = angolo (fino a el_max gradi).
+    suona = np.stack([np.interp(t, ta, (La[k] > La[k].max() - GATE_DB).astype(float)) > 0.5 for k in range(N)], 1)
+    DEV = np.zeros((G, N, 3))
+    centro = [-1.0, -1.0, -1.0]          # v3g: calibrazione usata con auto_cal "comune" (per il pannello), -1 = nessuna
     if a.mod1:
         for ax in range(3):
             d = assi[ax]
             if 1 <= d <= N_DESCR:
                 q = Qg[:, :, colonna(d, riferita)]
-                off = np.nan_to_num(esc[None, :] * 2 * (q - neutri[ax]) * segni[ax], nan=0.0)
-                P1[:, :, ax] = B[:, :, ax] + a.forza1 * off
+                if a.auto_cal == "off":
+                    dev = 2 * (q - neutri[ax])
+                else:
+                    dev = np.full_like(q, np.nan)
+                    gruppi = [list(range(N))] if a.auto_cal == "comune" else [[k] for k in range(N)]
+                    for gr in gruppi:
+                        vals = q[:, gr][suona[:, gr] & np.isfinite(q[:, gr])]
+                        if vals.size < 3:
+                            continue
+                        lo, me, hi = np.percentile(vals, [5, 50, 95])
+                        if a.auto_cal == "comune":
+                            centro[ax] = float(lo if ax == 2 else me)
+                        if ax == 2:
+                            dev[:, gr] = np.clip((q[:, gr] - lo) / max(hi - lo, 1e-3), 0, 1)
+                        else:
+                            dev[:, gr] = np.clip((q[:, gr] - me) / max((hi - lo) / 2, 1e-3), -1, 1)
+                DEV[:, :, ax] = np.nan_to_num(dev * segni[ax], nan=0.0)
+                if a.liscio1 > 0 and d != 7:          # v3g: lisciatura causale del gesto (l'inviluppo resta veloce)
+                    for k in range(N):
+                        DEV[:, k, ax] = liscia(DEV[:, k, ax], dt, a.liscio1)
+        k1 = a.forza1 * esc[None, :]
+        if a.polare:
+            xb, yb, zb = B[:, :, 0], B[:, :, 1], B[:, :, 2]
+            rb = np.sqrt(xb ** 2 + yb ** 2 + zb ** 2)
+            azb = np.degrees(np.arctan2(xb, yb))
+            elb = np.degrees(np.arctan2(zb, np.maximum(np.hypot(xb, yb), 1e-9)))
+            az = azb + k1 * DEV[:, :, 0] * a.az_max
+            dv = np.clip(k1 * DEV[:, :, 1], -1, 1)
+            r = np.where(dv >= 0, rb - dv * np.maximum(rb - 0.15, 0), rb + (-dv) * np.maximum(1.0 - rb, 0))
+            el = np.clip(elb + k1 * DEV[:, :, 2] * a.el_max, 0, 85)
+            P1[:, :, 0] = r * np.cos(np.radians(el)) * np.sin(np.radians(az))
+            P1[:, :, 1] = r * np.cos(np.radians(el)) * np.cos(np.radians(az))
+            P1[:, :, 2] = r * np.sin(np.radians(el))
+        else:
+            P1 = B + k1[:, :, None] * DEV
     P1 = np.clip(P1, -1, 1)
     P1[:, :, 2] = np.maximum(P1[:, :, 2], 0.0)          # v3c: mai sotto l'ascoltatore (encoder ICST)
 
@@ -485,6 +527,11 @@ def cmd_applica(a):
     uno = float(np.clip(a.sensibilita + LARGHEZZA / 2, 0, 1))
     I, J = np.triu_indices(N, 1)
     s_c = S[:, I, J]                                                   # (G, P)
+    if a.auto_sens:                       # v3g: Sensibilita' come percentile della somiglianza osservata nella selezione
+        vv = s_c[suona[:, I] & suona[:, J] & np.isfinite(s_c)]
+        if vv.size >= 3:
+            molti = float(np.quantile(vv, np.clip(a.sensibilita - LARGHEZZA / 2, 0, 1)))
+            uno = float(np.quantile(vv, np.clip(a.sensibilita + LARGHEZZA / 2, 0, 1)))
     if uno > molti + 1e-6:
         gw = np.clip((s_c - molti) / (uno - molti), 0, 1)
     else:
@@ -608,6 +655,11 @@ def cmd_applica(a):
     elif a.mod3:
         print("ERRORE: l'analisi non contiene gli eventi (analisi precedente alla v3f): rifai l'analisi", file=sys.stderr)
         sys.exit(2)
+    if a.mod3 and a.auto_sens3:
+        vv = RT[suona[:, I] & suona[:, J] & np.isfinite(RT)]
+        if vv.size >= 3:
+            molti3 = float(np.quantile(vv, np.clip(a.sensibilita3 - LARGHEZZA / 2, 0, 1)))
+            uno3 = float(np.quantile(vv, np.clip(a.sensibilita3 + LARGHEZZA / 2, 0, 1)))
     if a.mod3:
         if uno3 > molti3 + 1e-6:
             g3 = np.clip((RT - molti3) / (uno3 - molti3), 0, 1)
@@ -642,7 +694,10 @@ def cmd_applica(a):
                  f"molti={molti:g} uno={uno:g} unione_s={a.unione:g} separazione_s={a.separazione:g} segui={int(a.segui)} "
                  f"ritardo_ms={a.ritardo:g} liscio_s={LISCIO_S:g} rilascio_ms={a.rilascio:g} mod3={int(a.mod3)} "
                  f"regola3={'curva' if a.regola3_csv else f'{a.regola3:g}'} forza3={a.forza3:g} sensibilita3={a.sensibilita3:g} "
-                 f"unione3_s={a.unione3:g} separazione3_s={a.separazione3:g} finestra3_s={a.finestra3:g}\n")
+                 f"unione3_s={a.unione3:g} separazione3_s={a.separazione3:g} finestra3_s={a.finestra3:g} "
+                 f"auto_cal={a.auto_cal} polare={a.polare} az_max={a.az_max:g} el_max={a.el_max:g} "
+                 f"auto_sens={a.auto_sens} auto_sens3={a.auto_sens3} liscio1={a.liscio1:g} "
+                 f"molti3={molti3:g} uno3={uno3:g} centro={'/'.join(f'{c:.4f}' for c in centro)}\n")
         w = csv.writer(fh)
         intest = ["t", "carrier"]
         for k in range(1, N + 1):
@@ -671,6 +726,8 @@ def cmd_applica(a):
         mappa = ", ".join(f"{n} <- {NOMI_MENU[d]}{'' if segni[i] > 0 else ' (invertito)'} calibrazione {neutri[i]:.2f}"
                           for i, (n, d) in enumerate(zip(["Sx/Dx", "Dietro/Davanti", "Elevazione"], assi)) if d)
         print(f"modulo 1: forza {a.forza1:.2f}; {mappa or 'nessun asse collegato'}; brillantezza {a.brillantezza}"
+              + (f"; calibrazione automatica {a.auto_cal}" if a.auto_cal != "off" else "")
+              + (f"; mappa polare (rotazione {a.az_max:g} gradi, quota {a.el_max:g} gradi)" if a.polare else "")
               + (f"; rilascio dell'inviluppo {a.rilascio:g} ms" if 7 in assi else ""))
     else:
         print("modulo 1: spento")
@@ -748,6 +805,14 @@ def main():
     p.add_argument("--unione3", type=float, default=0.3)
     p.add_argument("--separazione3", type=float, default=0.3)
     p.add_argument("--finestra3", type=float, default=1.5, help="memoria della vicinanza temporale (s), v3f")
+    # v3g (20 dic 2026), opzioni sperimentali: spente = comportamento della v3f
+    p.add_argument("--auto-cal", choices=["off", "comune", "suono"], default="off")
+    p.add_argument("--polare", type=int, default=0)
+    p.add_argument("--az-max", type=float, default=90.0)
+    p.add_argument("--el-max", type=float, default=60.0)
+    p.add_argument("--auto-sens", type=int, default=0)
+    p.add_argument("--auto-sens3", type=int, default=0)
+    p.add_argument("--liscio1", type=float, default=0.0, help="lisciatura del singolo suono (s), v3g")
     a = ap.parse_args()
     a.forza1 = float(np.clip(a.forza1, 0, 1))
     a.forza2 = float(np.clip(a.forza2, 0, 1))

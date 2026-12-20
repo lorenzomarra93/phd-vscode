@@ -19,6 +19,10 @@ desc: Timbre and Space 3 (ICST 2026)
 // calcola e scrive X/Y/Z nell'encoder. Servono timbro_spazio3_ascolta.lua acceso; lo script da Actions = WRITE.
 // Il cursore Modo resta solo per compatibilita' con i progetti salvati: non si usa piu'.
 // Attenzione EEL2: niente numeri come 1e-6; i nomi non distinguono maiuscole e minuscole.
+// 20 dicembre 2026 (v3g, cursori 40-46, spenti di default = v3f): mappa XYZ / polare (rotazione, distanza, quota),
+//   calibrazione fissa / automatica (dalla selezione, tutti i suoni o per suono), lisciatura, ampiezza di rotazione
+//   e di quota, Sensibilita' relativa alla selezione nei due blocchi del gruppo. La vista del cubo e' piu' bassa per
+//   fare posto alle righe nuove. Copia di prima in ../archivio/timbro_spazio3_v3g_prima_dei_cursori_2026-12-20/.
 
 options:gmem=ICST_timbro_spazio3
 
@@ -61,6 +65,13 @@ slider36:sens3=0.5<0,1,0.01>-Temporal proximity: sensitivity
 slider37:unione3=0.3<0,10,0.05>-Temporal proximity: join time (s)
 slider38:separaz3=0.3<0,10,0.05>-Temporal proximity: separate time (s)
 slider39:fin3=1.5<0.05,5,0.05>-Temporal proximity: memory (s)
+slider40:mappa=0<0,1,1{XYZ,Polar}>-Single sound: map (polar = rotation, distance, height)
+slider41:cal_auto=0<0,2,1{Fixed,Auto (all sounds),Auto (per sound)}>-Single sound: calibration (auto = from the selection)
+slider42:liscio1=0<0,2,0.05>-Single sound: smoothing (s)
+slider43:az_max=90<10,180,5>-Polar: rotation range (degrees)
+slider44:el_max=60<10,85,5>-Polar: height range (degrees)
+slider45:rel2=0<0,1,1{Off,On}>-Spectral overlap: sensitivity relative to the selection
+slider46:rel3=0<0,1,1{Off,On}>-Temporal proximity: sensitivity relative to the selection
 
 in_pin:none
 out_pin:none
@@ -78,6 +89,9 @@ G_PRITARDO = 920; G_PRILASCIO = 921; G_PESC = 930;
 G_PM3 = 940; G_PREGOLA3 = 941; G_PREGC3 = 942; G_PFORZA3 = 943; G_PSENS3 = 944; G_PUNIONE3 = 945; G_PSEP3 = 946; G_PFIN3 = 947;
 N_D = 7;  // descrittori per punto (v3d: 7 = inviluppo)
 G_CMD = 950; G_VIVO = 952; G_OCC = 953; G_TASTO = 954;
+// v3g: controls of the last run, thresholds used (Many/One of overlap and proximity), calibration centres (auto, all sounds)
+G_PMAPPA = 960; G_PCAL = 961; G_PLISCIO = 962; G_PAZ = 963; G_PEL = 964; G_PREL2 = 965; G_PREL3 = 966;
+G_SOGLIE = 967; G_CENTRO = 971;
 
 // --- memoria locale (8 posti ciascuno) ---
 TPX = 96; TPY = 104; TPZ = 112; SPX = 120; SPY = 128; SPZ = 136; BPX = 144; BPY = 152; MPX = 160; MPY = 168;
@@ -133,7 +147,8 @@ function nome_m(d) ( d == 1 ? "Attack" : d == 2 ? "Brightness" : d == 3 ? "Noisi
 function basso_m(d) ( d == 1 ? "gentle" : d == 2 ? "dark" : d == 3 ? "tonal" : d == 4 ? "sparse" : d == 5 ? "soft" : d == 6 ? "low" : d == 7 ? "decay" : ""; );
 function alto_m(d) ( d == 1 ? "sharp" : d == 2 ? "bright" : d == 3 ? "noisy" : d == 4 ? "dense" : d == 5 ? "loud" : d == 6 ? "high" : d == 7 ? "strike" : ""; );
 function corto_m(d) ( d == 1 ? "attack" : d == 2 ? "bright." : d == 3 ? "noise" : d == 4 ? "dens." : d == 5 ? "dyn." : d == 6 ? "f0" : "env."; );
-function nome_asse(a) ( a == 0 ? "Left / Right" : a == 1 ? "Back / Front" : "Elevation"; );
+function nome_asse(a) ( mappa >= 0.5 ? (a == 0 ? "Rotation" : a == 1 ? "Distance" : "Height")
+                               : (a == 0 ? "Left / Right" : a == 1 ? "Back / Front" : "Elevation"); );
 function lettera(a) ( a == 0 ? " X" : a == 1 ? " Y" : a == 2 ? " Z" : ""; );
 function asse_di(a) ( slider(4 + a); );
 function verso_di(a) ( slider(7 + a); );
@@ -218,7 +233,8 @@ function lincs(u1, v1, w1, u2, v2, w2) local(ax, ay) (
   projc(u2, v2, w2); linea2(ax, ay, pjx, pjy);
 );
 // coordinate shown in the cube for axis a: the descriptor value, flipped if the axis is inverted
-function u_neutro(a) ( asse_di(a) < 1 ? 0.5 : (verso_di(a) >= 0.5 ? 1 - neutro_di(a) : neutro_di(a)); );
+function cal_di(a) local(c) ( cal_auto >= 0.5 ? (c = gmem[G_CENTRO + a]; c < 0 ? 0.5 : c) : neutro_di(a); );
+function u_neutro(a) ( asse_di(a) < 1 ? 0.5 : (verso_di(a) >= 0.5 ? 1 - cal_di(a) : cal_di(a)); );
 // a missing descriptor does not move: the sound stays at the calibration point
 function u_asse(a, q) local(d) (
   d = asse_di(a);
@@ -254,13 +270,26 @@ function minic(id, x, y, w, v, vmin, vmax, attivo) local(u, kx) (
   drag == id ? (u = max(0, min(1, (mouse_x - x) / w));) : (u = -1;);
   u;
 );
+// half-width row: label, small slider, value (v3g)
+function mezza(id, x, y, etich, v, vmin, vmax, txt, attivo) local(u) (
+  setc(attivo ? C_INK : C_OFF); gfx_setfont(1); testo(x, y + 3, etich);
+  u = minic(id, x + 74, y + 2, 50, v, vmin, vmax, attivo);
+  setc(attivo ? C_INK : C_OFF); gfx_setfont(1); testo_d(x + 126, y, 40, 22, txt);
+  u;
+);
+// word tabs (v3g): the current word bold and underlined; returns 1 if clicked
+function parola(x, y, w, str, su, attivo) (
+  gfx_setfont(su ? 7 : 3); setc(attivo ? (su ? C_INK : C_INK3) : C_OFF); testo_c(x, y, w, 20, str);
+  su ? (setc(attivo ? C_INK : C_OFF); gfx_rect(x + 4, y + 18, w - 8, 2););
+  clic && !preso && attivo && dentro(x, y, w, 20) ? (preso = 1; 1) : 0;
+);
 // meter of the current mean: bar in the measure's colour, ticks at the edges of the window (Many / One)
 function misura(x, y, w, etich, v, wa, wb, col, attivo, extra) local(bx, bw) (
   bx = x + 128; bw = w - 128 - 112;
   gfx_setfont(3); setc(attivo ? C_INK2 : C_OFF); testo(x, y, etich);
   setc(C_LIN); gfx_rect(bx, y + 4, bw, 5);
   v >= 0 ? (setc(attivo ? col : C_OFF); gfx_rect(bx, y + 4, bw * v, 5););
-  setc(C_INK3); gfx_rect(bx + wa * bw, y + 1, 1, 11); gfx_rect(bx + wb * bw, y + 1, 1, 11);
+  wa >= 0 ? (setc(C_INK3); gfx_rect(bx + wa * bw, y + 1, 1, 11); gfx_rect(bx + wb * bw, y + 1, 1, 11););
   v >= 0 ? (sprintf(#mt, "%.2f", v); gfx_setfont(7); setc(attivo ? C_INK : C_OFF); testo_d(bx + bw, y - 3, 40, 18, #mt););
   gfx_setfont(6); setc(C_INK3); testo_d(x + w - 66, y - 3, 66, 18, extra);
 );
@@ -331,9 +360,9 @@ pannello(LX, 54, LW, 446);
 titolo(LX, 54, LW, "Single sound", "around its own place");
 spunta(LX + LW - 82, 64, su1, 1, su1 ? "active" : "off");
 clic && !preso && dentro(LX + LW - 84, 62, 76, 20) ? (m1 = su1 ? 0 : 1; tocca(2); preso = 1;);
-V3X = LX + 10; V3Y = 96; V3W = LW - 20; V3H = 244;
+V3X = LX + 10; V3Y = 96; V3W = LW - 20; V3H = 206;
 setc(C_LIN); bordo(V3X, V3Y, V3W, V3H);
-CBX = V3X + V3W / 2; CBY = V3Y + 106; CBS = 64;
+CBX = V3X + V3W / 2; CBY = V3Y + 90; CBS = 50;
 // floor grid
 setc(0xB8B8B8); i = 1;
 loop(3, linc(0, i / 4, 0, 1, i / 4, 0); linc(i / 4, 0, 0, i / 4, 1, 0); i += 1;);
@@ -366,9 +395,13 @@ loop(3,
   a += 1;
 );
 // central axis = the place given by the automation (where the sound sits when the descriptor equals the calibration)
-projc(u_neutro(0), u_neutro(1), u_neutro(2));
-setc(C_INK); gfx_rect(pjx - 5, pjy, 11, 1); gfx_rect(pjx, pjy - 5, 1, 11);
-gfx_setfont(6); setc(C_INK3); testo(pjx + 7, pjy + 2, "central axis");
+cal_auto < 1.5 ? (
+  projc(u_neutro(0), u_neutro(1), u_neutro(2));
+  setc(C_INK); gfx_rect(pjx - 5, pjy, 11, 1); gfx_rect(pjx, pjy - 5, 1, 11);
+  gfx_setfont(6); setc(C_INK3); testo(pjx + 7, pjy + 2, "central axis");
+) : (
+  gfx_setfont(6); setc(C_INK3); testo(V3X + 8, V3Y + 6, "central axis: each sound's own median");
+);
 dati ? (
   percorso ? (
     passo_p = max(1, floor(NPUNTI / 160));
@@ -426,13 +459,20 @@ percorso ? (gfx_rect(V3X + V3W - 63, VBT + 7, 6, 6););
 gfx_setfont(3); testo(V3X + V3W - 48, VBT + 3, "trail");
 clic && !preso && dentro(V3X + V3W - 70, VBT, 64, 20) ? (percorso = !percorso; preso = 1;);
 
+// v3g: control row: map (XYZ / polar) and calibration (fixed / auto from the selection / per sound)
+Y_CTRL = V3Y + V3H + 6;
+gfx_setfont(3); setc(su1 ? C_INK2 : C_OFF); testo(LX + 12, Y_CTRL + 3, "Map");
+parola(LX + 40, Y_CTRL, 40, "XYZ", mappa < 0.5, su1) ? (mappa = 0; tocca(40););
+parola(LX + 80, Y_CTRL, 46, "polar", mappa >= 0.5, su1) ? (mappa = 1; tocca(40););
+gfx_setfont(3); setc(su1 ? C_INK2 : C_OFF); testo(LX + 146, Y_CTRL + 3, "Calibration");
+parola(LX + 206, Y_CTRL, 40, "fixed", cal_auto < 0.5, su1) ? (cal_auto = 0; tocca(41););
+parola(LX + 246, Y_CTRL, 38, "auto", cal_auto >= 0.5 && cal_auto < 1.5, su1) ? (cal_auto = 1; tocca(41););
+parola(LX + 284, Y_CTRL, 64, "per sound", cal_auto >= 1.5, su1) ? (cal_auto = 2; tocca(41););
 // axis rows: descriptor (click = on/off, arrows = change), sign, calibration.
 // The slider holds the descriptor number; negative = chosen but off; 0 = never chosen.
-gfx_setfont(6); setc(C_INK3);
-testo_c(LX + 98, 343, 110, 14, "descriptor (click = on/off)"); testo_c(LX + 222, 343, 30, 14, "sign"); testo_c(LX + 258, 343, 92, 14, "calibration");
 a = 0;
 loop(3,
-  y = 360 + a * 28;
+  y = Y_CTRL + 26 + a * 28;
   d = asse_di(a); da = abs(d);
   setc(su1 ? C_INK : C_OFF); gfx_setfont(1); testo(LX + 12, y + 3, nome_asse(a));
   setc(C_LIN); bordo(LX + 98, y, 110, 22);
@@ -445,15 +485,34 @@ loop(3,
   clic && !preso && dentro(LX + 190, y, 18, 22) ? (slider(4 + a) = da >= N_D ? 1 : da + 1; tocca(4 + a); preso = 1;);
   bottone(LX + 226, y, 22, 22, verso_di(a) >= 0.5 ? "–" : "+", su1);
   clic && !preso && dentro(LX + 226, y, 22, 22) ? (slider(7 + a) = verso_di(a) >= 0.5 ? 0 : 1; tocca(7 + a); preso = 1;);
-  u = minic(30 + a, LX + 260, y + 2, 56, neutro_di(a), 0, 1, d >= 1 && su1);
-  u >= 0 ? (slider(10 + a) = floor(u * 100 + 0.5) / 100; tocca(10 + a););
-  sprintf(#t1, "%.2f", neutro_di(a)); setc(d >= 1 && su1 ? C_INK : C_OFF); gfx_setfont(1); testo_d(LX + 318, y, 30, 22, #t1);
+  cal_auto < 0.5 ? (
+    u = minic(30 + a, LX + 260, y + 2, 56, neutro_di(a), 0, 1, d >= 1 && su1);
+    u >= 0 ? (slider(10 + a) = floor(u * 100 + 0.5) / 100; tocca(10 + a););
+    sprintf(#t1, "%.2f", neutro_di(a));
+  ) : (
+    // auto: the centre comes from the selection (median; for the height, the 5th percentile)
+    gfx_setfont(6); setc(d >= 1 && su1 ? C_INK3 : C_OFF);
+    testo(LX + 260, y + 4, cal_auto >= 1.5 ? "auto, each" : (a == 2 ? "auto, 5th pct" : "auto, median"));
+    cal_auto < 1.5 && gmem[G_CENTRO + a] >= 0 ? sprintf(#t1, "%.2f", gmem[G_CENTRO + a]) : strcpy(#t1, "");
+  );
+  setc(d >= 1 && su1 ? C_INK : C_OFF); gfx_setfont(1); testo_d(LX + 318, y, 30, 22, #t1);
   a += 1;
 );
-// v3d: release of the envelope (active only when the envelope is on an axis)
+// v3g: polar ranges (active with the polar map), smoothing of the gesture; v3d: release of the envelope
+Y_RIGHE = Y_CTRL + 26 + 3 * 28 + 4;
+sprintf(#t1, "±%d°", az_max);
+u = mezza(35, LX + 12, Y_RIGHE, "Turn up to", az_max, 10, 180, #t1, su1 && mappa >= 0.5);
+u >= 0 ? (az_max = max(10, min(180, floor((10 + u * 170) / 5 + 0.5) * 5)); tocca(43););
+sprintf(#t1, "%d°", el_max);
+u = mezza(36, LX + 184, Y_RIGHE, "Rise up to", el_max, 10, 85, #t1, su1 && mappa >= 0.5);
+u >= 0 ? (el_max = max(10, min(85, floor((10 + u * 75) / 5 + 0.5) * 5)); tocca(44););
+liscio1 > 0 ? sprintf(#t1, "%.2f s", liscio1) : strcpy(#t1, "off");
+u = mezza(37, LX + 12, Y_RIGHE + 24, "Smoothing", liscio1, 0, 2, #t1, su1);
+u >= 0 ? (liscio1 = floor(u * 40 + 0.5) / 20; tocca(42););
+// release of the envelope (active only when the envelope is on an axis)
 inv_su = su1 && asse_del(7) >= 0;
 sprintf(#t1, "%d ms", ril_ms);
-u = cursore(34, LX + 12, 450, LW - 24, 80, "Release", sqrt((ril_ms - 5) / 995), 0, 1, #t1, inv_su, 0);
+u = mezza(34, LX + 184, Y_RIGHE + 24, "Release", sqrt((ril_ms - 5) / 995), 0, 1, #t1, inv_su);
 u >= 0 ? (ril_ms = max(5, min(1000, floor(5 + 995 * u * u + 0.5))); tocca(32););
 sprintf(#v1, "%d %%", floor(forza1 * 100 + 0.5));
 u = cursore(1, LX + 12, 474, LW - 24, 80, "Strength", forza1, 0, 1, #v1, su1, 0);
@@ -482,15 +541,27 @@ segno(#v2, regola); u = cursore(20, PX + 22, BY + 30, PW - 34, 92, "Rule", regol
 u >= 0 ? (regola = floor((u * 2 - 1) * 100 + 0.5) / 100; tocca(15););
 sprintf(#v3, "%d %%", floor(forza2 * 100 + 0.5)); u = cursore(21, PX + 22, BY + 64, PW - 34, 92, "Strength", forza2, 0, 1, #v3, su2, 0);
 u >= 0 ? (forza2 = floor(u * 100 + 0.5) / 100; tocca(16););
-sprintf(#v4, "%.2f", sens); u = cursore(22, PX + 22, BY + 86, PW - 34, 92, "Sensitivity", sens, 0, 1, #v4, su2, 0);
+sprintf(#v4, "%.2f", sens); u = cursore(22, PX + 22, BY + 86, PW - 34 - 86, 92, "Sensitivity", sens, 0, 1, #v4, su2, 0);
 u >= 0 ? (sens = floor(u * 100 + 0.5) / 100; tocca(17););
+spunta(PX + PW - 94, BY + 87, rel2 >= 0.5, su2, "relative");
+clic && !preso && su2 && dentro(PX + PW - 96, BY + 85, 86, 20) ? (rel2 = rel2 >= 0.5 ? 0 : 1; tocca(45); preso = 1;);
 sprintf(#v5, "%.2f s", unione); u = cursore(23, PX + 22, BY + 108, PW - 34, 92, "Join", unione, 0, 10, #v5, su2, 0);
 u >= 0 ? (unione = floor(u * 200 + 0.5) / 20; tocca(18););
 sprintf(#v6, "%.2f s", separaz); u = cursore(24, PX + 22, BY + 130, PW - 34, 92, "Separate", separaz, 0, 10, #v6, su2, 0);
 u >= 0 ? (separaz = floor(u * 200 + 0.5) / 20; tocca(19););
 molti = max(0, sens - 0.25); uno = min(1, sens + 0.25);
 gfx_setfont(6); setc(su2 ? C_INK3 : C_OFF);
-sprintf(#t1, "below %.2f: each in its place · above %.2f: one point", molti, uno); testo(PX + 22, BY + 152, #t1);
+rel2 >= 0.5 ? (
+  // relative: Many and One are percentiles of the overlap measured in this selection (values from the last run)
+  pa = floor(molti * 100 + 0.5); pb = floor(uno * 100 + 0.5);
+  gmem[G_PREL2] >= 0.5 && abs(sens - gmem[G_PSENS]) < 0.005 && gmem[G_SOGLIE] >= 0 ? (
+    molti = gmem[G_SOGLIE]; uno = gmem[G_SOGLIE + 1];
+    sprintf(#t1, "relative: percentiles %d and %d of this selection = %.2f and %.2f", pa, pb, molti, uno);
+  ) : (
+    sprintf(#t1, "relative: percentiles %d and %d of the selection (Preview to see them)", pa, pb); molti = -1;
+  );
+) : sprintf(#t1, "below %.2f: each in its place · above %.2f: one point", molti, uno);
+testo(PX + 22, BY + 152, #t1);
 sprintf(#t2, "link %.2f", lm);
 misura(PX + 22, BY + 170, PW - 34, "now: mean overlap", sm, molti, uno, C_OV, su2, dati ? #t2 : "");
 setc(C_LIN); gfx_rect(PX + 12, 282, PW - 24, 1);
@@ -506,8 +577,10 @@ segno(#v2, regola3); u = cursore(40, PX + 22, BY + 30, PW - 34, 92, "Rule", rego
 u >= 0 ? (regola3 = floor((u * 2 - 1) * 100 + 0.5) / 100; tocca(34););
 sprintf(#v3, "%d %%", floor(forza3 * 100 + 0.5)); u = cursore(41, PX + 22, BY + 64, PW - 34, 92, "Strength", forza3, 0, 1, #v3, su3, 0);
 u >= 0 ? (forza3 = floor(u * 100 + 0.5) / 100; tocca(35););
-sprintf(#v4, "%.2f", sens3); u = cursore(42, PX + 22, BY + 86, PW - 34, 92, "Sensitivity", sens3, 0, 1, #v4, su3, 0);
+sprintf(#v4, "%.2f", sens3); u = cursore(42, PX + 22, BY + 86, PW - 34 - 86, 92, "Sensitivity", sens3, 0, 1, #v4, su3, 0);
 u >= 0 ? (sens3 = floor(u * 100 + 0.5) / 100; tocca(36););
+spunta(PX + PW - 94, BY + 87, rel3 >= 0.5, su3, "relative");
+clic && !preso && su3 && dentro(PX + PW - 96, BY + 85, 86, 20) ? (rel3 = rel3 >= 0.5 ? 0 : 1; tocca(46); preso = 1;);
 sprintf(#v5, "%.2f s", fin3); u = cursore(43, PX + 22, BY + 108, PW - 34, 92, "Memory", fin3, 0.05, 5, #v5, su3, 0);
 u >= 0 ? (fin3 = max(0.05, floor((0.05 + u * 4.95) * 20 + 0.5) / 20); tocca(39););
 sprintf(#v6, "%.2f s", unione3); u = cursore(44, PX + 22, BY + 130, PW - 34, 92, "Join", unione3, 0, 10, #v6, su3, 0);
@@ -516,7 +589,16 @@ sprintf(#v7, "%.2f s", separaz3); u = cursore(45, PX + 22, BY + 152, PW - 34, 92
 u >= 0 ? (separaz3 = floor(u * 200 + 0.5) / 20; tocca(38););
 molti3 = max(0, sens3 - 0.25); uno3 = min(1, sens3 + 0.25);
 gfx_setfont(6); setc(su3 ? C_INK3 : C_OFF);
-testo(PX + 22, BY + 174, "1 together · 0 halfway between two events (1 s cap) · applied after overlap");
+rel3 >= 0.5 ? (
+  pa = floor(molti3 * 100 + 0.5); pb = floor(uno3 * 100 + 0.5);
+  gmem[G_PREL3] >= 0.5 && abs(sens3 - gmem[G_PSENS3]) < 0.005 && gmem[G_SOGLIE + 2] >= 0 ? (
+    molti3 = gmem[G_SOGLIE + 2]; uno3 = gmem[G_SOGLIE + 3];
+    sprintf(#t1, "relative: percentiles %d and %d of this selection = %.2f and %.2f", pa, pb, molti3, uno3);
+  ) : (
+    sprintf(#t1, "relative: percentiles %d and %d of the selection (Preview to see them)", pa, pb); molti3 = -1;
+  );
+  testo(PX + 22, BY + 174, #t1);
+) : testo(PX + 22, BY + 174, "1 together · 0 halfway between two events (1 s cap) · applied after overlap");
 sprintf(#t3, "link %.2f", lr);
 misura(PX + 22, BY + 190, PW - 34, "now: mean proximity", rm, molti3, uno3, C_PROX, su3, dati ? #t3 : "");
 
@@ -713,8 +795,9 @@ dati ? (
   setc(C_INK3); gfx_setfont(1); testo(TX + 4, TY + 34, "No data: select the tracks and a time range, then Preview or WRITE.");
 );
 gfx_setfont(6); setc(C_INK3);
-testo(TX, 798, "◉ click = carrier · strength = how far timbre moves that sound from its central axis (0 = still) · Δ = offset from the automation.");
-testo(TX, 814, "Bold descriptors drive an axis (X left/right, Y back/front, Z elevation). overlap, proximity: with the carrier, or with the selected row. link: 0 in its place, 1 joined.");
+testo(TX, 798, "◉ click = carrier · descriptor name in Single sound: click = on/off · strength = how far timbre moves that sound from its central axis (0 = still) · Δ = offset from the automation.");
+testo(TX, 814, mappa >= 0.5 ? "Bold descriptors drive an axis (polar map: X rotation, Y distance, Z height). overlap, proximity: with the carrier, or with the selected row. link: 0 in its place, 1 joined."
+                             : "Bold descriptors drive an axis (X left/right, Y back/front, Z elevation). overlap, proximity: with the carrier, or with the selected row. link: 0 in its place, 1 joined.");
 // first encoder source
 gfx_setfont(3); setc(C_INK2); testo_d(TX + 860, 796, 170, 18, "first encoder source");
 bottone(TX + 1038, 796, 22, 18, "–", 1);
@@ -737,18 +820,22 @@ dati ? (
              (asse_del(7) >= 0 && abs(ril_ms - gmem[G_PRILASCIO]) > 0.5) ||
              (m3 >= 0.5) != (gmem[G_PM3] >= 0.5) || (gmem[G_PREGC3] < 0.5 && abs(regola3 - gmem[G_PREGOLA3]) > 0.005) ||
              abs(forza3 - gmem[G_PFORZA3]) > 0.005 || abs(sens3 - gmem[G_PSENS3]) > 0.005 || abs(fin3 - gmem[G_PFIN3]) > 0.01 ||
-             abs(unione3 - gmem[G_PUNIONE3]) > 0.01 || abs(separaz3 - gmem[G_PSEP3]) > 0.01;
+             abs(unione3 - gmem[G_PUNIONE3]) > 0.01 || abs(separaz3 - gmem[G_PSEP3]) > 0.01 ||
+             (mappa >= 0.5) != (gmem[G_PMAPPA] >= 0.5) || abs(cal_auto - gmem[G_PCAL]) > 0.5 || abs(liscio1 - gmem[G_PLISCIO]) > 0.01 ||
+             (mappa >= 0.5 && (abs(az_max - gmem[G_PAZ]) > 0.5 || abs(el_max - gmem[G_PEL]) > 0.5)) ||
+             (rel2 >= 0.5) != (gmem[G_PREL2] >= 0.5) || (rel3 >= 0.5) != (gmem[G_PREL3] >= 0.5);
   a = 0;
   loop(3,
     abs(max(0, asse_di(a)) - gmem[G_PASSE + a]) > 0.1 || (verso_di(a) >= 0.5) != (gmem[G_PVERSO + a] >= 0.5) ||
-      abs(neutro_di(a) - gmem[G_PNEUTRO + a]) > 0.005 ? cambiati = 1;
+      (cal_auto < 0.5 && abs(neutro_di(a) - gmem[G_PNEUTRO + a]) > 0.005) ? cambiati = 1;
     a += 1;
   );
   k = 0; loop(N, abs(esc_di(k) - gmem[G_PESC + k]) > 0.005 ? cambiati = 1; k += 1;);
   segui >= 0.5 && carrier != CC && gmem[G_PSEGUI] >= 0.5 ? cambiati = 1;
   strcpy(#perche, cambiati ? "Controls changed: press Preview or WRITE. " : "");
   !su1 && !su2 && !su3 ? strcat(#perche, "All modules off: only the automation remains. ") : (
-    su1 ? strcat(#perche, "Single sound on. ") : strcat(#perche, su2 || su3 ? "Single sound off: starting from the encoder curves. " : "Single sound off. ");
+    su1 ? strcat(#perche, mappa >= 0.5 ? (cal_auto >= 0.5 ? "Single sound on (polar, auto calibration). " : "Single sound on (polar). ")
+                                       : (cal_auto >= 0.5 ? "Single sound on (auto calibration). " : "Single sound on. ")) : strcat(#perche, su2 || su3 ? "Single sound off: starting from the encoder curves. " : "Single sound off. ");
     su2 ? (CC >= 1 ? (sprintf(#t1, "Overlap: towards carrier %d. ", gmem[G_SORG + CC - 1]); strcat(#perche, #t1);)
                    : strcat(#perche, "Overlap: each towards whoever resembles it. "))
         : strcat(#perche, "Overlap off. ");

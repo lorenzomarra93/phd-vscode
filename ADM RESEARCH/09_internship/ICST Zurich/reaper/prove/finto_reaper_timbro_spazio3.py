@@ -19,7 +19,8 @@ CART = f1.PROG / "timbro_spazio3_analisi"
 PAN_PAR = ["Modo", "Modulo 1", "Forza 1", "Asse X", "Asse Y", "Asse Z", "Verso X", "Verso Y", "Verso Z",
            "Neutro X", "Neutro Y", "Neutro Z", "Brillantezza", "Modulo 2", "Regola", "Forza 2", "Sensibilita",
            "Unione", "Separazione", "Segui", "Carrier", "Ritardo", "Prima sorgente"] + [f"Escursione {k}" for k in range(1, 9)] + ["Rilascio",
-           "Modulo 3", "Regola 3", "Forza 3", "Sensibilita 3", "Unione 3", "Separazione 3", "Finestra 3"]
+           "Modulo 3", "Regola 3", "Forza 3", "Sensibilita 3", "Unione 3", "Separazione 3", "Finestra 3",
+           "Mappa", "Calibrazione", "Lisciatura", "Rotazione", "Quota", "Relativa 2", "Relativa 3"]   # v3g, 20 dic
 lua_par = "{" + ",".join(f'"{p}"' for p in PAN_PAR) + "}"
 f1.PRELUDIO = f1.PRELUDIO.replace(
     'local pan_par = {"Modo","Regola","Forza","Transizione","Sensibilita","Asse X","Asse Y",\n'
@@ -50,12 +51,13 @@ if PANNELLO_VAL[1] >= 0 then TIMBRO3_TASTO = PANNELLO_VAL[1] end
 assert "Timbro e spazio 3" in f1.PRELUDIO and "Escursione 8" in f1.PRELUDIO
 
 #        modo m1 forza1 ax ay az vx vy vz  nx   ny   nz  brill m2 regola forza2 sens unione sep segui carr rit  prima
-PAN0 = [0, 1, 1.0, 0, 1, 2, 0, 0, 0, 0.5, 0.5, 0.5, 0, 1, 1.0, 1.0, 0.6, 1.0, 0.3, 0, 1, 1500, 1] + [0.5] * 8 + [150, 0, 1.0, 1.0, 0.5, 0.3, 0.3, 0.5]
+PAN0 = [0, 1, 1.0, 0, 1, 2, 0, 0, 0, 0.5, 0.5, 0.5, 0, 1, 1.0, 1.0, 0.6, 1.0, 0.3, 0, 1, 1500, 1] + [0.5] * 8 + [150, 0, 1.0, 1.0, 0.5, 0.3, 0.3, 0.5] + [0, 0, 0.0, 90, 60, 0, 0]
 I = {n: i for i, n in enumerate(["modo", "m1", "forza1", "ax", "ay", "az", "vx", "vy", "vz", "nx", "ny", "nz", "brill",
                                   "m2", "regola", "forza2", "sens", "unione", "sep", "segui", "carrier", "ritardo", "prima"])}
 I.update({f"esc{k}": 22 + k for k in range(1, 9)})
 I["ril"] = 31
 I.update({n: 32 + i for i, n in enumerate(["m3", "regola3", "forza3", "sens3", "unione3", "sep3", "fin3"])})
+I.update({n: 39 + i for i, n in enumerate(["mappa", "cal", "liscio1", "az_max", "el_max", "rel2", "rel3"])})
 
 
 def pan(**kw):
@@ -373,6 +375,33 @@ if __name__ == "__main__":
     esito("solo il ritmo: parte dalle curve sull'encoder", any("Partenza di gruppo e ritmo (modulo 1 spento)" in str(v) for v in g.CONSOLE.values()))
     g = P.lancia(SCRIPT, pan(modo=0, m2=1, m3=0), sel=SEL, ntracce=NT, titolo="30. ritmo spento: il gruppo come prima")
     esito("ritmo spento: console 'Modulo 3 (vicinanza temporale): spento'", any("Modulo 3 (vicinanza temporale): spento" in str(v) for v in g.CONSOLE.values()))
+
+    # v3g (20 dic): i cursori 40-46 del pannello arrivano a Python e tornano nel pannello
+    g = P.lancia(SCRIPT, pan(modo=0, m2=1, ax=2, ay=7, az=6), sel=SEL, ntracce=NT, titolo="31. v3g spenta: base del confronto")
+    Rs = leggi("risultato.csv")
+    testa = (CART / "risultato.csv").read_text().splitlines()[0]
+    esito("v3g spenta: opzioni spente nella riga di commento e nel pannello",
+          "auto_cal=off polare=0" in testa and "auto_sens=0 auto_sens3=0 liscio1=0" in testa
+          and P.gmem.get(960, -9) == 0 and P.gmem.get(971, 0) == -1)
+    g = P.lancia(SCRIPT, pan(modo=0, m2=1, ax=2, ay=7, az=6, mappa=1, cal=1, liscio1=0.5, az_max=120, el_max=45, rel2=1),
+                 sel=SEL, ntracce=NT, titolo="32. v3g: polare, calibrazione automatica, lisciatura, Sensibilita' relativa")
+    Rp = leggi("risultato.csv")
+    testa = (CART / "risultato.csv").read_text().splitlines()[0]
+    esito("v3g: le opzioni arrivano a Python",
+          "auto_cal=comune polare=1 az_max=120 el_max=45 auto_sens=1 auto_sens3=0 liscio1=0.5" in testa)
+    dp = max(np.nanmax(np.abs(colonne(Rp, f"{a}{k}") - colonne(Rs, f"{a}{k}"))) for a in "xyz" for k in range(1, 5))
+    esito(f"v3g: le posizioni cambiano rispetto alla v3f (max {dp:.3f})", dp > 0.05)
+    cen = [P.gmem.get(971 + a, -9) for a in range(3)]
+    esito(f"v3g: soglie e centri nel pannello (molti {P.gmem.get(967, -9):.2f}, uno {P.gmem.get(968, -9):.2f}, centri "
+          f"{', '.join(f'{c:.2f}' for c in cen)})",
+          P.gmem.get(960) == 1 and P.gmem.get(961) == 1 and abs(P.gmem.get(962, 0) - 0.5) < 1e-6 and P.gmem.get(963) == 120
+          and P.gmem.get(965) == 1 and 0 <= P.gmem.get(967, -9) <= P.gmem.get(968, -9) <= 1 and all(0 <= c <= 1 for c in cen))
+    reg = (CART / "registro/registro.csv").read_text().splitlines()
+    esito("v3g: registro con le stesse colonne, opzioni nella colonna versione",
+          len(reg[-1].split(",")) == len(reg[0].split(",")) and "+v3g(polare120-45/cal-comune/liscio0.50/rel2)" in reg[-1])
+    esito("v3g: la console le dice", any("Mappa polare" in str(v) and "Calibrazione automatica" in str(v) for v in g.CONSOLE.values()))
+    g = P.lancia(SCRIPT, pan(modo=0, m2=1, ax=2, ay=7, az=6, cal=2), sel=SEL, ntracce=NT, titolo="33. v3g: calibrazione per suono")
+    esito("calibrazione per suono: nessun centro comune nel pannello", all(P.gmem.get(971 + a, 0) == -1 for a in range(3)))
 
     print("\nRIASSUNTO:", sum(c for _, c in ok_tutti), "di", len(ok_tutti), "verifiche passate")
     for n, c in ok_tutti:

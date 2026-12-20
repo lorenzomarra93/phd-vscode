@@ -153,6 +153,32 @@ Il modulo 3 è a sé, **indipendente dalla sovrapposizione spettrale**: guarda s
 - Nella tabella, la colonna **vicin.** dà il valore con il carrier o con la riga selezionata; nella fascia c'è il legame di ritmo medio dell'istante.
 - Il pannello è più alto (890 px): se lo vedi tagliato, allarga la finestra.
 
+## v3g, opzioni sperimentali (20 dicembre 2026, NON decise)
+
+Nate dalla prova sulle tre tracce di *descriptors tests* (`../../ICST_Zurich.md` §152), dove il plugin "si muoveva poco". **Tutte spente = v3f identica** (simulatore 70/70). Dalla sera del 20 dicembre sono **cursori del pannello** (40–46), spenti di default: un progetto vecchio si apre con le opzioni spente e calcola come la v3f. La finestra `timbro_spazio3_esperimenti.lua` del pomeriggio non serve più (copia in `../archivio/timbro_spazio3_v3g_prima_dei_cursori_2026-12-20/`).
+
+Dove stanno nel pannello:
+- **Single sound**, riga sotto la vista del cubo: *Map* **XYZ / polar** e *Calibration* **fixed / auto / per sound**. Con la mappa polare le righe degli assi si chiamano *Rotation*, *Distance*, *Height*. Con la calibrazione automatica i cursori di calibrazione spariscono e al loro posto c'è il valore usato nell'ultimo calcolo (*auto, median*; per l'Height *auto, 5th pct*); anche la croce *central axis* nel cubo si sposta lì. Con *per sound* non c'è un centro solo.
+- **Single sound**, due righe sopra Strength: *Turn up to* (rotazione massima, ±90°) e *Rise up to* (quota massima, 60°), attive solo con la mappa polare; *Smoothing* (0 = off) e *Release*.
+- **Group**: casella **relative** accanto a ciascuna *Sensitivity*. Dopo un Preview la riga sotto dice quali valori di sovrapposizione (o di vicinanza) corrispondono ai due percentili, e le tacche Molti/Uno del misuratore si spostano lì.
+
+Il pannello va **rimesso** nel progetto (o il progetto riaperto) perché REAPER compili la versione nuova: il 20 dicembre l'istanza di *descriptors tests* è stata sostituita da uno script con gli stessi valori (punto di Undo *Timbro e spazio 3: pannello v3g*). Lo script trova il pannello sia con il nome vecchio nella cache di REAPER (*Timbro e spazio 3*) sia con quello del file dal 15 dicembre (*Timbre and Space 3*): prima, dopo un aggiornamento della lista degli effetti, non l'avrebbe più trovato.
+
+| Opzione | Valori | Che cosa fa |
+|---|---|---|
+| Calibrazione automatica | fixed / auto / per sound | La calibrazione di ogni asse diventa la mediana del descrittore nella selezione (solo mentre i suoni suonano) e l'escursione intera va dal 5° al 95° percentile. *comune*: un valore per tutti, restano le differenze fra i suoni. *suono*: uno per suono, resta solo il movimento di ciascuno. L'Elevazione parte dal 5° percentile (mai sotto l'ascoltatore). Le calibrazioni del pannello vengono ignorate. |
+| Mappa polare | XYZ / polar | Sx/Dx diventa **rotazione** attorno all'ascoltatore (+ orario, fino a *rotazione massima*, 90°); Dietro/Davanti diventa **distanza** (+ vicino, verso 0,15; − lontano, verso 1); Elevazione diventa **angolo** (fino a *quota massima*, 60°). Lo stesso descrittore fa lo stesso gesto da qualunque posto. Nelle coordinate cartesiane, invece, Sx/Dx su un suono già a destra cambia solo la distanza, cioè il volume. |
+| Lisciatura singolo suono | secondi (0 = no) | Lisciatura che guarda solo il passato, sopra quella di 0,15 s dei descrittori. Con 0,5 s rumorosità e f0 smettono di far tremare i suoni (da 120–300 a 10–45°/s). L'inviluppo non viene lisciato. |
+| Sensibilità relativa (overlap, proximity) | casella *relative* | Molti e Uno diventano percentili della somiglianza osservata nella selezione: Sensibilità 0,6 = dal 35° all'85° percentile. Il legame usa tutta la sua escursione anche quando i suoni si somigliano sempre. Accordo e contraddizione danno quantità di movimento simili. |
+
+Il registro non ha colonne nuove: le opzioni accese si aggiungono alla colonna *versione* (per esempio `2026-12-14-v3f+v3g(polare90-60/cal-comune/liscio0.50/rel2)`), e tutte stanno nella prima riga di ogni `risultato.csv` (anche nelle copie in `registro/`), con le soglie usate (`molti`, `uno`, `molti3`, `uno3`) e i centri della calibrazione automatica (`centro`).
+
+**Altre due correzioni della v3g, sempre attive.**
+- Più ascoltatori accesi insieme non rifanno più lo stesso calcolo: ogni pressione del pannello ha un numero (gmem 950) e chi la trova già calcolata (gmem 956) esce. Il 20 dicembre l'ascoltatore era acceso otto volte e ogni tasto faceva otto calcoli e otto passi di Undo.
+- Niente cambia nei calcoli con le opzioni spente.
+
+**Attenzione alla base.** Accendendo il modulo 1 lo script riparte da `timbro_spazio3_analisi/base_automazione.txt`. Se quel file è stato scritto quando l'encoder dava valori sbagliati (il problema del 20 dicembre alle 17:13), le sorgenti saltano: controllalo, o cancellalo perché venga riletto dalle curve di adesso.
+
 ## Destra: spazio
 
 Per ogni suono ci sono tre segni, collegati da una linea:

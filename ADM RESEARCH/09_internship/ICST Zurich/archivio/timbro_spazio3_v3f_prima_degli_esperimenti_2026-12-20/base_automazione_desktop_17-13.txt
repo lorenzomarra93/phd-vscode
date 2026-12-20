@@ -1,0 +1,9 @@
+P 1 0 costante 0.158460
+P 2 1 costante 0.157598
+P 3 2 costante 0.156394
+P 1 9 costante 0.507705
+P 2 10 costante 0.508505
+P 3 11 costante 0.506451
+P 1 18 costante 0.778240
+P 2 19 costante 0.777080
+P 3 20 costante 0.776515

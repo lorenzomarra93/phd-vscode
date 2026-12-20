@@ -47,7 +47,8 @@ local TITOLO       = "Timbro e spazio 3"
 local P = { modo = 0, m1 = 1, forza1 = 2, asse = 3, segno = 6, neutro = 9, brill = 12, m2 = 13, regola = 14,
             forza2 = 15, sens = 16, unione = 17, separazione = 18, segui = 19, carrier = 20, ritardo = 21,
             prima = 22, esc = 23, rilascio = 31,
-            m3 = 32, regola3 = 33, forza3 = 34, sens3 = 35, unione3 = 36, separazione3 = 37, finestra3 = 38 }
+            m3 = 32, regola3 = 33, forza3 = 34, sens3 = 35, unione3 = 36, separazione3 = 37, finestra3 = 38,
+            mappa = 39, cal = 40, liscio1 = 41, az_max = 42, el_max = 43, rel2 = 44, rel3 = 45 }   -- v3g
 -- memoria condivisa (stessa mappa nel pannello)
 local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, modo = 6, t1 = 13, sorg = 20, nomi = 40,
             base = 1000, m1 = 100000, fin = 200000, q = 300000, leg = 530000, ov = 570000, carr = 830000,
@@ -56,12 +57,25 @@ local G = { serie = 0, n = 1, npunti = 2, t0 = 3, dt = 4, modo = 6, t1 = 13, sor
             p_regola = 913, p_regc = 914, p_forza2 = 915, p_sens = 916, p_unione = 917, p_sep = 918, p_segui = 919,
             p_ritardo = 920, p_rilascio = 921, p_esc = 930,
             p_m3 = 940, p_regola3 = 941, p_regc3 = 942, p_forza3 = 943, p_sens3 = 944, p_unione3 = 945, p_sep3 = 946,
-            p_fin3 = 947 }
+            p_fin3 = 947,
+            -- v3g: cursori nuovi dell'ultimo calcolo, soglie usate (molti/uno, molti3/uno3), centri della calibrazione automatica
+            p_mappa = 960, p_cal = 961, p_liscio = 962, p_az = 963, p_el = 964, p_rel2 = 965, p_rel3 = 966,
+            soglie = 967, centro = 971 }
 local MENU = { [0] = "nessuno", "attacco", "brillantezza", "rumorosita'", "densita'", "dinamica", "f0 (altezza)", "inviluppo" }
 local N_D = 7                  -- descrittori per punto (colonne del risultato e memoria condivisa)
 local ASSI = { "Sx/Dx", "Dietro/Davanti", "Elevazione" }
 
 local function avviso(s) reaper.MB(s, TITOLO, 0) end
+
+-- v3g (20 dic 2026): piu' ascoltatori accesi insieme lanciavano lo stesso calcolo piu' volte (otto nel progetto
+-- "descriptors tests"). Ogni pressione del pannello ha un numero (gmem 950): se e' gia' stato calcolato, le copie
+-- successive escono subito. dofile rilegge questo file a ogni pressione, quindi vale anche per gli ascoltatori gia' accesi.
+if TIMBRO3_TASTO ~= nil then
+  reaper.gmem_attach(GMEM)
+  local c = reaper.gmem_read(950)
+  if c ~= 0 and reaper.gmem_read(956) == c then return end
+  reaper.gmem_write(956, c)
+end
 local function clamp(v, a, b) return math.max(a, math.min(b, v)) end
 local qui = debug.getinfo(1, "S").source:match("^@(.*[/\\])") or ""
 local SCRIPT_PY = qui .. "../pipeline/timbro_spazio3.py"
@@ -82,7 +96,8 @@ for t = 0, reaper.CountTracks(0) - 1 do
   for i = 0, reaper.TrackFX_GetCount(tr) - 1 do
     local _, n = reaper.TrackFX_GetFXName(tr, i, "")
     local nl = n:lower()
-    if not pan_tr and nl:find(PANEL_NAME, 1, true) then pan_tr, pan_fx = tr, i end
+    -- il nome nella cache di REAPER puo' essere quello vecchio (italiano) o quello del file dal 15 dic (inglese)
+    if not pan_tr and (nl:find(PANEL_NAME, 1, true) or nl:find("timbre and space 3", 1, true)) then pan_tr, pan_fx = tr, i end
     if nl:find(ENCODER_NAME, 1, true) then
       local np = reaper.TrackFX_GetNumParams(tr, i)
       if np > enc_np then
@@ -154,6 +169,17 @@ local sens3    = clamp(par(P.sens3), 0, 1)
 local unione3  = clamp(par(P.unione3), 0, 10)
 local separaz3 = clamp(par(P.separazione3), 0, 10)
 local fin3     = clamp(par(P.finestra3), 0.05, 5)
+-- v3g (20 dic 2026): mappa polare, calibrazione automatica, lisciatura, Sensibilita' relativa. Con un pannello vecchio
+-- (senza i cursori 40-46) restano spente: il calcolo e' quello della v3f.
+local v3g      = reaper.TrackFX_GetNumParams(pan_tr, pan_fx) > P.rel3
+local polare   = v3g and acceso(P.mappa) or false
+local cal_auto = v3g and clamp(math.floor(par(P.cal) + 0.5), 0, 2) or 0
+local liscio1  = v3g and clamp(par(P.liscio1), 0, 2) or 0
+local az_max   = v3g and clamp(par(P.az_max), 10, 180) or 90
+local el_max   = v3g and clamp(par(P.el_max), 10, 85) or 60
+local rel2     = v3g and acceso(P.rel2) or false
+local rel3     = v3g and acceso(P.rel3) or false
+local CAL_NOME = { [0] = "off", "comune", "suono" }
 -- modulo 1 spento (o senza effetto) e gruppo acceso: il gruppo parte dalle curve presenti sull'encoder
 local m1_attivo = m1 and forza1 > 0 and (assi[1] + assi[2] + assi[3]) > 0
 local solo_gruppo = (m2 or m3) and not m1_attivo
@@ -620,14 +646,18 @@ if regola_auto then cmd = cmd .. string.format(' --regola-csv "%s"', FILE_R) end
 cmd = cmd .. string.format(' --mod3 %d --regola3 %.4f --forza3 %.4f --sensibilita3 %.4f --unione3 %.3f --separazione3 %.3f'
   .. ' --finestra3 %.3f', m3 and 1 or 0, regola3, forza3, sens3, unione3, separaz3, fin3)
 if regola3_auto then cmd = cmd .. string.format(' --regola3-csv "%s"', FILE_R3) end
+-- v3g: dai cursori 40-46 del pannello (spenti = v3f)
+cmd = cmd .. string.format(' --auto-cal %s --polare %d --az-max %.1f --el-max %.1f --auto-sens %d --auto-sens3 %d --liscio1 %.3f',
+  CAL_NOME[cal_auto], polare and 1 or 0, az_max, el_max, rel2 and 1 or 0, rel3 and 1 or 0, liscio1)
 local uscita = esegui(cmd)
 if not uscita then avviso("Python si e' fermato durante il calcolo: il messaggio e' nella console.") return end
 
 local function leggi_csv(percorso)
   local f = io.open(percorso, "r")
   if not f then return nil end
-  local righe, testa = {}, nil
+  local righe, testa, commento = {}, nil, nil
   for riga in f:lines() do
+    if riga:sub(1, 1) == "#" then commento = commento or riga end
     if riga:sub(1, 1) ~= "#" then
       local campi = {}
       for v in (riga .. ","):gmatch("([^,]*),") do campi[#campi + 1] = v end
@@ -635,10 +665,22 @@ local function leggi_csv(percorso)
     end
   end
   f:close()
-  return righe, testa
+  return righe, testa, commento
 end
 
-local R, testa = leggi_csv(RIS)
+local R, testa, commento = leggi_csv(RIS)
+-- v3g: soglie usate e centri della calibrazione automatica, dalla riga di commento del risultato
+local function campo(nome)
+  return commento and tonumber((commento .. " "):match(" " .. nome .. "=([%-%d%.eE+]+) ")) or nil
+end
+local centri = { -1, -1, -1 }
+if commento then
+  local c = commento:match(" centro=([^ ]+)")
+  if c then
+    local a = 1
+    for v in c:gmatch("[^/]+") do centri[a] = tonumber(v) or -1; a = a + 1 end
+  end
+end
 if not R or #R ~= npunti then avviso("Il file del risultato manca o e' incompleto:\n" .. RIS) return end
 local COL = {}
 for i, nome in ipairs(testa) do COL[nome] = i end
@@ -744,6 +786,11 @@ W(G.p_rilascio, rilascio)
 W(G.p_m3, m3 and 1 or 0); W(G.p_regola3, regola3); W(G.p_regc3, regola3_auto and 1 or 0); W(G.p_forza3, forza3)
 W(G.p_sens3, sens3); W(G.p_unione3, unione3); W(G.p_sep3, separaz3); W(G.p_fin3, fin3)
 for k = 1, 8 do W(G.p_esc + k - 1, k <= N and esc[k] or 0) end
+W(G.p_mappa, polare and 1 or 0); W(G.p_cal, cal_auto); W(G.p_liscio, liscio1); W(G.p_az, az_max); W(G.p_el, el_max)
+W(G.p_rel2, rel2 and 1 or 0); W(G.p_rel3, rel3 and 1 or 0)
+W(G.soglie, campo("molti") or -1); W(G.soglie + 1, campo("uno") or -1)
+W(G.soglie + 2, campo("molti3") or -1); W(G.soglie + 3, campo("uno3") or -1)
+for a = 1, 3 do W(G.centro + a - 1, (cal_auto == 1 and centri[a]) or -1) end
 for k = 1, N do
   W(G.sorg + k - 1, sorg[k].num)
   local nm = nomi[k] or ""
@@ -813,6 +860,14 @@ if fv then
     end
   end
 end
+-- v3g: le opzioni accese vanno nella colonna versione (senza virgole: il registro resta con le stesse colonne)
+local v3g_parti = {}
+if polare then v3g_parti[#v3g_parti + 1] = string.format("polare%.0f-%.0f", az_max, el_max) end
+if cal_auto > 0 then v3g_parti[#v3g_parti + 1] = "cal-" .. CAL_NOME[cal_auto] end
+if liscio1 > 0 then v3g_parti[#v3g_parti + 1] = string.format("liscio%.2f", liscio1) end
+if rel2 then v3g_parti[#v3g_parti + 1] = "rel2" end
+if rel3 then v3g_parti[#v3g_parti + 1] = "rel3" end
+local V3G_TAG = #v3g_parti > 0 and ("+v3g(" .. table.concat(v3g_parti, "/") .. ")") or ""
 local fr = io.open(reg, "a")
 if fr then
   if nuovo then
@@ -825,7 +880,7 @@ if fr then
     (unisci(segni, "%d"):gsub(",", "/")), (unisci(neutri, "%.2f"):gsub(",", "/")), brill, (unisci(esc, "%.2f"):gsub(",", "/")),
     m2 and 1 or 0, regola_auto and string.format("curva%+.2f/%+.2f", reg_min, reg_max) or string.format("%.2f", regola),
     forza2, sens, unione, separaz, segui and 1 or 0, table.concat(usati, "/"), ritardo, prima, prima + N - 1,
-    s1_med, s1_max, s2_med, s2_max, quando .. "_risultato.csv", VERSIONE, rilascio, m3 and 1 or 0,
+    s1_med, s1_max, s2_med, s2_max, quando .. "_risultato.csv", VERSIONE .. V3G_TAG, rilascio, m3 and 1 or 0,
     regola3_auto and string.format("curva%+.2f/%+.2f", reg3_min, reg3_max) or string.format("%.2f", regola3),
     forza3, sens3, unione3, separaz3, fin3))
   fr:close()
@@ -856,17 +911,23 @@ local msg = {
   table.concat(righe_s, "\n"),
   string.format("Analisi: %s.", riuso and "riusata (audio e selezione invariati)" or "nuova"),
   m1 and string.format("Modulo 1 (singolo suono): forza %.0f %%; %s; brillantezza %s.", forza1 * 100,
-    #mappa_txt > 0 and table.concat(mappa_txt, ", ") or "nessun asse collegato", brill) or "Modulo 1: spento.",
+    #mappa_txt > 0 and table.concat(mappa_txt, ", ") or "nessun asse collegato", brill)
+    .. (polare and string.format(" Mappa polare: Sx/Dx = rotazione fino a %.0f gradi, Dietro/Davanti = distanza, Elevazione = quota fino a %.0f gradi.", az_max, el_max) or "")
+    .. (cal_auto > 0 and (" Calibrazione automatica dalla selezione (" .. (cal_auto == 1 and "tutti i suoni insieme" or "per suono")
+        .. "): i valori di calibrazione del pannello non contano.") or "")
+    .. (liscio1 > 0 and string.format(" Lisciatura %.2f s.", liscio1) or "") or "Modulo 1: spento.",
   m2 and ((regola_auto and string.format("Modulo 2 (gruppo): regola dall'automazione da %+.2f a %+.2f (media %+.2f)", reg_min, reg_max, reg_media)
       or string.format("Modulo 2 (gruppo): regola %+.2f", regola))
-    .. string.format(", forza %.0f %%, sensibilita' %.2f (molti %.2f, uno %.2f), unione %.2f s, separazione %.2f s; carrier %s.",
-      forza2 * 100, sens, clamp(sens - 0.25, 0, 1), clamp(sens + 0.25, 0, 1), unione, separaz,
+    .. string.format(", forza %.0f %%, sensibilita' %.2f%s (molti %.2f, uno %.2f), unione %.2f s, separazione %.2f s; carrier %s.",
+      forza2 * 100, sens, rel2 and " relativa alla selezione" or "", campo("molti") or clamp(sens - 0.25, 0, 1),
+      campo("uno") or clamp(sens + 0.25, 0, 1), unione, separaz,
       segui and ((carrier_auto and "dall'automazione" or "fisso") .. " (valori usati: " .. table.concat(usati, ", ") .. ")"
         .. string.format(", ritardo massimo %.1f s", ritardo / 1000)) or "spento")) or "Modulo 2: spento.",
   m3 and ((regola3_auto and string.format("Modulo 3 (vicinanza temporale): regola dall'automazione da %+.2f a %+.2f", reg3_min, reg3_max)
       or string.format("Modulo 3 (vicinanza temporale): regola %+.2f", regola3))
-    .. string.format(", forza %.0f %%, sensibilita' %.2f (molti %.2f, uno %.2f), memoria %.2f s, unione %.2f s, separazione %.2f s.",
-      forza3 * 100, sens3, clamp(sens3 - 0.25, 0, 1), clamp(sens3 + 0.25, 0, 1), fin3, unione3, separaz3)) or "Modulo 3 (vicinanza temporale): spento.",
+    .. string.format(", forza %.0f %%, sensibilita' %.2f%s (molti %.2f, uno %.2f), memoria %.2f s, unione %.2f s, separazione %.2f s.",
+      forza3 * 100, sens3, rel3 and " relativa alla selezione" or "", campo("molti3") or clamp(sens3 - 0.25, 0, 1),
+      campo("uno3") or clamp(sens3 + 0.25, 0, 1), fin3, unione3, separaz3)) or "Modulo 3 (vicinanza temporale): spento.",
   solo_gruppo and string.format("Scarto di gruppo e ritmo dalle curve di partenza: medio %.3f, massimo %.3f (unita' della scena).", s2_med, s2_max)
     or string.format("Scarto del modulo 1 dall'automazione: medio %.3f, massimo %.3f. Scarto di gruppo e ritmo: medio %.3f, massimo %.3f (unita' della scena).",
     s1_med, s1_max, s2_med, s2_max),
