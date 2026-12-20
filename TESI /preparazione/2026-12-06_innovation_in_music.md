@@ -280,3 +280,58 @@ Tutte `da-leggere` salvo dove detto; descritte dal titolo o dall'abstract.
 - **AIM-XR 2027** (workshop di IEEE VR, 27-28 feb 2027): oltre al Festival Track (21 gen 2027, 1-2 pp., non archiviato) c'è un **Technical Track con scadenza 23 dicembre 2026** (paper lunghi 4-6 pp. più riferimenti, corti 2-4 pp., atti IEEE Xplore). Il file dei convegni riporta solo il Festival Track.
 
 Pagine e ricerche di stasera: 7 WebFetch (2 in 403), 2 WebSearch.
+
+## Aggiornamento del 20 dicembre
+
+Mancano **15 giorni** (lunedì 4 gennaio 2027). Qui solo ciò che è nuovo dal 19 dic sera.
+
+### La call, riletta oggi (inmusicconference.com, una pagina)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform"; notifica "31 January 2027"; convegno 11-13 giugno 2027, Falmouth University. Nessun avviso di proroga. Resta "(All dates to be confirmed, subject to change)".
+- Restano i residui del 2026: Venue ad Aalborg, capitolo con scadenza 27 luglio 2026 su InMusic26 contro 26 luglio 2027 nelle date.
+
+### Mossa 0, ancora prima di tutto
+
+- Il parere del §132 (13 dic) resta **NON deciso**: se il paper ICST va ad AES Spatial 2027, questa call diventa superflua.
+- **AES Spatial 2027** (spatial2027.aes.org, riaperta oggi): 1-3 settembre 2027, University of Huddersfield. La pagina dice ancora sia "Call for Submissions Now Open" sia "Call for Submissions Opens December 2026". C'è un link "Submit Paper/Workshop", ma **nessuna scadenza, nessun tema, nessun comitato**. Una ricerca trova solo l'edizione 2023. Quindi non si sa ancora se Falmouth e Huddersfield si sovrappongono. Resta da leggere nel browser la pagina dei contributi su aes.org (403 ai fetch dal 13 dic).
+- Il paper ICST indica ancora come sede *Organised Sound* 33/1 (15 mag 2027). Nessun file nuovo sceglie fra le sedi.
+
+### Risultati entrati dopo il 19 dic sera
+
+Attenzione allo statuto: la prova del §152 l'ha fatta Claude in REAPER su richiesta di Lorenzo. Sono **esperimenti NON decisi** e misure sulle curve scritte, **non ascolti**.
+
+- **Prova di *Timbro e spazio 3* in REAPER** (log `ADM RESEARCH/09_internship/ICST_Zurich.md` §152). Tre tracce reali: armonici d'archi, violoncello, clarinetto (28 s).
+  - **Il segno della regola si legge nello spazio** (§152.5 a). Sulla coppia meno simile (S2–S3) la correlazione nel tempo fra somiglianza e distanza angolare è **r = −0,73 in accordo** e **+0,80 in contraddizione** (prova "Polare C", tabella §152.4). Mancava l'ampiezza, non il rapporto.
+  - **L'ampiezza dipende dal materiale** (§152.1). Posti vicini al centro e somiglianza quasi costante (0,34–0,88) danno uno spostamento quasi fisso più che un movimento. Con calibrazione fissa il modulo 1 sposta tutti allo stesso modo: "più spazio scritto produce meno spazio udibile".
+  - Con il modulo 1 acceso il rapporto quasi sparisce sulle altre due coppie (+0,07, +0,04). Se lo studio misura il rapporto, il modulo 1 va tenuto basso o spento (§152.5 d).
+  - **Sensibilità relativa**: Molti e Uno diventano percentili della somiglianza osservata. Accordo e contraddizione hanno allora quantità di movimento simili (§152.5 b). È un candidato per il controllo della quantità di movimento nello studio d'ascolto.
+  - **Opzioni v3g** (§152.3): calibrazione automatica, mappa polare (rotazione, distanza, quota), lisciatura del singolo suono, sensibilità relativa. Spente di default; con tutte spente lo strumento calcola come la v3f.
+  - **§152.8 (sera): le opzioni diventano cursori** del pannello (40–46), su richiesta di Lorenzo ("Fai prima i cursori"). Simulatore 70/70. Le decisioni del §152.7 (quali opzioni restano) sono ancora aperte; i nomi vanno confermati all'ascolto.
+  - Due difetti corretti (§152.2): ascoltatore acceso otto volte, base del modulo 1 sbagliata. Più un difetto latente sul nome del pannello (§152.8).
+- **Paper ICST**, nuovo paragrafo "Ampiezza della regola e materiale" in §4.5 di `ADM RESEARCH/09_internship/ICST Zurich/paper_spazio_timbro.md` (registro del 20 dic). Dice le stesse cose: segno leggibile, ampiezza legata al materiale e ai posti, sensibilità relativa come controllo per §4.7, due limiti del secondo modulo, opzioni v3g non ancora nello strumento congelato.
+- **Incontro con Hanna, lunedì 21 dic** (`ADM RESEARCH/09_internship/ICST Zurich/metodologia_2026-12-11/Meeting_Hanna_2026-12-21.md`; log §150.3). Novità di oggi: un'introduzione parlata di un minuto, in inglese e in italiano (sezione "Opening"). Contiene la domanda di ricerca nelle parole di Lorenzo: "what changes in composing when I let the relation between two sounds decide their distance in space?". L'incontro non è ancora avvenuto: **nessun esito da riportare**. Il disegno con Hanna resta **NON deciso** (memoria `_automazione/contesto/memoria/project_icst_hanna_meeting_1221.md`).
+- **Memoria** (`_automazione/contesto/memoria/project_icst_timbro_spazio3.md`, voci del 20 dic): conferma tutto il sopra. Le opzioni v3g sono **NON decise**; il prossimo passo è l'ascolto di Lorenzo e la scelta. Vale il principio del §151.1 (deciso da Lorenzo): prima gli obiettivi del brano, poi le operazioni, poi il plugin.
+
+### Fonti di `tesi.bib` nuove dal 19 dic, utili qui
+
+- `balighi2026making` (Balighi 2026, *Open Work*, **letta per intero il 20 dic**, nota `ADM RESEARCH/06_bibliography/literature_notes/balighi2026making.md`). Spazializzazione "feature-based": tensione, registro e moto melodico scelgono fra quattro modi spaziali (p. 4). Stati discreti, non posizioni; nessun rapporto fra due suoni; ascolti "as probes, not experiments" (p. 3). È il precedente più vicino per la mossa B, accanto a `madaghiele2026personalising`.
+- `best2003separation` (Best et al., *JASA*; nel paper ICST citato come 2004): separazione di sorgenti concorrenti. Base per il confondente della separazione (mosse B e C).
+- `nosenko2025spatial` (audio spaziale sulle piattaforme di streaming). Contesto per il pubblico della produzione, mossa A.
+- Meno centrali: `bogaard2026role` (armonicità e numero di voci, mossa C), `akkermann2024matter` (fonti e documentazione dell'elettroacustica, per il registro delle decisioni), `wang2026composers` (flusso di lavoro di un compositore, *CMJ*).
+
+### Che cosa cambia nelle mosse (schema, non abstract)
+
+- **0. Inviare o no.** Invariata. Nessuna scadenza AES pubblica; nessuna decisione di Lorenzo nei file.
+- **A. Lo spazio come parametro di partenza.** Invariata. In più solo `nosenko2025spatial` per il contesto. Resta la via che non tocca il materiale ICST.
+- **B. Il mapping come rapporto fra due suoni, con il segno.** **Rafforzata.** Prima i numeri venivano da stimoli di prova; ora il segno si legge su tre suoni strumentali in REAPER (r −0,73 / +0,80). Precedente in più: `balighi2026making` (proprietà del materiale → modi spaziali, ma per un suono, a stati discreti). **Cambia** però un punto: va detto che l'ampiezza dipende dal materiale e dai posti di partenza. Possibile punto dello schema: "il segno è robusto, l'ampiezza va tarata sul materiale". Rischi invariati: nessun ascolto; prova di Claude, non schizzo di Lorenzo; opzioni v3g non decise.
+- **C. Sulla soglia: uno o due flussi, con il ritmo.** Invariata. La prova del §152 usa solo la sovrapposizione spettrale, non la temporal proximity. Unico legame: se si fa una listening session, il modulo 1 va tenuto basso, altrimenti il rapporto non si sente (§152.5 d).
+- **Domande per Lorenzo** (si aggiungono a quelle del 19 dic):
+  1. dopo l'incontro del 21 dic, il disegno con Hanna permette di scrivere "studio d'ascolto previsto per gennaio" con un compito preciso?
+  2. le opzioni v3g entrano nello strumento congelato? Se no, un abstract di B non dovrebbe nominarle.
+  3. la mossa 0 resta aperta a 15 giorni dalla scadenza?
+
+### Altre scadenze
+
+- **AIM-XR 2027** (sites.google.com/view/aimxr2027/call-for-papers, riaperta oggi): **Technical Track confermato al 23 dicembre 2026** (23:59 AoE), notifica 5 gennaio, camera-ready 12 gennaio, atti IEEE Xplore; paper lunghi 4-6 pp. più riferimenti, corti 2-4 pp. Festival Track invariato al 21 gennaio 2027. Nessuna proroga.
+
+Pagine e ricerche di oggi: 3 WebFetch, 1 WebSearch.
