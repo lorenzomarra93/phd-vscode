@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-20)
+## Controlli automatici (2026-12-21)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 958 voci; citata 78, da-leggere 721, letta 153, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 982 voci; citata 77, da-leggere 743, letta 156, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -45,12 +45,16 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Czakon 2025
 - cap. 2: Francombe 2023
 - cap. 2: Frank 2019
+- cap. 2: Gillies 2020
 - cap. 2: Goodchild 2022
 - cap. 2: Huot 2019
 - cap. 2: Lossius 2013
 - cap. 2: Music 2025
+- cap. 2: Nixon 2021
+- cap. 2: Noisternig 2015
 - cap. 2: Peters 2010
 - cap. 2: Pomberger 2011
+- cap. 2: Ratto 2019
 - cap. 2: Robusté 2014
 - cap. 2: Roma 2021
 - cap. 2: Saario 2025
@@ -58,9 +62,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Schampaert 2017
 - cap. 2: Schinkel-Bielefeld 2013
 - cap. 2: Schwarz 2021
+- cap. 2: Schyff 2020
 - cap. 2: Scott 2016
 - cap. 2: Silva 2026
 - cap. 2: Skains 2002
+- cap. 2: Volino 2020
 - cap. 2: Vries 1993
 - cap. 2: Wanderley 2003
 - cap. 2: Warusfel 2023
@@ -180,7 +186,9 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Waterschoot 2025
 - cap. 6: Wright 2025
 - cap. 6: Östersjö 2025
+- cap. 7: Barry 2026
 - cap. 7: Bonin 2020
+- cap. 7: Bourbon 2023
 - cap. 7: Boutard 2019
 - cap. 7: Brookes 2017
 - cap. 7: Costa 2026
@@ -230,23 +238,23 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 
 ## Valutatore esterno
 
-*Lettura del 20 dicembre 2026: un taglio nuovo, il lessico dello spazio. Ho riletto il capitolo 4 intero (prosa identica al 19 dic, confronto riga per riga con `versioni/2026-12-19_Tesi_Lorenzo_Marra.md`) come lo leggerebbe un analista della musica elettroacustica, con le categorie che Lorenzo ha ripreso da Catena 2025 rileggendolo per intero il 19 dic (Note di lavoro del cap. 7: oggetto sonoro spaziale con spaziomorfologia, funzione strutturale, direzionale, referenziale o secondaria, e associazione suono-spazio attesa o smentita, pp. 111–112) e con la spaziomorfologia di Smalley 2007. Perché è nuovo: i paragrafi sono stati letti in sequenza (1–15 dic), poi le fonti (16), la provenienza dei numeri (17), il capitolo 4 davanti al 5 (19); nessuna lettura ha chiesto che cosa fa lo spazio nel capitolo, oltre a dove sta. Non ripeto 16/12-3 (mancano Smalley e le fonti della composizione spaziale: qui il problema non è la citazione ma la categoria), 13/12-5 ("forma" non definita nel §4.7), 4/12-4 (l'altezza degli accordi tesi), 14/12-2 (una voce, un oggetto), 19/12-5 (il "contraddire" del cap. 5): due obiezioni di oggi le toccano con elementi nuovi, e lo dico.*
+*Lettura del 21 dicembre 2026: un taglio nuovo, l'archivio. Ho riletto il riquadro "Opera e materiali collegati", il §4.3, il capoverso "L'uscita" del §4.4, il §4.8 e il §4.9 (prosa del capitolo 4 identica al 20 dic, confronto con `versioni/2026-12-20_Tesi_Lorenzo_Marra.md`) come li leggerebbe un valutatore che viene dalla musicologia digitale e dalla conservazione delle opere elettroacustiche. Il sottotitolo della tesi promette "metodologie e tecnologie per l'archiviazione e l'analisi", e il §7.4 promette di archiviare le decisioni spaziali: il capitolo 4 è oggi l'unico posto dove si vede che cosa resterebbe di un'opera. Perché è nuovo: le letture precedenti hanno chiesto se le tabelle sono giuste (3/12-4), se gli estratti si sentono (15/12-3), se la scena regge su un altro renderer (6/12-3); nessuna ha chiesto che cosa si conserva e come lo si ritrova. Ho controllato la cartella del caso di studio (`ADM RESEARCH/08_paper_i3da_2026/test 2 accordi/`).*
 
-**Obiezioni precedenti risolte.** Nessuna, prosa identica al 19 dic. Restano aperte le 92 obiezioni dal 1 al 19 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`; con quelle di oggi sono 96.
+**Obiezioni precedenti risolte.** Nessuna, prosa identica al 20 dic. Restano aperte le 96 obiezioni dal 1 al 20 dicembre, con le vie di risposta in `TESI /proposte/risposte_al_valutatore.md`; con quelle di oggi sono 100.
 
 **Le obiezioni più serie**
 
-1. **Il movimento è nella domanda, ma scompare dalla risposta (§4.1, la domanda; §4.4, "L'uscita"; §4.9, primo capoverso).** La domanda chiede se i caratteri della partitura "possono guidare la posizione e il movimento delle sue voci". La risposta del §4.9 dice: "possono guidare la posizione delle sue voci". Il movimento è caduto, e a ragione: nessuna regola lo produce. Fra un accordo e l'altro c'è un glissando in linea retta di 250 ms, una costante di L1 uguale per tutto il brano ("Anche la durata del glissando è una scelta di L1"); il La del violino II che "scivola" nelle bb. 1–3 è un effetto collaterale della R1, non un moto scritto. Per un analista dello spazio elettroacustico, dopo Smalley, lo spazio musicale è soprattutto moto e cambiamento: traiettorie, velocità, gesti. Il capitolo produce una successione di stati, dodici fotografie con una dissolvenza fissa. O la domanda perde "il movimento", o il capitolo dice che il moto è fuori dalla regola e perché.
+1. **"L'uscita è un insieme di metadati ADM", ma nessun file ADM esce dal motore (§4.9, secondo capoverso; §4.4, "L'uscita").** Il §4.9 chiude così: "l'uscita è un insieme di metadati ADM, quindi la scena raggiunge qualunque renderer li legga". Il §4.4 descrive un'altra cosa: il motore invia messaggi `/adm/obj/n/xyz` via UDP, e Nuendo li registra come automazione in modalità *touch*, con la posizione ripetuta dieci volte al secondo perché non venga rilasciata. Il file che un archivio conserverebbe, un BW64 con i metadati ADM, lo scrive Nuendo, se lo si esporta; le sue posizioni sono campionate da Nuendo e non portano più il legame con l'accordo e con il descrittore. Nella cartella del caso di studio ci sono partitura, MIDI, tabelle CSV e video, ma nessun file audio né ADM. Quindi "ogni posizione si può ricondurre a un descrittore" vale per le tabelle del motore, non per l'oggetto che arriva al renderer. Il capitolo deve dire dove si ferma la tracciabilità: fra il motore e la DAW.
 
-2. **Il capitolo dice dove sta lo spazio, non che cosa fa (§4.2, secondo capoverso; §4.6; §4.9, secondo capoverso).** Il §4.2 promette che "cambiare una regola cambia la drammaturgia spaziale di tutto il brano"; il §4.6 descrive il risultato in geometria (davanti, dietro, raggio, quota, 19 % e 38 % entro 30°). Fra le due cose manca una categoria. Nei termini di Catena 2025 che Lorenzo ha appena annotato, il retro della b. 10 ha una funzione strutturale (segna il punto più teso della forma), direzionale (porta l'ascolto altrove) o referenziale (il retro degli effetti e delle atmosfere, come nel surround da film)? Il capitolo non lo dice per nessun accordo. Così "drammaturgia" resta una parola, e il §4.9 ("il compositore progetta una volta il rapporto fra musica e spazio") non può essere discusso da chi analizza musica spaziale. Elemento nuovo per 16/12-3: anche citando Smalley, senza una funzione dello spazio il confronto con la letteratura non regge. Lorenzo stesso propone le quattro funzioni come codici del registro (19 dic): il capitolo 4 è il primo posto dove provarle.
+2. **Non si sa quale versione del motore ha dato i numeri del capitolo (§4.3, ultimo capoverso; riquadro "Codice"; nota iniziale).** Il §4.3 racconta un errore vero: fino a novembre le dinamiche si leggevano dopo `chordify`, e le tabelle di maggio erano sbagliate. È il capoverso più onesto del capitolo, ma apre una domanda che il riquadro non chiude. Il riquadro indica un file, `paper_rules.py`, senza data, versione o commit; la nota iniziale dice che i numeri vengono "dall'articolo o dalle prove del 5 novembre 2026". Un lettore non può sapere se le tabelle del capitolo sono state rifatte con il motore corretto, né con quale versione di music21. Elemento nuovo per 3/12-4: lì la domanda era se le tabelle sono giuste; qui è se si possono identificare. Basta una riga nel riquadro (data, versione o commit del motore e di music21, file di uscita).
 
-3. **"La tensione va dietro" è un'associazione suono-spazio, presentata come geometria (§4.4, R1; §4.6, "La tensione ha l'effetto più forte"; §4.7, "La diagnosi").** R1 manda le voci degli accordi tesi dietro l'ascoltatore, il §4.5 "riserva il retro alla tensione", la diagnosi del §4.7 dice che "L'accordo teso dovrebbe aprirsi". Sono scelte di senso: dissonanza = apertura = retro. Catena distingue un'associazione che il compositore conferma da una che smentisce. Qui non si sa quale sia. Nel cinema il retro ha una norma: musica e dialogo davanti, "surround speakers [...] for sound effects and atmospheres" (Manolas e Pauletto 2009, p. 42, nelle Note del cap. 3). Mandare dietro la musica più tesa rompe quella norma, e potrebbe essere proprio il punto; ma il capitolo non nomina la norma e tratta la corrispondenza come neutra ("È una scelta di L1"). Elemento nuovo per 4/12-4 e 19/12-5: il cap. 5 e la frase-tesi parlano di seguire o contraddire una regola; il cap. 4 ha già una regola con un senso preciso, e non dice se lo segue o lo rovescia.
+3. **L1 non esiste come documento (§4.2, tabella 4.1, §4.4, §4.5).** Il capitolo dice che il compositore "progetta una volta il rapporto fra musica e spazio, in L1" (§4.9), e chiama L1 i pesi della tabella 4.1, la durata del glissando, l'origine del cerchio, $k$ della calibrazione. Ma queste scelte sono sparse nella prosa e nel codice. Per un archivio, L1 è la parte dell'opera che conta di più: con la partitura, è ciò che permette di rifare la scena. Il capitolo non dice dove L1 è scritto come oggetto a sé (un file di parametri che viaggia con la partitura e con il render), né se cambia fra le prove. Se L1 è "la composizione dello spazio", deve avere la forma di un documento, come la partitura.
 
-4. **Qual è l'oggetto spaziale: l'accordo o la voce? (§4.4, primo capoverso; §4.6; §4.7, "La diagnosi" e tabella 4.3).** Il §4.4 dice: "L'unità spaziale è quindi l'accordo, non la voce singola". Ma gli oggetti ADM sono le voci, i risultati del §4.6 si raccontano per voce (il La del violino II, i tre Re della b. 1, "quattro voci che R1 aveva messo appena dietro il lato"), e la diagnosi del §4.7 misura distanze fra coppie di note. Un analista chiede quale sia l'oggetto sonoro spaziale che l'ascoltatore segue: una figura di quattro punti, o quattro linee che si muovono. Le due letture danno conclusioni diverse: se l'oggetto è l'accordo, la R1 relazionale che "spinge entrambe le voci" è coerente; se è la voce, la nota tenuta che viaggia è un difetto (è la contraddizione già segnalata in 5/12-1, che qui ha la sua radice). Il capitolo deve scegliere e dire quale oggetto ascoltare negli estratti.
+4. **La tabella dei descrittori c'è, ma il capitolo non la dà (§4.3, figura dei descrittori; §4.6).** Il lettore vede $t$, $\bar v$ e $\bar p$ solo nella figura. Nella cartella del caso di studio c'è già `test2_44_descriptors.csv`, con una riga per evento (battuta, tempo, altezze MIDI, classi di altezza, $t$, dinamica media, altezza media), e accanto `test2_44_raw.csv` e `test2_44_calibrated.csv`. Ho ricontrollato la prima riga: Re in tre ottave e un La, $t = 0{,}025$, coerente con la tabella 4.1 (tre ottave a zero e tre quinte a 0,05, su sei coppie). Con le tre tabelle in appendice, o almeno citate nel riquadro, chiunque può rifare il conto battuta per battuta, cioè il controllo che ha trovato l'errore di novembre. Oggi il capitolo racconta quel controllo ma non lo rende possibile a un altro.
 
-**Che cosa regge.** La R1 è un'associazione suono-spazio esplicita, scritta e calcolabile: è proprio ciò che Catena 2025 dice che manca all'analisi della spazializzazione, dove ogni compositore usa tecniche proprie e il legame fra suono e spazio resta implicito. Il §4.7 porta già il capitolo dal valore al rapporto, che è il passo da cui Catena dichiara il suo vuoto ("further research" sulle relazioni fra oggetti nella forma, p. 113, nella nota di Lorenzo). Il materiale per rispondere alle quattro obiezioni c'è: basta una riga per accordo che dica la funzione del suo spazio.
+**Che cosa regge.** La catena è quasi tutta esplicita e conservata: partitura in MusicXML e MIDI, regole in un solo file, tabelle per ogni passaggio (grezzo, calibrato), formato di uscita pubblico (ADM-OSC). Pochi lavori di spazializzazione per regole lasciano tanto. Il racconto dell'errore del §4.3 mostra il metodo giusto, rileggere i valori battuta per battuta. Manca l'ultimo anello, il file che arriva al renderer, e un'etichetta di versione.
 
-**Una domanda per la discussione.** Alla b. 10 il cluster va tutto dietro. Che funzione ha quello spazio nella forma dei dodici accordi, e la sua regola conferma o smentisce ciò che un ascoltatore di cinema si aspetta dal retro, dove di solito la musica non va?
+**Una domanda per la discussione.** Fra dieci anni, con Nuendo e il Renderer Dolby cambiati, che cosa serve per riascoltare *Dodici accordi* come l'ha sentito lei: la partitura e L1, oppure il file ADM esportato? E quale dei due è l'opera?
 
 ## Verifica delle citazioni
 
