@@ -151,3 +151,123 @@ Da controllare: per `windisch2023when` OpenAlex dà Windisch, Tieber e Powrie co
 - Leggere Williams 2019 (KMH) e cercare Zeren 2026: se uno dei due misura i canali, la lacuna va riscritta.
 - Per il §3.7: leggere Dallaire 2014 e Meandri 2023 (interviste o etnografia sul film).
 - Controlli in `tesi.bib`: anno di Kerins, curatori di Windisch 2023, `booktitle` di Flückiger 2009, anno di Stilwell, chiave di Langkjær.
+
+## Aggiornamento del 21 dicembre 2026 (giro della sera)
+
+*Terza mappa del cap. 3. Lavoro dell'agente, non testo della tesi. Le sezioni di sopra restano come erano. Il 12 dic la mappa contava 141 voci con il capitolo 3; oggi, prima di stasera, erano 212 (68 entrate fra il 13 e il 21 dic, più 3 voci più vecchie a cui è stato aggiunto il cap. 3). Stasera 11 voci nuove: il cap. 3 ha ora 223 voci. "Chi cita chi" viene da `citanti` (OpenAlex) su 14 testi chiave e da `simili` (Semantic Scholar) su tre. Non ho rifatto il grafo interno completo. `simili` ha dato di nuovo solo rumore (Høier 2014: musica industriale, live coding; Idrovo e Pauletto 2019: realtà aumentata; Elvemo 2013: nessun risultato).*
+
+**Che cosa è cambiato in una frase.** Dal 12 dic sono entrati i classici che mancavano (Whittington 2007, Gorbman 1980, Altman 1980, Kalinak 1992, Brown 1994, Donnelly 2005, Cook 1998) e un gruppo nuovo: la percezione dell'allineamento fra suono e immagine (Hendrickx, Stenzel). Il grafo di stasera aggiunge una sola voce che parla davvero di spazio della musica nel film (Jordan 2023) e una che lo manipola in sala (Garcia et al. 2026). La lacuna resta.
+
+### Filone 1. Diegesi e spazio narrativo (§3.5, D1 e D4)
+
+**Entrati dal 13 dic.** Gorbman 1980 (`gorbman1980narrative`), Altman 1980 (`altman1980moving`), Schiffer 2012 sul punto d'ascolto non legato alla camera (`schiffer2012footsteps`), Hven 2022, capitolo sugli spazi narrativi (`hven2022narratives`, testo chiuso), Goodchild 2026 sul film noir (`goodchild2026phenomenology`), Smith 2022 sul detective acusmatico alla radio (`smith2022music`), Drozdowski 2026 su mappa sonora e spaziotempo (`drozdowski2026sound`). Lette: Heldt 2013 (15 dic) e Flückiger 2009 (15 dic).
+
+**Chi cita chi.** Winters 2010 ha ora 357 citazioni su OpenAlex (365 il 5 dic: il conteggio oscilla). I citanti più recenti sono quasi tutti fuori tema (videogiochi, Mozart, cinema isiZulu); fra quelli pertinenti c'è Lehman 2026, *The Skywalker Symphonies* (`lehman2026skywalker`, già in `tesi.bib`), che cita Winters in quattro capitoli. Smith 2009 ha 136 citazioni; i citanti recenti sono Casanelles 2024 (`casanelles2024hyperorchestra`), Audissino 2025 (`audissino2025another`), Motazedian 2024 sul metadiegetico e Eckenroth e Wood 2026 su Jarmusch. Hven 2022 (libro) ha 33 citazioni, quasi tutte di fenomenologia e atmosfere (Griffero 2026, *Atmospheres Go to the Movies*); nessuna parla di canali.
+
+**Che cosa ne viene.** Il filone diventa più ricco sul punto d'ascolto (Schiffer 2012, Tranås 2017 letta il 15 dic, senza DOI), ma resta qualitativo. Nessun citante recente di Winters, Smith o Hven porta la diegesi nello spazio dei canali.
+
+### Filone 2. La colonna sonora integrata (§3.5, D5)
+
+**Entrati dal 13 dic.** Kulezic-Wilson 2019, altri due capitoli (`kulezicwilson2019musicalized`, `kulezicwilson2019scoring`), Martin 2013 (`martin2013landscape`), Rogers 2020 e 2021 (`rogers2020sonic`, letta; `rogers2021sonic`), Sarmiento 2018 su Martel (`sarmiento2018cinematic`), Pinheiro 2023 sul foley acusmatico (`pinheiro2023foley`), Bouvrie 2026 (`bouvrie2026sound`, letta), Hart 2022 (`hart2022music`), Coulter 2010 (`coulter2010electroacoustic`). Audissino 2022 letta il 20 dic. Stasera: Jordan 2023 (`jordan2023reflective`), il terzo capitolo di Kulezic-Wilson 2019 (`kulezicwilson2019musicalization`), Greene 2024 (`greene2024introduction`).
+
+**Chi cita chi.** Kulezic-Wilson 2019 (libro) ha 94 citazioni; i citanti nuovi sono Pinheiro 2026 (*SLAM*), Acosta e Sears 2026 sul jump scare e Pääkkölä 2026 sul documentario. Kulezic-Wilson 2008 ha 42 citazioni: fra queste Jordan 2023 e Jordan 2024 (video essay su Westerkamp e Van Sant), Casanelles 2024, Audissino 2025 e Butterworth 2022. Il manuale Palgrave 2016 (`mera2016palgrave`) ha 43 citazioni: lo cita il dossier di *Alphaville* 27 (2024) sull'eredità di Kulezic-Wilson (Greene, O'Flynn, Iten, Rascaroli) e Garcia, Crocker e Sette 2026. Il capitolo di Kulezic-Wilson sulla parola musicalizzata cita Dienstfrey 2016: il libro del 2019 tocca la storia del Dolby in due capitoli.
+
+**Che cosa ne viene.** Jordan 2023 è la prima voce del filone che dice in chiaro che "music's spatial qualities in film" sono "undertheorized" (abstract). Lavora su un solo film (*Last Days*) e sullo spazio della casa, non sui canali. Ma dà al §3.5 (D3, D5) un appoggio diretto: la domanda sullo spazio della musica integrata è riconosciuta come aperta da dentro il filone.
+
+### Filone 3. Multicanale, Dolby e storia della pratica (§3.2, §3.7)
+
+**Entrati dal 13 dic.** Garity e Hawkins 1941, *Fantasound* (`garity1941fantasound`), Petrikis 2015 su *Dracula* (`petrikis2015creating`), Decker 2022 sul widescreen degli anni Cinquanta (`decker2022singing`), Moženko e Rjazancev 2023 sui formati (`mozhenko2023evolution`), Horsburgh 2023 sulla catena surround del broadcast (`horsburgh2023study`), Aalbers 2013 (`aalbers2013echoes`), Whittington 2007 (`whittington2007sound`), Kalinak 1992, Brown 1994, Donnelly 2005 (`kalinak1992settling`, `brown1994overtones`, `donnelly2005spectre`). Audio a oggetti e accessibilità: Shirley e Oldfield 2015, Ward e Shirley 2019 (`shirley2015clean`, `ward2019personalization`). Stasera: Iudícibus 2026 (`iudicibus2026foregrounding`), Schröter 2025 (`schroter2025noise`).
+
+**Chi cita chi.** Kerins (la voce è il libro, `kerinsDolbyStereoCinema2011`) ha 194 citazioni (190 il 12 dic). I citanti nuovi sono Chaurasia e Majhi 2027, Setiyawan et al. 2026, Abdreymov 2026, Iudícibus 2026 (*MSMI*), Schröter 2025 e due testi senza DOI: Zeren 2026 (già segnalato) e Carreiro 2026 sul punto d'ascolto soggettivo in *mother!*. Dienstfrey 2016 ha 30 citazioni, invariate: i citanti nuovi sono Kupriienko 2026 e il capitolo di Kulezic-Wilson. Sergi 2013 sale a 35 (34): nuovi Anderson e Thorogood 2026 (preferenze per il suono immersivo in XR) e Li et al. 2026 (generazione video con audio). Manolas e Pauletto 2009 ha 9 citazioni: fuori da `tesi.bib` restano la tesi di Petrikis 2014 (la versione di dottorato dell'articolo del 2015) e López e Pauletto 2009 sull'audio film. Høier 2014: 6 citazioni, nessuna nuova. Elvemo 2013: 6 citazioni; l'unico citante non ancora in `tesi.bib` era Paterson e Kadel 2023, aggiunto stasera.
+
+**Che cosa ne viene.** Il filone storico ora ha i classici e due testi su un tema che mancava: il supporto e il suo rumore (Iudícibus, Schröter). Servono al §3.7 per dire che il formato non è neutro. Sulla convenzione dei canali nessun testo nuovo: Manolas e Pauletto resta la fonte scritta, Høier la sola misura, entrambi senza citanti nuovi.
+
+### Filone 4. Immersione, suono 3D e percezione dello spazio audiovisivo (§3.4–3.5, §3.7, §7.3)
+
+**Entrati dal 13 dic.** Immersione e presenza: Langiulli et al. 2023 (`langiulli2023effect`, letta), Agrawal et al. 2022 (`agrawal2022influence`), Mendonça e Korshunova 2020 (`mendonca2020surround`), Williams et al. 2024 (`williams2024camera`), Slater e Wilbur 1997, Witmer e Singer 1998 (`slater1997framework`, `witmer1998measuring`), Potter et al. 2022 (`potter2022relative`). VR: Kamp 2025 (`kamp2025spatializing`), Chaurasia e Majhi 2024 (`chaurasia2024spatial`), Hedges et al. 2025 (`hedges2025exploring`), Bai 2026 (`bai2026from`, letta). Allineamento fra suono e immagine (gruppo nuovo, dal cap. 6): Hendrickx et al. 2013 e 2015 (`hendrickx2013should`, `hendrickx2015audiovisual`), Stenzel et al. 2019 e Stenzel 2020 (`stenzel2019limits`, `stenzel2020influences`), Friemel e Rohe 2026, Finnegan et al. 2016 (`friemel2026implicit`, `finnegan2016compensating`). Stasera: Garcia, Crocker e Sette 2026 (`garcia2026emorsion`), Butterworth 2022 (`butterworth2022beyond`), Paterson e Kadel 2023 (`paterson2023audio`), Velásquez 2026 (`velasquez2026microphonic`).
+
+**Chi cita chi.** Idrovo e Pauletto 2019 ha ancora 11 citazioni; i citanti nuovi sono Kupriienko 2026 (senza DOI) e Motazedian 2024. Idrovo 2021 su *Roma* ha 7 citazioni: nuovo Velásquez 2026 (*MSMI*), che legge *Roma* e *La ciénaga* come suono "microfonico" e politico, e Cánovas 2024. Garcia et al. 2026 cita il manuale Palgrave e Crocker è lo stesso autore di FME-24 (`crocker2026film`): un piccolo gruppo che misura il pubblico.
+
+**Che cosa ne viene.** Garcia et al. 2026 è il primo studio nel grafo che manipola la direzionalità del mix di scene di film e misura la risposta in sala (proof-of-concept, quattro scene). Non misura i film come sono, ma il §3.7 può citarlo: la posizione nei canali ha effetti misurabili sul pubblico, quindi descriverla nel corpus ha senso. Il gruppo sull'allineamento (Hendrickx, Stenzel) dà a D2 una base percettiva che la tesi non aveva.
+
+### Filone 5. Metodi di analisi e campionamento (§3.1–3.4)
+
+**Entrati dal 13 dic.** Cook 1998 (`cook1998analysing`), Coutrot et al. 2012 (`coutrot2012influence`, letta), Mazza 2024 (`mazza2024listening`), Lehman 2026, Moiseiev 2026 (`moiseiev2026evolution`), Medina-Gray 2019 (`medinagray2019analyzing`), Sundar 2023 (`sundar2023listening`), Topolski 2026 (`topolski2026from`), Fang 2024 (`fang2024functional`), Ellis 2026 sul potenziale gestuale della musica (`ellis2026gestural`). Per il pilota: Nurmi 2025 su *Sicario* (`nurmi2025sicario`), Marañón e Kiss 2021 su *Arrival* (`maranon2021role`). Ma et al. 2021 letta il 15 dic. Stasera: Mera e Stumpf 2014 (`mera2014tracking`), Acosta e Sears 2026 (`acosta2026considering`).
+
+**Chi cita chi.** Mera e Stumpf 2014 (*MSMI*, 42 citazioni) è il testo empirico più citato della rivista sul rapporto musica e sguardo; con Coutrot 2012 fa una coppia per D2. Acosta e Sears 2026 cita Kulezic-Wilson 2019 e continua la linea degli startle (Sbravatti 2019, Redfern 2023). Nessun testo di metodo nuovo cita Høier 2014 o Kerins.
+
+**Che cosa ne viene.** Le famiglie di misura restano tre (musica senza spazio, eventi in stereo, canali fuori dal film). Gli studi sullo sguardo (Mera e Stumpf, Coutrot) aggiungono una quarta famiglia, dal lato del pubblico, utile per D2.
+
+### Filone 6. I professionisti del mix e della produzione (§3.4, §3.7, §4.1)
+
+**Entrati dal 13 dic.** Rudolph 2022 sul *Musical Idea Work Group* di von Trier (`rudolph2022musical`, da interviste), Gervais 2024, tesi di un montatore del suono (`gervais2024lexercice`), Sibilla 2025 (`sibilla2025spatial`). Lette senza DOI e fuori da `tesi.bib`: Ringerud 2024 (Oslo, interviste a cinque fonici Atmos, musica discografica) e Tranås 2017.
+
+**Chi cita chi.** Nessun citante nuovo dei testi del filone fra quelli cercati stasera. Dewey et al. 2024 non l'ho rifatto (il cap. 2 il 20 dic: 16 citanti, tutti produzione e strumenti).
+
+**Che cosa ne viene.** Rudolph 2022 è la prima fonte da intervista sul film che dice chi decide la musica. Su chi decide lo *spazio* della musica nel film resta tutto da leggere: Dallaire 2014, Meandri 2023, Bruno et al. 2025 e Donaldson 2017 sono ancora `da-leggere`.
+
+### Che cosa manca ancora a un valutatore di *Music, Sound, and the Moving Image*
+
+- **Classici ancora fuori.** Sergi 2004 (*The Dolby Era*), Altman 1992 (*Sound Theory/Sound Practice*), Gorbman 1987 (*Unheard Melodies*: in `tesi.bib` c'è l'articolo del 1980, non il libro), Holman. Nella libreria Zotero (`_automazione/contesto/zotero/libreria.bib`) nessuno di questi nomi compare (grep su Sergi, Altman, Holman, Gorbman, Whittington: zero). Whittington 2007 invece è entrato il 16 dic.
+- **I testi di base ancora da leggere.** Winters 2010, Stilwell, Smith 2009, Neumeyer 2009, Hven 2022, Elvemo 2013, Tseng 2016 sono tutti `da-leggere`. Un valutatore della rivista li conosce: la rassegna del §3.5 non può citarli solo dall'abstract.
+- **Le voci recenti della rivista.** Fino a stasera `tesi.bib` aveva poco di *MSMI* dopo il 2021. Ora ci sono Iudícibus 2026 e Velásquez 2026 (entrambi 2026) e Mera e Stumpf 2014. Il dossier di *Alphaville* 27 su Kulezic-Wilson va guardato intero (O'Flynn 2024, Iten 2024, Jordan 2024): è il luogo dove il filone 2 si è aggiornato.
+- **Due tesi senza DOI da leggere prima di riscrivere la lacuna.** Zeren 2026 (Akdeniz, cita Kerins e Smalley, panning a oggetti nel mix per l'immagine) e Williams 2019 (KMH). Non lette nemmeno stasera.
+
+### La lacuna, il 21 dicembre
+
+La lacuna non cambia nella sostanza: nessuna voce misura come la musica occupa i canali in un corpus di film. Cambia in tre punti.
+
+1. **È riconosciuta da dentro il campo.** Jordan 2023 scrive che il ruolo delle qualità spaziali della musica nel film è poco teorizzato (abstract), e lo mostra su un solo film. Hven 2022 e Mera 2016 aprono la diegesi allo spazio acustico (mappa del 12 dic). Il §3.5 può citare Jordan come chi pone la domanda e dire che la tesi porta il dato su un corpus.
+2. **Gli effetti della posizione sono misurati sul pubblico, non sui film.** Garcia et al. 2026, Langiulli et al. 2023 e Agrawal et al. 2022 cambiano lo spazio del mix e misurano chi guarda. Høier 2014 resta l'unica descrizione dell'uso del surround su più film, e non ha citanti nuovi da otto anni. Una ricerca web (stasera) trova solo uno studio AES su 100 mix Atmos di musica discografica, non di film (vedi sotto, non aperto).
+3. **La convenzione dei canali resta scritta e non misurata.** Manolas e Pauletto 2009 non ha citanti nuovi con DOI; Petrikis 2014 e 2015 la usano per una nuova colonna di *Dracula*, cioè la applicano invece di verificarla.
+
+Fonti che la mostrano: `jordan2023reflective`, `hven2022enacting`, `mera2016towards`, `garcia2026emorsion`, `langiulli2023effect`, `agrawal2022influence`, `hoierSurroundedEarCandy2014`, `manolas2009enlarging`, `petrikis2015creating`, `ma2021computational`, `redfern2023acoustic`, `murtezaogluComparativeQuantitativeAnalysis2026`.
+
+### Voci aggiunte stasera (11, tutte verificate con `aggiungi`)
+
+| Chiave | Autore, anno | Capitoli | Perché | Dove |
+|---|---|---|---|---|
+| `jordan2023reflective` | Jordan 2023 | 3, 6 | Spazio della musica nel film detto "poco teorizzato"; paesaggio sonoro mappato sulla casa in *Last Days* | §3.5 (D3, D5), §6.4 |
+| `mera2014tracking` | Mera e Stumpf 2014 | 3 | Eye-tracking e musica per film (*MSMI*) | §3.5 (D2), §3.3 |
+| `velasquez2026microphonic` | Velásquez 2026 | 3 | *MSMI*, citante di Idrovo 2021: *Roma* e *La ciénaga* | §3.5 (D5), caso di confronto |
+| `iudicibus2026foregrounding` | Iudícibus 2026 | 3 | *MSMI*, citante di Kerins: il fruscio del supporto | §3.2, §3.7 |
+| `garcia2026emorsion` | Garcia, Crocker e Sette 2026 | 3, 7 | Mix alternativi con direzionalità manipolata, risposte del pubblico | §3.7, §7.3 |
+| `kulezicwilson2019musicalization` | Kulezic-Wilson 2019 | 3 | Capitolo sulla parola musicalizzata; cita Dienstfrey 2016 | §3.5 (D5) |
+| `greene2024introduction` | Greene 2024 | 3 | Dossier di *Alphaville* sull'eredità di Kulezic-Wilson | §3.5 (D5) |
+| `butterworth2022beyond` | Butterworth 2022 | 3, 7 | Suono "cinematografico" nel documentario a 360 gradi | §3.7, §7.3 |
+| `acosta2026considering` | Acosta e Sears 2026 | 3 | Il jump scare in quattro elementi | §3.3, §3.5 (D2) |
+| `paterson2023audio` | Paterson e Kadel 2023 | 3, 7 | Citante di Elvemo 2013: audio per le realtà estese | §3.7 |
+| `schroter2025noise` | Schröter 2025 | 3 | Citante di Kerins: la riduzione del rumore come estetica | §3.2 |
+
+Da controllare: `greene2024introduction` ha come titolo solo "Introduction" (manca il nome del dossier); `garcia2026emorsion` è un preprint arXiv.
+
+### Risposte ai punti del "Da fare" del 12 dic
+
+- [ ] Winters 2010 da scaricare a mano: non fatto, resta `da-leggere`. Heldt 2013: fatto (letta il 15 dic).
+- [ ] Classici da Zotero o biblioteca: Whittington 2007 è entrato (16 dic), con Gorbman 1980, Altman 1980, Kalinak 1992, Brown 1994, Donnelly 2005. Sergi 2004, Altman 1992, Gorbman 1987, Holman: non in Zotero, non entrati.
+- [ ] Leggere Hven 2022, Elvemo 2013, Tseng 2016: non fatto. Il capitolo di Hven sugli spazi narrativi è entrato oggi (`hven2022narratives`), testo chiuso.
+- [ ] Williams 2019 e Zeren 2026: non fatto.
+- [ ] Dallaire 2014 e Meandri 2023: non fatto, ancora `da-leggere`. Per il §3.7 si sono aggiunte Ringerud 2024 e Tranås 2017 (lette il 15 dic, senza DOI).
+- [ ] Controlli in `tesi.bib`: non fatti. La chiave di Kerins dice 2011, il campo `year` dice 2011, OpenAlex dice 2010: resta da guardare il frontespizio.
+
+### Da fare (nuova lista)
+
+- Leggere Jordan 2023 (testo chiuso: biblioteca o Oxford Academic) per il §3.5: è la voce più vicina alla domanda del capitolo.
+- Leggere Garcia et al. 2026 (arXiv, aperto): metodo e numeri della manipolazione della direzionalità, per il §3.7.
+- Winters 2010, Stilwell, Smith 2009, Neumeyer 2009: almeno due note di lettura su testo intero prima di scrivere il §3.5.
+- Zeren 2026 (PDF aperto su AVESIS Akdeniz) e Williams 2019 (DiVA): leggere almeno indice e metodo. Se uno dei due misura i canali, la lacuna va riscritta.
+- Dossier di *Alphaville* 27 (2024): guardare O'Flynn 2024 (`10.33178/alpha.27.18`, verificato come assente, non aggiunto per il tetto dei comandi) e Jordan 2024 (video essay).
+- Sergi 2004, Altman 1992, Gorbman 1987, Holman: chiedere a Lorenzo di importarli in Zotero.
+- Controlli in `tesi.bib`: anno di Kerins, titolo di `greene2024introduction`, curatori di Windisch 2023, `booktitle` di Flückiger 2009, anno di Stilwell.
+
+### Fonti trovate ma non verificate (non entrate)
+
+- Studio AES su 100 mix Atmos di musica discografica in 7.1.4, misure oggettive e dati soggettivi sull'uso degli altoparlanti: `https://www.aes.org/e-lib/browse.cfm?elib=22160` (non aperta: la pagina risponde 403; `cerca` non la trova). Non è film, ma è il confronto più vicino a Murtezaoglu 2026.
+- Zeren 2026, tesi sul panning a oggetti nel mix per l'immagine: `https://avesis.akdeniz.edu.tr/file?id=6d4d3ea4-431f-454c-8e26-5bd94899ad06` (non aperta, senza DOI).
+- Carreiro 2026 su *mother!* e il punto d'ascolto soggettivo, citante di Kerins: `https://www.e-publicacoes.uerj.br/logos/article/download/92426/57899` (non aperta, senza DOI).
+- Petrikis 2014, tesi di dottorato su *Dracula*, citante di Manolas e Pauletto: `https://eprints.bournemouth.ac.uk/21390/1/Petrikis%2CTitas_Ph.D.__June2014.pdf` (non aperta).
+- López e Pauletto 2009, *The Design of an Audio Film*: `http://www.musicandmeaning.net/issues/pdf/JMMart_8_2.pdf` (non aperta).
+- Cahill 2026, tesi IADT trovata con la ricerca web sul suono immersivo: `https://onshow.iadt.ie/sites/default/files/2026-05/Cahill_Aisling%20FinalThesis25_1.pdf` (non aperta).
+- Glew 2026, *Sound Design and Film Narrative* (Routledge, DOI 10.4324/9781003614043, da `cerca`): non aggiunto, non ho visto l'indice.
+
+*Strumenti usati stasera: 60 comandi di `accademico.py` (14 `citanti`, 3 `simili`, 12 `cerca`, 13 `c'e`, 5 `aperto`, 11 `aggiungi`, 1 aiuto), 2 ricerche web, 1 pagina tentata (403).*

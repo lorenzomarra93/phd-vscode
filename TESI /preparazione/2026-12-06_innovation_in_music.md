@@ -335,3 +335,56 @@ Attenzione allo statuto: la prova del §152 l'ha fatta Claude in REAPER su richi
 - **AIM-XR 2027** (sites.google.com/view/aimxr2027/call-for-papers, riaperta oggi): **Technical Track confermato al 23 dicembre 2026** (23:59 AoE), notifica 5 gennaio, camera-ready 12 gennaio, atti IEEE Xplore; paper lunghi 4-6 pp. più riferimenti, corti 2-4 pp. Festival Track invariato al 21 gennaio 2027. Nessuna proroga.
 
 Pagine e ricerche di oggi: 3 WebFetch, 1 WebSearch.
+
+## Aggiornamento del 21 dicembre
+
+Mancano **14 giorni** (lunedì 4 gennaio 2027). Qui solo ciò che è nuovo dal 20 dic.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform"; notifica "31 January 2027"; convegno 11-13 giugno 2027, Falmouth University; tema *On the Edge / Off the Edge*; relazioni di 15 minuti più 5 di domande, pochi posti per demo, performance, installazioni, listening sessions e workshop. Nessun avviso di proroga; resta "(All dates to be confirmed, subject to change)". L'orario della scadenza non è indicato.
+- Restano i residui del 2026 già segnati (Venue ad Aalborg; capitolo al 27 luglio 2026 contro 26 luglio 2027).
+
+### Novità dal log ICST e dai file dopo il 20 dic
+
+- **Nessuna.** Il log `ADM RESEARCH/09_internship/ICST_Zurich.md` finisce al §152.8 (20 dic sera, le opzioni v3g diventano cursori del pannello); l'ultima modifica registrata è del 20 dic. I due commit del 21 dic (`git log --since=2026-12-20`) toccano bibliografia, note, bozze dei capp. 6 e 7 e `salute_della_tesi.md`, non il log ICST né la cartella `ICST Zurich/`.
+- **Incontro con Hanna (21 dic): nessun esito scritto.** La memoria `_automazione/contesto/memoria/project_icst_hanna_meeting_1221.md` è identica al 20 dic (ultima voce: introduzione parlata, §150.3) e dice di chiedere a Lorenzo "com'è andato l'incontro e che cosa ha scelto Hanna". Il disegno dello studio d'ascolto resta **NON deciso** (§148–150).
+- Restano **NON decisi**: il parere del §132 (lasciare questa call se il paper ICST va ad AES Spatial 2027); le opzioni v3g (§152.7; i nomi del §152.8 vanno confermati all'ascolto); le operazioni di forma (§151, con la correzione di Lorenzo del §151.1, che è decisa: prima gli obiettivi del brano, poi le operazioni, poi il plugin). La prova del §152 resta un esperimento di Claude, non uno schizzo di Lorenzo, e non un ascolto.
+
+### Fonti di `tesi.bib` utili, non ancora citate in questo file
+
+Entrate il 20 e il 21 dic; controllate con grep sulle sezioni precedenti. Le prime tre sono lette per intero (note in `ADM RESEARCH/06_bibliography/literature_notes/`), le altre descritte dal campo `perche` o dal titolo.
+
+- `pocius2025piano` (Pocius 2025, *IJCMR*, **letta il 21 dic**). Mossa B: nella pratica "the amplitude envelope of the resulting file controlled the object height" (pp. 3–4), cioè descrittore → coordinata, scelto a orecchio e per un suono solo. È il caso più vicino alla mappa "Polare C" del §152.4 (inviluppo → distanza). Mossa A: lo stesso brano su cupola, cubo e 22.2, e la versione a 8 canali che perde gli acuti (p. 9).
+- `stuart2014sound` (James 2014, ICMC|SMC, **letta il 21 dic**). Mossa B: spazializzazione timbrica per bande con i terreni d'onda; la valutazione è la prevedibilità per chi suona, "non c'è una prova d'ascolto" (nota, p. 1438). Precedente di "timbro → spazio" senza rapporto fra due suoni.
+- `bell2023maps` (Bell 2023, TENOR, **letta il 21 dic**). Mossa B: la mappa del timbro come partitura; gli assi leggibili (loudness, altezza, centroide) contro la riduzione UMAP, che raggruppa meglio ma perde il senso degli assi (p. 4). Lo spazio è quello della VR, non la sala.
+- `mcarthur2021survey` (McArthur et al. 2021, I3DA, **letta il 21 dic**). Mossa A: strumenti 3D nel browser; nella Web Audio API "distance modelling is limited to attenuation" (p. 2). Utile accanto al §152.1 punto 5 (nell'encoder la distanza agisce come guadagno).
+- `oliveira2021mapping` (Oliveira e Padovani 2021). Mossa B: quattro paradigmi dell'ascolto automatico nel live electronics (mappatura, innesco, partitura, procedura): una tassonomia in cui collocare la regola con il segno.
+- `marston2021personalized` (Marston et al. 2021, *SMPTE Motion Imaging Journal*). Mossa A: catena NGA interoperabile basata su ADM, il renderer adatta segnali e metadati all'impianto e all'ascoltatore.
+- `riedel2023effect` (Riedel, Frank e Zotter 2023, *JAES*). Mosse B e C: densità temporale e direzionale e avvolgimento (dal titolo). Tocca il controllo della quantità di movimento (§152.5 b).
+- `kawashima2015perceptual` (Kawashima e Satô 2015, *APP*). Mossa C: quante voci simultanee si contano e quanto aiuta la separazione spaziale; già citata nel paper ICST §2.2.
+- `schiavio2020processes` (Schiavio et al. 2020, *Musicae Scientiae*). Metodo della domanda compositiva: cognizione creativa in sette compositori, base per il diario delle decisioni (§150).
+
+### Mosse possibili
+
+Nessun elemento nuovo: lo schema del 20 dic resta valido. L'esito dell'incontro con Hanna, quando sarà scritto, è il solo fatto atteso che può cambiare le mosse B e C.
+
+### Che cosa manca per il 4 gennaio (calendario a ritroso)
+
+Manca tutto il lato delle decisioni: mossa 0 (inviare o no), scelta della mossa, testo di Lorenzo. Il lato dei materiali è pronto (call, vincoli, fonti, risultati con i percorsi).
+
+- **Lun 21 – mar 22 dic.** Scrivere nel log l'esito dell'incontro con Hanna. Decidere la mossa 0 (parere §132): Falmouth sì o no.
+- **Mer 23 dic.** Se sì, scegliere una sola mossa (A, B o C) e il formato (relazione o listening session; nel secondo caso va indicato spazio e tempo). Se B o C: decidere se le opzioni v3g entrano nello strumento da nominare (§152.7).
+- **24–27 dic.** Natale: nessun lavoro previsto.
+- **Lun 28 – mer 30 dic.** Prima stesura di Lorenzo, 300–500 parole. Controlli: niente esiti d'ascolto (lo studio è previsto per gennaio), niente numeri che non stiano nel log, accordo con il paper ICST (*Organised Sound* 33/1).
+- **Gio 31 dic – sab 2 gen.** Rilettura, conteggio delle parole, titolo, account EasyChair `inmusic27`.
+- **Dom 3 gen.** Invio, con un giorno di margine (l'orario del 4 non è indicato).
+
+### Altre scadenze entro 30 giorni
+
+- **AES Spatial and Immersive Audio 2027** (spatial2027.aes.org, riaperta stasera): **la call non è ancora uscita in forma utile.** La pagina dice ancora sia "Call for Submissions Now Open" sia "Call for Submissions Opens December 2026"; nessuna scadenza, nessun tema, nessun comitato; 1-3 settembre 2027, Huddersfield, iscrizioni da marzo 2027. Una ricerca trova solo l'edizione 2023. La mossa 0 resta quindi senza il dato che la deciderebbe.
+- **Organised Sound 32/3 *Art and Craft in Electroacoustic Music*** (annuncio sulla lista cec-conference): "Deadline for submission: 15 January 2027" confermata; uscita dicembre 2027; invio su ScholarOne. Mancano 25 giorni; stato nel file `TESI /preparazione/2026-12-16_organised_sound_art_and_craft.md` (registro delle decisioni ancora vuoto).
+- **AIM-XR 2027** (call for papers): invariata. Festival Track 21 gennaio 2027 (1–2 pp. più opera, non archiviato, notifica 29 gen, materiali 5 feb, presenza obbligatoria); Technical Track **23 dicembre 2026**, fra due giorni, senza preparazione.
+- **NIME 2027** (call for papers): titoli, abstract e autori **24 gennaio**, paper **31 gennaio 2027** (23:59 AoE), "There will be no extensions"; 2.000–6.000 parole; tema *Sensorial Symbiosis*. **Il sito CMT apre il 21 dicembre 2026** (il file dei convegni dice "CMT aperto dal 4 dic": da correggere lì).
+
+Pagine e ricerche di stasera: 5 WebFetch, 2 WebSearch.
