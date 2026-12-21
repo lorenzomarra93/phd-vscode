@@ -15,6 +15,8 @@ related: ["[[utz2023]]", "[[li2023]]", "[[sciarrino_figure]]", "[[MOC_filone_com
 
 *Nota del giro del mattino, 12 dic 2026. Solo abstract: il testo integrale è bloccato (403, pagina anti-robot di Sagepub) e non è stato letto. Tutto quello che segue viene dall'abstract (OpenAlex). Niente citazioni con pagina finché il testo non è letto.*
 
+*Nota dell'agente (21 dic 2026, pomeriggio, modulo B): nuovo tentativo sul PDF aperto (https://journals.sagepub.com/doi/pdf/10.1177/10298649261444445): 403, pagina anti-robot, non aggirata. Testo ancora non letto; la nota resta `da-leggere`.*
+
 ## In una frase
 McDonald mette insieme la ricerca di Deliège sulla cue abstraction (segmentazione, categorizzazione, schematizzazione) e le funzioni formali/temporali di Caplin, per chiedersi quali indizi dicono all'ascoltatore *dove si trova* nella forma.
 

@@ -15,6 +15,8 @@ related: ["[[lossius2009]]", "[[zotter2019ambisonics]]", "[[barry2026]]", "[[sch
 
 *Nota del giro del pomeriggio, 12 dic 2026. Solo metadati: non ho letto né il testo né l'abstract. La pagina AES ha risposto 403. La ristampa nella tesi di Pulkki (2001, Helsinki University of Technology), che secondo il repository di Aalto contiene questo articolo con il permesso dell'AES, non era raggiungibile (CORE con Cloudflare, aaltodoc con errore 500). Rivista, volume, numero e pagine (JAES 45(6), 456–466, giugno 1997) coincidono fra `tesi.bib` e la scheda AES nei risultati di ricerca.*
 
+*Nota dell'agente (21 dic 2026, pomeriggio, modulo B): nuovo tentativo sulla copia CORE della tesi di Pulkki 2001 (https://core.ac.uk/download/pdf/80701351.pdf): 403, pagina anti-robot, non aggirata. Testo ancora non letto; la nota resta `da-leggere`.*
+
 ## In una frase
 L'articolo che introduce il vector base amplitude panning (VBAP): una sorgente virtuale viene resa con guadagni d'ampiezza su coppie (in 2D) o terne (in 3D) di altoparlanti. Questa è conoscenza comune del campo, non una lettura del testo.
 

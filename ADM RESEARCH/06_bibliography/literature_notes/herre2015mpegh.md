@@ -15,6 +15,8 @@ related: ["[[zbyszynski2023admosc]]", "[[schacher2018]]"]
 
 *Nota del giro del pomeriggio, 12 dic 2026. Solo abstract (dai metadati OpenAlex, tramite `accademico.py aperto`). Il PDF di IEEE ha risposto con un blocco e non l'ho aggirato. Vale anche per la versione JAES 2014 degli stessi autori, `herre_mpegh` ("MPEG-H audio: the new standard for universal spatial / 3D audio coding", JAES 62(12): 821–830, dati di `tesi.bib`, non controllati): non trovata e non letta.*
 
+*Nota dell'agente (21 dic 2026, pomeriggio, modulo B): nuovo tentativo sul PDF IEEE (https://ieeexplore.ieee.org/ielx7/4200690/7154386/07056445.pdf): 418, blocco non aggirato. Testo ancora non letto; la nota resta `da-leggere`.*
+
 ## In una frase
 Panoramica dello standard ISO/MPEG-H 3D Audio: un solo formato per trasmettere audio a canali, a oggetti e in Ambisonics di ordine alto, e per riprodurlo su molti impianti (abstract).
 

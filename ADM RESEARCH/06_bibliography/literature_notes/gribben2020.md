@@ -15,6 +15,8 @@ related: ["[[MOC_percettivo]]", "[[lee2017]]"]
 
 *Nota dell'agente (9 dic 2026, giro del mattino). Solo abstract: il PDF dell'editore non si è aperto (verifica Cloudflare). Da leggere scaricando il PDF a mano dal browser. Per avere i contenuti ho letto il capitolo 6 della tesi di Gribben (2018), che è la prima versione dello stesso esperimento; le pagine sotto sono della tesi, non dell'articolo, e i numeri vanno controllati sull'articolo.*
 
+*Nota dell'agente (21 dic 2026, pomeriggio, modulo B): nuovo tentativo sul PDF IEEE (https://ieeexplore.ieee.org/ielx7/6570655/8938144/08974616.pdf): 418, blocco; pagina di Huddersfield (https://pure.hud.ac.uk/en/publications/acd102e6-628b-4212-9c12-2eadba552564): 403. Blocchi non aggirati. Articolo ancora non letto; la nota resta `da-leggere`.*
+
 ## In una frase
 Dall'abstract: due esperimenti sulla decorrelazione limitata in banda fra un altoparlante del piano principale e uno alto sopra di esso; gli ascoltatori giudicano la larghezza verticale dell'immagine (VIS) e la qualità del timbro (TQ).
 

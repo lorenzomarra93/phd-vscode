@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 982 voci; citata 77, da-leggere 743, letta 156, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 983 voci; citata 77, da-leggere 740, letta 160, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -45,9 +45,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Czakon 2025
 - cap. 2: Francombe 2023
 - cap. 2: Frank 2019
+- cap. 2: Gaston-Bird 2021
 - cap. 2: Gillies 2020
 - cap. 2: Goodchild 2022
 - cap. 2: Huot 2019
+- cap. 2: James 2014
 - cap. 2: Lossius 2013
 - cap. 2: Music 2025
 - cap. 2: Nixon 2021

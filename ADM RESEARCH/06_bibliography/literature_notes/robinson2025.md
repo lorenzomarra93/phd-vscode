@@ -15,6 +15,8 @@ related: ["[[garcia2015]]", "[[frisk2025]]", "[[schacher2018]]"]
 
 *Nota dell'agente (7 dic 2026, giro del pomeriggio, modulo B). Serve a §2.2, §2.6 e §4.1 (lo spazio deciso tardi nel processo). Il testo intero non era raggiungibile: questa nota riporta solo l'abstract. Prima di citare frasi o pagine nella tesi, leggere il PDF (aprirlo a mano dal sito ACM).*
 
+*Nota dell'agente (21 dic 2026, pomeriggio, modulo B): nuovo tentativo sul PDF ACM (https://dl.acm.org/doi/pdf/10.1145/3715336.3735712): 403, pagina anti-robot, non aggirata. Testo ancora non letto; la nota resta `da-leggere`.*
+
 ## In una frase
 Dall'abstract: interviste a professionisti esperti di audio spaziale, poi un sintetizzatore spaziale a oggetti progettato con un approccio Research through Design, per decidere lo spazio insieme alle altre qualità del suono.
 
