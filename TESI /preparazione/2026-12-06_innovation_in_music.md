@@ -388,3 +388,38 @@ Manca tutto il lato delle decisioni: mossa 0 (inviare o no), scelta della mossa,
 - **NIME 2027** (call for papers): titoli, abstract e autori **24 gennaio**, paper **31 gennaio 2027** (23:59 AoE), "There will be no extensions"; 2.000–6.000 parole; tema *Sensorial Symbiosis*. **Il sito CMT apre il 21 dicembre 2026** (il file dei convegni dice "CMT aperto dal 4 dic": da correggere lì).
 
 Pagine e ricerche di stasera: 5 WebFetch, 2 WebSearch.
+
+## Aggiornamento del 22 dicembre (giro della sera)
+
+Mancano **13 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 21 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform"; "31 January 2027 – Authors notified of acceptance"; 11-13 giugno 2027, Falmouth University; tema *On the Edge / Off the Edge*. Nessun avviso di proroga. La pagina dice ancora "All dates to be confirmed, subject to change".
+- Restano i residui del 2026 (sede ad Aalborg nella sezione Venue; capitolo al "27 July 2026" contro "26 July 2027" nel calendario). Se serve un chiarimento, l'indirizzo è sulla pagina.
+
+### Novità dal log ICST e dai file dopo il 21 dic sera
+
+- **Nessuna.** Nessuna sincronizzazione di Lorenzo il 22 dic: i due commit del giorno sono dell'agente e non toccano il log `ADM RESEARCH/09_internship/ICST_Zurich.md` né la cartella `ICST Zurich/`. L'esito dell'incontro con Hanna (21 dic) non è ancora scritto; il disegno dello studio d'ascolto resta **NON deciso**.
+- **Il calendario a ritroso è in ritardo di un giorno:** la mossa 0 (inviare o no, parere del §132) andava decisa entro oggi. Domani, mercoledì 23, è l'ultimo giorno utile prima di Natale per scegliere la mossa e il formato.
+
+### Fonti di `tesi.bib` utili, entrate il 22 dic
+
+Controllate con grep sulle sezioni precedenti di questo file: nessuna era già citata.
+
+- `riionheimo2021movieb` (Riionheimo e Lokki 2021, parte 2, *JAES*, **letta il 22 dic**). Mossa A: sale tarate allo stesso standard suonano diverse, e "The mix mainly determines the width of the music" (p. 75). La larghezza della musica è una scelta di mix, non della sala: appoggio per "lo spazio prima del mix".
+- `livingstone2010changing` (Livingstone et al. 2010, *Computer Music Journal*, `da-leggere`). Mossa B: un sistema di regole (CMERS) che legge la partitura e ne modifica i parametri. Precedente di "regole che leggono la partitura", ma senza spazio e senza segno.
+- `franck2019system` (Franck et al. 2019, *JAES*, `da-leggere`). Mossa A: la resa dell'audio a oggetti adatta la scena leggendo metadati semantici. È il lato "renderer" della catena: la regola si potrebbe scrivere nei metadati.
+- Fuori da `tesi.bib`: Williams 2019, *Surround Sound Auteurs* (atti ARP, senza DOI, letta il 22 dic, nota `ADM RESEARCH/06_bibliography/literature_notes/williams2019surround.md`): dischi in 5.1, i posteriori spesso solo ambienza (p. 321). Utile come contesto per la mossa A, citabile solo dagli atti.
+
+### Mosse possibili
+
+Nessun elemento nuovo: lo schema del 20 dic resta valido.
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio 2027): thread riletto stasera, "Deadline for submission: 15 January 2027", nessuna proroga. Mancano 24 giorni. Aggiornato il file `TESI /preparazione/2026-12-16_organised_sound_art_and_craft.md` (sezione del 22 dic).
+- **AIM-XR 2027**: Technical Track domani, 23 dicembre, senza preparazione (non è una sede scelta); Festival Track 21 gennaio, invariata dal 21 dic (pagina non riaperta).
+- **NIME 2027**: abstract 24 gennaio, appena oltre i 30 giorni; invariata dal 21 dic (pagina non riaperta).
+
+Pagine e ricerche di stasera: 2 WebFetch (questa pagina e il thread di Organised Sound), 0 WebSearch.

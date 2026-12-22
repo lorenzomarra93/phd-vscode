@@ -112,3 +112,24 @@ Tutte trovate stasera con `accademico.py cerca`; nessuna è in `tesi.bib` (contr
 *19 dic 2026, sera:* nessuna novità sulla call (pagina non riaperta). Ora sono in `tesi.bib` Brook 2026 (`brook2026tensed`), Blackburn 2026 (`blackburn2026composing`), Giannoutakis e Kocher 2026 (`giannoutakis2026unconcealed`, letta) e Pilgrim et al. 2025 (`pilgrim2025memos`), dati qui come "da aggiungere" o assenti; per la mossa B (il registro come documento del mestiere) sono entrate il 19 dic `donin2007theoretical`, `collins2005synthesis` e `cherry2014quantifying` (ICST §134), e l'ICST §150 propone la scheda di diario base a mano / proposta / decisione come metodo della domanda compositiva.
 
 *20 dic 2026:* call non riaperta (nessuna pagina oggi); scadenza nel file dei convegni ancora 15 gennaio 2027, mancano 26 giorni. Fonti nuove in `tesi.bib` utili alla mossa B (il registro come documento del mestiere): `balighi2026making` (letta; la tabella 1, p. 3, segue passaggio, mappa originale e revisione: un modello di registro delle decisioni) e `akkermann2024matter` (le fonti dell'elettroacustica fra documentazione e archivio); per la mossa A, `wang2026composers` (flusso di lavoro di un compositore, *CMJ*). Il registro `studio_dati/registro/registro_decisioni.csv` ha ancora solo l'intestazione; la prova in REAPER del 20 dic (ICST §152) è di Claude, non uno schizzo corretto da Lorenzo.
+
+## Aggiornamento del 22 dicembre (giro della sera)
+
+Mancano **24 giorni** (venerdì 15 gennaio 2027).
+
+**La call, riletta stasera** (thread della lista CEC-Conference, una pagina): "Deadline for submission: 15 January 2027", ripetuta come "SUBMISSION DEADLINE: 15 January 2027". Nel thread c'è solo il messaggio originale del 12 gennaio 2026: nessuna proroga, nessuna risposta.
+
+**Stato dei materiali di Lorenzo (controllato stasera):**
+- `ADM RESEARCH/09_internship/ICST Zurich/studio_dati/registro/registro_decisioni.csv` ha ancora una sola riga, l'intestazione. La mossa B resta senza dati.
+- Nessuna sincronizzazione di Lorenzo dal 20 dic; l'esito dell'incontro con Hanna (21 dic) non è scritto. Il Klavierautomat resta rimandato a gennaio (**proposta NON decisa**).
+- Lo studio ICST nelle sale (4–24 gennaio) copre tutto il periodo che resta dopo le feste. Un articolo di 7.000 parole per il 15 gennaio è possibile solo partendo da un testo che c'è (mossa A, dal §4.1–4.2) oppure non inviando (mossa D).
+
+**Fonti nuove in `tesi.bib`, utili qui** (controllate con grep sulle sezioni precedenti):
+- `adamson2017thinking` (Adamson, *Thinking through Craft*, Bloomsbury; aggiunta stasera con `aggiungi`, verificata su OpenAlex). È il testo da cui la call prende la definizione del mestiere come "an approach, an attitude or habit of action". La call cita "Adamson, 2019: 4": la pagina va controllata sull'edizione che si usa. Per la mossa A.
+- `livingstone2010changing` (Livingstone et al. 2010, *Computer Music Journal*, entrata il 22 dic, `da-leggere`): regole che modificano partitura ed esecuzione. Mossa A: un precedente di "maestria nel progetto del sistema", dalla parte dell'espressione invece che dello spazio.
+- `riionheimo2021movieb` (Riionheimo e Lokki 2021, letta il 22 dic): "The mix mainly determines the width of the music" (p. 75). Mossa A: la larghezza della musica è una decisione di mestiere del fonico, non dell'impianto.
+- Per il vocabolario di Pye (Brook 2026, già qui): `cerca` dà solo testi di design e fabbricazione digitale sul "workmanship of risk" (Loh, Burry e Wagenfeld 2016, DOI 10.52842/conf.caadria.2016.651; Charnley 2025, DOI 10.66992/mayvt2). Non aggiunti: vengono dall'architettura e dalla ceramica, utili solo se l'articolo prende la strada di Pye.
+
+**Domande per Lorenzo:** invariate (sopra, §6). La prima resta la decisiva: 32/3 si fa, oppure *Organised Sound* resta per il paper ICST (33/1)?
+
+Pagine di stasera: 1 WebFetch (il thread); 3 comandi `cerca` e 1 `aggiungi`.
