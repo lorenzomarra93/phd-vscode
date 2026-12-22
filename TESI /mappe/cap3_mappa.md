@@ -118,7 +118,7 @@ Un'avvertenza per il §3.7: Dienstfrey 2016 e Ward 2021 mostrano che la storia d
 
 - I classici senza DOI, non ancora in `tesi.bib`: Sergi 2004 (*The Dolby Era*), Altman 1992, Gorbman 1987, Whittington 2007, Holman. Nel contesto Zotero non ho trovato traccia di questi titoli. Vanno importati da Zotero o dalla biblioteca.
 - Il testo intero di Winters 2010 (la nota del 9 dic è solo sull'abstract) e una nota su Heldt 2013: sono le basi di D1 e D4.
-- Due tesi senza DOI, trovate con `cerca` e `citanti`, da leggere prima di dire che nessuno misura i canali: Williams 2019, *Surround Sound Auteurs and the Fragmenting of Genre* (KMH, testo aperto su DiVA), e Zeren 2026 sul panning a oggetti nel mix per l'immagine.
+- Due testi senza DOI, trovati con `cerca` e `citanti`, da leggere prima di dire che nessuno misura i canali: Williams 2019, *Surround Sound Auteurs and the Fragmenting of Genre* (KMH), e Zeren 2026 sul panning a oggetti nel mix per l'immagine. *Aggiornamento del 22 dic pomeriggio:* Williams 2019 è letta (`ADM RESEARCH/06_bibliography/literature_notes/williams2019surround.md`): non è una tesi ma un articolo di atti (pp. 319–328), parla di dischi in 5.1 e non misura i canali; per il film dà solo una testimonianza di seconda mano sulla norma "dietro solo l'ambiente" (p. 321). Resta Zeren 2026.
 - Dal lato del pubblico resta solo Candusso 2016 (senza DOI), già segnalato il 5 dic.
 
 ### La lacuna, aggiornata

@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1023 voci; citata 77, da-leggere 773, letta 167, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1025 voci; citata 77, da-leggere 772, letta 170, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -102,6 +102,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Sergi 2004
 - cap. 3: Spackman 2017
 - cap. 3: Tranås 2017
+- cap. 3: Williams 2019
 - cap. 5: Barrett 2010
 - cap. 5: Bates 2009
 - cap. 5: Best 2004
@@ -190,6 +191,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Saue 2018
 - cap. 6: Schlecht 2021
 - cap. 6: Schneiderwind 2022
+- cap. 6: Tonder 2023
 - cap. 6: Wanderley 2021
 - cap. 6: Waterschoot 2025
 - cap. 6: Wright 2025
