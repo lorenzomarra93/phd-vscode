@@ -133,3 +133,5 @@ Mancano **24 giorni** (venerdì 15 gennaio 2027).
 **Domande per Lorenzo:** invariate (sopra, §6). La prima resta la decisiva: 32/3 si fa, oppure *Organised Sound* resta per il paper ICST (33/1)?
 
 Pagine di stasera: 1 WebFetch (il thread); 3 comandi `cerca` e 1 `aggiungi`.
+
+*23 dic 2026, sera:* mancano 23 giorni. Thread non riaperto (riletto il 22 dic). Nessuna sincronizzazione di Lorenzo; `registro_decisioni.csv` ha ancora solo l'intestazione. Nessuna fonte nuova di oggi per la mossa A o B oltre a `carinola2022notational` (Carinola e Geoffroy 2022, `da-leggere`: gli spazi della notazione nella musica interattiva, un caso di mestiere nel progetto del sistema). Domande per Lorenzo invariate (§6).

@@ -423,3 +423,40 @@ Nessun elemento nuovo: lo schema del 20 dic resta valido.
 - **NIME 2027**: abstract 24 gennaio, appena oltre i 30 giorni; invariata dal 21 dic (pagina non riaperta).
 
 Pagine e ricerche di stasera: 2 WebFetch (questa pagina e il thread di Organised Sound), 0 WebSearch.
+
+## Aggiornamento del 23 dicembre (giro della sera)
+
+Mancano **12 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 22 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform"; "31 January 2027 – Authors notified of acceptance"; 11-13 giugno 2027, Falmouth University; tema *On the Edge / Off the Edge*. Nessun avviso di proroga; resta "(All dates to be confirmed, subject to change)". Restano i residui del 2026 (Aalborg nella sezione Venue; "27 July 2026" contro "26 July 2027" per i capitoli).
+
+### Novità dal log ICST e dai file dopo il 22 dic sera
+
+- **Nessuna.** Nessuna sincronizzazione di Lorenzo il 23 dic: i commit del giorno sono dell'agente. Il log `ADM RESEARCH/09_internship/ICST_Zurich.md` finisce ancora al §152.8 (20 dic); l'esito dell'incontro con Hanna (21 dic) non è scritto; `studio_dati/registro/registro_decisioni.csv` ha solo l'intestazione.
+- **Il calendario a ritroso è in ritardo di due giorni.** Oggi era l'ultimo giorno utile prima di Natale per la mossa 0 e per la scelta della mossa: nessuna delle due è nel repository. Se la decisione arriva dopo Natale, il calendario si comprime così: **lun 28 dic** mossa 0 e mossa; **mar 29 – mer 30** prima stesura di Lorenzo (300–500 parole); **gio 31 – sab 2 gen** rilettura e account EasyChair `inmusic27`; **dom 3 gen** invio con un giorno di margine (l'orario del 4 non è indicato).
+
+### Fonti di `tesi.bib` utili, entrate il 23 dic
+
+Controllate con grep sulle sezioni precedenti di questo file: nessuna era già citata.
+
+- `papadimitriou2026towards` (Papadimitriou et al. 2026, Forum Acusticum, **letta il 23 dic**). Mossa A: tre delle sei sale misurate sono della ZHdK, fra cui l'ICST Kompositionsstudio e l'Immersive Arts Space (p. 3); "achieving cross-venue reproducibility requires evaluating the array and room as a joint system." (pp. 5-6). Appoggio per dire che lo stesso decoder suona diverso da sala a sala, nelle sale dove Lorenzo lavora.
+- `kim2021influence` (Kim e Howie 2021, `da-leggere`, testo bloccato) e `riionheimo2024spatial` (Riionheimo e Lokki 2024, parte 1, `da-leggere`). Mossa A: la stessa scena immersiva in ambienti d'ascolto diversi. Con `riionheimo2021movieb` (22 dic) formano la serie "la sala cambia la scena", che la mossa A può citare come problema e non come risultato proprio.
+- `meltzer2014mpeg` (Meltzer et al. 2014, MPEG-H 3D Audio, `da-leggere`). Mossa A: il formato a oggetti come lato "uscita" della catena; accanto a `franck2019system` e `marston2021personalized`.
+- `carinola2022notational` (Carinola e Geoffroy 2022, `da-leggere`). Mossa B: gli spazi della notazione nella musica interattiva, legati al dispositivo; precedente per "scrivere lo spazio come regola".
+- `franklin2025there` (Franklin, Lindell e Frisk 2025, `da-leggere`). Mosse A e C: una camera di riverbero in rete composta insieme all'orchestra, la sala come ingresso della scrittura. Tocca l'obiezione 23/12-3 del valutatore (nessun ingresso della calibrazione viene da una sala): se la mossa A parla di "adattarsi alla sala", questa è la fonte che mostra che cosa vorrebbe dire davvero.
+- Fuori da `tesi.bib`: Toole 2006 (*JAES* 54(6), senza DOI su OpenAlex, letta il 23 dic, nota `ADM RESEARCH/06_bibliography/literature_notes/toole2006loudspeakers.md`): "Conclusion: we measure differences that we seem not to hear." (p. 452). Una cautela per la mossa A: la differenza fra sale misurata non è per forza udita.
+
+### Mosse possibili
+
+Nessun elemento nuovo nei materiali di Lorenzo. Un elemento nuovo nei controlli: il valutatore del 23 dic (in `TESI /salute_della_tesi.md`) osserva che il §4.5 promette di adattarsi "all'impianto e al tipo di sala" senza un ingresso che venga dalla sala. Se la mossa A dice "lo spazio prima del mix, che si adatta alla sala", l'abstract erediterebbe la stessa obiezione: conviene dire "all'impianto" e lasciare la sala come domanda aperta (fonti sopra).
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio 2027): mancano 23 giorni; thread non riaperto stasera (riletto il 22 dic, nessuna proroga). Registro delle decisioni ancora vuoto: la mossa B di quel file resta senza dati.
+- **AES Spatial and Immersive Audio 2027** (spatial2027.aes.org, riaperta stasera): ancora nessuna scadenza. La pagina dice sia "Call for Submissions Now Open" sia "Call for Submissions Opens December 2026"; tipi di contributo "Peer-reviewed paper presentations" e "Themed workshops"; 1-3 settembre 2027; "Registration Opens March 2027". La mossa 0 (parere §132) resta senza il dato che la deciderebbe.
+- **AIM-XR 2027** Festival Track (21 gennaio, 29 giorni): invariata (pagina non riaperta); non è una sede scelta.
+- **NIME 2027**: abstract 24 gennaio, appena oltre i 30 giorni (pagina non riaperta).
+
+Pagine e ricerche di stasera: 2 WebFetch (questa call e la pagina AES), 0 WebSearch.

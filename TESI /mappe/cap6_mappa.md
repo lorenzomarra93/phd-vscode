@@ -61,7 +61,7 @@ Il grafo la mostra con chiarezza: le sei isole quasi non si toccano. (1) Chi fa 
 Entrate stasera, con `aggiungi` (15, il tetto della sera): Blesser e Salter 2006, Westerkamp 2002, LaBelle 2015, Ouzounian 2021, Voegelin 2010, Pentcheva e Abel 2017, Saladin 2017, Fraisse, Giannini e Guastavino 2022, Robson et al. 2022, Garro 2012, Knight-Hill 2019, Alais e Burr 2004, Worthy 2026, Tittel 2009, Augoyard e Torgue 2006.
 
 Ancora fuori, da valutare:
-- Senza DOI in OpenAlex, quindi non verificabili con `aggiungi`: Schafer, *The Soundscape* (1977/1993, 3.355 citazioni); Lucier, *Reflections* e gli scritti su *I am sitting in a room* (Kahn 2009, "Alvin Lucier: I Am Sitting in a Room, Immersed and Propagated"); Kahn 2013, *Earth Sound Earth Signal*; Schroeder 1962 sul riverbero artificiale; Knight-Hill 2013 (tesi di dottorato); Emmerson 2007, *Living Electronic Music* (campo locale e campo lontano), non trovato con `cerca`. Servono la libreria Zotero di Lorenzo o il libro.
+- Senza DOI in OpenAlex, quindi non verificabili con `aggiungi`: Schafer, *The Soundscape* (1977/1993, 3.355 citazioni); Lucier, *Reflections* e gli scritti su *I am sitting in a room* (Kahn 2009, "Alvin Lucier: I Am Sitting in a Room, Immersed and Propagated"); Kahn 2013, *Earth Sound Earth Signal* (superato il 23 dic: OpenAlex dà ora il DOI, voce `kahn2013earth`); Schroeder 1962 sul riverbero artificiale; Knight-Hill 2013 (tesi di dottorato); Emmerson 2007, *Living Electronic Music* (campo locale e campo lontano), non trovato con `cerca`. Servono la libreria Zotero di Lorenzo o il libro.
 - Con DOI, trovati stasera ma non aggiunti per il tetto: Huang 2026, *Formalizing Spatiality as a Primary Compositional Parameter: A 3D Audio Framework for the Reclamation of Architectural Narratives* (10.1145/3820915.3821029, aperto); Bandt 2006 sull'installazione sonora (10.1080/07494460600761021); Fraisse, Wanderley e Guastavino 2021, rassegna sulle installazioni interattive (10.3390/mti5040019); Robson, McPherson e Bryan-Kinns 2024 sull'ascolto di un'installazione ultrasonica (10.1145/3613904.3642616); Guidorzi et al. 2015, MLS e sweep per le risposte all'impulso nei teatri (10.1016/j.egypro.2015.11.236, aperto); Azevedo e Sacks 2014, l'auralizzazione come strumento di progetto (10.14279/depositonce-27).
 - Tre voci che `tesi.bib` ha ma senza DOI, e che per questo il grafo non vede: Normandeau 2009 (OpenAlex dà 10.1017/s1355771809990094), Kendall 1995 sulla decorrelazione (10.2307/3680992), Smalley 1986 (10.1007/978-1-349-18492-7_5). Aggiungere il DOI alle voci esistenti renderebbe la prossima mappa più completa.
 
@@ -98,7 +98,7 @@ Che cosa dice la tabella:
 - **La sala nella percezione (F5) è isolata dal resto del capitolo**: zero archi con gli altri filoni. David 2014, Thilakan 2025 e Jacobsen 2026 citano solo voci del cap. 5. Il ponte fra cap. 5 e cap. 6 lo deve costruire la tesi.
 - **Lo spazio audiovisivo (F6) non cita mai F1, F2 e F5.** Riceve solo da F4 (Xiao, Piao e Cui 2026 citano Garro 2012 e Worthy 2026; Eck 2017 cita Kane 2014) e cita F3 solo con Martin 2013 (paesaggio nel film: Drever, Truax, Westerkamp) e con Garro 2012 (Emmerson 1986). Fuori dal capitolo, le voci di F6 citano Smalley (spettromorfologia, space-form), Wishart e Kerins 2011; nessuna cita Barrett 2002, Blesser e Salter, una risposta all'impulso o un testo di convoluzione. Alais e Burr 2004 è citato solo da voci di percezione (Kolarik 2015, McArthur 2017, Quackenbush 2021), mai da chi compone per l'immagine.
 
-**La lacuna, detta meglio.** Il 7 dic la mappa diceva "isole che non si toccano". Con 149 voci si può dire con precisione dove manca il ponte: fra F2 (il luogo che entra nel timbro) e F6 (l'immagine con un fronte) non c'è nessun arco, in nessuna direzione, e F5 (la percezione della sala) non è collegato a nessuno dei due. Il §6.3–6.4 sta esattamente in quel punto. La conferma viene dal campo stesso: l'editoriale del numero di *Organised Sound* del 2026 sulla composizione audiovisiva elettroacustica (Chiaramonte 2026, `chiaramonte2026editorial`, letto stasera) organizza il campo intorno a sincronia, mapping e "interferenza intermediale" fra media pari (p. 389); a giudicare dalle sintesi dell'editoriale, la composizione con lo spazio dei canali compare solo in Perego (uno dei diciassette contributi tematici) e, fuori dal tema, in Conway e Tsabary (p. 391); il luogo misurato in nessuno. Con Harris, l'editoriale ammette che "compositional practice has been under-theorised in favour of reception" (p. 390): la stessa diagnosi del cap. 2.
+**La lacuna, detta meglio.** Il 7 dic la mappa diceva "isole che non si toccano". Con 149 voci si può dire con precisione dove manca il ponte: fra F2 (il luogo che entra nel timbro) e F6 (l'immagine con un fronte) non c'è nessun arco, in nessuna direzione, e F5 (la percezione della sala) non è collegato a nessuno dei due. *(Superato il 23 dic: oggi ci sono pochi archi sottili fra F2, F5 e F6; vedi l'aggiornamento in fondo.)* Il §6.3–6.4 sta esattamente in quel punto. La conferma viene dal campo stesso: l'editoriale del numero di *Organised Sound* del 2026 sulla composizione audiovisiva elettroacustica (Chiaramonte 2026, `chiaramonte2026editorial`, letto stasera) organizza il campo intorno a sincronia, mapping e "interferenza intermediale" fra media pari (p. 389); a giudicare dalle sintesi dell'editoriale, la composizione con lo spazio dei canali compare solo in Perego (uno dei diciassette contributi tematici) e, fuori dal tema, in Conway e Tsabary (p. 391); il luogo misurato in nessuno. Con Harris, l'editoriale ammette che "compositional practice has been under-theorised in favour of reception" (p. 390): la stessa diagnosi del cap. 2.
 
 **Voci entrate stasera** (15, il tetto, tutte con `aggiungi`):
 - *Filone 6, lo spazio audiovisivo:* Chiaramonte 2026, editoriale (`chiaramonte2026editorial`, letto) e articolo sull'interferenza intermediale (`chiaramonte2026intermedial`); Kamp 2025, la musica spazializzata in VR, citante di Garro 2012 (`kamp2025spatializing`); Aguiar 2016, tesi sulla composizione elettroacustica audiovisiva con immagini in movimento e impianto multicanale (`aguiar2016estrategias`): è il solo testo trovato che unisce schermo e spazio dei canali.
@@ -112,3 +112,114 @@ Che cosa dice la tabella:
 - Proposta per la prossima mappa: aggiungere il campo `openalex` alle voci `citata` che hanno il DOI ma non l'identificativo, così il grafo le vede senza un passaggio in più.
 
 **Per la prossima mappa del cap. 6.** Leggere Aguiar 2016 (aperto, in portoghese) e almeno un articolo del numero di *Organised Sound* 2026 con lo spazio (Perego 2026 è già in `tesi.bib`). Cercare un testo che leghi la percezione della sala (F5) a una pratica compositiva: oggi non c'è.
+
+---
+
+## Aggiornamento del 23 dicembre 2026 (sera)
+
+*Giro della sera, 23 dicembre 2026. Terza passata sulla mappa del cap. 6. Lavoro dell'agente, non testo della tesi. Le sezioni di sopra restano come erano; ho segnato come superate solo due righe (Kahn 2013 e la frase "nessun arco" del 14 dic). Ho letto la scheda del cap. 6 e le Note di lavoro fino a oggi, le tre bozze (§6.1 del 21 dic, §6.2 del 22 dic, §6.4 di oggi) e la sezione "Valutatore esterno" di `salute_della_tesi.md` (obiezioni 23/12-1 a 23/12-5). Ho rifatto il grafo interno: 1.079 voci di `tesi.bib`, 1.013 risolte su OpenAlex, 3.670 citazioni interne. Poi `citanti` su 12 testi chiave, `simili` su 5, `cerca` per le voci mancanti.*
+
+**Il capitolo in numeri.** Il 14 dic, dopo il giro della sera, il cap. 6 aveva 149 voci (125 `da-leggere`, 23 `letta`, 1 `citata`). Prima di stasera ne aveva 225 (182 `da-leggere`, 42 `letta`, 1 `citata`): 76 voci entrate dal 15 al 23 dic, nessuna tolta. Stasera 12 voci nuove: il cap. 6 ha ora 237 voci. Tutte le 225 voci di prima di stasera sono ora nel grafo, perché OpenAlex le risolve tutte (la proposta del 14 dic sul campo `openalex` non serve più per questo capitolo). Le citazioni interne che toccano il capitolo sono 931 (508 il 14 dic); 318 vanno da una voce del cap. 6 a un'altra.
+
+### I filoni, il 23 dicembre
+
+Tengo i sei filoni del 7 dic. Due cambiano confini: il filone 5 ora comprende anche la sala che cambia *chi suona*, e il filone 6 ha due gruppi nuovi (la percezione dell'allineamento, l'immagine che sceglie la sala in automatico). Le voci di cornice teorica e di composizione spaziale in generale (Born, Sterne, Kahn, Voegelin, Vande Gorne, Neumann, Peters e altre) le metto in un gruppo a parte, "cornice", perché servono al §6.1 ma non a una sola domanda. Conteggio dopo stasera: F1 25, F2 32, F3 36, F4 22, F5 21, F6 59, cornice 39, fuori filone 3.
+
+**Filone 1. Il luogo che risuona (§6.1, §6.2).** Entrate dal 15 dic: Franklin, Lindell e Frisk 2025 (`franklin2025there`, camera di riverbero in rete e orchestra), Chafe 2018 (`chafe2018streaming`, la rete come stanza), Balbontín 2026 (`balbontin2026spaces`), Bavister 2024 (`bavister2024biometrically`), Lacey 2014 (`lacey2014site`), Giannoutakis e Kocher 2026 (`giannoutakis2026unconcealed`, letta), Pilgrim, Artacho e Horstmeyer 2025 (`pilgrim2025memos`). Testi chiave invariati: Saladin 2017, Van Herck 2024, Matthews 2017, Tuite 2025, Pérez Mora Bowen e Fernández Pérez 2024 (`bowen2024sound`), Blesser e Salter 2006. Il filone ha ora due casi letti in cui la sala decide la scrittura prima del segnale (Bowen, Tuite): è il punto su cui poggia la risposta all'obiezione 23/12-4.
+
+**Filone 2. Il luogo impresso nello spettro: misura, convoluzione, auralizzazione, idrofoni (§6.2).** Entrate dal 15 dic: Ali-MacLachlan et al. 2025 (`alimaclachlan2025from`), Katz, Murphy e Farina 2020 (`katz2020past`), Brezina 2013 (`brezina2013acoustics`), Vismara, van Tonder e McArthur 2023 (`vismara2023immersive`), Coleman et al. 2017 (`coleman2017object`, il riverbero come oggetto con metadati), Valentin 2025 (`valentin2025artificial`), Ellison e Schwenke 2023 (`ellison2023integrating`), Barrett 2020 (`barrett2020deepening`), Arima 2025 (`arima2025duree`), e per gli idrofoni Shiga 2013, McArthur 2024, Vélez 2024 (`shiga2013sonar`, `mcarthur2024swimming`, `velez2024biodiversity`). Stasera: Kuttruff 2016 (`kuttruff2016room`), Vorländer 2020 (`vorlander2020auralization`), van Tonder 2024 (`tonder2024acoustic`). Barrett 2002 (`barrett_spatiomusical`) resta la voce del capitolo più citata da tutta `tesi.bib` (30 archi, 23 il 14 dic).
+
+**Filone 3. Paesaggio sonoro, sito e ascolto (§6.1, §6.2).** Entrate dal 15 dic: Biasutti 2026 (`biasutti2026ecological`), Stawiarski e Lockwood 2026 (`stawiarski2026listening`), Hong, He e Lam 2017 (`hong2017spatial`), Vaughn 2021 (`vaughn2021threaded`), Reeder 2025, Dokic 2024, Wang 2026 (`reeder2025song`, `dokic2024immersive`, `wang2026composers`), Truax 2008 (`truax2008soundscape`). È ancora il filone più denso (53 archi interni) e il più citato dagli altri: Drever 2002, Westerkamp 2002 e Truax 1998 ricevono ciascuno 11-13 archi da voci del capitolo.
+
+**Filone 4. Installazioni nello spazio pubblico (§6.2).** Entrate dal 15 dic: Riva 2026 (`riva2026entwining`, letta), Otondo et al. 2026 (`otondo2026listening`, la stessa installazione in laboratorio e al museo), Giannini 2024 (`giannini2024espaces`, tesi; la voce del capitolo con più archi in uscita, 26). Il gruppo Fraisse resta chiuso: 31 archi interni, 28 verso il filone 3, zero verso F5.
+
+**Filone 5. La sala nella percezione e in chi suona (§6.2, §6.4; ponte con il cap. 5).** È il filone più cambiato: da 3 voci il 14 dic a 21. Due gruppi.
+- La sala cambia chi suona: Kalkandjiev e Weinzierl 2015, Fischinger, Frieler e Louhivuori 2015, Luizard et al. 2019, Zyl, Wright e Fujioka 2025, Eley, Lavandier e Psychoyou 2024, Adlin 2026 (`kalkandjiev2015influence`, `fischinger2015influence`, `luizard2019adaptation`, `zyl2025virtual`, `eley2024listener`, `adlin2026exploring`).
+- La sala cambia chi ascolta: Traer e McDermott 2016 (`traer2016statistics`), Spiousas et al. 2017 (`spiousas2017sound`, letta), Lindau e Weinzierl 2012 (`lindau2012assessing`), Neidhardt, Schneiderwind e Klein 2022 (`neidhardt2022perceptual`). Stasera: Schütte, Ewert e Wiegrebe 2019 (`schutte2019percept`), Valente e Braasch 2010 (`valente2010subjective`), Oberfeld et al. 2022 (`oberfeld2022reverberation`), Martin, Viaud-Delmon e Warusfel 2021 (`martin2021effect`).
+
+**Filone 6. Lo spazio audiovisivo e l'immagine come vincolo (§6.3, §6.4).** Il filone più grande (59). Tre gruppi nuovi dal 15 dic, tutti già usati nella bozza del §6.4.
+- Allineamento percepito fra suono e immagine: Hendrickx et al. 2013 e 2015 (`hendrickx2013should`, `hendrickx2015audiovisual`), Stenzel et al. 2019 (`stenzel2019limits`, letta), Stenzel 2020 (`stenzel2020influences`), Friemel e Rohe 2026, Finnegan, O'Neill e Proulx 2016, Mróz 2022 (`friemel2026implicit`, `finnegan2016compensating`, `mroz2022pursuing`). Stasera: la tesi di Hendrickx 2015 (`hendrickx2015influence`) e Valente, Braasch e Myrbeck 2012 (`valente2012comparing`).
+- L'immagine che sceglie la sala o la posizione in automatico: Singh et al. 2021, Park e Kim 2026 (`park2026roomsfx`), Morgado et al. 2018 (`morgado2018self`), Izhar 2020 (`izhar2020tracking`).
+- Il suono del film che si allarga al luogo: Jordan 2023 (`jordan2023reflective`), Hven 2022 (`hven2022narratives`), Rogers 2020 e 2021 (`rogers2020sonic`, letta; `rogers2021sonic`), Drozdowski 2026 (`drozdowski2026sound`, letta), Aalbers 2013, Hart 2022, Cook 1998 (`aalbers2013echoes`, `hart2022music`, `cook1998analysing`), più installazioni audiovisive immersive (Lakatos 2020, Gyenge 2024, Faria 2024, Upthegrove et al. 2025).
+
+**Fuori filone.** `carpentier2023spherical`, `emerson2025multimodal`, `iverson1993isolating` hanno il cap. 6 ma riguardano strumenti, dataset o timbro: da controllare se il cap. 6 serve davvero.
+
+### Chi cita chi (23 dic)
+
+**Il grafo interno fra filoni** (voci del cap. 6, assegnate come sopra; archi = citazioni presenti in OpenAlex):
+
+| da \ a | F1 | F2 | F3 | F4 | F5 | F6 | cornice |
+|---|---|---|---|---|---|---|---|
+| F1 | 8 | 1 | 10 | 0 | 0 | 2 | 10 |
+| F2 | 2 | 7 | 9 | 0 | 0 | 0 | 7 |
+| F3 | 3 | 8 | 53 | 0 | 2 | 0 | 13 |
+| F4 | 3 | 1 | 28 | 31 | 0 | 4 | 11 |
+| F5 | 0 | 1 | 0 | 0 | 7 | 2 | 0 |
+| F6 | 1 | 4 | 14 | 1 | 2 | 36 | 6 |
+| cornice | 2 | 8 | 6 | 0 | 0 | 1 | 12 |
+
+(Calcolata sulle 225 voci di prima di stasera. I filoni hanno confini diversi dal 14 dic, quindi i numeri non si confrontano cella per cella.)
+
+Che cosa è cambiato rispetto al 14 dic:
+- **Fra F2 e F6 ora ci sono archi, ma in una sola direzione e quasi solo da un testo.** Aguiar 2016 (`aguiar2016estrategias`, tesi, `da-leggere`) cita Barrett 2002 e Otondo 2007: è il primo testo che unisce schermo e spazio dei canali e cita il luogo impresso nello spettro. Gli altri due archi (Garro 2012 e Chiaramonte 2026, articolo) vanno a Emmerson 1986, cioè al lessico intrinseco/estrinseco, non a una tecnica. Da F2 verso F6: zero.
+- **F5 e F6 ora si toccano, ma dal lato dell'ingegneria.** Neidhardt et al. 2022 cita Alais e Burr 2004 e Stenzel et al. 2019; Singh et al. 2021 e Park e Kim 2026 citano Traer e McDermott 2016. Nessun arco porta a un testo di composizione.
+- **F5 resta lontano da F1, F3 e F4.** La sala che cambia chi suona (Kalkandjiev, Luizard, Zyl) non cita e non è citata dalle pratiche del luogo che risuona (Lucier, Matthews, Tuite), anche se le due cose parlano dello stesso fenomeno.
+- **Le due voci aggiunte stasera che hanno più citanti interni** sono i manuali di acustica: Kuttruff 2016 è citato da 7 voci (fra cui Rosseel 2025, Smith 2026, Spiousas 2017, Neidhardt 2022), Vorländer 2020 da 7 (fra cui Pausch 2025 e Mróz 2022). Mancavano come nodi: molte voci di F2 e F5 li citano già.
+
+**Citanti e simili (OpenAlex e Semantic Scholar).**
+- **Barrett 2002** (121 citazioni): i citanti più recenti sono due tesi senza DOI (Liu 2026, RISD; Bagshaw 2025, Hull). `simili` non dà risultati.
+- **Knight-Hill 2020** (2 citazioni): tutte e due già in `tesi.bib` (Fitzgerald 2023, Prokopic 2025). **Knight-Hill 2019** (43): i citanti recenti sono studi su mostre del patrimonio, documentari, film africani; nessuno parla di canali o di sala. `simili` dà fenomenologia del suono nel film (Goodchild 2024, Chagas e Lozo 2025).
+- **Hendrickx et al. 2015** (10): Maempel e Horn 2017 (letta, senza DOI), Jackson, Stenzel e Francombe 2017 (senza DOI), la tesi di Hendrickx 2015 (aggiunta), Koehl 2022 (HDR), Weidner et al. 2024. `simili` porta lavori di VR e rendering (Lindahl et al. 2026, soglie audiovisive del rapporto diretto/riverbero, senza DOI; Heikkinen et al. 2026).
+- **Stenzel et al. 2019** (12): quasi tutti i citanti fanno separazione del parlato con audio e video (apprendimento automatico). La soglia di coerenza spaziale è passata all'ingegneria, non alla musica.
+- **Singh et al. 2021** (7) e **Traer e McDermott 2016** (252): citanti di simulazione acustica e di generazione audio da video (Chen et al. 2023; Jin et al. 2026, SonoWorld4D). `simili` su Traer: Kuwahara e Oikawa 2026, *Image-to-Reverb* (riverbero ricavato da una sola immagine).
+- **Blesser e Salter 2006** (437): citanti recenti di architettura e acustica (Patel et al. 2026, *Ninefold*, un campo risonante distribuito; Bruce 2026 sul paesaggio sonoro).
+- **Gaudin e Roche 2025** (1): Erduran e Gümüştekin 2026 su *Sinners*, analisi di direzione del suono e spazio in quattro scene (non aggiunto: utile al cap. 3 più che al 6). **Trębacz 2012** (2), **Tuite 2025** (1), **Matthews 2017** (1): nessun citante utile.
+
+**Che cosa mostra.** Il quadro del 14 dic regge: chi compone con il luogo non cita chi studia l'immagine, e viceversa. Il ponte che si sta formando passa dall'ingegneria (stimare la sala dall'immagine, far coincidere sala virtuale e stanza reale), non dalla composizione.
+
+### Due spazi, due letterature (dalle obiezioni del 23 dic)
+
+Il valutatore di stamattina (23/12-1) dice che "spazio" vuol dire posizione nel cap. 4 e acustica nel cap. 6. La mappa conferma che anche la letteratura è divisa così, e questo aiuta a rispondere.
+- **Lo spazio di posizione sotto un'immagine** ha la sua letteratura: Alais e Burr 2004, Stenzel et al. 2019, Hendrickx et al. 2013 e 2015, André et al. 2013, Valente, Braasch e Myrbeck 2012 (larghezza contro immagine dell'ensemble). Tutti misurano angoli e larghezze, nessuno la sala.
+- **Lo spazio acustico sotto un'immagine** ha un'altra letteratura, quasi tutta nuova: Valente e Braasch 2010 (gli indizi visivi cambiano i giudizi sui parametri della sala), Schütte, Ewert e Wiegrebe 2019 (il riverbero percepito non cambia con l'impressione visiva della stanza), Oberfeld et al. 2022 (il riverbero fa sembrare più grande la stanza vista), Neidhardt et al. 2022, Singh et al. 2021, Park e Kim 2026. I risultati non concordano: dove Valente e Braasch trovano un effetto della vista, Schütte et al. non lo trovano. Oberfeld et al. mostrano la freccia inversa nella percezione: il suono della sala cambia lo spazio visto.
+- **La distinzione ha già un nome nel campo.** Truax 1998 (`truax1998composition`, "space in sound in space") e Neumann 2026 (`neumann2026spatial`, letta: suono nello spazio contro spazio nel suono, da Henriksen) la danno in termini compositivi. Kuttruff 2016 e Vorländer 2020 danno i termini tecnici dello spazio acustico (coda, rapporto diretto/riflesso, risposta all'impulso). Con queste quattro voci il §4.1 o il cap. 2 possono nominare i due spazi, come chiede 23/12-1.
+- **Per 23/12-2 (la distanza):** Martin, Viaud-Delmon e Warusfel 2021 e Spiousas et al. 2017 mostrano che la distanza percepita dipende dall'ambiente e dallo spettro, non solo dalla geometria.
+- **Per 23/12-3 (la sala nominata e assente):** Franklin et al. 2025, Ellison e Schwenke 2023 e, dal cap. 5, Lyon 2008 (`lyon2008spatial`) adattano la scrittura o l'impianto a una sala misurata.
+- **Per la "freccia inversa" del §6.1:** il rovescio del cap. 4 (dalla posizione al suono) ha in `tesi.bib` solo esempi di lato: Worthy 2026 (dal suono all'immagine), Oberfeld et al. 2022 (dal suono allo spazio visto). La freccia del cap. 6 è un'altra: dallo spazio acustico al suono e alla scrittura (Bowen, Tuite, van Tonder 2024). La mappa suggerisce di chiamarla così e non "inversa".
+
+### Voci che mancano a un valutatore del settore
+
+**Entrate stasera** (12, con `aggiungi`, tutte VERIFICATE su OpenAlex; DOI da `cerca` o `citanti`): Schütte, Ewert e Wiegrebe 2019; Valente e Braasch 2010; Valente, Braasch e Myrbeck 2012; Oberfeld et al. 2022; Kuttruff 2016; Vorländer 2020; Kahn 2013; LaBelle 2019 (*Acoustic Territories*, seconda edizione: la prima, senza DOI, è citata da 6 voci del capitolo); Martin, Viaud-Delmon e Warusfel 2021; Hendrickx 2015 (tesi); van Tonder 2024; Böhme 2017 (*Atmospheric Architectures*, citato da Kiourtsoglou e Sioli 2022 e da Stefánsdóttir e Franzson 2025).
+
+**Una voce tentata e tolta.** Donnelly 2021 (*Screenworks* 12.1), "I Am Sitting in a Room, Listening to Mank": legge la colonna di *Mank*, ri-registrata in uno scoring stage, con Lucier e la *worldization* di Murch (dalla pagina aperta). È il solo testo trovato che porta il luogo che risuona dentro il suono di un film. Il DOI riportato dalla lettura della pagina era sbagliato: OpenAlex e doi.org lo assegnano a un altro articolo dello stesso numero ("Alexia Alone"). `aggiungi` l'ha scritto con quei metadati; ho tolto la voce subito. Da aggiungere a mano con il DOI giusto, dopo averlo visto sulla pagina.
+
+**Ancora fuori.**
+- Senza DOI in OpenAlex: Schafer 1977/1993, Farina 2000 e 2007 (risposte all'impulso con lo sweep), Rumsey 2002 e Berg e Rumsey 2003 (attributi della qualità spaziale: sorgente, gruppo, ambiente; servirebbero a 23/12-1), Gillies 2020 e Maempel e Horn 2017 (letti, note pronte), Lindahl et al. 2026 (soglie audiovisive del rapporto diretto/riverbero), Jackson, Stenzel e Francombe 2017.
+- Con DOI, rimandati: Kuwahara e Oikawa 2026, *Image-to-Reverb* (10.1145/3829333.3847938); Erduran e Gümüştekin 2026 su *Sinners* (10.31123/ajcs.1996161, più per il cap. 3); Schneiderwind et al. 2026, riverbero modificato in realtà aumentata in due stanze (10.1051/aacus/2026012); Vaquerizo-Serrano e Arnela 2026, riverbero e localizzazione in una stanza audiovisiva immersiva (10.61782/fa.2026.0465); Webster, Garnier e Sédès 2017, *Empty Room*, comporre e spazializzare in VR (10.20870/ijvr.2017.17.2.2889); Kopčo et al. 2019 sul rapporto diretto/riverbero e la distanza (10.1016/j.neuroimage.2019.116436). Dalla lista del 14 dic restano fuori Goodman 2009, Klein 2009, Steele, Bild e Guastavino 2022.
+
+### La lacuna, aggiornata
+
+Il 14 dic la frase era: fra il luogo impresso nel timbro (F2) e l'immagine con un fronte (F6) non c'è nessun arco, e la percezione della sala (F5) non tocca nessuno dei due. Oggi va detta in modo più preciso, perché i ponti sottili ci sono.
+1. **Il ponte compositivo è uno solo.** Aguiar 2016 cita Barrett 2002 e unisce immagine e impianto multicanale. È una tesi, ancora da leggere. Knight-Hill 2019 usa le risposte all'impulso del set, ma non cita nessuna voce di F2 (bozza del §6.1).
+2. **Il ponte percettivo e tecnico esiste e lavora sulla coincidenza.** Neidhardt et al. 2022, Singh et al. 2021 e Park e Kim 2026 vogliono che la sala sentita coincida con quella vista o con la stanza reale. Schütte et al. 2019 e Valente e Braasch 2010 misurano quanto la vista pesa sulla sala, con risultati opposti.
+3. **I due spazi hanno due letterature.** Chi studia l'immagine come vincolo misura posizioni (Alais e Burr, Stenzel, Hendrickx). Chi studia la sala sotto l'immagine misura il riverbero (Schütte, Valente, Oberfeld). Nessuna voce li tratta insieme.
+
+La frase proposta per la mappa: *esistono pratiche che portano un luogo misurato nella scrittura (Bowen, Tuite, Barrett), studi che misurano quanto l'immagine vincola la posizione (Alais e Burr, Stenzel) o la sala (Valente e Braasch, Schütte), e sistemi che fanno coincidere sala vista e sala sentita (Park e Kim). Nessuno sceglie come regola, per un'immagine data, quando la sala del suono coincide con quella vista e quando se ne stacca, tenendo distinti posizione e acustica.* Fonti che la mostrano: `aguiar2016estrategias`, `knighthill2019sonic`, `bowen2024sound`, `tuite2025antiphonal`, `alais2004ventriloquist`, `stenzel2019limits`, `valente2010subjective`, `schutte2019percept`, `oberfeld2022reverberation`, `park2026roomsfx`, `neidhardt2022perceptual`, `truax1998composition`, `neumann2026spatial`.
+
+### Per i giri successivi (23 dic)
+
+- Leggere Aguiar 2016 (aperto, in portoghese): è il solo ponte compositivo fra F2 e F6. Era già nella lista del 14 dic.
+- Leggere Schütte et al. 2019 e Valente e Braasch 2010 (aperti, PMC e JASA EL) insieme a Oberfeld et al. 2022 (aperto), per il §6.4 e per la risposta a 23/12-1.
+- Donnelly 2021 (*Screenworks*): trovare il DOI giusto sulla pagina dell'articolo e aggiungerlo, oppure chiedere a Lorenzo di importarlo da Zotero.
+- Gillies 2020 e Maempel e Horn 2017: lette, senza DOI; chiedere a Lorenzo di importarle da Zotero, così la bozza del §6.4 può citarle.
+- Rifare il grafo con le 12 voci di stasera dentro: Kuttruff e Vorländer cambiano il conteggio degli archi di F2 e F5.
+
+### Problemi trovati in `tesi.bib`
+
+- `duric2026screen` ha solo il cap. 3, ma la bozza del §6.4 la cita: manca il 6.
+- `bowen2024sound`: in `tesi.bib` il primo autore è Francisco, nel PDF Juan (Note del 13 dic, ancora aperto).
+- `emmerson2017living`: anno 2017 (ristampa Routledge); il libro è del 2007. Da decidere quale anno citare.
+- Voci di stasera: `oberfeld2022reverberation` ha anno 2022 ma il DOI è degli atti di Forum Acusticum 2023; `martin2021effect` ha anno 2021 ma volume 12 di *Applied Sciences* (2022); `vorlander2020auralization` ha come editore "RWTHedition" invece di Springer; `tonder2024acoustic` ha come `booktitle` solo "Routledge eBooks", senza il titolo del volume.
+- Nessun doppione per DOI, titolo o identificativo OpenAlex fra le voci del cap. 6.
+
+*Strumenti usati stasera: 75 comandi di `accademico.py` (12 `citanti`, 5 `simili`, 28 `cerca`, 14 `c'e`, 3 `aperto`, 13 `aggiungi`, di cui uno tolto); 1 ricerca web; 2 pagine aperte (la pagina di *Screenworks* e il controllo del DOI su doi.org); più le chiamate dirette a OpenAlex per il grafo interno.*
