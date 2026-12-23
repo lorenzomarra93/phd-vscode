@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1064 voci; citata 77, da-leggere 806, letta 175, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1079 voci; citata 77, da-leggere 819, letta 177, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -118,6 +118,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Clarke 1990
 - cap. 5: Czedik-Eysenberg 2025
 - cap. 5: Cánovas 2020
+- cap. 5: Delbon 2026
 - cap. 5: Depalle 2021
 - cap. 5: Douglas 2017
 - cap. 5: Einbond 2021
@@ -143,6 +144,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Järveläinen 2024
 - cap. 5: Kay 2026
 - cap. 5: Klinge-Strahl 2011
+- cap. 5: Kohler 2026
 - cap. 5: Kritikos 2019
 - cap. 5: Lavandier 2014
 - cap. 5: Lee 2027
@@ -154,6 +156,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
 - cap. 5: Mesík 2026
+- cap. 5: Morrison 2026
 - cap. 5: Narmour 2017
 - cap. 5: Nyström 2018
 - cap. 5: Opstal 2010
@@ -171,8 +174,10 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Seddon 2021
 - cap. 5: Seddon 2026
 - cap. 5: Suied 2011
+- cap. 5: Toole 2006
 - cap. 5: Topper 2002
 - cap. 5: Valkenburg 2001
+- cap. 5: Zotter 2012
 - cap. 5: Zölzer 2006
 - cap. 6: Abel 2023
 - cap. 6: Andrade 2026
@@ -186,6 +191,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Herck 2024
 - cap. 6: Lavandier 2014
 - cap. 6: Lavandier 2024
+- cap. 6: Lindell 2025
 - cap. 6: Maempel 2017
 - cap. 6: Majdak 2025
 - cap. 6: Meneses 2025
