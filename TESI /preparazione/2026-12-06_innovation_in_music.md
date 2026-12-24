@@ -460,3 +460,44 @@ Nessun elemento nuovo nei materiali di Lorenzo. Un elemento nuovo nei controlli:
 - **NIME 2027**: abstract 24 gennaio, appena oltre i 30 giorni (pagina non riaperta).
 
 Pagine e ricerche di stasera: 2 WebFetch (questa call e la pagina AES), 0 WebSearch.
+
+## Aggiornamento del 24 dicembre (giro della sera)
+
+Mancano **11 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 23 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform"; "31 January 2027 – Authors notified of acceptance"; 11-13 giugno 2027, Falmouth University; tema *On the Edge / Off the Edge* ("What constitutes contemporary and useful innovation at, on, off the edge?"). Nessun avviso di proroga; resta "(All dates to be confirmed, subject to change)". Restano i residui del 2026 (Aalborg nella sezione Venue; "27 July 2026" contro "26 July 2027" per i capitoli).
+
+### Novità dal log ICST e dai file dopo il 23 dic sera
+
+- **Nessuna.** Nessuna sincronizzazione di Lorenzo il 24 dic: i commit del giorno sono dell'agente. Il log `ADM RESEARCH/09_internship/ICST_Zurich.md` finisce al §152.8 (20 dic); l'esito dell'incontro con Hanna (21 dic) non è scritto; ultima modifica a `_automazione/contesto/` il 20 dic.
+- **Il calendario compresso del 23 dic regge ancora, ma senza margine:** **lun 28 dic** mossa 0 e scelta della mossa; **mar 29 – mer 30** prima stesura di Lorenzo; **gio 31 – sab 2 gen** rilettura e account EasyChair; **dom 3 gen** invio. Se la mossa 0 non arriva entro il 28, la rilettura si riduce a un giorno.
+
+### Fonti di `tesi.bib` utili, entrate il 24 dic
+
+Controllate con grep sulle sezioni precedenti di questo file: nessuna era già citata.
+
+- `gullo2024innovation` (*Innovation in Music: Cultures and Contexts*, Routledge 2024) e `andersen2026innovation` (*Innovation in Music: Innovative Creative Practice*, Routledge 2026), entrambe `da-leggere`. Sono i volumi della serie in cui finiscono i capitoli del convegno: dicono a chi si scrive e con quale registro. Prima della stesura conviene sfogliare gli indici per vedere se c'è già un capitolo sullo spazio scritto prima del mix (nessun indice aperto stasera).
+- `coler2020user` (von Coler, Lepa e Weinzierl 2020, **letta il 24 dic**). Mossa B: chi collega liberamente controlli e spazio sceglie il mapping ovvio, "Most prominent are the mappings between the control parameter IMU: Yaw and the spatialization parameter Azimuth (14/19)…" (p. 468). Argomento per dire che progettare il mapping è una scelta di composizione.
+- `coler2023chaos` (von Coler 2023, *Array*, **letta il 24 dic**). Mosse A e B: istruzioni di spazio "typical methods used in spatial music practice" (p. 42), che seguono i titoli delle sezioni e non il materiale. Il contrasto con un mapping che legge il rapporto fra due suoni.
+- `wierstorf2018listener` (Wierstorf, Hold e Raake 2018, `da-leggere`). Mossa A: l'impianto pesa più del mix nelle preferenze; sostiene la formula "regole indipendenti dall'impianto, ascolto che ne dipende" e la cautela del 23 dic (dire "all'impianto", non "alla sala").
+- `hedges2024audios` (Hedges, Sazdov e Johnston 2024, *JAES*, `da-leggere`) e `mulders2026immersion` (Mulders 2026, `da-leggere`). Mossa A, contesto: nessun consenso sui metodi per misurare l'immersione; l'immersione come stato dell'esperienza, non del dispositivo. Utili se l'abstract usa la parola "immersive".
+- `magnusson2011algorithms` (Magnusson 2011, `da-leggere`). Mossa B, per il tema *On the Edge*: l'algoritmo come partitura.
+- Fuori da `tesi.bib` (senza DOI), lette il 24 dic: Agger, Bresson e Carpentier 2017 (`ADM RESEARCH/06_bibliography/literature_notes/agger2017landschaften.md`), lo spettro "mapped to the elevation of the sounds in the 3D space" (PDF p. 4), e Carpentier e Gerzso 2019 (`carpentier2019champs.md`), regole spaziali solo locali. Sono i precedenti IRCAM più vicini alla mossa B: nessuno ricava lo spazio dal rapporto fra due suoni.
+
+### Mosse possibili
+
+- **0. Inviare o no.** Invariata, ancora NON decisa.
+- **A.** Invariata; in più le fonti sopra sul peso dell'impianto (Wierstorf et al.) e sulla parola "immersione" (Hedges et al., Mulders).
+- **B.** Più appoggi bibliografici, nessun dato nuovo: von Coler 2020 e 2023 e i testi IRCAM mostrano che il mapping dal materiale allo spazio esiste, ma per un suono alla volta o per istruzioni generiche. Il punto proprio della mossa resta il rapporto fra due suoni, con il segno (§152.5 a). Rischi invariati: nessun ascolto, opzioni v3g NON decise.
+- **C.** Invariata.
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio 2027): mancano 22 giorni. Thread non riaperto; nessuna novità (riga in `TESI /preparazione/2026-12-16_organised_sound_art_and_craft.md`).
+- **AIM-XR 2027** Festival Track (21 gennaio, 28 giorni): invariata, non è una sede scelta (pagina non riaperta).
+- **NIME 2027**: abstract 24 gennaio, 31 giorni; si apre nei prossimi giri solo se il contributo è uno strumento.
+- **AES Spatial 2027**: pagina non riaperta stasera (riletta il 23 dic, nessuna scadenza).
+
+Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), 0 WebSearch.

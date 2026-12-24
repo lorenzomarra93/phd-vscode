@@ -135,3 +135,5 @@ Mancano **24 giorni** (venerdì 15 gennaio 2027).
 Pagine di stasera: 1 WebFetch (il thread); 3 comandi `cerca` e 1 `aggiungi`.
 
 *23 dic 2026, sera:* mancano 23 giorni. Thread non riaperto (riletto il 22 dic). Nessuna sincronizzazione di Lorenzo; `registro_decisioni.csv` ha ancora solo l'intestazione. Nessuna fonte nuova di oggi per la mossa A o B oltre a `carinola2022notational` (Carinola e Geoffroy 2022, `da-leggere`: gli spazi della notazione nella musica interattiva, un caso di mestiere nel progetto del sistema). Domande per Lorenzo invariate (§6).
+
+*24 dic 2026, sera:* mancano 22 giorni. Thread non riaperto (riletto il 22 dic). Nessuna sincronizzazione di Lorenzo; `registro_decisioni.csv` ha ancora solo l'intestazione (ultimo commit del file il 14 dic). Fonte nuova di oggi per la mossa A: `coler2020user` (von Coler et al. 2020, letta il 24 dic), chi costruisce un mapping senza progetto sceglie l'ovvio (p. 468): un argomento per il mestiere nel progetto del sistema. Domande per Lorenzo invariate (§6).
