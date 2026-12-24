@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1114 voci; citata 77, da-leggere 848, letta 183, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1125 voci; citata 77, da-leggere 856, letta 186, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -26,8 +26,12 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Cortez 2023
 - cap. 1: Deutsch 2007
 - cap. 1: Glancy 2023
+- cap. 1: Gullö 2026
 - cap. 1: Hamilton 2021
+- cap. 1: Hemming 2024
+- cap. 1: Hepworth-Sawyer 2024
 - cap. 1: Herzog 2013
+- cap. 1: Khan 2025
 - cap. 1: Lim 2023
 - cap. 1: Maffei 2021
 - cap. 1: Marentakis 2011
@@ -78,6 +82,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Altman 1992
 - cap. 3: Boutard 2023
 - cap. 3: Burson 2015
+- cap. 3: Buschek 2019
 - cap. 3: Cook 2021
 - cap. 3: Czakon 2025
 - cap. 3: Deutsch 2007
@@ -105,6 +110,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Sena 2026
 - cap. 3: Sergi 2004
 - cap. 3: Spackman 2017
+- cap. 3: Tieber 2023
 - cap. 3: Tranås 2017
 - cap. 3: Williams 2019
 - cap. 5: Barrett 2010
