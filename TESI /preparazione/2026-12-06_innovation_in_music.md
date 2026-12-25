@@ -501,3 +501,42 @@ Controllate con grep sulle sezioni precedenti di questo file: nessuna era già c
 - **AES Spatial 2027**: pagina non riaperta stasera (riletta il 23 dic, nessuna scadenza).
 
 Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), 0 WebSearch.
+
+## Aggiornamento del 25 dicembre (giro della sera)
+
+Mancano **10 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 24 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform" (https://easychair.org/conferences/?conf=inmusic27); "31 January 2027 – Authors notified of acceptance"; 11-13 giugno 2027, Falmouth University; tema *On the Edge / Off the Edge*. Nessuna proroga; restano "(All dates to be confirmed, subject to change)" e i residui del 2026 (Aalborg; "27 July 2026" contro "26 July 2027" per i capitoli; il link al capitolo punta ancora a `inmusic26`).
+
+### Novità dal log ICST e dai file dopo il 24 dic sera
+
+- **Nessuna.** Il 25 dic i commit sono tutti dell'agente. Il log ICST finisce ancora al §152.8 (20 dic). Il calendario compresso del 23 dic resta l'unico possibile: **lun 28 dic** mossa 0; **mar 29 – mer 30** stesura; **gio 31 – sab 2 gen** rilettura ed EasyChair; **dom 3 gen** invio.
+
+### Una novità sulla sede: il volume *Innovation in Music: Sound and Space*
+
+Cercando l'indice dei volumi della serie (punto lasciato aperto il 24 dic), è uscito un volume che ha già il titolo della proposta: **Lovett, Gullö, Hepworth-Sawyer, Toulson, Paterson e Marrington (a cura di), *Innovation in Music: Sound and Space*, Focal Press, 2026** (copyright 2027 sulla pagina Routledge; `lovett2026innovation`, entrato stasera con `aggiungi`). C'è anche un volume gemello, *Sound and Place* (`lovett2026innovationb`). Indice letto sulla pagina dell'editore (24 capitoli, non il testo):
+- I capitoli più vicini allo spazio sono il cap. 1, Saario, "Mapping Voices in Space: Sonic Portrays and Spatial Audio as Post-Acousmatic Research Methodology" (DOI non trovato con `cerca`), e il cap. 2, Trommer, "Aural Architectures and Haunted Virtualities: Rethinking Headset-Based VR as a Sonic Space" (`trommer2026aural`, entrato stasera, pp. 18–28). Altri toccano il mix (Ahmed, cap. 3; Gullö, Bromham e Florén, cap. 8), l'ascolto (Walther-Hansen, cap. 16) e il film (Hermes, cap. 18, IA per la composizione per film).
+- **Dai soli titoli, nessun capitolo scrive lo spazio con regole prima del mix**, né ricava lo spazio dal rapporto fra due suoni. Se l'indice regge alla lettura, è un argomento per la mossa B: il punto di vista della proposta manca proprio nel volume della serie che porta "Space" nel titolo. Va detto con cautela: sono titoli, non testi (tutti chiusi).
+- Per il registro: la serie è *Perspectives on Music Production*; i curatori sono gli organizzatori del convegno. Un abstract che parla di "production" e di "craft" oltre che di composizione si legge meglio in questa sede.
+
+### Fonti di `tesi.bib` o note utili, lette oggi (mattino e pomeriggio)
+
+- `mroz2022pursuing` (Mróz et al. 2022, **letta il 25 dic**, nota in `ADM RESEARCH/06_bibliography/literature_notes/mroz2022pursuing.md`). Mossa A: "all headphone trials render much higher residual errors than loudspeaker trials" (p. 77). La stessa posizione scritta non arriva uguale su due impianti: appoggia la formula "regole indipendenti dall'impianto, ascolto che ne dipende".
+- `emmerson2014listening` (Emmerson 2014, senza DOI, **letta il 25 dic**). Mossa B: la forma esiste nella memoria di chi ascolta, costruita dai cambi del suono. Un appoggio se l'abstract dice che una regola spaziale deve produrre cambi udibili.
+- `bosma2005documentation` e `tedesco2026sustainability` (senza DOI, **lette il 25 dic**): il brano documentato come insieme di prescrizioni, la parte spaziale che si perde. Servono più a *Organised Sound* (sotto) che a questa call.
+
+### Mosse possibili
+
+- **0. Inviare o no.** Invariata, ancora NON decisa.
+- **A.** Invariata; in più Mróz et al. 2022 sulla differenza fra cuffia e altoparlanti.
+- **B.** In più il volume *Sound and Space* come contesto della serie (vedi sopra). Rischi invariati: nessun ascolto, opzioni v3g NON decise.
+- **C.** Invariata.
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio 2027): 21 giorni. Riga del 25 dic nel file della call.
+- **AIM-XR 2027** (21 gennaio) e **NIME 2027** (abstract 24 gennaio): invariate, pagine non riaperte.
+
+Pagine e ricerche di stasera per questa sezione: 2 WebFetch (la call, la pagina Routledge del volume), 1 WebSearch, 3 comandi `cerca`, 3 `aggiungi`.
