@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1162 voci; citata 77, da-leggere 887, letta 192, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1177 voci; citata 77, da-leggere 902, letta 192, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -38,6 +38,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Meneses 2025
 - cap. 1: Moženko 2023
 - cap. 1: Pratt 2026
+- cap. 1: Rogers 2024
 - cap. 1: Sazdov 2024
 - cap. 1: Schwab 2013
 - cap. 1: Shirley 2013
@@ -226,16 +227,20 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Wright 2025
 - cap. 6: Östersjö 2025
 - cap. 7: Alunno 2019
+- cap. 7: Ambrosini 1996
 - cap. 7: Barry 2026
 - cap. 7: Bonin 2020
+- cap. 7: Bosma 2005
 - cap. 7: Bourbon 2023
 - cap. 7: Boutard 2019
 - cap. 7: Brookes 2017
 - cap. 7: Canazza 2024
 - cap. 7: Chuan 2014
+- cap. 7: Conference 2026
 - cap. 7: Costa 2026
 - cap. 7: Davies 2018
 - cap. 7: Dean 2016
+- cap. 7: Emmerson 2014
 - cap. 7: Filippi 2025
 - cap. 7: Fontana 2025
 - cap. 7: Francombe 2024
@@ -255,8 +260,10 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Lyberg-Åhlander 2024
 - cap. 7: Martin 2023
 - cap. 7: Moore 2024
+- cap. 7: Morrison 2022
 - cap. 7: Noisternig 2017
 - cap. 7: Nyström 2018
+- cap. 7: Pasoulas 2011
 - cap. 7: Pereira 2026
 - cap. 7: Qiao 2024
 - cap. 7: Sander 2022
@@ -267,6 +274,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Schubert 2022
 - cap. 7: Sena 2022
 - cap. 7: SpatDIF 2012
+- cap. 7: Tedesco 2026
 - cap. 7: Torcoli 2019
 - cap. 7: Touizrar 2026
 - cap. 7: Valle 2009
