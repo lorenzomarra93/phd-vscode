@@ -540,3 +540,44 @@ Cercando l'indice dei volumi della serie (punto lasciato aperto il 24 dic), è u
 - **AIM-XR 2027** (21 gennaio) e **NIME 2027** (abstract 24 gennaio): invariate, pagine non riaperte.
 
 Pagine e ricerche di stasera per questa sezione: 2 WebFetch (la call, la pagina Routledge del volume), 1 WebSearch, 3 comandi `cerca`, 3 `aggiungi`.
+
+## Aggiornamento del 26 dicembre (giro della sera)
+
+Mancano **9 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 25 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** Abstract entro il 4 gennaio 2027, 300-500 parole, su EasyChair (https://easychair.org/conferences/?conf=inmusic27); notifica il 31 gennaio; 11-13 giugno 2027, Falmouth University; tema *On the Edge / Off the Edge*; capitoli di 4.000-6.000 parole entro il 26 luglio 2027, volume Routledge in due tomi. Nessuna proroga; restano "(All dates to be confirmed, subject to change)" e i residui del 2026 (Aalborg, "27 July 2026").
+
+### Novità dal log ICST e dai file dopo il 25 dic sera
+
+- **Nessuna.** Il 26 dic i commit sono tutti dell'agente. Il log ICST finisce ancora al §152.8 (20 dic). Il calendario del 23 dic resta: **lun 28 dic** mossa 0 (fra due giorni); **mar 29 – mer 30** stesura; **gio 31 – sab 2 gen** rilettura ed EasyChair; **dom 3 gen** invio.
+
+### Note di lettura di oggi utili alla call
+
+Controllate con grep sulle sezioni precedenti di questo file: nessuna era già citata.
+
+- `garcia2015tools` (Garcia, Bresson e Schumacher 2015, senza DOI, nota `ADM RESEARCH/06_bibliography/literature_notes/garcia2015tools.md`). Mossa B: il divario fra gli strumenti dello schizzo e quelli della produzione (p. 1), e i controller gestuali "generally limited to performance application" (p. 1). Per una sede che pubblica nella serie *Perspectives on Music Production*, è l'appoggio più diretto all'idea di una regola che lavora dentro la DAW, dove si fa il mix.
+- `marentakis2020varation` (Marentakis e Saitis 2020, nota `literature_notes/marentakis2020varation.md`). Mossa A: la posizione cambia il timbro, e non allo stesso modo per ogni strumento ("the range varies from 2.04 kHz for the Piano to 0.3 kHz for the oboe", p. 1050). Rafforza la cautela già scritta: le regole non dipendono dall'impianto, ma ciò che si sente sì.
+- `chaurasia2026listening` (nota `literature_notes/chaurasia2026listening.md`). Per l'apertura, qualunque mossa: "Sound always comes last" (P-239, p. 9) e, in Cine-VR, il suono "will also have to come in the writing stage" (P-25, pp. 11 e 13). Sono voci di sound designer, non di compositori: vanno presentate così.
+- `carpentier2014hybrid` (Carpentier, Noisternig e Warusfel 2014, senza DOI). Solo se l'abstract nomina i cursori del pannello: in Spat un nome percettivo ("source presence", p. 97) regge su prove d'ascolto. La domanda del pomeriggio (nomi geometrici o percettivi, §152.7) resta NON decisa; nell'abstract conviene la formula più prudente, cioè i nomi geometrici, che dicono ciò che il codice fa.
+
+### Il cap. 1 di *Sound and Space*, visto dalle diapositive (Saario, InMusic 2025)
+
+- Rimasto aperto ieri (DOI del capitolo non trovato). Stasera `cerca` trova le diapositive della relazione di Saario a InMusic 2025, nel deposito di Falmouth (https://repository.falmouth.ac.uk/6375/7/InMusic2025_Presentation_2.2_250621.pdf, 20 diapositive, lette; senza DOI, non entrano in `tesi.bib`). Titolo nel deposito: *From Production Format to Research Methodology: Spatial Audio Composition as a 'New Beginning' in Listening, Sensing, and Understanding*. È con ogni probabilità la base del cap. 1 del volume, ma non è detto: il titolo è diverso.
+- Che cosa dice: quattro "sonic portrays" a supporto fisso di quattro uomini della Cornovaglia (diapositiva 3); l'obiettivo 2 è "To investigate spatial audio not as a production format but as a research methodology" (diapositiva 4); il quadro è post-acusmatico e radiofonico (diapositiva 18; Adkins, Scott e Tremblay 2016 nei riferimenti).
+- Per la mossa B: conferma la lettura dell'indice. Lo spazio vi è un mezzo di ascolto e di ritratto, non una regola che lo ricava dal materiale. Per il registro: la sede accoglie anche relazioni practice-led con opere a supporto fisso, quindi la parte di Lorenzo sulla pratica compositiva non è fuori luogo.
+
+### Mosse possibili
+
+- **0. Inviare o no.** Invariata, ancora NON decisa.
+- **A.** In più Marentakis e Saitis 2020 (la posizione colora il timbro in modo diverso per ogni suono).
+- **B.** In più Garcia et al. 2015 (il divario fra schizzo e produzione). Rischi invariati: nessun ascolto, opzioni v3g NON decise.
+- **C.** Invariata.
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio 2027): mancano 20 giorni. Thread non riaperto; nessuna novità.
+- **AIM-XR 2027** (21 gennaio) e **NIME 2027** (abstract 24 gennaio, 29 giorni): invariate, pagine non riaperte.
+
+Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), 1 download (le diapositive di Saario), nessuna WebSearch, 3 comandi `cerca`.
