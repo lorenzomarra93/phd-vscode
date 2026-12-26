@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1225 voci; citata 77, da-leggere 944, letta 198, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1240 voci; citata 77, da-leggere 956, letta 201, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -125,6 +125,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Bonin 2020
 - cap. 5: Boutard 2023
 - cap. 5: Bregman 2004
+- cap. 5: Bresson 2015
 - cap. 5: Burtner 2002
 - cap. 5: Carterette 1999
 - cap. 5: Cheveigné 2007
@@ -140,6 +141,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Eno 1976
 - cap. 5: Ernst 2014
 - cap. 5: Fairhurst 2014
+- cap. 5: Faraco 2025
 - cap. 5: Fernandez 2026
 - cap. 5: Frank 2019
 - cap. 5: Fujinaga 2016
@@ -159,6 +161,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Klinge-Strahl 2011
 - cap. 5: Kohler 2026
 - cap. 5: Kritikos 2019
+- cap. 5: Kuusinen 2011
 - cap. 5: Lavandier 2014
 - cap. 5: Lee 2027
 - cap. 5: Levine 2017
@@ -169,13 +172,16 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
 - cap. 5: Mesík 2026
+- cap. 5: Meyer-Kahlen 2026
 - cap. 5: Morrison 2026
 - cap. 5: Müller 2014
 - cap. 5: Narmour 2017
+- cap. 5: Noisternig 2014
 - cap. 5: Nyström 2018
 - cap. 5: O'Sullivan 2012
 - cap. 5: Opstal 2010
 - cap. 5: Pastiadis 2014
+- cap. 5: Prawda 2024
 - cap. 5: Raake 2017
 - cap. 5: Roma 2021
 - cap. 5: Saitis 2019
@@ -193,6 +199,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Toole 2006
 - cap. 5: Topper 2002
 - cap. 5: Valkenburg 2001
+- cap. 5: Waterschoot 2024
 - cap. 5: Zotter 2012
 - cap. 5: Zölzer 2006
 - cap. 6: Abel 2023
@@ -213,6 +220,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Maempel 2017
 - cap. 6: Majdak 2025
 - cap. 6: Meneses 2025
+- cap. 6: Michon 2024
 - cap. 6: Murphy 2020
 - cap. 6: O'Neill 2016
 - cap. 6: Oberfeld 2022
@@ -229,6 +237,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Wanderley 2021
 - cap. 6: Waterschoot 2025
 - cap. 6: Wright 2025
+- cap. 6: Ziegler 2019
 - cap. 6: Östersjö 2025
 - cap. 7: Alunno 2019
 - cap. 7: Ambrosini 1996
