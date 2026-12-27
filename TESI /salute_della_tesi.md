@@ -17,13 +17,14 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1276 voci; citata 77, da-leggere 987, letta 206, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1291 voci; citata 77, da-leggere 998, letta 210, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
 - cap. 1: Ahrens 2010
 - cap. 1: Cesar 2018
 - cap. 1: Deutsch 2007
+- cap. 1: Fadda 2025
 - cap. 1: Glancy 2023
 - cap. 1: Gullö 2026
 - cap. 1: Hamilton 2021
@@ -45,6 +46,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Timmerer 2020
 - cap. 1: Torcoli 2019
 - cap. 1: Väänänen 2020
+- cap. 1: Woscholski 2023
 - cap. 2: Bates 2009
 - cap. 2: Bech 2026
 - cap. 2: Bresson 2015
@@ -143,6 +145,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Fernandez 2026
 - cap. 5: Frank 2019
 - cap. 5: Fujinaga 2016
+- cap. 5: Furlong 2012
 - cap. 5: Gathering 2026
 - cap. 5: Gianferrara 2025
 - cap. 5: Gonzalez 2010
@@ -162,6 +165,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Kuusinen 2011
 - cap. 5: Lavandier 2014
 - cap. 5: Lee 2027
+- cap. 5: Leske 2026
 - cap. 5: Levine 2017
 - cap. 5: Liao 1990
 - cap. 5: London 2026
@@ -203,6 +207,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Artacho 2025
 - cap. 6: Braasch 2012
 - cap. 6: Bryan-Kinns 2022
+- cap. 6: Din 2026
 - cap. 6: Eckel 2020
 - cap. 6: Ewert 2019
 - cap. 6: Frieler 2015
@@ -223,6 +228,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Piao 2026
 - cap. 6: Piquet 2023
 - cap. 6: Pérez 2024
+- cap. 6: Qiu 2025
 - cap. 6: Rubio-Vargas 2023
 - cap. 6: Saladin 2021
 - cap. 6: Saue 2018
@@ -255,6 +261,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Fontana 2025
 - cap. 7: Francombe 2024
 - cap. 7: Frieler 2026
+- cap. 7: Fugellie 2026
 - cap. 7: Goodchild 2022
 - cap. 7: Griffiths 2016
 - cap. 7: Guastavino 2013
