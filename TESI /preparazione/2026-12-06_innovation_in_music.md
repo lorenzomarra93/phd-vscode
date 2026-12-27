@@ -581,3 +581,38 @@ Controllate con grep sulle sezioni precedenti di questo file: nessuna era già c
 - **AIM-XR 2027** (21 gennaio) e **NIME 2027** (abstract 24 gennaio, 29 giorni): invariate, pagine non riaperte.
 
 Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), 1 download (le diapositive di Saario), nessuna WebSearch, 3 comandi `cerca`.
+
+## Aggiornamento del 27 dicembre (giro della sera)
+
+Mancano **8 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 26 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** Abstract entro il 4 gennaio 2027, 300-500 parole, su EasyChair (https://easychair.org/conferences/?conf=inmusic27); notifica il 31 gennaio; 11-13 giugno 2027, Falmouth University; tema *On the Edge / Off the Edge*; capitoli di 4.000-6.000 parole entro il 26 luglio 2027 (nella sezione sui capitoli resta il refuso "27 July 2026"). Nessuna proroga; resta "All dates to be confirmed, subject to change".
+
+### Novità dal log ICST e dai file dopo il 26 dic sera
+
+- **Nessuna.** Il 27 dic i commit sono tutti dell'agente; il log ICST finisce ancora al §152.8 (20 dic). Il calendario del 23 dic resta: **domani, lun 28 dic, mossa 0** (inviare o no); mar 29 – mer 30 stesura; gio 31 – sab 2 gen rilettura ed EasyChair; dom 3 gen invio.
+
+### Note di lettura di oggi utili alla call
+
+Controllate con grep sulle sezioni precedenti di questo file: nessuna era già citata.
+
+- `torchia2004techniques` (Torchia e Lippe 2004, NIME04, nota `ADM RESEARCH/06_bibliography/literature_notes/torchia2004techniques.md`). È il precedente più vicino per la mossa B, e serve in tutte e due le sue metà. (1) La posizione ricavata da un tratto del suono esiste dal 2004: "high-energy bins are grouped towards the center of the spatial field" (p. 118). (2) Gli autori scrivono la lacuna: l'analisi "still require[s] an arbitrary decision on how the selected property of the sound is to be transmogrified to spatial coordinates" (p. 118). (3) Il bordo fra uno e molti è già nominato e lasciato fuori: il suono sparso "may instead appear to the listener as several unrelated sounds" (p. 119), "outside the scope of this paper" (p. 119). Per la mossa B l'abstract può partire da qui: quello che nel 2004 era un rischio da evitare diventa il materiale da comporre. Attenzione: Torchia lavora sulle bande FFT di un suono solo, la regola di Lorenzo sui rapporti fra suoni diversi; il paragone va detto con questa differenza.
+- `osullivan2012introducing` (O'Sullivan, Furlong e Boland 2012, nota `literature_notes/osullivan2012introducing.md`). Per la parte sul pannello (cursori 40-46, §152.8): "why the modification of mappings was not itself considered a creative task" (p. 2), e la semplicità come vincolo dichiarato (p. 4). Appoggia l'idea che scegliere che cosa diventa cursore sia una scelta di scrittura. Utile solo se l'abstract parla dello strumento; la domanda sui nomi dei cursori (§152.7) resta NON decisa.
+- `salvestrini2024musical` (nota `literature_notes/salvestrini2024musical.md`). Per l'apertura, qualunque mossa: lo spazio musicale come "relational structure of the sound phenomenon" (p. 1), e la domanda "How can composers create a new awareness of spatiality by working with sound matter?" (p. 4). Testo di estetica, non di produzione: in una sede della serie *Perspectives on Music Production* basta una frase.
+- Le note sugli archivi di oggi (`frisk2018archive`, `boutard2025sensory`, `carrillo2026reassembling`) non servono a questa call: vanno al cap. 7 e, semmai, a *Organised Sound* (Art and Craft).
+
+### Mosse possibili
+
+- **0. Inviare o no.** Invariata, ancora NON decisa. Domani è il giorno previsto.
+- **A.** Invariata.
+- **B.** In più Torchia e Lippe 2004: il precedente tecnico e la lacuna detta dagli autori. Rafforza B più di ogni nota delle sere scorse. Rischi invariati: nessun ascolto, opzioni v3g NON decise.
+- **C.** Invariata.
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio 2027): mancano 19 giorni. Nessuna novità; le note sugli archivi di oggi toccano il "craft" della conservazione, non la composizione: non cambiano il file del 16 dic.
+- **AIM-XR 2027** (21 gennaio) e **NIME 2027** (abstract 24 gennaio, 28 giorni): pagine non riaperte. Per NIME, se mai, `osullivan2012introducing` e `torchia2004techniques` sono già due precedenti NIME nella bibliografia.
+
+Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), nessuna WebSearch, nessun comando `accademico.py`.
