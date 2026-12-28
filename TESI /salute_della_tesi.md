@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1325 voci; citata 77, da-leggere 1026, letta 216, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1340 voci; citata 77, da-leggere 1037, letta 220, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -53,6 +53,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Bresson 2015
 - cap. 2: Costa 2026
 - cap. 2: Czakon 2025
+- cap. 2: Ducato 2021
 - cap. 2: Edmonds 2026
 - cap. 2: Francombe 2023
 - cap. 2: Frank 2019
@@ -65,6 +66,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: James 2014
 - cap. 2: Lossius 2013
 - cap. 2: Music 2025
+- cap. 2: Ngo 2026
 - cap. 2: Nixon 2021
 - cap. 2: Noisternig 2015
 - cap. 2: Peters 2010
