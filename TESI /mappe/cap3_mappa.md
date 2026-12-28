@@ -271,3 +271,188 @@ Da controllare: `greene2024introduction` ha come titolo solo "Introduction" (man
 - Glew 2026, *Sound Design and Film Narrative* (Routledge, DOI 10.4324/9781003614043, da `cerca`): non aggiunto, non ho visto l'indice.
 
 *Strumenti usati stasera: 60 comandi di `accademico.py` (14 `citanti`, 3 `simili`, 12 `cerca`, 13 `c'e`, 5 `aperto`, 11 `aggiungi`, 1 aiuto), 2 ricerche web, 1 pagina tentata (403).*
+
+## Aggiornamento del 28 dicembre 2026 (giro della sera)
+
+*Quarta mappa del cap. 3. Lavoro dell'agente, non testo della tesi. Le sezioni di sopra restano come erano. Il 21 dic il cap. 3 aveva 223 voci; stasera, prima delle aggiunte, ne aveva 283 (58 entrate fra il 22 e il 28 dic, più due voci più vecchie a cui è stato aggiunto il 3). Stasera 9 voci nuove: il cap. 3 ha ora 292 voci. Metodo come nella mappa del cap. 2 del 27 dic: per ogni voce di `tesi.bib` con DOI ho preso da OpenAlex la lista `referenced_works` (richieste a gruppi di 40 DOI) e l'ho incrociata con le altre voci di `tesi.bib`. Un arco vuol dire "la voce A cita la voce B, ed entrambe sono in `tesi.bib`". Poi `citanti` su 12 testi chiave e `simili` su due. Nessun testo letto per intero: le descrizioni delle voci nuove vengono dal titolo o dall'abstract, ed è detto ogni volta.*
+
+**Che cosa è cambiato in una frase.** Il grafo interno, fatto per la prima volta sul cap. 3, dà alla lacuna un numero: fra i testi sulla convenzione dei canali, la teoria della diegesi e le misure su corpus non c'è nessun arco, in nessuna direzione. La voce più citata del capitolo (Kerins) non è mai citata dalla teoria della diegesi. E per la prima volta entrano gli strumenti che servono a misurare la musica su un mix commerciale: la separazione di dialogo, musica ed effetti (Uhlich et al. 2024, Watcharasupat et al. 2023).
+
+### Il grafo in numeri
+
+- **Tutta `tesi.bib`, prima di stasera:** 1.340 voci, 1.263 risolte su OpenAlex, 4.576 citazioni interne. **Dopo:** 1.349 voci, 1.272 risolte, 4.599 citazioni interne.
+- **Il cap. 3, prima di stasera:** 283 voci, 281 con DOI, 278 risolte, 514 archi fra voci del cap. 3. **Dopo:** 292 voci, 290 con DOI, 287 risolte, 535 archi.
+- **Doppioni nel grafo.** I cinque capitoli di Kulezic-Wilson 2019 (`kulezicwilson2019sound` e i quattro capitoli) e i tre di Hven 2022 (`hven2022enacting`, `hven2022narratives`, `hven2022introduction`) hanno in OpenAlex la stessa lista di riferimenti del libro. Li ho contati come un solo nodo per libro: gli archi scendono a 467 (446 prima delle aggiunte). Le cifre che seguono sono tutte su questo grafo ridotto.
+- **Fuori dal grafo:** Chion (`chion_audiovision`, senza DOI) e altre quattro voci con DOI non risolte: Horton 2017, Fraisse 2023, Chattopadhyay 2023, Murtezaoglu 2026. Murtezaoglu 2026, il lavoro di metodo più vicino, resta quindi fuori dal grafo.
+- **Voci isolate:** 70 voci del cap. 3 con DOI non citano e non sono citate da nessun'altra voce del cap. 3. Molte sono recenti o capitoli senza riferimenti in OpenAlex (46 voci non hanno nessun riferimento): isolata non vuol dire marginale.
+
+**Come ho assegnato le voci ai filoni (dichiarato).** Tre passaggi. 1) *Dalla mappa (190 voci):* se una chiave compare in un filone delle mappe del 5, 12 o 21 dic, va nel primo filone in cui compare. 2) *A regola (85 voci):* parole del titolo e del campo `perche`, in quest'ordine: interviste, professionisti, produzione → F6; Dolby, surround, Atmos, canali, formato, storia, mix → F3; immersione, VR, percezione, sguardo, audio spaziale → F4; analisi, corpus, misura, metodo, tipologia → F5; colonna integrata, sound design, paesaggio sonoro, rumore, silenzio → F2; diegesi, narrazione, fuori campo, punto d'ascolto → F1. 3) *A mano (5 voci di stasera):* Uhlich 2024 e Watcharasupat 2023 in F5, Jordan 2024 in F2, Stilwell 2024 in F1, Cenciarelli 2025 in F3. Restano fuori 16 voci (fra cui Marks 2000, Sergi 2017, Normandeau 2009, Kozloff 1993). Voci per filone: F1 37, F2 41, F3 70, F4 64, F5 43, F6 21. L'assegnazione a regola è grossolana: per esempio Kalinak 1992 sta in F3 perché la mappa del 21 dic lo metteva lì.
+
+### Chi cita chi: la tabella
+
+Righe: chi cita; colonne: chi è citato. Solo archi fra voci del cap. 3, grafo ridotto, dopo le aggiunte di stasera.
+
+| | F1 diegesi | F2 colonna integrata | F3 multicanale e storia | F4 immersione e percezione | F5 metodi | F6 professionisti | fuori filone |
+|---|---|---|---|---|---|---|---|
+| **F1** | 45 | 16 | 14 | 4 | 7 | 0 | 3 |
+| **F2** | 22 | 37 | 21 | 7 | 5 | 2 | 2 |
+| **F3** | 20 | 3 | 44 | 7 | 7 | 1 | 4 |
+| **F4** | 7 | 2 | 28 | 67 | 7 | 1 | 1 |
+| **F5** | 8 | 11 | 14 | 4 | 13 | 0 | 0 |
+| **F6** | 1 | 3 | 12 | 4 | 0 | 1 | 3 |
+
+Che cosa dice la tabella:
+- **F3 è il centro, F1 il secondo polo.** F3 riceve 134 archi, F1 104. Ma F3 riceve soprattutto dai classici di storia (Kalinak 1992, Brown 1994, Donnelly 2005, Whittington 2007) e da Kerins; i testi sul multicanale vero e proprio ricevono poco.
+- **F1 → F3 è quasi tutto storia della musica per film.** Dei 14 archi, 12 vanno a Kalinak, Brown, Donnelly, Whittington, Murray 2019 e Smith 2013. Uno solo va a un testo sul multicanale: Hven 2022 cita Sergi 2013 (già visto il 12 dic). Nessun testo di F1 cita Kerins.
+- **F6 non lo cita nessuno.** I professionisti ricevono 5 archi su 467. Citano la storia (12 archi verso F3), ma non vengono citati.
+- **F5 cita più di quanto è citato fuori da sé.** I testi di metodo più citati sono generali (Bordwell 2002, 14; Cook 1998, 11). Le misure su corpus (Gillick e Bamman, Ma et al., Redfern) si citano solo fra loro.
+
+**I testi chiave, per citazioni ricevute dentro il cap. 3.**
+- **F1.** Winters 2010 (`winters2010diegetic`, 23), Stilwell (`stilwell2019fantastical`, 15), Neumeyer 2009 (`neumeyer2009diegetic`, 12), Smith 2009 (`smith2009bridging`, 9), Yacavone 2012 (`yacavone2012spaces`, 8), Heldt 2013 (`heldt2013music`, 7).
+- **F2.** Kulezic-Wilson 2019 (`kulezicwilson2019sound`, 19), il manuale Palgrave 2016 (`mera2016palgrave`, 11), Kulezic-Wilson 2008 (`kulezicwilson2008sound`, 9) e 2015 (`kulezicwilson2015musicality`, 8), Buhler 2018 (`buhler2018theories`, 5).
+- **F3.** Kerins (`kerinsDolbyStereoCinema2011`, 31: il nodo più citato del capitolo), Kalinak 1992 (`kalinak1992settling`, 15), Whittington 2007 (`whittington2007sound`, 10), Brown 1994 (`brown1994overtones`, 9), Sergi 2013 (`sergi2013knocking`, 8), Donnelly 2005 (`donnelly2005spectre`, 8), Dienstfrey 2016 (`dienstfrey2016myth`, 4).
+- **F4.** Mera 2016 (`mera2016towards`, 15), Witmer e Singer 1998 (`witmer1998measuring`, 9), Slater e Wilbur 1997 (`slater1997framework`, 8), Alais e Burr 2004 (`alais2004ventriloquist`, 8), Idrovo e Pauletto 2019 (`idrovo2019immersive`, 6).
+- **F5.** Bordwell 2002 (`bordwell2002intensified`, 14), Cook 1998 (`cook1998analysing`, 11); poi nessuna voce sopra 2.
+- **F6.** Nessuna voce sopra 1 (Scott-Deuchar 2024, Donaldson 2017, Meandri 2023).
+- **Fuori filone.** Marks 2000 (`marks2000skin`) ha 10 citanti nel cap. 3 (Hven 2022, Kulezic-Wilson 2019, Mera 2016b, Oja 2024, Wierzbicki 2021, Harris 2024 e altri): è il riferimento comune per il corpo e il tatto nel suono del film. Va messo in un filone (F2 o F4) nella prossima mappa.
+
+### Le tre isole: il dato nuovo
+
+Ho preso tre gruppi di voci del cap. 3 e ho contato gli archi fra loro.
+- **Convenzione dei canali e pratica del mix (16 voci):** Manolas e Pauletto 2009, Elvemo 2013, Høier 2014, Tseng 2016, Dallaire 2014, Petrikis 2015, Paterson e Kadel 2023, Riionheimo e Lokki 2021 (due parti), Dewey et al. 2024, Rada et al. 2026, Scott-Deuchar 2024, Cook 2018, Raita 2025, Bolen 2021, Leonard 2017.
+- **Teoria della diegesi (le 37 voci di F1).**
+- **Misure su corpus e strumenti di misura (11 voci):** Gillick e Bamman 2018, Ma et al. 2021, Redfern 2021, 2022, 2023, Stelmach 2024, Crocker e Fazekas 2026, Bernier et al. 2023, Bouvrie 2026, e stasera Uhlich et al. 2024 e Watcharasupat et al. 2023.
+
+Risultato: dentro il primo gruppo ci sono 8 archi (tutti verso Manolas e Pauletto o verso Elvemo, più Rada → Dewey e Riionheimo parte 2 → parte 1); dentro il terzo 7 archi. **Fra i tre gruppi gli archi sono 0, in tutte e sei le direzioni.** Solo due voci citano insieme un testo di F1 e uno del primo gruppo: Sbravatti 2019 (`sbravatti2019acoustic`) e Chase 2020 (`chase2020filminimalism`). Nessuna voce del cap. 3 cita insieme una misura su corpus e un testo degli altri due gruppi.
+
+### Filone 1. Diegesi e spazio narrativo (§3.5, D1 e D4)
+
+**Entrati dal 22 dic.** Motazedian 2024 sul metadiegetico (`motazedian2024death`), Tan 2017 su musica diegetica e non diegetica e interpretazione (`tan2017effects`), Durić e Đordić 2026 sul fuori campo (`duric2026screen`, letta), White 2020 sulla sutura in *Il Signore degli Anelli* (`white2020does`), Ziegel 2018 (`ziegel2018commutation`), la recensione di Durant a Gorbman (`durant1988unheard`, vedi metadati). Stasera: Pontara 2025 (`pontara2025privatized`), Stilwell 2024 (`stilwell2024remembrance`).
+
+**Chi cita chi (citanti).** Stilwell ha 215 citazioni su OpenAlex: fra le più recenti Audissino 2025 (due capitoli, già in `tesi.bib`), Pontara 2025 sull'ascolto intradiegetico (aggiunta), Lee 2026 sulle "sgrammaticature" della musica per film, Farrell 2024 e Bauer 2024 su serie TV; e due articoli di generazione audio da video (MMAudio 2025, Chen et al. 2026). Neumeyer 2009 ha 146 citazioni: i citanti recenti sono quasi tutti videogiochi (Cai e Carstensdóttir 2026, Studley 2025, Marcella 2025) e uno studio sull'audio non diegetico nell'apprendimento immersivo (Yang et al. 2025). Hven 2022 (33) resta nel campo della fenomenologia e delle atmosfere (Griffero 2026, Sinnerbrink 2026, Boer 2026). Pontara 2025 cita Stilwell; Stilwell 2024 cita Stilwell, Kulezic-Wilson 2019 e Gorbman (che OpenAlex aggancia alla recensione di Durant).
+
+**Che cosa ne viene.** La teoria della diegesi oggi si muove verso i videogiochi e la generazione automatica, non verso lo spazio dei canali. Nessun citante recente di Stilwell, Neumeyer o Hven parla di altoparlanti.
+
+### Filone 2. La colonna sonora integrata (§3.5, D5)
+
+**Entrati dal 22 dic.** O'Meara 2018 sulla colonna integrata e la parola lirica (`omeara2018integrated`), Psujek 2016 sulla partitura composita (`psujek2016composite`, fuori filone a regola), Ross 2023 sul silenzio (`ross2023when`), Gorne 2017 (`gorne2017emotional`), Hazelwood 2014 (`hazelwood2014music`), Wu 2023 (`wu2023cinematic`). Stasera: Graber 2023 (`graber2023body`), Huvet 2024 (`huvet2024musicalisation`), Iten 2024 (`iten2024musicality`), Jordan 2024 (`jordan2024composing`).
+
+**Chi cita chi (citanti).** Il manuale Palgrave 2016 ha 43 citazioni (invariate): i citanti più recenti sono Pinheiro 2026 (*SLAM*), Totland 2026 (lettura ecocritica della colonna di *Chernobyl* e *The Last of Us*, senza DOI), Iten 2024 e Rascaroli 2024 (*Alphaville* 27), Walker, Anderson e Sadoff 2023 (ricordo di Kulezic-Wilson, *Music and the Moving Image*). Smith 2013 sul suono della continuità intensificata (`smith2013sound`, 22 citazioni) è un nodo nuovo: lo citano Graber 2023 e Cenciarelli 2025 (*MSMI*), Huvet 2024, Casanelles 2024, Pontara 2025 e D'Aloia 2022. Nel grafo interno Smith 2013 è citato da White 2024, Rogers 2021, Kulezic-Wilson 2019, Carreiro 2026 e Idrovo e Pauletto 2019. Jordan 2024 cita Jordan 2023 e tre testi di Kulezic-Wilson; Iten 2024 e Huvet 2024 citano Kulezic-Wilson 2015 e 2019.
+
+**Che cosa ne viene.** Il dossier di *Alphaville* 27 ora è in parte in `tesi.bib` (Greene, Iten, Jordan, Stilwell). La linea "continuità intensificata" (Bordwell 2002, Smith 2013, Graber 2023) descrive la musica come tessitura e corpo, vicina agli effetti: è D5 detto con altre parole, ancora senza spazio.
+
+### Filone 3. Multicanale, Dolby e storia della pratica (§3.2, §3.7)
+
+**Entrati dal 22 dic.** Holman (`holman2012surround`, il manuale del 2012), Sergi 2017, *Routledge Companion* (`sergi2017routledge`), le recensioni di Sobchack a Sergi 2004 e di Kozloff ad Altman 1992 (`sobchack2006dolby`, `kozloff1993sound`; vedi metadati), Wright 2005 sul passaggio al Dolby a Hollywood (`wright2005making`), Leonard 2017 sulle tecniche multicanale estese (`leonard2017applications`), Bolen 2021 sul mix 3D per il film (`bolen2021mixing`), Chattopadhyay 2025 (`chattopadhyay2025surround`), Visser et al. 2024 e Pfanzagl-Cardone 2023 sull'Atmos (`visser2024exploring`, `pfanzaglcardone2023dolby`), Carreiro 2026 sulla continuità intensificata e l'apticità (`carreiro2026frequencies`). Stasera: Cenciarelli 2025 (`cenciarelli2025spectacular`).
+
+**Chi cita chi (citanti).** Kerins ha 196 citazioni (194 il 21 dic). I citanti nuovi sono fuori tema: un articolo sul pubblico dei cinema di Semarang (Fahruddin et al. 2026), uno su foley e doppiaggio (Georgieva 2026, senza DOI), Deval 2026 sulla voce, una recensione di Dallaire 2025. Zeren 2026 e Carreiro 2026 su *mother!* restano senza DOI. Sergi 2013 ha 35 citazioni, nessuna nuova pertinente. Dienstfrey 2016 ha 30 citazioni: fra i citanti ci sono due articoli italiani di *Schermi* sulla compilation soundtrack (Corbella, Boschi e Locatelli 2020; Locatelli 2020), non ancora in `tesi.bib`. Høier 2014: 6 citazioni, nessuna nuova (l'unica in più è un elenco bibliografico di Nordicom). Manolas e Pauletto 2009: 9 citazioni, nessuna nuova; dentro il cap. 3 lo citano Dallaire 2014, Idrovo e Pauletto 2019, Petrikis 2015, Elvemo 2013 e Chase 2020.
+
+**Che cosa ne viene.** Kerins è citato da 31 voci del cap. 3, ma da nessuna voce di F1. La convenzione dei canali (Manolas e Pauletto, Elvemo, Høier) vive in un gruppo chiuso. Cenciarelli 2025 aggiunge al §3.7 un tema nuovo: la sala venduta come luogo del silenzio, non del volume (abstract).
+
+### Filone 4. Immersione, suono 3D e percezione (§3.4–3.5, §3.7, §7.3)
+
+**Entrati dal 22 dic.** Riionheimo e Lokki 2021, due parti (`riionheimo2021movie`, `riionheimo2021movieb`, letta) e 2024 (`riionheimo2024spatial`), Rigby et al. 2019 sul questionario dell'immersione (`rigby2019development`), Valente et al. 2012 (`valente2012comparing`), Hendrickx et al. 2015 sulla stereoscopia (`hendrickx2015influence`), Wincott et al. 2023 (`wincott2023voyage`, letta), Bala et al. 2019 (`bala2019when`), Rothe et al. 2017 e 2019 (`rothe2017diegetic`, `rothe2019guidance`, letta), Paquier et al. 2015 (`paquier2015interaction`), Waite 2021 (`waite2021somatic`), Christie 2024 (`christie2024spaces`), Chaurasia e Majhi 2026 (`chaurasia2026listening`, letta).
+
+**Chi cita chi (citanti).** Idrovo e Pauletto 2019 ha ancora 11 citazioni; nessun citante nuovo pertinente. Nel grafo interno è il testo che lega più filoni: cita Manolas e Pauletto 2009, Mera 2016, Bordwell 2002, Sergi 2013, Kerins e Smith 2013. Jordan 2023 ha un solo citante, Jordan 2024 (aggiunto). `simili` su Sergi 2013 e su Smith 2013 non ha dato risultati.
+
+**Che cosa ne viene.** Il filone cresce dal lato della percezione e della VR. Riionheimo e Lokki 2021 (letta il 22 dic) è il testo più vicino alla misura del cap. 3, ma misura le sale, non i film.
+
+### Filone 5. Metodi di analisi e campionamento (§3.1–3.4)
+
+**Entrati dal 22 dic.** Stelmach 2024 sulla svolta computazionale negli studi sul film (`stelmach2024cinema`), Lehne e Koelsch 2015 su tensione e suspense (`lehne2015toward`). Stasera: Uhlich et al. 2024 (`uhlich2024sound`) e Watcharasupat et al. 2023 (`watcharasupat2023generalized`).
+
+**Chi cita chi.** Stelmach 2024 cita Redfern 2022; Redfern 2022 cita Ma et al. 2021 e Redfern 2021; Ma et al. 2021 cita Gillick e Bamman 2018. Uhlich e Watcharasupat si citano fra loro. Nessuno dei due cita un testo sul film, e nessun testo sul film li cita.
+
+**Che cosa ne viene.** Uhlich et al. 2024 descrive una gara di separazione della colonna in dialogo, musica ed effetti, con un dataset nascosto costruito da film veri (abstract). È il passo che rende possibile misurare la musica su un Blu-ray senza stem, come chiedeva il valutatore del 22 dic. Ma il miglior sistema guadagna 5,7 dB di SDR sul riferimento (abstract): la separazione non è perfetta, e il §3.7 deve dire quanto l'errore pesa sulla posizione misurata. La musica fusa con gli effetti (D5) è proprio quella che la separazione sbaglia di più: lo stesso problema che Ma et al. 2021 avevano con le cue (nota del 15 dic).
+
+### Filone 6. I professionisti del mix e della produzione (§3.4, §3.7, §4.1)
+
+**Entrati dal 22 dic.** Safi 2020 sui flussi di lavoro del mix musicale (`safi2020empirical`), Collins 2017 su un corto mixato per tablet (`collins2017experimental`).
+
+**Chi cita chi.** Nel grafo interno F6 riceve 5 archi su 467. Rada 2026 cita Dewey 2024; Dallaire 2014 cita Manolas e Pauletto e Kerins. Nessun testo di teoria cita uno studio sui professionisti.
+
+**Che cosa ne viene.** Il filone resta il meno letto e il meno citato. Dallaire 2014, Meandri 2023, Bruno et al. 2025 e Donaldson 2017 sono ancora `da-leggere`.
+
+### Che cosa manca ancora a un valutatore di *Music, Sound, and the Moving Image*
+
+- **I classici, come libri.** Sergi 2004, Gorbman 1987 e Altman 1992 sono entrati il 22 dic, ma come recensioni con DOI (Sobchack 2006, Durant 1988, Kozloff 1993). In bibliografia serve il libro, non la recensione: va fatta una voce `@book` a mano, senza DOI. Holman invece c'è come libro (2012).
+- **Chion.** `chion_audiovision` non ha DOI e non entra nel grafo. Nella tesi è centrale (D2, magnetizzazione spaziale): va detto che il grafo lo sottostima.
+- **I testi di base ancora da leggere.** Winters 2010 (nota solo sull'abstract), Stilwell, Smith 2009, Neumeyer 2009, Hven 2022, Kerins, Mera 2016, Elvemo 2013: tutti `da-leggere`. Sono i sette nodi più citati del capitolo.
+- **La rivista, dopo il 2021.** Ora ci sono Cenciarelli 2025 e Graber 2023 (*MSMI*), Iudícibus 2026, Velásquez 2026, Huttunen 2025, e Pontara 2025 da *Music and the Moving Image*. Un valutatore della rivista guarderà anche la linea italiana (Corbella, Boschi e Locatelli 2020 su *Schermi*, citanti di Dienstfrey): da valutare.
+- **La separazione della colonna.** Se il §3.3 misura un mix commerciale, un valutatore tecnico chiederà della separazione delle sorgenti. Da stasera ci sono due voci (Uhlich 2024, Watcharasupat 2023).
+
+### La lacuna, il 28 dicembre
+
+La lacuna resta quella del 21 dic: nessuna voce misura come la musica occupa i canali in un corpus di film. Il grafo interno la rende più netta, in tre punti.
+
+1. **Tre isole senza ponti.** La convenzione dei canali (Manolas e Pauletto 2009, Elvemo 2013, Høier 2014, Tseng 2016), la teoria della diegesi (Winters 2010, Stilwell, Neumeyer 2009, Smith 2009) e le misure su corpus (Gillick e Bamman 2018, Ma et al. 2021, Redfern 2021–2023) non hanno nessun arco fra loro in tutto il cap. 3. Il §3.5 mette insieme proprio questi tre lati: la domanda della diegesi, la norma dei canali, la misura su un corpus.
+2. **Il centro della storia non arriva alla teoria.** Kerins è la voce più citata del capitolo (31 citanti interni) e nessun testo di F1 lo cita. L'unico ponte F1 → multicanale resta Hven 2022 → Sergi 2013. Le uniche due voci che citano insieme diegesi e canali sono analisi di singoli film o generi: Sbravatti 2019 (gli startle) e Chase 2020 (*Sicario*). È il punto di partenza del pilota del §3.4.
+3. **La misura ora è possibile, ma nessuno l'ha fatta sul film.** La separazione di dialogo, musica ed effetti su film veri esiste (Uhlich et al. 2024, Watcharasupat et al. 2023), ma vive nella comunità MIR e non cita né è citata da nessuno studio sul film. Anche qui zero archi.
+
+Fonti che la mostrano: `manolas2009enlarging`, `elvemo2013spatial`, `hoierSurroundedEarCandy2014`, `winters2010diegetic`, `stilwell2019fantastical`, `kerinsDolbyStereoCinema2011`, `hven2022enacting`, `sergi2013knocking`, `sbravatti2019acoustic`, `chase2020filminimalism`, `ma2021computational`, `redfern2023acoustic`, `uhlich2024sound`, `jordan2023reflective`.
+
+### Voci aggiunte stasera (9, tutte verificate con `aggiungi`)
+
+Tutte prese dai risultati di `citanti` o `cerca`, controllate prima con `c'e`. Le descrizioni vengono dal titolo o dall'abstract, come indicato.
+
+| Chiave | Autore, anno | Capitoli | Perché | Dove |
+|---|---|---|---|---|
+| `uhlich2024sound` | Uhlich et al. 2024 | 3, 4 | Da `cerca`. Separazione della colonna di film in dialogo, musica ed effetti, con un dataset da film veri (abstract) | §3.3, §3.7; misura comune ai cap. 3 e 4 |
+| `watcharasupat2023generalized` | Watcharasupat et al. 2023 | 3 | Da `cerca`. Rete neurale per la separazione dell'audio di film (titolo) | §3.3, §3.7 |
+| `cenciarelli2025spectacular` | Cenciarelli 2025 | 3 | Citante di Smith 2013 (*MSMI*). Il silenzio come valore della sala, *A Quiet Place Part II* (abstract) | §3.7 |
+| `graber2023body` | Graber 2023 | 3 | Citante di Smith 2013 (*MSMI*). Continuità intensificata: tessitura, timbro e ritmo prima della melodia (abstract) | §3.5 (D5) |
+| `pontara2025privatized` | Pontara 2025 | 3 | Citante di Stilwell (*Music and the Moving Image*). Ascolto intradiegetico della musica classica (titolo) | §3.5 (D1, D4) |
+| `jordan2024composing` | Jordan 2024 | 3, 6 | Unico citante di Jordan 2023. Video essay su Westerkamp e Van Sant (titolo) | §3.5 (D3, D5), §6.4 |
+| `stilwell2024remembrance` | Stilwell 2024 | 3 | Da `cerca`, dossier di *Alphaville* 27. La musica di *The Irishman* (titolo) | §3.5 |
+| `iten2024musicality` | Iten 2024 | 3 | Citante del manuale Palgrave 2016, *Alphaville* 27. Video essay sulla musicalità dei ricordi traumatici (titolo) | §3.5 (D5) |
+| `huvet2024musicalisation` | Huvet 2024 | 3 | Citante di Smith 2013. Musicalizzazione della voce e del gesto nei film anglofoni (titolo) | §3.5 (D5) |
+
+Non aggiunte: Walker, Anderson e Sadoff 2023 e Rascaroli 2024 (ricordo e premessa, non ricerca); Watcharasupat et al. 2024 sul dataset DnR v3 (DOI 10.1109/is262782.2024.10704085, assente da `tesi.bib`, ridondante con le due voci sopra); López, Kearney e Hofstädter 2023 sulla spazializzazione dell'audiodescrizione (DOI 10.25144/15700, assente, marginale); Lee 2026 e Pontara 2025 su *Loose Change* (solo titolo, lontani). O'Flynn 2024 (*Alphaville* 27) non è uscito né da `citanti` né da `cerca` stasera: non aggiunto, perché il DOI viene solo dalla mappa del 21 dic.
+
+### Risposte ai punti del "Da fare" del 21 dic
+
+- [ ] **Leggere Jordan 2023.** Non fatto, resta `da-leggere`. Il suo unico citante (Jordan 2024) è entrato stasera.
+- [x] **Leggere Garcia et al. 2026.** Fatto il 22 dic (`letta`, Note di lavoro del cap. 3).
+- [ ] **Winters 2010, Stilwell, Smith 2009, Neumeyer 2009.** Non fatto: tutti `da-leggere`. La nota su Winters è ancora solo sull'abstract (ORO bloccato).
+- [~] **Zeren 2026 e Williams 2019.** Williams 2019 letta il 22 dic: atti, non tesi; dischi in 5.1, non misura i canali; per il film una sola testimonianza di seconda mano (p. 321). Zeren 2026 non letta, ancora senza DOI (ricompare fra i citanti di Kerins).
+- [~] **Dossier di *Alphaville* 27.** Entrati stasera Jordan 2024, Iten 2024 e Stilwell 2024 (Greene 2024 c'era). O'Flynn 2024 non ritrovato con gli strumenti: non aggiunto.
+- [~] **Sergi 2004, Altman 1992, Gorbman 1987, Holman.** Entrati il 22 dic, ma i primi tre come recensioni (vedi metadati). Holman c'è come libro del 2012.
+- [ ] **Controlli in `tesi.bib`.** Non fatti (solo `aggiungi` era permesso stasera). Lo stato è sotto, in "Metadati da controllare".
+
+### Da fare (nuova lista)
+
+- Fare a mano le voci `@book` di Sergi 2004, Gorbman 1987 e Altman 1992, e decidere se tenere le tre recensioni.
+- Leggere almeno due fra Winters 2010, Stilwell e Kerins su testo intero: sono i tre nodi più citati, e il §3.5 non può citarli dall'abstract.
+- Leggere Uhlich et al. 2024 (TISMIR, aperto): che cosa c'è nel dataset da film veri, quali errori fa la separazione sulla musica. Serve al §3.3 per dire se la misura sul mix commerciale regge.
+- Leggere Jordan 2023 (testo chiuso) e Jordan 2024 (aperto, video essay).
+- Mettere Marks 2000 in un filone e rifare la tabella; provare a dividere F3 in storia della musica per film e multicanale, come suggerisce la mappa del cap. 2 del 27 dic.
+- Valutare Corbella, Boschi e Locatelli 2020 (*Schermi*, citanti di Dienstfrey): la linea italiana per un valutatore italiano.
+- Zeren 2026: almeno indice e metodo (PDF su AVESIS).
+- Per il §3.7: leggere Dallaire 2014 e Meandri 2023 (sempre in lista dal 12 dic).
+
+### Fonti trovate ma non verificate (non entrate)
+
+- Zeren 2026, tesi sul panning a oggetti nel mix per l'immagine, citante di Kerins: `https://avesis.akdeniz.edu.tr/file?id=6d4d3ea4-431f-454c-8e26-5bd94899ad06` (senza DOI, non aperta).
+- Carreiro 2026 su *mother!*, citante di Kerins: `https://www.e-publicacoes.uerj.br/logos/article/download/92426/57899` (senza DOI, non aperta).
+- Georgieva 2026, foley, doppiaggio e realismo, citante di Kerins: `https://periodicals.uni-sofia.bg/index.php/mmc/article/download/4477/3801` (senza DOI, non aperta).
+- Totland 2026, lettura ecocritica della colonna di *Chernobyl* e *The Last of Us*, citante del manuale Palgrave: `https://nva.sikt.no/registration/01a07fd139d0-78f3e1b7-5b8e-4d7e-acee-6b0d522b0b7c` (senza DOI, non aperta).
+- Walther-Hansen 2015, eventi sonori, spazialità e diegesi nella produzione musicale (da `cerca`): `https://www.danishmusicologyonline.dk/arkiv/arkiv_dmo/dmo_saernummer_2015/dmo_saernummer_2015_lyd_musikproduktion_02.pdf` (senza DOI, non aperta). Usa la parola "diegesi" per lo spazio del mix: da guardare per D1.
+- Carroll 2014, la rappresentazione dello spazio nei numeri musicali, tesi di Southampton (da `cerca`): `https://eprints.soton.ac.uk/374396/1/Elizabeth%2520Carroll%2520Thesis.pdf` (senza DOI, non aperta).
+- Cabanillas 2020, *Mixing Music In Dolby Atmos*, capstone (da `cerca`): `https://digitalcommons.csumb.edu/context/caps_thes_all/article/1986/viewcontent/Capstone__22Mixing_Music_In_Dolby_Atmos_22.pdf` (senza DOI, non aperta).
+- Shaker 2026, suono immersivo nei film di Villeneuve (da `cerca`, DOI 10.33545/26648652.2026.v8.i7a.522): non aggiunto. Riguarda il regista di *Sicario*, ma la sede è dubbia; da vedere prima di usarlo.
+- Petrikis 2014 e López e Pauletto 2009, citanti di Manolas e Pauletto: già segnalati il 21 dic, ancora non aperti.
+- Studio AES su 100 mix Atmos di musica discografica (`https://www.aes.org/e-lib/browse.cfm?elib=22160`): già segnalato il 21 dic, non riaperto.
+
+### Metadati da controllare (non corretti a mano)
+
+- `durant1988unheard`, `sobchack2006dolby`, `kozloff1993sound`: sono recensioni ai libri di Gorbman, Sergi e Altman. Durant è `@misc` con il titolo "Unheard Melodies: Narrative Film Music. By Claudia Gorbman. Bloomington & India…"; il titolo di Kozloff comincia con ": Sound Theory/Sound Practice". OpenAlex aggancia a queste recensioni le citazioni dei libri: Stilwell 2024 "cita" Durant e Harris 2024 "cita" Kozloff. Gli archi del grafo verso queste chiavi vanno letti come archi verso i libri. Nel `perche` di `durant1988unheard` c'è "§3.4 D1": D1 sta nel §3.5.
+- `kerinsDolbyStereoCinema2011`: OpenAlex 2010, chiave e `year` 2011 (dal 12 dic).
+- `greene2024introduction`: il titolo è ancora solo "Introduction".
+- `windisch2023when` e `windisch2023from`: Windisch, Tieber e Powrie compaiono come autori sia del volume sia del capitolo introduttivo; per il volume sono curatori.
+- `fluckiger2009sound`: `booktitle` è ancora il nome del repository di Zurigo.
+- `stilwell2019fantastical`: anno 2019 della versione digitale; prima edizione a stampa da controllare. Chiave `langkjr2010making` (Langkjær) invariata.
+- `jordan2024composing` e `iten2024musicality`: entrati come `@article`, ma sono video essay.
+- `omeara2018integrated`: il titolo è in maiuscolo e comincia con "3." (numero del capitolo).
+- `uhlich2024sound` e `watcharasupat2023generalized`: in OpenAlex si citano a vicenda (versioni arXiv). Non è un errore di `tesi.bib`, ma spiega i due archi.
+
+*Strumenti usati stasera: 49 comandi di `accademico.py` (12 `citanti` più un tentativo a vuoto, 10 `cerca`, 2 `simili`, 11 `c'e`, 4 `aperto`, 9 `aggiungi`), più 64 richieste dirette a OpenAlex per il grafo interno (`referenced_works` a gruppi di 40 DOI, rifatto due volte: prima e dopo le aggiunte). 0 ricerche web, 0 pagine aperte, nessun testo letto per intero.*

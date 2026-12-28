@@ -616,3 +616,41 @@ Controllate con grep sulle sezioni precedenti di questo file: nessuna era già c
 - **AIM-XR 2027** (21 gennaio) e **NIME 2027** (abstract 24 gennaio, 28 giorni): pagine non riaperte. Per NIME, se mai, `osullivan2012introducing` e `torchia2004techniques` sono già due precedenti NIME nella bibliografia.
 
 Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), nessuna WebSearch, nessun comando `accademico.py`.
+
+## Aggiornamento del 28 dicembre (giro della sera)
+
+Mancano **7 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 27 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** Abstract entro il 4 gennaio 2027, 300-500 parole, su EasyChair (https://easychair.org/conferences/?conf=inmusic27); notifica il 31 gennaio; 11-13 giugno 2027, Falmouth University; capitoli di 4.000-6.000 parole entro il 26 luglio 2027 (resta il refuso "27 July 2026" nella sezione sui capitoli). Nessuna proroga; resta "to be confirmed, subject to change".
+
+### Novità dal log ICST e dai file dopo il 27 dic sera
+
+- **Nessuna.** Il 28 dic i commit sono tutti dell'agente; il log ICST finisce ancora al §152.8 (20 dic). **La mossa 0 prevista per oggi non risulta presa** (nessun segno nel repository).
+- **Il calendario si stringe.** Quello del 23 dic dava due giorni di stesura (29-30 dic). Se la decisione arriva domani, mar 29 dic: **mer 30 – gio 31** stesura; **ven 1 – sab 2 gen** rilettura ed EasyChair (account e conferenza `inmusic27`); **dom 3 gen** invio, con il 4 come riserva. Se la decisione arriva dopo il 31 dic, resta un solo giorno di stesura: in quel caso conviene la mossa più vicina a materiali già scritti (A, dal paper ICST e dal cap. 4).
+
+### Note di lettura di oggi utili alla call
+
+Controllate con grep sulle sezioni precedenti di questo file: nessuna era già citata. Citazioni riprese dalle note, che le hanno controllate sul testo.
+
+- `martin2024spatialisation` (Martin 2024, *Musica/Tecnologia* 17, nota `ADM RESEARCH/06_bibliography/literature_notes/martin2024spatialisation.md`). Per l'apertura, mossa A: una compositrice racconta che con gli 8 canali "the creation of space within the work came afterwards" (p. 71), e che con gli oggetti "the focus became more about the placement of sound objects within the space" (p. 75). È la stessa diagnosi di Dobos 2024, ma detta da chi compone, non da chi mixa. In più, il limite del formato chiuso: il renderer L-ISA del 2019 legava *Frogland* a una sola sala (p. 75). Utile se l'abstract difende l'ADM come uscita aperta.
+- `iwasaki2024coordinate` e `geleta2026spatial` (note del pomeriggio). Per la cautela sull'indipendenza dall'impianto, qualunque mossa: la conversione di BS.2127 "depends on the specific loudspeaker layout" (Iwasaki et al., p. 38) e "layout-flexible rendering does not obviate the need for layout acquisition" (Geleta e Geleta, p. 3). Insieme a Marentakis e Saitis 2020 (26 dic) dicono la stessa cosa da tre lati: la regola scrive posizioni che non dipendono dall'impianto, ma la loro resa sì. Una frase così nell'abstract previene l'obiezione più ovvia di un pubblico di fonici.
+- `moore2025making` (Moore, Bradbury, Tremblay e Green, *Journal SEAMUS* 32, senza DOI). Mossa B: "adjusting STFT settings (windowSize, hopSize, and fftSize) has an important aesthetic impact on the results" (p. 32). Le impostazioni dell'analisi fanno parte della regola: se l'abstract parla di descrittori, conviene dire che sono fissate e dichiarate. Autori e anno della voce sono ancora da fissare (nota del pomeriggio): citarla solo dopo il controllo.
+- `stavropoulos2018inside` (Stavropoulos 2018). Per l'apertura: "space is considered separately" (p. 2), letto come "a visucentric approach" (p. 2). Per una call sul "bordo" è una formula forte: lo spazio come ciò che resta al margine della scrittura. Attenzione: Stavropoulos risponde unendo suono e spazio nella registrazione, non nella partitura.
+- `scipio2026later` (Di Scipio 2026). Non è un appoggio ma un'obiezione da prevenire: nessun "sensor system" dice "what precisely is happening there" (p. 77). Se l'abstract presenta la regola coi descrittori, basta mezza frase che dica che la regola misura ciò che usa e che il risultato si verifica con l'ascolto.
+- Le altre note di oggi (`heikkila2026sound`, `etchemendy2017auditory`, `ducato2021ensuring`, `gayer2026shroom`) non servono a questa call.
+
+### Mosse possibili
+
+- **0. Inviare o no.** Ancora NON decisa; era prevista per oggi.
+- **A.** In più Martin 2024 (lo spazio "came afterwards", detto da una compositrice) e la cautela di Iwasaki e Geleta sulla resa.
+- **B.** In più Moore et al. (le impostazioni dell'analisi come scelta estetica, da dichiarare) e l'obiezione di Di Scipio da prevenire. Rischi invariati: nessun ascolto, opzioni v3g NON decise.
+- **C.** Invariata.
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio 2027): mancano 18 giorni. Nessuna novità; Martin 2024 (pratica in prima persona, formati che cambiano il modo di comporre) è vicina al tema *Art and Craft*: da aggiungere al file del 16 dic se si decide di inviare.
+- **AIM-XR 2027** (21 gennaio) e **NIME 2027** (abstract 24 gennaio, 27 giorni): pagine non riaperte.
+
+Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), nessuna WebSearch, nessun comando `accademico.py`.
