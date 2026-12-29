@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1373 voci; citata 77, da-leggere 1064, letta 226, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1388 voci; citata 77, da-leggere 1076, letta 229, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -50,6 +50,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Torcoli 2019
 - cap. 1: Väänänen 2020
 - cap. 1: Woscholski 2023
+- cap. 1: Zotter 2014
 - cap. 2: Bates 2009
 - cap. 2: Bech 2026
 - cap. 2: Bresson 2015
@@ -112,11 +113,13 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Martin 2023
 - cap. 3: Moiseiev 2026
 - cap. 3: Moore 2024
+- cap. 3: Morris 2012
 - cap. 3: Moženko 2023
 - cap. 3: O'Meara 2018
 - cap. 3: Opolski 2023
 - cap. 3: Paquier 2013
 - cap. 3: Pratt 2024
+- cap. 3: Redfern 2020
 - cap. 3: Ringerud 2024
 - cap. 3: Sadoff 2017
 - cap. 3: Sazdov 2025
@@ -126,6 +129,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Spackman 2017
 - cap. 3: Tieber 2023
 - cap. 3: Tranås 2017
+- cap. 3: Verly 2013
 - cap. 3: Williams 2019
 - cap. 5: Adames 2025
 - cap. 5: Barrett 2010
@@ -235,6 +239,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Majdak 2025
 - cap. 6: Meneses 2025
 - cap. 6: Michon 2024
+- cap. 6: Moore 2021
 - cap. 6: Murphy 2020
 - cap. 6: O'Neill 2016
 - cap. 6: Oberfeld 2022
