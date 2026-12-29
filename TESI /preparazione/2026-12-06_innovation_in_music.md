@@ -654,3 +654,37 @@ Controllate con grep sulle sezioni precedenti di questo file: nessuna era già c
 - **AIM-XR 2027** (21 gennaio) e **NIME 2027** (abstract 24 gennaio, 27 giorni): pagine non riaperte.
 
 Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), nessuna WebSearch, nessun comando `accademico.py`.
+
+## Aggiornamento del 29 dicembre (giro della sera)
+
+Mancano **6 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 28 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** Abstract entro il 4 gennaio 2027, 300-500 parole, su EasyChair (`inmusic27`); notifica il 31 gennaio; relazioni di 15+5 minuti, pochi posti per demo e *listening sessions*; capitoli entro il 26 luglio 2027. Restano il refuso "27 July 2026" e Aalborg nella sezione Venue. Nessuna proroga.
+
+### Novità dal log ICST e dai file
+
+- **Nessuna.** Log ICST fermo al §152.8 (20 dic); commit del 28-29 dic solo dell'agente. **La mossa 0 non risulta presa.**
+- **Calendario.** Con 6 giorni conviene la **mossa A**, che parte da testi già scritti (paper ICST, cap. 4). Se la decisione arriva domani, mer 30 dic: gio 31 stesura; ven 1 – sab 2 gen rilettura e account EasyChair; dom 3 gen invio, con il 4 come riserva. Dopo il 31 dic, B e C non sono più realistiche.
+
+### Note di lettura di oggi utili alla call
+
+Mai citate prima qui (grep); citazioni copiate dalle note in `ADM RESEARCH/06_bibliography/literature_notes/`.
+
+- `bresson2012spatial` (senza DOI, fuori da `tesi.bib`). Mossa A: controllo contro resa, "not exactly in spatial audio but in its control and integration in compositional frameworks" (p. 1); e l'indipendenza dall'impianto vale "In principle (but rarely in fact)" (p. 2).
+- `stefanowska2024spatial`. Mossa B: "no studies investigating the relationship between a mid-level scene description and emotions have been identified, indicating a potential research niche" (p. 295). È il livello di "uno o molti"; lo studio riguarda l'emozione, non la composizione.
+- `mastropietro2026trajectory`. Mossa B, come precedente (1962) di una regola timbro → posizione: "the sound space, organized according to timbral criteria" (p. 135). Attenzione: con Guaccero la disposizione resta fissa, non segue le note.
+- `martin2021effect`. Cautela per A o B, se l'abstract lega la distanza alla dinamica: "the acoustic cues weighting strategies is mainly an individual characteristic" (p. 15).
+- Le altre note di oggi (`johnston2012beneath`, `redfern2020quantitative`, `andre2013validated`, `gorne2017emotional`, `erduran2026sound`, `haehn2024exploring`) riguardano i capp. 1, 3 e 6, non questa call.
+
+### Mosse possibili
+
+- **0** ancora NON decisa. **A** realistica, in più Bresson e Martin; **B** in più Stefanowska e Guaccero, ma con poco tempo; **C** invariata.
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio, 17 giorni): thread riletto stasera, un solo messaggio (12 gen 2026), nessuna proroga.
+- **AIM-XR** (21 gennaio) e **NIME** (abstract 24 gennaio, 26 giorni): senza file di preparazione; pagine non riaperte.
+
+Pagine e ricerche di stasera: 2 WebFetch (questa call e il thread di *Organised Sound*), nessuna WebSearch.

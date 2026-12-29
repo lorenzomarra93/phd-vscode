@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1388 voci; citata 77, da-leggere 1076, letta 229, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1399 voci; citata 77, da-leggere 1086, letta 230, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -166,6 +166,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Gianferrara 2025
 - cap. 5: Gonzalez 2010
 - cap. 5: Goodchild 2022
+- cap. 5: Grimault 2010
 - cap. 5: Hamilton 2013
 - cap. 5: Harvey 1981
 - cap. 5: Hermes 2019
@@ -213,9 +214,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Seddon 2026
 - cap. 5: Suied 2011
 - cap. 5: Thoret 2021
+- cap. 5: Thoret 2023
 - cap. 5: Toole 2006
 - cap. 5: Topper 2002
 - cap. 5: Valkenburg 2001
+- cap. 5: Yates 2025
 - cap. 5: Zotter 2012
 - cap. 5: Zölzer 2006
 - cap. 6: Abel 2023
@@ -589,6 +592,9 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 2026-12-28 | Scelsi 2006 | 2.1 | Scelsi compone dentro un suono solo e ne rivendica la profondità come terza dimensione | confermata, su fonte secondaria | Testo chiuso (libro Actes Sud, non nel repository). Chou 2020 (*GMTH Proceedings 2016*, pp. 151–162, PDF aperto; in `tesi.bib` come `chou2020depth`), p. 152, con rinvio a Scelsi 2006, pp. 126–127: "Apart from the two generally perceived dimensions — pitch and duration — a sound, being spherical, contains a third dimension: “depth.”" Il suono solo: p. 154, i *Quattro pezzi per orchestra*, ciascuno su una nota sola (1959). Precisazione: Chou parafrasa e traduce lui le frasi di Scelsi; nel paper si possono dare le pp. 126–127, dentro l'intervallo 125–139 dei Riferimenti. La voce di Scelsi manca in `tesi.bib`. |
 | 2026-12-28 | Floch 1985 | 4.1 | Correlazione fra categorie stabilita dall'opera e non dalla natura, come nei sistemi semi-simbolici; qui fra una categoria morfologica e una spaziale | da precisare, su fonte secondaria | Libro chiuso, non nel repository. Chatenet 2023 (*Estudos Semióticos* 19(2), PDF aperto), p. 143, riporta la definizione di Floch, ma dal 1995 (p. 59), non dal 1985: sistemi "caractérisés par une corrélation entre des catégories relevant du plan de l’expression, d’une part, et, d’autre part, du plan du contenu". p. 145: l'analisi semi-simbolica è "garante de l’existence d’un système interne, cohérent, structurant l’œuvre comme un langage". Regge "stabilita dall'opera". Ma in Floch un termine sta nell'espressione e l'altro nel contenuto, mentre nel paper granuloso/liscio e insieme/separati sono tutte e due categorie dell'espressione (il dubbio è già nella memoria `research_sculpture_semiotic_framing.md`). Proposta: "per analogia con i sistemi semi-simbolici", e citare anche Floch 1995 per la definizione. Manca in `tesi.bib` (libro, senza DOI). |
 | 2026-12-28 | Smith e Dean 2009 | 4.1 | Ricerca guidata dalla pratica: il brano è insieme oggetto e strumento dell'indagine (con Nelson 2013 e Borgdorff 2012) | confermata in parte (solo abstract) | Libro chiuso (`aperto`: nessuna versione aperta). Abstract dell'editore (da `aperto`): "the accelerating recognition that creative practice is a form of research"; il libro "considers how creative practice can lead to research insights through what is often known as practice-led research", e i curatori "posit an iterative and web-like relationship between practice and research". Regge la ricerca guidata dalla pratica; "oggetto e strumento" non c'è, come per Borgdorff (riga del 27 dic). L'introduzione (pp. 1–38) non l'ho letta. In `tesi.bib` `smith2009` non ha DOI: 10.1515/9780748636303 (da `aperto`). |
+| 2026-12-29 | Murail 2005 | 4.1 | I compositori spettrali ricavano l'armonia dall'analisi dello spettro | non verificata (sesto tentativo) | Nuova fonte secondaria trovata con `cerca`: Litvinova 2018, saggio su *La révolution des sons complexes* (DOI 10.7256/2453-613x.2018.3.27832, in russo). Letto solo l'abstract: parla di influenza dello studio elettroacustico, uso degli armonici, rumori e percussioni; non dice che l'armonia si ricava dall'analisi dello spettro. Testo intero non aperto, voce non aggiunta a `tesi.bib`. |
+
+**Aggiornamento del 29 dic sera:** nessuna citazione nuova da controllare. Il cap. 4 è identico al 28 dic (nessun commit di Lorenzo dal 20 dic), il paper ICST è coperto per intero dal 28 dic, gli altri capitoli sono ancora schede senza prosa. Ho ritentato una delle due voci rimaste senza esito, Murail 2005: una riga nuova, ancora non verificata. Restano senza conferma sul testo Murail 2005 e, in parte, Merlier 2018 (`da precisare`) e Catena e Frisk 2024 (`da precisare`).
 
 **Aggiornamento del 28 dic sera:** sei controlli, sulle ultime cinque voci del paper ICST mai controllate (§2.1, §4.1, §4.7); Catena 2025 (EMS25) ha due righe perché il §4.7 gli fa dire due cose. Con queste il paper non ha più citazioni senza riga. Le altre parti della tesi fuori dal cap. 4 sono ancora schede senza prosa, e nessuna nota di lettura nuova riguarda le voci segnate "da precisare" o "non verificata": per questo stasera sono sei e non otto. Confermata senza riserve: Catena 2025 sul metodo (p. 6). Con una precisazione: Catena 2025 sul risultato (pp. 3, 12: "sound-then-space" è una gerarchia della ricezione, e fra ascolto libero e domande c'è un secondo ascolto con le note). Su fonte secondaria: Scelsi 2006 (Chou 2020, p. 152, con rinvio a Scelsi pp. 126–127). Confermate in parte: Stockhausen 1958 (la frase più vicina è del 1961, in Nauck 1997) e Smith e Dean 2009 (solo abstract). Da precisare: Floch 1985, perché nei sistemi semi-simbolici un termine sta nel contenuto, mentre il paper mette in relazione due categorie dell'espressione. Da portare nel paper, che l'agente non tocca: al §4.1 scrivere "per analogia con i sistemi semi-simbolici" e citare Floch 1995, p. 59, per la definizione; al §2.1 dare per Scelsi le pp. 126–127; al §4.7 dire che la parte 1 riprende solo il primo ascolto di Catena. Mancano in `tesi.bib`: Catena 2025 EMS25 (DOI 10.5281/zenodo.18898494, dalla nota), Stockhausen 1958, Scelsi 2006 e Floch 1985 (libri senza DOI); a `smith2009` manca il DOI 10.1515/9780748636303. Restano senza testo primario Stockhausen 1958, Scelsi 2006, Floch 1985 e l'introduzione di Smith e Dean.
 

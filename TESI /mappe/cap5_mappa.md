@@ -1,5 +1,7 @@
 # Mappa della letteratura: capitolo 5, Spazio e morfologia del suono
 
+**Aggiornamento del 29 dicembre 2026 (sera).** Grafo interno rifatto su 414 voci (1.612 archi), filone 7 aggiunto, 11 voci nuove: sezione in fondo.
+
 **Aggiornamento del 13 dicembre 2026 (sera).** Seconda mappa del cap. 5: la rotazione è tornata al 5 dopo il 2 (11 dic) e il 3 (12 dic). Ho aggiornato la mappa del 6 dicembre, non l'ho riscritta. Il grafo è rifatto stasera su tutta `tesi.bib` (674 voci, 607 con DOI, tutte risolte su OpenAlex, 2044 citazioni interne). Il cap. 5 ha ora 222 voci (197 con DOI risolto): 979 archi partono da voci del cap. 5, 784 restano dentro il capitolo. Le novità sono in fondo, in "Che cosa è cambiato dal 6 dicembre".
 
 *Giro della sera, 6 dicembre 2026. Prima mappa del cap. 5 (rotazione: 2, 3, 5, 6, 7, 1, 4). Lavoro dell'agente, non testo della tesi. Le chiavi sono quelle di `TESI /bibliografia/tesi.bib`. "Chi cita chi" viene dalle liste di riferimenti di OpenAlex incrociate con tutta `tesi.bib` (219 voci con DOI, tutte risolte; 152 archi che partono da voci del cap. 5) e dai comandi `citanti` e `aperto`. Vale solo per le voci con DOI: Smalley 1997 e 2007, Normandeau 2009, Kim-Boyle 2008, Wishart, Bregman 1990, Blauert 1997 e Kendall 1995 stanno in `tesi.bib` senza DOI e quindi entrano nel grafo solo come testi citati, attraverso la loro voce OpenAlex.*
@@ -169,3 +171,52 @@ La frase nuova, proposta per la mappa: *esistono la misura di coppia (mixaggio a
 - Alla prossima mappa: fare il filone 7 (valutare lo strumento e il processo) e unire nel filone 2 le voci sulla quota (Butler, Pratt, Spence, Parise) se il cap. 4 le tiene per R3.
 - Metadati: `bregman1990auditory` (Bregman, Liao e Levitan) e `bregman1990` (il libro) si confondono; `maranon2021role` ha il cap. 5 senza motivo chiaro; `kimboyle_spectral` e `ghisiMusicMusicCorpusBased` sono ancora senza DOI, quindi fuori dal grafo.
 - Grafo completo da rifare alla prossima mappa del cap. 5: le voci sono passate da 222 a 322 e gli archi del 13 dic non valgono più.
+
+## Aggiornamento del 29 dicembre 2026
+
+*Giro della sera, 29 dicembre 2026. Quarta passata sulla mappa del cap. 5 (dopo il 6, 13 e 22 dic). Stasera ho rifatto il grafo completo, come chiedeva il 22 dic: per ogni voce del cap. 5 la lista `referenced_works` di OpenAlex, e gli archi fra voci del capitolo. Comandi di `accademico.py`: circa 25, più circa 20 richieste dirette a OpenAlex per il grafo.*
+
+**Il capitolo in numeri.** 414 voci con il cap. 5 (non `scartata`), 388 con DOI, 354 con una lista di riferimenti su OpenAlex. Gli archi interni sono **1.612** (il 13 dic, su 222 voci, erano 784). 83 voci sono isolate: non citano e non sono citate da nessun'altra voce del capitolo. Stasera 11 voci nuove: il capitolo arriva a 425.
+
+### Il grafo interno: due mondi che si citano poco
+
+Ho diviso le voci in quattro gruppi dal **solo titolo** (classificazione automatica a parole chiave, da prendere come ordine di grandezza): titoli sullo spazio (S, 130), titoli sul timbro e sui flussi (T, 118), titoli con tutti e due (ST, 49), il resto (N, 117).
+
+| chi cita ↓ / chi è citato → | S | T | ST | N |
+|---|---|---|---|---|
+| S | 113 | 25 | 40 | 62 |
+| T | 22 | 696 | 69 | 106 |
+| ST | 36 | 91 | 34 | 36 |
+| N | 20 | 131 | 17 | 114 |
+
+- **Il dato principale.** Le voci sul timbro si citano fra loro 696 volte. Fra spazio e timbro gli archi sono 25 in un verso e 22 nell'altro: meno del 3 % del totale. Il ponte sono le 49 voci ST, ma i loro archi vanno quasi tutti verso il timbro (91 contro 36).
+- **I testi più citati dentro il capitolo:** Bregman 1990 (`bregman1990`, 61 citanti interni), Grey 1977 (50), McAdams et al. 1995 (47), Wessel 1979 (42), Smalley 1997 (36), Peeters et al. 2011 (34), Bregman e Campbell 1971 (33), Grey e Gordon 1978 (31), Smalley 2007 (25), Sandell 1995 (25), Caclin et al. 2005 (24), Normandeau 2009 (17). Il centro del capitolo è la psicologia del timbro e dei flussi; la composizione spaziale ha due soli testi nel gruppo di testa.
+- **Chi cita Normandeau 2009** (17): quasi solo testi di spazializzazione e strumenti (Carpentier 2024, Einbond 2022, Garcia 2016, Lynch 2014 e 2017, Schumacher 2016, Rossetti 2020, Diba 2025, Jensenius 2024). Dal lato del timbro lo citano solo Rossetti 2020 (*Projetando*) e Tsabary 2026.
+- **Chi cita lo spazio del timbro** (Grey, McAdams 1995, Wessel, Caclin, Iverson, Lakatos) **e insieme la composizione spaziale** (Smalley 2007, Normandeau, Harley 1998, Truax 1998, Harrison 1998): cinque voci, Carpentier 2024 (`carpentier2024orchestrating`), Einbond et al. 2022 (`einbond2022embodying`), Komachi 2026 (`komachi2026takemitsu`), Di Stefano 2022 (`stefano2022spatiality`), Bridges 2022 (`bridges2022electroacoustic`). Se si aggiunge anche la segregazione dei flussi (Bregman, van Noorden, Iverson 1995, Cusack e Roberts 2000...) restano **solo Komachi 2026 e Bridges 2022**. Sono i due testi che un valutatore confronterà per primi con la tesi.
+- **Il centro della lacuna è fuori dal grafo.** Le voci più vicine alla domanda del capitolo non hanno lista di riferimenti su OpenAlex (atti senza DOI o con metadati poveri): Kim-Boyle 2008 (`kimboyle_spectral`), Einbond e Schwarz 2010 (`einbond2010`), Lyon 2008 (`lyon2008spatial`), Pestana e Reiss 2014, Catena 2021 (`catenaREALTIMEALGORITHMICTIMBRAL2021`), Lee 2026 (`lee2026`), Space as Timbre 2024 (`actor2024`), Wolstanholme 2023, Thibault. Nel grafo pesano zero. Per la mappa conviene leggere a mano le loro bibliografie: è lì che si vede se qualcuno ha già legato la distanza di timbro alla distanza nello spazio.
+
+### Filone 7. Valutare lo strumento e il processo (§5.5, §5.7, §5.9)
+
+Come proposto il 22 dic, il gruppo diventa un filone: Donin e Theureau 2007 (`donin2007theoretical`), Collins 2005 (`collins2005synthesis`), Cherry e Latulipe 2014 (`cherry2014quantifying`), Frich et al. 2019 (`frich2019mapping`), Cox et al. 2025 (`cox2025beyond`), Valentini-Botinhao et al. 2026 (`valentinibotinhao2026direct`), Bech e Zacharov 2006 (`bech2006perceptual`), Cadman 2025 (`cadman2025spatial`), Marañón e Kiss 2021 (`maranon2021role`). Nel grafo il filone è quasi isolato: le sue voci citano la psicologia del timbro (McAdams 2024 e i capitoli Sorbonne), ma nessuna voce della composizione spaziale cita una voce del filone 7. Chi valuta uno strumento di spazializzazione per compositori, dentro `tesi.bib`, non usa gli strumenti della valutazione della creatività. Anche questo è un pezzo della lacuna (per §5.9).
+
+### Voci entrate stasera (11, con `aggiungi`, tutte VERIFICATE su OpenAlex; DOI da `cerca` e `citanti` o dalla lista del 22 dic)
+
+- Filone 1: Giordano e McAdams 2010 (`giordano2010sound`), McAdams, Thoret e Wang 2023 (`mcadams2023timbral`), Caclin et al. 2006 (`caclin2006separate`).
+- Filone 3: Bizley, Walker et al. 2009 (`bizley2009interdependent`: altezza, timbro e posizione codificati insieme), Schadwinkel e Gutschalk 2010 (`schadwinkel2010activity`), Swaminathan et al. 2015 (`swaminathan2015musical`), Larigaldie, Yates e Beierholm 2025 (`larigaldie2025perceptual`), Devergie, Grimault e Tillmann 2010 (`devergie2010effect`), Disbergen 2020 (`disbergen2020music`).
+- Filone 5: Langton 2020 (`langton2020beyond`) e Dvořák, Hořínka e Rataj 2018 (`dvorak2018zvukoprostor`), tutti e due citanti di Harley 1998.
+- Danielsen, Leske e London 2026 era già in `tesi.bib` (`GIÀ PRESENTE`).
+
+**Correzione alla mappa del 22 dic.** Letta stasera per intero (`literature_notes/bey2002schema.md`): Bey e McAdams 2002 usa solo toni puri e separa con la frequenza, non con il timbro. Non va nella catena "differenza di timbro → segregazione" del filone 3 né nella frase della lacuna "Cusack e Roberts, Bey e McAdams": lì restano Cusack e Roberts 2000 (letto solo l'abstract stasera, che lo conferma: "Differences in timbre impaired performance, indicating the occurrence of primitive stream segregation."), Dowling 1973, Oh et al. 2022 e, da verificare sul testo, Bey e McAdams 2003. Bey e McAdams 2002 serve per un'altra cosa: la conoscenza della melodia aiuta solo se c'è già una prima separazione sensoriale (p. 848, p. 852). `perche` corretto in `tesi.bib`. Descrizioni dai titoli e dagli abstract: da leggere prima di citarle.
+
+**Ancora fuori, da valutare.** Song 2011 (tesi Sydney, effetti della separazione spaziale e delle differenze di timbro sull'identificazione di flussi simultanei; senza DOI, https://ses.library.usyd.edu.au, link non aperto): è il testo trovato stasera più vicino alla domanda del §5.3, va cercato a mano. Gille 2025, *Spatial Motion in Electroacoustic Composition* (tesi KUG, senza DOI, https://phaidra.kug.ac.at/detail/o:137000.pdf, non aperta; da non confondere con `gille2025insights`). Bolzoni 2026 è già in `tesi.bib` (`bolzoni2026reflexive`). Restano dalla lista del 13 dic: Saldanha e Corso 1964, McAdams 1993, Moore e Glasberg 1983, Handel 1995, Roads 2002, Godøy 2003 (`cerca` non li trova con DOI).
+
+### La lacuna, aggiornata (29 dic)
+
+La frase del 22 dic regge, e il grafo le dà un numero. Le due letterature su cui la tesi si appoggia (psicologia del timbro e dei flussi; composizione spaziale) si citano in meno del 3 % degli archi. Le sole voci in `tesi.bib` che tengono insieme spazio del timbro, segregazione e composizione spaziale sono Komachi 2026 e Bridges 2022, e nessuna delle due traduce una misura di coppia in una distanza nello spazio. I precedenti più vicini (Kim-Boyle, Einbond e Schwarz, Lyon, Catena 2021, Lee 2026) stanno fuori dal grafo perché non hanno DOI: un valutatore li conosce lo stesso, quindi vanno letti e nominati a mano.
+
+### Per i giri successivi (29 dic)
+
+- Leggere le bibliografie di Komachi 2026 e Bridges 2022 (le due voci-ponte) e di Kim-Boyle 2008, Lyon 2008, Einbond e Schwarz 2010 (fuori dal grafo).
+- Cercare a mano Song 2011 (Sydney) e decidere se entra come voce senza DOI.
+- Le voci isolate (83) sono un controllo utile per il cap. 5: molte forse non servono al capitolo e vanno tolte da `capitoli`, non da `tesi.bib`.
+- La classificazione per titolo è grezza (117 voci restano senza gruppo, e un titolo con "tone" basta per finire fra le voci sul timbro): alla prossima mappa conviene assegnare i filoni a mano alle 50 voci più citate.
