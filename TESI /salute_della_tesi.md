@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1422 voci; citata 77, da-leggere 1105, letta 234, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1438 voci; citata 77, da-leggere 1118, letta 237, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -66,8 +66,10 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Gillies 2020
 - cap. 2: Gimeno 2022
 - cap. 2: Goodchild 2022
+- cap. 2: Hryvul 2026
 - cap. 2: Huot 2019
 - cap. 2: James 2014
+- cap. 2: Khosravi 2012
 - cap. 2: Lossius 2013
 - cap. 2: Music 2025
 - cap. 2: Ngo 2026
@@ -85,6 +87,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Schwarz 2021
 - cap. 2: Schyff 2020
 - cap. 2: Scott 2016
+- cap. 2: Sharma 2017
 - cap. 2: Silva 2026
 - cap. 2: Skains 2002
 - cap. 2: Trapani 2014
@@ -111,6 +114,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Kerins 2015
 - cap. 3: Knox 2021
 - cap. 3: Leonard 2018
+- cap. 3: Lopez 2009
 - cap. 3: Martin 2023
 - cap. 3: Moiseiev 2026
 - cap. 3: Moore 2024
@@ -121,6 +125,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Paquier 2013
 - cap. 3: Pratt 2024
 - cap. 3: Redfern 2020
+- cap. 3: Riaz 2026
 - cap. 3: Ringerud 2024
 - cap. 3: Sadoff 2017
 - cap. 3: Sazdov 2025
@@ -179,6 +184,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Jones-Mollerup 2016
 - cap. 5: Järveläinen 2024
 - cap. 5: Kay 2026
+- cap. 5: Khosravi 2012
 - cap. 5: King 2017
 - cap. 5: Klinge-Strahl 2011
 - cap. 5: Kohler 2026
@@ -206,6 +212,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Pastiadis 2014
 - cap. 5: Prawda 2024
 - cap. 5: Raake 2017
+- cap. 5: Riedel 2025
 - cap. 5: Roma 2021
 - cap. 5: Salvagno 2022
 - cap. 5: Sander 2022
@@ -217,6 +224,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Secor 2026
 - cap. 5: Seddon 2021
 - cap. 5: Seddon 2026
+- cap. 5: Sharma 2017
 - cap. 5: Suied 2011
 - cap. 5: Susini 2025
 - cap. 5: Thoret 2021
