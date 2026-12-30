@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1438 voci; citata 77, da-leggere 1118, letta 237, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1453 voci; citata 77, da-leggere 1130, letta 240, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -241,10 +241,13 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Artacho 2025
 - cap. 6: Braasch 2012
 - cap. 6: Bryan-Kinns 2022
+- cap. 6: Cabrera 2022
+- cap. 6: Daly 2026
 - cap. 6: Din 2026
 - cap. 6: Eckel 2020
 - cap. 6: Ewert 2019
 - cap. 6: Frieler 2015
+- cap. 6: Garnier 2017
 - cap. 6: Gillies 2020
 - cap. 6: Guastavino 2022
 - cap. 6: He 2017
@@ -260,7 +263,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Moore 2021
 - cap. 6: Murphy 2020
 - cap. 6: O'Neill 2016
-- cap. 6: Oberfeld 2022
+- cap. 6: Odya 2024
 - cap. 6: Piao 2026
 - cap. 6: Piquet 2023
 - cap. 6: Pérez 2024
@@ -270,8 +273,12 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Saue 2018
 - cap. 6: Schlecht 2021
 - cap. 6: Schneiderwind 2022
+- cap. 6: Sena 2026
+- cap. 6: Steffens 2026
+- cap. 6: Terashima 2018
 - cap. 6: Tonder 2023
 - cap. 6: Viaud-Delmon 2021
+- cap. 6: Vita 2026
 - cap. 6: Wanderley 2021
 - cap. 6: Waterschoot 2025
 - cap. 6: Wright 2025
@@ -612,6 +619,16 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 2026-12-28 | Floch 1985 | 4.1 | Correlazione fra categorie stabilita dall'opera e non dalla natura, come nei sistemi semi-simbolici; qui fra una categoria morfologica e una spaziale | da precisare, su fonte secondaria | Libro chiuso, non nel repository. Chatenet 2023 (*Estudos Semióticos* 19(2), PDF aperto), p. 143, riporta la definizione di Floch, ma dal 1995 (p. 59), non dal 1985: sistemi "caractérisés par une corrélation entre des catégories relevant du plan de l’expression, d’une part, et, d’autre part, du plan du contenu". p. 145: l'analisi semi-simbolica è "garante de l’existence d’un système interne, cohérent, structurant l’œuvre comme un langage". Regge "stabilita dall'opera". Ma in Floch un termine sta nell'espressione e l'altro nel contenuto, mentre nel paper granuloso/liscio e insieme/separati sono tutte e due categorie dell'espressione (il dubbio è già nella memoria `research_sculpture_semiotic_framing.md`). Proposta: "per analogia con i sistemi semi-simbolici", e citare anche Floch 1995 per la definizione. Manca in `tesi.bib` (libro, senza DOI). |
 | 2026-12-28 | Smith e Dean 2009 | 4.1 | Ricerca guidata dalla pratica: il brano è insieme oggetto e strumento dell'indagine (con Nelson 2013 e Borgdorff 2012) | confermata in parte (solo abstract) | Libro chiuso (`aperto`: nessuna versione aperta). Abstract dell'editore (da `aperto`): "the accelerating recognition that creative practice is a form of research"; il libro "considers how creative practice can lead to research insights through what is often known as practice-led research", e i curatori "posit an iterative and web-like relationship between practice and research". Regge la ricerca guidata dalla pratica; "oggetto e strumento" non c'è, come per Borgdorff (riga del 27 dic). L'introduzione (pp. 1–38) non l'ho letta. In `tesi.bib` `smith2009` non ha DOI: 10.1515/9780748636303 (da `aperto`). |
 | 2026-12-29 | Murail 2005 | 4.1 | I compositori spettrali ricavano l'armonia dall'analisi dello spettro | non verificata (sesto tentativo) | Nuova fonte secondaria trovata con `cerca`: Litvinova 2018, saggio su *La révolution des sons complexes* (DOI 10.7256/2453-613x.2018.3.27832, in russo). Letto solo l'abstract: parla di influenza dello studio elettroacustico, uso degli armonici, rumori e percussioni; non dice che l'armonia si ricava dall'analisi dello spettro. Testo intero non aperto, voce non aggiunta a `tesi.bib`. |
+| 2026-12-30 | Candy 2006 | 4.1 | Distingue la ricerca *practice-based* (l'opera creativa è essa stessa il contributo alla conoscenza) dalla *practice-led* (porta a una comprensione nuova della pratica) | confermata, su fonte secondaria della stessa autrice | La guida resta irraggiungibile (sito CCS: 404; copia d'archivio non apribile da qui). Candy ed Edmonds 2018, *Leonardo* 51(1), pp. 63–69 (`candy2017practice`, PDF aperto nel repository UTS), p. 65, riprendono la distinzione con le stesse parole del paper: "If a creative artifact is the basis of the contribution to knowledge, the research is practice-based." e "If the research leads primarily to new understandings about practice, it is practice-led." Nella stessa pagina rinviano alla guida del 2006 (nota 6). Conviene citare insieme Candy 2006 e Candy ed Edmonds 2018, p. 65. |
+| 2026-12-30 | Di Scipio 2003 | 4.1 | Sposta la composizione dalla creazione di suoni con mezzi interattivi alla creazione di interazioni con tracce udibili; la forma emerge da regole locali, dal feedback e dalla sala | confermata in parte, su fonte secondaria | Testo chiuso. Meric e Solomos 2008 (atti CIM08, pp. 57–76; preprint HAL hal-00770097, aperto stasera), pp. 12–13, citano Di Scipio 2003, p. 271: "a shift from creating wanted sounds via interactive means, towards creating wanted interactions having audible traces". Sulla sala: "changes in the ambience will reveal peculiar changes in the overall ecosystemic dynamics" (Di Scipio 2003, p. 274, citato a p. 15); il sistema a tre (musicista, computer, ambiente) è alle pp. 272–275. La formula del paper regge, con la pagina 271. "Regole locali" non compare: la fonte parla di auto-organizzazione e di interdipendenze fra i componenti. Da togliere o da attribuire ad altri. Chiave `scipio2003sound`. |
+| 2026-12-30 | Jot 1999 | 4.4 | I parametri percettivi di Spat agiscono su ogni sorgente (presenza, avvolgimento) | non verificata (secondo tentativo) | Correzione alla riga del 21 dic: la scheda HAL hal-01106167 non blocca il robot, semplicemente non ha un file (l'API di HAL dà solo il titolo). `aperto`: nessuna versione aperta. Resta il riassunto di seconda mano. Serve la copia di una biblioteca, oppure un testo IRCAM aperto sui parametri percettivi di Spat. |
+| 2026-12-30 | Zhu e McAdams 2024 | 2.2 | Anche dove gli strumenti escono da altoparlanti separati, la separazione non è manipolata | non verificata (secondo tentativo) | Rivista ad accesso aperto (CC BY), ma la pagina SAGE risponde 403 anche stasera; Europe PMC non ha l'articolo, Unpaywall e Semantic Scholar danno solo la pagina dell'editore. Resta da controllare a mano la sezione del metodo. |
+| 2026-12-30 | Schubert e Wolfe 2006 | 2.3 | Senza la consegna di ignorare l'altezza, il centroide assoluto segue meglio i giudizi | non verificata nella parte specifica | La copia UNSW resta chiusa. Fonte secondaria degli stessi autori: Almeida, Schubert, Smith e Wolfe 2017 (`almeida2017brightness`, *Attention, Perception & Psychophysics* 79(7), PDF Springer aperto), p. 1892: "Perceived brightness is strongly correlated with the spectral centroid (SC; Schubert & Wolfe, 2006)". Appoggia il legame fra brillantezza e centroide, non il punto sulla consegna dell'altezza. |
+| 2026-12-30 | Fitz e Haken 2002 | 4.3 | Il tracciamento dei parziali con Loris divide ogni suono in strato tonale e residuo | da precisare, su fonte secondaria | Testo chiuso (AES). Fitz e Fulop 2009 (arXiv 0903.3080, aperto), p. 32, descrivono il modello di Loris: i parziali si stimano "by following ridges on a reassigned time-frequency surface", e il modello vale anche per "noisy and non-harmonic sounds"; Fitz e Haken 2002 è il loro riferimento [18] per la riassegnazione. Precisazione: nel modello *bandwidth-enhanced* il rumore entra nei parziali, non in uno strato residuo. La divisione in strato tonale e residuo la fa la maschera spettrale della pipeline (§4.3 del paper, `pipeline/parziali.py`), non Loris. La frase va riscritta così; restano da trovare le pagine di Fitz e Haken. |
+| 2026-12-30 | Lerdahl 1987 | 4.3 | Armonicità comune fra suoni simultanei | da precisare (solo abstract) | Trovato stasera il DOI (10.1080/07494468708567056, da una pagina di risultati, confermato da `aperto`); la voce non è in `tesi.bib`. Abstract: "Notions of timbral consonance and dissonance are developed along a number of timbral parameters", con prototipi, intervalli e scale di timbro. Parla di una gerarchia di timbri e di una consonanza timbrica, non di armonicità comune fra due suoni simultanei: conferma il dubbio del 26 dic. Testo chiuso (Taylor & Francis). |
+| 2026-12-30 | Middlebrooks e Onsan 2012 (testo pieno) | 2.2 | Soglie di circa 8° in orizzontale, per rumore a banda larga e per i medio-gravi, più larghe per gli acuti; in verticale la soglia dipende dalla durata | confermata, con la precisazione dell'11 dic | Testo pieno letto stasera su PMC (PMC3528685, la pagina si è aperta). Abstract: "For broadband sounds in the horizontal plane, target-masker separations of ≥8° permitted rhythm discrimination"; "Thresholds were the same for low-frequency sounds but were substantially wider for high-frequency sounds"; in verticale le soglie vanno da ">30° for 10-ms bursts to 7.1° for 40-ms bursts". Esp. 1B: banda bassa 5,9° e 13,2° (bersaglio a 0° e 40°), banda alta 15,4° e 20,6°. Resta la correzione: "low-frequency", non "medio-gravi". PMC non dà le pagine della rivista (inizia a p. 3896). |
+
+**Aggiornamento del 30 dic sera:** il cap. 4 è ancora identico (nessun commit di Lorenzo dal 20 dic) e il paper ICST è coperto per intero, quindi stasera ho ripreso otto citazioni rimaste senza esito, cercando testi aperti nuovi. Due passano a confermata: Candy 2006 (sulla ripresa di Candy ed Edmonds 2018, p. 65) e Middlebrooks e Onsan 2012 (testo pieno su PMC). Di Scipio 2003 regge in parte: la formula ha la pagina 271, "regole locali" no. Due vanno precisate nel paper: Fitz e Haken 2002 (lo strato residuo è della maschera, non di Loris) e Lerdahl 1987 (consonanza timbrica, non armonicità comune). Restano chiuse Jot 1999, Zhu e McAdams 2024 e, nella parte specifica, Schubert e Wolfe 2006. Non ripresi: Murail 2005 e Grisey 2000 (sei e tre tentativi già fatti).
 
 **Aggiornamento del 29 dic sera:** nessuna citazione nuova da controllare. Il cap. 4 è identico al 28 dic (nessun commit di Lorenzo dal 20 dic), il paper ICST è coperto per intero dal 28 dic, gli altri capitoli sono ancora schede senza prosa. Ho ritentato una delle due voci rimaste senza esito, Murail 2005: una riga nuova, ancora non verificata. Restano senza conferma sul testo Murail 2005 e, in parte, Merlier 2018 (`da precisare`) e Catena e Frisk 2024 (`da precisare`).
 

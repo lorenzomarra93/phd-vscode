@@ -688,3 +688,51 @@ Mai citate prima qui (grep); citazioni copiate dalle note in `ADM RESEARCH/06_bi
 - **AIM-XR** (21 gennaio) e **NIME** (abstract 24 gennaio, 26 giorni): senza file di preparazione; pagine non riaperte.
 
 Pagine e ricerche di stasera: 2 WebFetch (questa call e il thread di *Organised Sound*), nessuna WebSearch.
+
+## Aggiornamento del 30 dicembre (giro della sera)
+
+Mancano **5 giorni** (lunedì 4 gennaio 2027). Solo ciò che è nuovo dal 29 dic sera.
+
+### La call, riletta stasera (inmusicconference.com, una pagina)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027"; "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform" (https://easychair.org/conferences/?conf=inmusic27); "31 January 2027 – Authors notified of acceptance"; 11-13 giugno 2027, Falmouth University; relazioni di 15 minuti più 5 di domande. Nessuna proroga. L'orario e il fuso della scadenza non sono indicati.
+- Restano i residui del 2026: Venue ad Aalborg, iscrizioni verso InMusic26, capitolo al "27 July 2026" nella sezione sui capitoli contro "26 July 2027" nel calendario.
+- Unica cosa non segnata prima: oltre ai tre keynote (11 dic) la pagina nomina due performance, la MasterPlants Orchestra e Chrissy Tignor. Come i keynote, possono essere un residuo di Aalborg: non citarle.
+
+### Novità dal log ICST e dai file
+
+- **Nessuna.** Il log `ADM RESEARCH/09_internship/ICST_Zurich.md` finisce ancora al §152.8 (20 dic); l'ultimo commit che tocca `ADM RESEARCH/09_internship/` è del 20 dic. I tre commit dal 29 dic (`521b1d0`, `afa5239`, `346a9d2`) sono tutti dell'agente: note, `tesi.bib`, bozze dei §5.9 e §8.3, salute della tesi. **La mossa 0 non risulta presa.**
+
+### Calendario realistico (il 30 è passato senza decisione)
+
+- **Gio 31 dic, mattina.** Mossa 0 (inviare o no) e, se sì, la **mossa A**: è la sola che parte da testi già scritti (cap. 4 e paper ICST). B e C non sono più realistiche.
+- **Gio 31 dic – ven 1 gen.** Stesura di Lorenzo, 300-500 parole.
+- **Sab 2 gen.** Rilettura, conteggio, titolo; account EasyChair e conferenza `inmusic27` aperti e provati.
+- **Dom 3 gen.** Invio. **Lun 4 gen** resta la riserva (orario non indicato: meglio non contarci).
+- Se la mossa 0 non arriva entro sabato 2 gen, conviene lasciare la call: un abstract scritto in un giorno, senza ascolti, rischia di vincolare il capitolo Routledge di luglio. In quel caso la sede per la spazializzazione resta AES Spatial 2027 (parere del §132, NON deciso).
+- La ZHdK è chiusa fino al 3 gen (`ICST Zurich/piano_dic2026_gen2027.md`, riga "21 dic – 3 gen"): niente sale, si lavora solo sul testo.
+
+### Note di lettura di oggi utili alla call
+
+Dalle sezioni "30 dic 2026, mattino" e "30 dic 2026, pomeriggio" di `ADM RESEARCH/06_bibliography/INDEX.md`. Nessuna era già citata in questo file (grep). Citazioni copiate dalle note in `ADM RESEARCH/06_bibliography/literature_notes/`. Tre di queste **non sono in `tesi.bib`** (senza DOI): `hryvul2026holophony`, `riedel2025localization`, `khosravi2012spectral`.
+
+- `einbond2022embodying` (Einbond, Carpentier, Schwarz e Bresson, *CMJ* 46(4), in `tesi.bib`). Mossa A, come vicino più prossimo da nominare: i descrittori scelgono grani e radiazione, e "our choice of descriptors has a decisive effect on the musical outcome" (p. 48). Il tutto è giudicato a orecchio: "subjective listening to the sounding result during rehearsals and performances was necessary to shape the spatial gestures in situ" (p. 54). La differenza da dire: là il timbro sceglie la forma spaziale di un suono, qui una regola scritta decide il rapporto fra suoni. Attenzione: il fascicolo è del 2022 ma il testo è uscito nel 2024 (nota, "Discrepanze").
+- `hryvul2026holophony` (Hryvul 2026, tesi di master, KUG Graz). Mossa A, per l'apertura: nel pensiero olofonico "spatial sound ceases to be an “additional effect” (such as panorama, echo, reverberation, etc.) and becomes one of the main axes of texture formation" (p. 13). E il bordo fra partitura e mix detto da chi compone: "I deliberately do not write down the MIDI part of Orguanous, the tape structure, and all the live electronics settings in the score" (p. 26). Lo spazio resta nel progetto Ableton, non in partitura: è proprio il vuoto che la mossa A occupa.
+- `riedel2025localization` (Riedel 2025, tesi di dottorato, IEM Graz). Mossa A, cautela sulla resa, accanto a Iwasaki, Geleta e Marentakis (28 e 26 dic): "Most of the audience in a sound reinforcement scenario or in a cinema will have seats outside the so-called ‘sweet spot’." (p. 12). Per un pubblico di fonici è l'obiezione ovvia; basta una frase che dica che l'ascolto del cap. 5 parte dal centro (paper ICST §4.8). Per la mossa C, se mai: "envelopment requires sound events at an interval ∆t ≤ 20 ms" (p. 14), sotto i grani diventano un campo.
+- `david2014room` (David, Lavandier e Grimault 2014, *JASA*, in `tesi.bib`). Mossa A, cautela: differenze di colore "of only a few dB" (p. 8) bastano a separare due flussi, e "This coloration depends on the listener and source positions, and on the room itself." (p. 5). La posizione cambia il timbro: la regola che scrive posizioni non controlla da sola il risultato in sala.
+- `khosravi2012spectral` (Khosravi 2012, tesi di dottorato, City University). Mossa B, l'appoggio e l'obiezione. L'appoggio: "the experience of spatiality is largely contextual in acousmatic music and is produced by the relationship among materials." (p. 118). L'obiezione: "attributes of spectral spatiality cannot be objectively measured, nor can they be easily visualised or placed into neat and discrete categories or controllable parameters." (p. 124). Solo se Lorenzo, contro il calendario, sceglie B.
+- `cousineau2014what` (Cousineau et al. 2014, in `tesi.bib`). Mossa B, limite da sapere se l'abstract nomina la brillantezza: "it seems impossible to accurately process brightness changes in sequences where pitch also varies (Krumhansl and Iverson, 1992)." (p. 6).
+- Non servono a questa call: `bizley2009interdependent`, `larigaldie2025perceptual`, `bridges2022electroacoustic` (cap. 5, percezione e teoria) e `lopez2009design` (cap. 3, audio film).
+
+### Mosse possibili
+
+- **0** ancora NON decisa; ultimo giorno utile sabato 2 gen.
+- **A** la sola realistica. In più Hryvul 2026 (lo spazio fuori dalla partitura, detto da una compositrice) ed Einbond et al. 2022 come vicino da distinguere; Riedel 2025 e David et al. 2014 per la frase di cautela sulla resa.
+- **B** e **C** invariate, ma fuori tempo.
+
+### Altre scadenze entro 30 giorni
+
+- **Organised Sound 32/3** (15 gennaio, 16 giorni): non riaperta stasera.
+- **AIM-XR 2027** (Festival Track 21 gennaio) e **NIME 2027** (abstract 24 gennaio, paper 31 gennaio): da stasera hanno un file di preparazione, `TESI /preparazione/2026-12-30_aim_xr_2027.md` e `TESI /preparazione/2026-12-30_nime_2027.md`. Pagine riaperte: nessun cambiamento di date.
+
+Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), nessuna WebSearch, nessun comando `accademico.py`.
