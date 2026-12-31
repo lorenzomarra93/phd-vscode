@@ -736,3 +736,50 @@ Dalle sezioni "30 dic 2026, mattino" e "30 dic 2026, pomeriggio" di `ADM RESEARC
 - **AIM-XR 2027** (Festival Track 21 gennaio) e **NIME 2027** (abstract 24 gennaio, paper 31 gennaio): da stasera hanno un file di preparazione, `TESI /preparazione/2026-12-30_aim_xr_2027.md` e `TESI /preparazione/2026-12-30_nime_2027.md`. Pagine riaperte: nessun cambiamento di date.
 
 Pagine e ricerche di stasera per questa sezione: 1 WebFetch (la call), nessuna WebSearch, nessun comando `accademico.py`.
+
+## Aggiornamento del 31 dicembre 2026 (sera)
+
+Solo ciò che è nuovo dal 30 dic sera. Niente abstract: lo schema delle mosse è quello del 30 dic (sopra), non si ripete.
+
+### Stato della call (inmusicconference.com, riletta stasera)
+
+- **Invariata.** "The abstracts submission deadline will be 04 January 2027." Nessun avviso di proroga.
+- "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform" (https://easychair.org/conferences/?conf=inmusic27).
+- Che cosa deve contenere: "Abstracts should give a summary of original research and an outline of the presentation to be given."
+- Notifica il 31 gennaio 2027; convegno 11-13 giugno 2027, Falmouth. Resta "(All dates to be confirmed, subject to change)".
+- Orario e fuso della scadenza: **non indicati**.
+- Restano i residui del 2026 (sede di Aalborg, iscrizioni InMusic26, capitolo al "27 July 2026").
+- La pagina pubblica della call su EasyChair (https://easychair.org/cfp/inmusic27) risponde 404: la conferenza non ha una pagina CFP aperta su EasyChair, solo il modulo di invio.
+
+### Quanto tempo resta
+
+- Mancano **4 giorni**: venerdì 1, sabato 2, domenica 3, lunedì 4 gennaio.
+- Il 1 gennaio è festivo in Italia e in Svizzera. Il 2 gennaio è sabato (e a Zurigo è anche festivo, Berchtoldstag). Il 3 è domenica.
+- Resta un solo giorno lavorativo, il 4, ed è il giorno della scadenza. La ZHdK è chiusa fino al 3 gen (`ICST Zurich/piano_dic2026_gen2027.md`).
+- **La mossa 0 non risulta presa.** Il log ICST è ancora fermo al §152.8 (20 dic). Tutti i 20 commit dal 25 dic sono dell'agente.
+- Calendario del 30 dic ancora valido, ma stretto di un giorno: decisione e stesura venerdì 1, rilettura sabato 2, invio domenica 3. Il lunedì 4 resta riserva, perché l'orario non è indicato.
+
+### Lista di controllo per l'invio
+
+- [ ] **Decisione:** si invia (mossa 0)? Se sì, mossa A (la sola realistica, vedi 30 dic).
+- [ ] **Account EasyChair:** entrare con il proprio account (o crearne uno) e aprire https://easychair.org/conferences/?conf=inmusic27. Controllare che compaia "make a new submission". Farlo **prima** di scrivere, non la sera del 3.
+- [ ] **Campi del modulo:** la call non li elenca, e il modulo si vede solo dopo l'accesso (non trovato). Di solito EasyChair chiede autori con affiliazione ed email, titolo, abstract, parole chiave: **da controllare sul modulo**.
+- [ ] **Autore:** affiliazione da decidere (Conservatorio di Vicenza; ICST come ospite?). Email da usare per la notifica del 31 gennaio.
+- [ ] **Titolo** breve, con il tema della call (*edge*) riconoscibile.
+- [ ] **Parole:** fra 300 e 500, contate sul testo finale (per esempio `wc -w` sul file). Né sotto 300 né sopra 500.
+- [ ] **Contenuto richiesto:** (1) sintesi di ricerca originale, (2) schema della presentazione. Tutti e due devono esserci.
+- [ ] **Formato:** relazione 15 + 5 minuti, oppure demo o *listening session*. In quel caso la call chiede "the type of presentation and the required space and time allocation required". Con la mossa A basta la relazione.
+- [ ] **Controlli di contenuto** (dal 21 dic): niente esiti d'ascolto non ancora fatti; niente numeri che non stiano nel log; nessuna sovrapposizione con il paper ICST per *Organised Sound* 33/1.
+- [ ] **Dopo l'invio:** salvare la ricevuta di EasyChair e copiare il testo inviato in un file del repository.
+- [ ] **Domanda agli organizzatori**, se serve: la data del capitolo (26 luglio 2027 o 27 luglio 2026?) a info@innovationinmusic.uk.
+
+### Altre call controllate stasera
+
+- **SMC 2027** (24th Sound and Music Computing Conference): Torino, 27-29 settembre 2027, Politecnico di Torino e Conservatorio "G. Verdi" di Torino. Paper entro il **26 marzo 2027**, al massimo 8 pagine (6 consigliate). Fra i temi "Spatial audio, reverberation, and virtual acoustics" e "Computational composition". Fuori dalla finestra del 31 gennaio. Pagina aperta: https://easychair.org/cfp/SMC2027 (sito: https://smc27.polito.it). Il file dei convegni la dà ancora "non annunciata".
+- **ICMC 2027:** Taoyuan (Taiwan), 2-8 luglio 2027. Il portale di invio CMT esiste (https://cmt3.research.microsoft.com/ICMCTAIWAN2027), ma la scadenza **non è trovata**: né su https://www.computermusic.org/ né sul sito https://icmc2027-taiwan.pages.dev/ (che mostra solo il titolo).
+- **Audio Mostly 2027:** UWE Bristol, 13-15 luglio 2027 (https://audiomostly.com/). Call e scadenza **non trovate** sulla pagina.
+- **AES Europe 2027:** **non trovato.** Le ricerche danno solo le edizioni 2025 e 2026; una pagina "Call for Submissions" di aes.org risponde 403.
+- **AES Spatial and Immersive Audio 2027** (https://spatial2027.aes.org/): ancora contraddittoria ("Call for Submissions Now Open" e "Opens December 2026"), **nessuna scadenza**. La pagina delle proposte su aes.org risponde 403.
+- Nessuna call nuova con scadenza entro il 31 gennaio 2027 trovata stasera. AIM-XR e NIME hanno già il loro file (30 dic) e non sono state riaperte.
+
+Pagine e ricerche di stasera per tutta la preparazione delle scadenze (anche *Organised Sound*): 11 pagine aperte (3 senza risposta: 404 o 403), 5 ricerche web.

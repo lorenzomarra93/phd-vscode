@@ -139,3 +139,55 @@ Pagine di stasera: 1 WebFetch (il thread); 3 comandi `cerca` e 1 `aggiungi`.
 *24 dic 2026, sera:* mancano 22 giorni. Thread non riaperto (riletto il 22 dic). Nessuna sincronizzazione di Lorenzo; `registro_decisioni.csv` ha ancora solo l'intestazione (ultimo commit del file il 14 dic). Fonte nuova di oggi per la mossa A: `coler2020user` (von Coler et al. 2020, letta il 24 dic), chi costruisce un mapping senza progetto sceglie l'ovvio (p. 468): un argomento per il mestiere nel progetto del sistema. Domande per Lorenzo invariate (§6).
 
 *25 dic 2026, sera:* mancano 21 giorni. Thread non riaperto (riletto il 22 dic). Nessuna sincronizzazione di Lorenzo. Tre note lette oggi pomeriggio toccano il tema *Art and Craft* dal lato della conservazione: Bosma 2005 (`ADM RESEARCH/06_bibliography/literature_notes/bosma2005documentation.md`, il brano elettroacustico documentato come insieme di prescrizioni per rieseguirlo), Morrison 2022 (`morrison2022horizon.md`, il codice di Saariaho rimasto ma non più eseguibile, il controllo dello spazio in sala mai scritto) e Tedesco 2026 (`tedesco2026sustainability.md`, la parte spaziale ritrovata negli archivi e riscritta). Tutte senza DOI, fuori da `tesi.bib`. Utili se l'articolo parla del mestiere come sapere che resta nella regola scritta. Domande per Lorenzo invariate (§6).
+
+## Aggiornamento del 31 dicembre 2026 (sera)
+
+Mancano **15 giorni** (venerdì 15 gennaio 2027). Solo ciò che è nuovo rispetto alle sezioni sopra.
+
+### La call, riletta stasera (thread della lista CEC-Conference, una pagina)
+
+- **Invariata.** "Deadline for submission: 15 January 2027". Coordinatori: Manuella Blackburn e Adam Stanovic. Invio su ScholarOne. Domande generali alla rivista (indirizzo dmu.ac.uk), "not to the guest editors".
+- Nel thread c'è ancora un solo messaggio (12 gennaio 2026). Nessuna proroga, nessuna risposta.
+
+### Vincoli, riletti stasera (https://www.cambridge.org/core/journals/organised-sound/information/author-instructions/preparing-your-materials)
+
+Confermato tutto il §2 (7.000 parole senza intestazione, abstract di circa 200 parole e bibliografia; autore-data; file "OS" più 6 lettere del cognome; audio `.m4a`, video `.m4v`; almeno due revisori). Cose nuove, non segnate prima:
+- **Intestazione del file:** "The author affiliation, full postal address and email address to which proofs should be sent should start the file." Quindi la revisione non sembra anonima; la pagina non lo dice in modo esplicito.
+- **Uso dell'IA:** "Authors should always declare and describe their use of an AI tool if they have used it to generate text or images." Gli usi minimi (controllo ortografico) non vanno dichiarati. Da tenere presente, perché nel repository lavora un agente.
+- **ORCID:** consigliato, non obbligatorio.
+- **ScholarOne:** serve un account separato da quello di Cambridge Core. Conviene crearlo prima del 15.
+- Parole chiave: **non trovate** sulla pagina.
+
+### Fonti di `tesi.bib` utili, non ancora citate in questo file
+
+Trovate con grep su `tesi.bib` (craft, Klavierautomat, player piano, notation, compositional tool, practice-led, practice-based) e controllate con grep su questo file. Quelle già qui (Brook, Adamson, Giannoutakis e Kocher, Pilgrim et al., Tuite, Carinola e Geoffroy, Balighi) non si ripetono.
+
+- `vismara2024aesthetic` (Vismara 2024, *Musica/Tecnologia*, letta). Mossa A: un racconto practice-led in prima persona su come gli strumenti 3D cambiano il modo di comporre. Le proprietà dei grani "determine the specific speed of movement, distribution in space" (p. 57); e la critica allo spazio presentato "as a quantifiable and predetermined object" (p. 47). È l'obiezione del mestiere contro la regola. Nota: `ADM RESEARCH/06_bibliography/literature_notes/vismara2024.md`.
+- `hope2025drawing` (Hope 2025, *Organised Sound* 30, letta). Practice-led, nella stessa rivista: la notazione digitale "is not fixed but contingent and responsive to space, time and context" (p. 311). Attenzione: qui "spatial notation" è la partitura messa nella sala, non la posizione del suono. Nota: `literature_notes/hope2025drawing.md`.
+- `hope2025editorial` (Hope, Fields, Vear e Bhagwati 2025, editoriale del numero di *Organised Sound* sulla notazione, `da-leggere`). Il numero precedente della rivista più vicino al tema "strumenti e scrittura". Da leggere prima di citarlo.
+- `otondo2020using` (Otondo e Poblete 2020, *Organised Sound*, `da-leggere`): un metodo usato "as a Compositional Tool". Utile come modello di articolo della rivista che presenta un metodo con una domanda, non una descrizione di progetto.
+- `gaudin2025sound` (Gaudin e Roche 2025, *Sound and Space in Film: Craft, Aesthetics, Theory*, `da-leggere`). La sola voce di `tesi.bib` che unisce mestiere e spazio sonoro, dal lato del cinema. Ponte con la musica applicata.
+- `riis2020navigating` (Riis e Groth 2020, *FormAkademisk*, `da-leggere`): metodi del dottorato fatto con la pratica, con due esempi di ricerca sul mestiere. Per la parte di metodo (artigianato e ricerca practice-led).
+- `cadman2025spatial` (Cadman 2025, `da-leggere`): ricerca practice-led sull'uso dei parametri spaziali nella composizione. Un vicino diretto da conoscere prima di inviare.
+- `ellberger_ssmn_2015` (Ellberger et al. 2015, TENOR, citata). La notazione dello spazio nata all'ICST: lo spazio scritto in partitura come mestiere trasmesso da un "contemporary guild" (argomento della call).
+- `smith2009` e `candy2006` (citate): la cornice practice-led, già nel cap. 5; servono per dire che l'articolo è "practice-based", come la call chiede.
+- Fuori da `tesi.bib` (tesi di master, senza DOI): Ratto 2019, nota `literature_notes/ratto2019electroacoustic.md`. Le regole di mestiere del mixer per la profondità ("Reverb (dry = close / wet = far)", p. 37) e l'avvertenza che un legame fisso registro → posizione dà "an extreme predictable space-timbre configuration" (p. 27). Per la mossa A: il mestiere a mano scritto come regola.
+- Nessuna voce nuova su *player piano* o Disklavier oltre a Giannoutakis e Kocher e Pilgrim et al.
+
+### I risultati di Lorenzo che rispondono alla call (novità dal 25 dic)
+
+- **Nessun materiale nuovo di Lorenzo.** Tutti i 20 commit dal 25 dic sono dell'agente. `ADM RESEARCH/09_internship/ICST Zurich/studio_dati/registro/registro_decisioni.csv` ha ancora solo l'intestazione: la mossa B resta senza dati.
+- **Già nel repository, non segnato qui prima:**
+  - `TESI /Tesi_Lorenzo_Marra.md`, titolo del §7.5: "Progettare le regole è comporre: sbozzatura e rifinitura; l'attrito con Margetson". Fra i materiali pronti: "Idea del paper *Organised Sound* (7 ago 2026): regole locali, forma spaziale emergente".
+  - `TESI /bozze/2026-12-19_cap7_§7.5.md`: bozza di rassegna dell'agente (non testo di Lorenzo). Quattro filoni su "dove sta l'autore quando la macchina esegue": regola come programma, come mapping, osservata nel processo, regola che si può contraddire. È quasi la domanda della call ("where might mastery now reside"). Per la mossa A è il contesto largo che la rivista chiede.
+  - `ADM RESEARCH/PhD Tesis/02_avanzamenti/piano_scrittura_tesi.md` (riga 23, tesi proposta): la forma non sta "nelle regole locali, ma nello stato che le regole attraversano". Lo stesso piano mette il paper ICST per *Organised Sound* a febbraio: conferma che 32/3 e il paper ICST vanno tenuti distinti.
+
+### Mosse
+
+Lo schema del §6 resta valido. Con 15 giorni, lo studio ICST dal 4 gennaio e Innovation in Music il 4: la **A** (dal §4.1-4.2 e dalla bozza del §7.5) è la sola che parte da testi esistenti; la **D** (non inviare) resta la più prudente.
+
+### Domanda per Lorenzo
+
+32/3 si fa? Se sì, va deciso entro il 4-5 gennaio, insieme a Falmouth: un articolo di 7.000 parole in dieci giorni, durante lo studio nelle sale, è possibile solo con la mossa A.
+
+Pagine di stasera per questa sezione: 2 (il thread e la pagina di Cambridge); ricerche web: nessuna. Il conteggio totale è nel file di Innovation in Music, sezione del 31 dic sera.

@@ -225,3 +225,129 @@ Che cosa dice:
 3. Clarke e Krumhansl 1990 (§7.1): il nodo della segmentazione; testo chiuso.
 4. Johansson et al. 2024 (§7.1, §7.2): aperta (Wiley, OSF). Il metodo dei confini di un film.
 5. Rogers e Bregman 1998 e Marentakis et al. 2016 (§7.1): ancora da leggere, dal 15 dic.
+
+## Aggiornamento del 31 dicembre 2026 (sera)
+
+*Giro della sera, 31 dicembre 2026. Quarta passata sulla mappa del cap. 7 (dopo l'8, il 15 e il 24 dic). Lavoro dell'agente, non testo della tesi. Le sezioni di sopra restano come erano. Ho letto la sezione del 24 dic, la scheda del cap. 7 (Note di lavoro e Fonti da vedere fino al 31 dic) e, come modello, la sezione del 30 dic nella mappa del cap. 6. Ho rifatto il grafo interno su tutta `tesi.bib` con le liste `referenced_works` di OpenAlex, prima e dopo le voci di stasera. Per il confronto ho rifatto lo stesso conto anche sul file `tesi.bib` del commit del 24 dic sera, con i dati OpenAlex di oggi. Poi `citanti` su 13 testi, `simili` su 5, `cerca` per le voci mancanti, `aperto` per leggere 4 abstract prima di decidere.*
+
+**Il capitolo in numeri.** Nel commit del 24 dic sera il cap. 7 aveva 264 voci (216 `da-leggere`, 46 `letta`, 2 `citata`; la mappa del 24 dic ne contava 263). Prima di stasera ne aveva 315 (253 `da-leggere`, 60 `letta`, 2 `citata`): 51 voci con il 7 entrate dal 25 al 31 dic, nessuna tolta. 14 voci sono passate a `letta` (fra cui Hartmann et al. 2016, Rebrina e Wozonig 2026, Johansson et al. 2024, Mróz e Kostek 2022, Canazza et al. 2022, Frisk 2018, Boutard et al. 2025, Dodero Carrillo et al. 2026, Fiordelmondo et al. 2023, Stefanowska e Zieliński 2024). Stasera 12 voci nuove: il cap. 7 ha ora 327 voci (265 `da-leggere`, 60 `letta`, 2 `citata`).
+
+**Il grafo.** `tesi.bib` ha 1.484 voci prima di stasera, 1.407 risolte su OpenAlex, con 5.212 citazioni interne (il 24 dic: 1.140 voci, 1.064 risolte, 3.865 citazioni, ricontate oggi). Del cap. 7 se ne risolvono 309 su 315; 273 hanno una lista di riferimenti. Restano fuori le stesse sei voci del 24 dic (`dobos_spatial`, `catena2024`, `murtezaogluComparativeQuantitativeAnalysis2026`, `peters2012spatdif`, `lyon2008spatial`, `akkermann2024matter`). Le citazioni che toccano il capitolo sono 1.614 (1.200 il 24 dic), quelle fra due voci del cap. 7 sono 451 (348 il 24 dic ricontate oggi; la mappa del 24 dic ne dava 347). Delle 451, 103 toccano almeno una delle 51 voci entrate dopo il 24 dic. 86 voci del capitolo sono isolate: non citano e non sono citate da nessun'altra voce del capitolo (85 il 24 dic). Dopo le 12 voci di stasera: 327 voci, 486 archi interni, 88 isolate.
+
+**Le voci più citate dall'interno del capitolo** (dopo stasera): Witmer e Singer 1998 (`witmer1998measuring`, 14), Clarke e Krumhansl 1990 (`clarke1990perceiving`, 13; entrato il 24 dic con 9), Rumsey et al. 2005 (12), Krumhansl 1996, Deliège 1987, Francombe et al. 2017 parte 2, Slater 2009 e Slater e Wilbur 1997 (11 ciascuno), Agrawal et al. 2020 (10), Boutard e Guastavino 2012 e Kendall 2010 (9). **Testi di `tesi.bib` senza il 7 ma citati da molte voci del cap. 7:** Smalley 1997 (`smalley_spectromorphology`, 22; 18 il 24 dic), Smalley 2007 (`smalley_spaceform`, 21; 16), Zotter e Frank (17), Bregman 1990 (16), Blauert (16), Herre et al. 2015 (`herre2015mpeg`, 10). La proposta del 24 dic (dare il 7 a Smalley 2007, Bregman 1990 e Herre 2015) vale ancora di più; non l'ho fatta, perché stasera non modifico `tesi.bib` a mano.
+
+### I filoni, il 31 dicembre
+
+Tengo i cinque filoni, con F1 e F4 divisi in due come il 15 e il 24 dic (sette gruppi). Nessun filone nuovo: le voci nuove sull'intelligenza artificiale e sulla generazione (Ben-Tal 2021, Carnovalini e Rodà 2020, Gioti, Einbond e Born 2022, STASE, Weber et al. 2026) stanno bene in F5, perché parlano di chi progetta il sistema.
+
+Come ho assegnato le voci, perché la mappa del 24 dic non elenca tutte le chiavi: 151 voci prendono il filone dalle chiavi nominate nei paragrafi dei filoni (8 e 24 dic); le altre 113 voci del 24 dic, mai nominate, e le 51 entrate dopo, le ho assegnate a mano **dal solo titolo e dal campo `perche`**, senza leggere i testi. Le 12 voci di stasera dal titolo e, dove c'era, dall'abstract. Regola per i casi incerti: gli studi sulla segmentazione dei film vanno in F1p (il metodo), non in F2; gli studi sulla qualità percepita in VR vanno in F3, come Brinkmann 2022 il 15 dic. L'assegnazione è in un file della cartella temporanea della sessione (chiave → filone), non nel repository. Conteggio prima di stasera: F1p 40, F1s 21, F2 73, F3 64, F4a 55, F4b 25, F5 34, fuori filone 3 (con la stessa assegnazione, il 24 dic: 35, 18, 69, 50, 43, 20, 26, 3). Dopo stasera F1p sale a 47, F4a a 57, F5 a 36, F3 a 65.
+
+**F1p. Segmentazione percettiva (§7.1, §7.2).** Testi chiave invariati (Deliège 1987 e 1989, Clarke e Krumhansl 1990, Krumhansl 1996, Olsen 2016, Hartmann 2016 e 2017, Phillips 2020, McAdams, Goodchild e Soden 2022). Entrate dopo il 24 dic, dal titolo: Smith, Chuan e Chew 2014 (`smith2014audio`), Müller e Chiu 2024 (`muller2024basic`), de Berardinis et al. 2020 (`berardinis2020unveiling`), Leman 2007 (`leman2007embodied`), Viale 2026 sulla forma dinamica nei videogiochi (`viale2026playable`). Stasera: Pearce, Müllensiefen e Wiggins 2010 (`pearce2010role`), McFee, Nieto e Farbood 2017 (`mcfee2017evaluating`), Fink e Lange 2025 (`fink2025beginning`), McDonald e Wöllner 2022 (`mcdonald2022appreciation`) e, per il film, Zacks et al. 2010 (`zacks2010brains`), Cutting 2019 (`cutting2019sequences`), Meitz, Meyerhoff e Huff 2019 (`meitz2019event`).
+
+**F1s. Forma spaziale nella musica elettroacustica (§7.1).** Testi chiave invariati (Danieli 2021, Catena 2025 e 2026, Stavropoulos 2007, Gatt 2020, Kendall 2010b, Blackburn 2026). Entrate dopo il 24 dic, dal titolo: Bridges 2022 (`bridges2022electroacoustic`, letta), De Bruyne 2025 su *Trovato per errore* (`bruyne2025sonic`), Har 2025 sul *ma* nella musica spaziale (`har2025traditional`).
+
+**F2. Immersione, presenza e film (§7.3, §7.2).** Testi chiave invariati. Entrate dopo il 24 dic, dal titolo: Bergström et al. 2017 (`bergstrom2017plausibility`), Findlay-Walsh 2021 (`findlaywalsh2021virtual`), Hin 2026 (`hin2026towards`), Mari-Altozano e Valdellós 2026 (`marialtozano2026tecnicas`). Bergström 2017 è già un piccolo nodo: 4 citanti nel capitolo (Hedges 2024, Skarbez 2017, Turchet 2021, Robotham 2026).
+
+**F3. Impianto e ascolto (§7.3, tema D).** È il filone cresciuto di più dopo il 24 dic (14 voci). Dal titolo: Nicol et al. 2014 (`nicol2014roadmap`), Tarzan 2019, Zieliński et al. 2020, Tomasetti e Turchet 2023, Scheer 2026, Kaplanis, Bech e Lokki 2019, Chen 2026, Robotham 2026, Riedel et al. 2022 (letta), Kim 2017, Eaton e Lee 2022, Tolentino e Hines 2026, Francombe et al. 2018 (`francombe2018qualitative`), Barrett 2016 sugli impianti ad alta densità (`barrett2016musical`). Stasera: Woodcock, Davies e Cox 2019 (`woodcock2019influence`). Robotham 2026 è la voce nuova più legata: cita 13 voci del capitolo, di F2, F3 e F4b.
+
+**F4a. Archivio della musica elettroacustica (§7.4).** Testi chiave invariati (Boutard e Guastavino 2012, Lemouton 2020, Boutard 2020, Fantozzi 2017, Zattra 2007, Canazza e Vidolin 2001). Entrate dopo il 24 dic, dal titolo: Frisk 2018 (letta), Fiordelmondo et al. 2023 (letta) e 2026, Dodero Carrillo et al. 2026 (letta), Bosma 2016, Castellanos 2026, Cortegiani, Tedesco e Gasbarro 2026, Cádiz, Fugellie e Sagüés 2026, Tamanini e Delgado 2026, Abes, Fairchild e Lin 2025, Otto 2010 sui metadati tecnici AES (`otto2010sound`), Bosi et al. 2024 sullo standard ARP (`bosi2024from`). Stasera: Russo et al. 2025 (`russo2025restoration`), Levy ed Emmery 2021 (`levy2021archival`). Il gruppo di Padova (Fiordelmondo 2023, 2024, 2026, Russo 2025) è ora un sottogruppo compatto: 5 archi fra loro dopo stasera.
+
+**F4b. Formati a oggetti e standard (§7.4, §7.3).** Entrate dopo il 24 dic, dal titolo: Woodcock et al. 2016, scene di audio drama a oggetti salvate come BWF con ADM (`woodcock2016object`), Jackson et al. 2017 (`jackson2017object`), Reddy et al. 2020 (`reddy2020source`), Walsh 2026 (`walsh2026immersive`), Çöteli et al. 2026 su MPAI CAE-ASD (`coteli2026mpai`).
+
+**F5. Progettare le regole è comporre (§7.5).** Entrate dopo il 24 dic, dal titolo: Magnusson 2010 (`magnusson2010designing`), Lerdahl 1992 (`lerdahl1992cognitive`), Roddy e Bridges 2020 (`roddy2020mapping`), Ben-Tal, Harris e Sturm 2021 (`bental2021music`), Carnovalini e Rodà 2020 (`carnovalini2020computational`), Gioti, Einbond e Born 2022 (`gioti2022composing`), Chi et al. 2025, STASE (`chi2025stase`), Weber et al. 2026 (`weber2026synthetic`). Stasera: Larrieu 2019 (`larrieu2019consideration`), Nordin 2025 (`nordin2025reactional`).
+
+**Fuori filone (3).** `andersen2026innovation` e `dorigatti2026proceedings` (volumi di atti), `born1995rationalizing` (cornice istituzionale).
+
+### Chi cita chi (31 dic)
+
+**Il grafo fra filoni** (le 315 voci del cap. 7 di prima di stasera, assegnate come sopra; 451 archi; righe = chi cita, colonne = chi è citato):
+
+| da \ a | F1p | F1s | F2 | F3 | F4a | F4b | F5 | fuori |
+|---|---|---|---|---|---|---|---|---|
+| F1p | 72 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
+| F1s | 6 | 6 | 3 | 4 | 0 | 0 | 0 | 0 |
+| F2 | 2 | 0 | 81 | 28 | 0 | 2 | 0 | 1 |
+| F3 | 2 | 6 | 20 | 65 | 2 | 14 | 0 | 0 |
+| F4a | 5 | 1 | 1 | 3 | 61 | 0 | 6 | 2 |
+| F4b | 0 | 0 | 0 | 15 | 0 | 11 | 0 | 0 |
+| F5 | 6 | 3 | 2 | 2 | 1 | 0 | 13 | 1 |
+| fuori | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+
+Con la stessa assegnazione, il file del 24 dic dà 348 archi, 104 fra filoni. Oggi gli archi fra filoni sono 142 su 451. Dopo stasera: 486 archi, 144 fra filoni. Cambiano soprattutto F1p→F1p (da 72 a 95), F3→F3 (da 65 a 71), F4a→F4a (da 61 a 64). I confini non sono quelli del 24 dic, quindi i confronti cella per cella valgono per l'ordine di grandezza.
+
+Che cosa è cambiato rispetto al 24 dic:
+- **F1p non cita mai F1s, ancora.** Zero archi, come l'8, il 15 e il 24 dic. Nel verso contrario restano 6 archi e vanno tutti a testi sull'ascolto, non a un metodo: Huron 2006 (da Danieli 2021, Blackburn 2026 e Çamcı 2022), Smalley 1996 (da Gatt 2020 e Çamcı 2022), Clarke 2005 (da Kendall 2010b). Nessuna voce di F1s cita Deliège, Clarke e Krumhansl, Krumhansl 1996, Hartmann, Smith 2014, Foote 2000 o Müller e Chiu 2024. Prima di stasera, in tutta `tesi.bib`, Clarke e Krumhansl 1990 aveva 11 citanti e Deliège 1987 ne aveva 16: nessuno viene dalla musica spaziale.
+- **F1p è cresciuto molto, ma su sé stesso.** Da 66 a 72 archi interni prima di stasera, 95 dopo. Pearce 2010, Fink e Lange 2025 e McDonald e Wöllner 2022 citano tutti Clarke e Krumhansl 1990 e Deliège; Fink e Lange 2025 cita 7 voci di F1p. È il metodo che serve al §7.1, ed è ancora chiuso.
+- **Il film entra nella segmentazione, senza suono spaziale.** Zacks 2010 è citato da Johansson 2024. Cutting 2019 e Meitz 2019 non hanno archi nel capitolo: citano Bordwell 2002 (`bordwell2002intensified`, cap. 3). Nessuna voce del lato film di F2 (Sergi 2013, Wierzbicki 2021, Raita 2025) cita uno studio di segmentazione.
+- **F4a e F4b: ancora zero archi, nei due versi.** È il dato più stabile del capitolo (zero il 15 e il 24 dic). E stavolta pesa di più, perché dopo il 24 dic sono entrate voci che per tema stanno in mezzo. Woodcock et al. 2016 (ADM come formato d'archivio di un dataset) e Otto 2010 (metadati tecnici AES nei depositi) sono isolate. Bosi et al. 2024 (standard ARP per i nastri) cita solo Fantozzi 2017, cioè F4a. Çöteli et al. 2026 (MPAI CAE-ASD) cita solo Herre 2015 e Quackenbush e Herre 2021, cioè F4b. Bosi 2024 e Çöteli 2026 vengono tutti e due da standard MPAI (secondo il campo `perche`) e non si citano.
+- **F5 si è riempito.** Archi interni da 5 a 13 (14 dopo stasera), quasi tutti nel gruppo nuovo sull'IA: Bougueng Tchemeube e Pasquier 2026 cita Ben-Tal 2021 e Carnovalini 2020; Maccarini 2024 cita Ben-Tal 2021; Balighi 2025, McPherson 2024 e Nordin 2025 citano Magnusson 2010; Gioti 2022 cita Donin e Traube 2016 e Magnusson 2009. F5 riceve archi soprattutto da F4a (6: Cortegiani 2026 e Tamanini 2026 citano Di Scipio 2003, più i tre su Magnusson 2009 e Akkermann 2024 su Donin e Traube 2016, già visti il 24 dic) e da F1p (1: Phillips 2020 cita Lerdahl 1992).
+- **F4a tocca F1p.** 5 archi (1 il 24 dic), quasi tutti da Cortegiani, Tedesco e Gasbarro 2026, che cita McAdams 1989, Smalley 1996, Leman 2007 e Duchez 1989. È il primo testo d'archivio che cita la teoria del timbro e della forma.
+- **Le isolate.** 88 dopo stasera (F2 19, F4a 18, F5 14, F3 11, F1s 9, F4b 9, F1p 7). 28 non hanno lista di riferimenti in OpenAlex. Fra le isolate ci sono 16 voci `letta`, fra cui Velotti 2023, Lewis e Stavropoulos 2025, Wierzbicki 2021, Catena 2026, Matthews 2019, Salvestrini 2024, Gray 2026, Dibben 2026, Riedel et al. 2022. Il lato critico dell'immersione resta senza archi, come l'8 dic.
+
+**Citanti e simili (OpenAlex e Semantic Scholar).**
+- **Smith, Chuan e Chew 2014** (27 citazioni): segmentazione automatica, valutazione gerarchica (McFee et al. 2017, entrata), segmenti della musica carnatica. Nessuno con lo spazio.
+- **Müller e Chiu 2024** (14): applicazioni di funzioni di novità a gamelan, pipa, musica per bambini. Nessuno con lo spazio.
+- **Hartmann et al. 2016** (7): neuroscienze e nuova musica, ripetizione nella musica post-tonale. Nessuno con lo spazio.
+- **Clarke e Krumhansl 1990** (201): Fink e Lange 2025 e McDonald e Wöllner 2022 (entrate), concerti audiovisivi e battito cardiaco (Czepiel et al. 2025). Nessuno con lo spazio.
+- **Rogers e Bregman 1998** (76): la dinamica della segregazione dopo cambi bruschi (Rajasingam et al. 2021, Roberts e Haywood 2023, Higgins et al. 2021), segregazione con la differenza di fase interaurale (Haywood et al. 2024). Tutti con toni, nessuno con musica. Non aggiunti stasera.
+- **Marentakis et al. 2016** (2) e **Barrett e Crispino 2018** (9): nessun citante sulla forma.
+- **Coleman et al. 2017** (65): riverbero e risposte all'impulso, nessun citante d'archivio.
+- **Otto 2010** (7): biblioteche e depositi; nessuno sull'audio spaziale.
+- **Fiordelmondo et al. 2023** (18): Russo et al. 2025 (entrata), Pitteri et al. 2026 sull'app MDP-m (atti CEUR, senza DOI), Obana 2026 sull'archivio della musica interattiva nei giochi (in giapponese). Nessuno sullo spazio.
+- **Stefanowska e Zieliński 2024** (6): una rassegna su audio spaziale e terapia (Grabe e Neidhardt 2026). Nessuno sulla forma.
+- **Magnusson 2010** (231): IA musicale, interazione incarnata, Nordin 2025 (entrata).
+- **Gatt 2020** (2): nessun citante nuovo.
+- **`simili`** su Danieli 2021, Fiordelmondo 2023 e Smith 2014: risultati fuori tema (solo Akkermann 2022, atti Cini, senza DOI, già noto). Su Barrett e Crispino 2018 e Magnusson 2010: nessun risultato.
+
+### Voci che mancano a un valutatore del settore
+
+**Entrate stasera** (12, tutte con `aggiungi`, tutte VERIFICATE su OpenAlex, tutte con il capitolo 7; DOI da `cerca` o `citanti`, prima controllati con `c'e`). Dopo l'aggiunta ho controllato chiave, titolo e autori: corrispondono.
+- `pearce2010role`: Pearce, Müllensiefen e Wiggins 2010, attesa e apprendimento probabilistico nella percezione dei confini (10.1068/p6507). Per il §7.1. Il modello dei confini che un valutatore di cognizione musicale si aspetta; cita Deliège 1987 e Clarke e Krumhansl 1990 (dal titolo).
+- `mcfee2017evaluating`: McFee, Nieto, Farbood e Bello 2017, valutare la struttura gerarchica nelle annotazioni (10.3389/fpsyg.2017.01337). Per il §7.1: confini a più livelli (dal titolo).
+- `fink2025beginning`: Fink e Lange 2025, *Beginning, Middle, End* (10.1525/mp.2025.2327163). Per il §7.1: chi ascolta riconosce la funzione formale delle sezioni e le transizioni meglio delle chiuse (dall'abstract).
+- `mcdonald2022appreciation`: McDonald e Wöllner 2022, la forma nel *Clavicembalo ben temperato* (10.1525/mp.2022.40.2.150). Per il §7.1 (dal titolo).
+- `zacks2010brains`: Zacks et al. 2010, la segmentazione del cinema narrativo (10.3389/fnhum.2010.00168). Per il §7.2: il testo di base che Johansson 2024 usa (dal titolo).
+- `cutting2019sequences`: Cutting 2019, segmentazioni incoerenti nel cinema popolare (10.3758/s13414-019-01757-w). Per il §7.2: i confini di un film variano fra spettatori (dal titolo).
+- `meitz2019event`: Meitz, Meyerhoff e Huff 2019, cambiamenti in film con e senza colonna sonora (10.1080/15213269.2019.1636660). Per il §7.2: tre esperimenti su segmentazione, rilevazione dei cambiamenti e memoria (dall'abstract, che OpenAlex dà troncato). È l'unico studio in `tesi.bib` che misura la segmentazione di un film con e senza suono.
+- `russo2025restoration`: Russo, Fiordelmondo, Franceschini e Canazza 2025, restauro e riattivazione nella computer music (10.1007/s11042-025-20609-4). Per il §7.4: la rassegna del modello MDP su più casi (dall'abstract).
+- `levy2021archival`: Levy ed Emmery 2021, *Archival Research in Music* (10.30535/mto.27.3.4). Per il §7.4: introduzione al numero di *MTO* che contiene Morrison 2021 (dal titolo).
+- `larrieu2019consideration`: Larrieu 2019, il codice della computer music come scrittura (10.1017/s1355771819000384). Per il §7.4 e il §7.5: l'analisi "prima del segnale"; questa musica è scritta (dall'abstract). Anche cap. 4.
+- `nordin2025reactional`: Nordin 2025, un motore di musica generativa sviluppato da una pratica artistica (10.58698/stm-sjm.v107.33742). Per il §7.5 (dal titolo).
+- `woodcock2019influence`: Woodcock, Davies e Cox 2019, stimoli visivi e attributi percettivi dell'audio spaziale (10.17743/jaes.2019.0019). Per il §7.3, anche §6.4 (dal titolo).
+
+**Ancora fuori.**
+- Senza DOI: Pitteri, Russo e Fiordelmondo 2026, l'app MDP-m (atti CEUR); Akkermann 2022 e Morrison 2023 (atti Cini; Morrison 2022 letta il 25 dic); Berweck 2012, *It worked yesterday* (tesi, Huddersfield, 46 citazioni); Orio e Zattra 2007 (HAL); Rumsey 2002; Bagshaw 2025.
+- Con DOI, trovate stasera e non aggiunte (meno vicine o fuori dal tetto, non rifiutate): Haywood, McAlpine e Vickers 2024, segregazione con la differenza di fase interaurale (10.1177/23312165241293787; più per il cap. 5); Rajasingam, Summers e Roberts 2021, cambi bruschi e segregazione (10.1121/10.0005049); Lembke 2019, editoriale di *Organised Sound* sull'ascolto elettroacustico (10.1017/s1355771819000013); Kragness e Trainor 2016, i confini di frase allungati (10.1037/xhp0000245); Czepiel et al. 2025, concerti audiovisivi e battito cardiaco (10.1111/nyas.15279); Dekker e Giannachi 2024, *Doing Documentation* (10.25969/mediarep/23001; stesso numero di rivista di `akkermann2024matter`); Berghi et al. 2024, dataset audiovisivo per la produzione a oggetti (10.1109/icme57554.2024.10687655); Obana 2026 (10.34382/0002007753, in giapponese).
+
+### La lacuna, aggiornata (31 dic)
+
+**Lacuna 1 (§7.1, §7.2): regge, e il grafo la mostra meglio.** La ricerca sulla segmentazione è ora il gruppo più fitto del capitolo (95 archi interni dopo stasera) e ha anche il lato del film (Zacks 2010, Cutting 2019, Meitz 2019, Johansson 2024). Nessuna delle sue voci usa lo spazio come variabile: Johansson 2024 esclude i suoni per scelta (nota del 25 dic), Meitz 2019 confronta film con e senza colonna sonora, non con suono spaziale e no. La forma spaziale cita solo teoria dell'ascolto (Huron, Smalley 1996, Clarke 2005). Da F1p a F1s zero archi. Nessuna voce confronta i cambi di disposizione nei metadati ADM con i confini di un brano o di un film.
+
+Fonti che la mostrano: `clarke1990perceiving`, `deliege1987grouping`, `pearce2010role`, `fink2025beginning`, `smith2014audio`, `muller2024basic`, `hartmann2016multi`, `olsen2016what`, `zacks2010brains`, `cutting2019sequences`, `meitz2019event`, `johansson2024event` da un lato; `danieli2021space`, `gatt2020memory`, `stavropoulos2007multi`, `catena2026intention`, `blackburn2026composing` dall'altro.
+
+**Lacuna 2 (§7.4): regge, con un dato nuovo.** Archivio elettroacustico e formati a oggetti hanno zero archi nei due versi, anche dopo 14 voci nuove sull'archivio e 5 sui formati. Le voci che per tema stanno in mezzo (Woodcock 2016, Otto 2010, Bosi 2024, Çöteli 2026, Walsh 2026) sono isolate o citano un lato solo. Il gruppo di Padova (Fiordelmondo 2023 e 2026, Russo 2025) conserva le regole e le versioni di un'opera, ma non parla di spazio d'ascolto (nota del 27 dic su Fiordelmondo 2023). Larrieu 2019 dice che il codice è scrittura. Nessuno porta quella scrittura nei metadati spaziali.
+
+Fonti che la mostrano: `boutard2012archiving`, `fiordelmondo2023multilevel`, `russo2025restoration`, `frisk2018archive`, `spanedda2026distributed`, `larrieu2019consideration` da un lato; `mason2016requirements`, `woodcock2016object`, `coteli2026mpai`, `quackenbush2021mpeg` dall'altro; `bosi2024from` e `otto2010sound` in mezzo, senza archi verso F4b.
+
+**F5 resta senza lacuna propria.** Si è riempito di voci sull'IA e sulla generazione, che citano Magnusson. Nessuna tratta lo spazio. Manca ancora la misura fra la regola generata e la versione rifinita.
+
+### Da leggere per primi (aggiornato al 31 dic)
+
+1. Boutard e Guastavino 2012 (§7.4): ancora `da-leggere`, nella lista dall'8 dic. 9 citanti dal capitolo.
+2. Meitz, Meyerhoff e Huff 2019 (§7.2): aperta (OSF). Forse è il solo esperimento su segmentazione di film e suono; serve sapere che cosa misura davvero.
+3. Pearce, Müllensiefen e Wiggins 2010 (§7.1): aperta (Goldsmiths). Il modello dei confini dall'attesa.
+4. Woodcock et al. 2016 (§7.4): il dataset ADM di Salford. È la voce più vicina al ponte che manca.
+5. Larrieu 2019 (§7.4, §7.5): aperta (HAL). Il codice come scrittura.
+6. Clarke e Krumhansl 1990 (§7.1): ancora `da-leggere`, ora il nodo più citato della segmentazione (13). Testo chiuso.
+7. Spanedda 2026 e Knight-Hill e Margetson 2023 (§7.4, §7.5): ancora `da-leggere` dal 24 e dall'8 dic.
+
+### Problemi trovati in `tesi.bib` (non corretti)
+
+- **Doppione ancora aperto:** `herre_mpegh` (2014, `citata`, senza DOI) e `herre2015mpegb` (DOI 10.17743/jaes.2014.0049) sono lo stesso articolo, come il 24 dic. Nessun altro doppione per DOI, per chiave o per titolo simile fra le voci del cap. 7.
+- **`nordin2025reactional`** (entrata stasera): il titolo comincia con "The The", come lo dà OpenAlex. Da correggere a mano.
+- **`foote2002automatic`:** la chiave dice 2002, l'anno è 2000 (atti ICME 2000).
+- **Chiavi in stile Zotero** fra le voci del cap. 7: `kendallSpatialPerceptionCognition2010`, `mcadamsTaxonomyOrchestralGrouping` (senza anno), `michaelTaxonomyImmersiveMusic2024`, `murtezaogluComparativeQuantitativeAnalysis2026`, `parkEmbeddingAlgorithmsMusical2026`. Funzionano, ma non seguono lo schema delle altre.
+- **DOI che OpenAlex non risolve:** `peters2012spatdif` (10.5281/zenodo.850147), `lyon2008spatial` (10.5281/zenodo.849558), `akkermann2024matter` (10.25969/mediarep/23003); `dobos_spatial`, `catena2024` e `murtezaogluComparativeQuantitativeAnalysis2026` non hanno DOI. Le sei voci restano fuori dal grafo, come il 24 dic.
+- **Ancora aperti dal 24 dic:** `barrett2016virtualmonium` con il deposito come `booktitle`; `morgan2015musical` con "Routledge eBooks"; quattro voci `@misc` senza rivista né atti.
+
+*Strumenti usati stasera: 59 comandi di `accademico.py` (13 `citanti`, 5 `simili`, 13 `cerca`, 4 `aperto`, 12 `c'e`, 12 `aggiungi`); nessuna ricerca web; nessuna pagina aperta; circa 40 richieste dirette a OpenAlex (a gruppi di 40 DOI) per il grafo interno. Script, cache e assegnazione dei filoni nella cartella temporanea della sessione, non nel repository.*
