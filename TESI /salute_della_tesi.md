@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1476 voci; citata 77, da-leggere 1149, letta 244, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1484 voci; citata 77, da-leggere 1152, letta 249, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -69,6 +69,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 2: Hryvul 2026
 - cap. 2: Huot 2019
 - cap. 2: James 2014
+- cap. 2: Jaroszewicz 2015
 - cap. 2: Khosravi 2012
 - cap. 2: Lossius 2013
 - cap. 2: Music 2025
@@ -166,6 +167,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Faraco 2025
 - cap. 5: Fernandez 2026
 - cap. 5: Frank 2019
+- cap. 5: Frank 2026
 - cap. 5: Fujinaga 2016
 - cap. 5: Furlong 2012
 - cap. 5: Gathering 2026
@@ -302,6 +304,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Davies 2018
 - cap. 7: Dean 2016
 - cap. 7: Emmerson 2014
+- cap. 7: Fairchild 2025
 - cap. 7: Filippi 2025
 - cap. 7: Fontana 2025
 - cap. 7: Francombe 2024
