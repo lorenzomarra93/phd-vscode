@@ -191,3 +191,51 @@ Lo schema del §6 resta valido. Con 15 giorni, lo studio ICST dal 4 gennaio e In
 32/3 si fa? Se sì, va deciso entro il 4-5 gennaio, insieme a Falmouth: un articolo di 7.000 parole in dieci giorni, durante lo studio nelle sale, è possibile solo con la mossa A.
 
 Pagine di stasera per questa sezione: 2 (il thread e la pagina di Cambridge); ricerche web: nessuna. Il conteggio totale è nel file di Innovation in Music, sezione del 31 dic sera.
+
+## Aggiornamento del 1° gennaio 2027 (sera)
+
+Mancano **14 giorni** (venerdì 15 gennaio 2027). Solo ciò che è nuovo rispetto al 31 dic sera.
+
+### Stato della call (due pagine riaperte stasera)
+
+- **Sito della rivista** (https://www.cambridge.org/core/journals/organised-sound/announcements/call-for-papers): la pagina elenca tre call. "Art and Craft in Electroacoustic Music" ha la data **15 Jan 2027**. Nessuna proroga. La pagina non dà volume, numero né orario. Le altre due: "Phenomenologies of Electroacoustic Music and the Sonic Arts" (15 maggio 2027, la sede del paper ICST) e una nuova, "Afrocentric Electroacoustic Practices" (15 settembre 2027).
+- **Thread CEC-Conference** (https://groups.google.com/g/cec-conference/c/R9o-XRhyVYs): ancora un solo messaggio, del 12 gennaio 2026. "Deadline for submission: 15 January 2027". Nessuna risposta, nessuna proroga.
+- **Fuso e orario: non indicati** in nessuna delle due pagine. ScholarOne di solito accetta invii anche dopo la data, ma non è scritto: meglio inviare entro giovedì 14.
+
+### Che cosa manca rispetto alle istruzioni per gli autori
+
+Confronto fra i vincoli (§2 e sezione del 31 dic) e ciò che c'è nel repository stasera.
+
+- **Il testo.** Manca tutto: nessuna bozza di Lorenzo per questa call. Ci sono solo materiali di partenza: `TESI /Tesi_Lorenzo_Marra.md` §4.1-4.2 (testo suo) e la bozza di rassegna dell'agente `TESI /bozze/2026-12-19_cap7_§7.5.md` (non testo suo).
+- **La domanda centrale.** La rivista non vuole "work/project descriptions without an underlying central question" (§1). Nessuna domanda scritta da Lorenzo. La più vicina è nella call stessa ("where might mastery now reside"), ripresa nella mossa A (§6).
+- **Abstract di circa 200 parole:** manca.
+- **Intestazione del file:** affiliazione, indirizzo postale completo, email per le bozze. Manca la scelta dell'affiliazione (Conservatorio di Vicenza; ICST come ospite?), la stessa domanda aperta per Falmouth (lista del 31 dic nel file di Innovation in Music).
+- **Nome del file:** "OS" più le prime sei lettere del cognome. Il cognome ha cinque lettere: il file sarà `OSMarra.docx`, salvo diverse indicazioni.
+- **Bibliografia:** autore-data, con DOI quando ci sono, ortografia britannica. Va ricavata da `tesi.bib` a testo finito.
+- **Figure** in file separati `eps` o `tif`: nessuna figura scelta. Se si usa il §4.2 (livelli L1-L3), la figura va rifatta.
+- **Esempi audio** in `.m4a`: nessuno. Con la mossa B servirebbe almeno uno schizzo corretto, e `ADM RESEARCH/09_internship/ICST Zurich/studio_dati/registro/registro_decisioni.csv` ha ancora solo l'intestazione (controllato stasera).
+- **Dichiarazione sull'uso dell'IA**, se l'IA ha generato testo o immagini: da decidere. Nel repository lavora un agente (bozza del §7.5, note di lettura).
+- **Account ScholarOne** (https://mc.manuscriptcentral.com/organised-sound), separato da Cambridge Core: non risulta creato.
+- **ORCID:** consigliato. Non risulta nel repository.
+- **Parole chiave:** non trovate nelle istruzioni (31 dic). Si vedranno nel modulo di ScholarOne.
+- **La decisione:** si invia a 32/3? Resta la domanda del §6 e del 31 dic. Con Innovation in Music il 4 e lo studio ICST dal 4, la mossa A è la sola possibile; la D (non inviare) la più prudente.
+
+### Fonti di `tesi.bib` utili, non ancora citate in questo file
+
+Tutte lette per intero, con nota in `ADM RESEARCH/06_bibliography/literature_notes/`. Controllate con `accademico.py "c'e"` sul titolo (tutte "SÌ") e con grep su questo file (nessuna citata prima). Citazioni copiate dalle note.
+
+- `larrieu2019consideration` (Larrieu 2019, *Organised Sound* 24(3), pp. 319-328; nota `larrieu2019consideration.md`). Nella stessa rivista: il codice della computer music come scrittura. "One key point in this article is that this music exists with some writing, i.e. the computer code." (p. 1 del manoscritto HAL). Per la mossa A: se il codice è scrittura, progettare la regola (L1) è un atto di mestiere, non solo tecnica. Attenzione: la nota cita il manoscritto; le pagine vanno riportate a 319-328.
+- `larrieu2019partitions` (Larrieu 2019, le partiture virtuali di Manoury; nota `larrieu2019partitions.md`). L'algoritmo come atto del compositore: « Ainsi l’algorithme est pour nous idiosyncratique, très proche du compositeur ; nous le comprenons comme le reflet (technologique) d’une idée musicale. » (p. 9). Per la mossa A: un precedente storico per i tre livelli del §4.2 (l'accostamento è della nota, non di Larrieu). Senza sede nel PDF.
+- `hunt2017thoughts` (Hunt, Mitchell e Nash 2017; nota `hunt2017thoughts.md`). Il compositore sceglie parametri e tecniche, non le note: "The core idea being that the notes themselves are not specified but rather the parameters and techniques used to create them (Figure 1)." (p. 4). E la questione d'autore, da Jacob via Hunt: la musica va al "designer of the algorithm not the user of it" (p. 5). Risponde all'argomento "Hand-made versus automated/generated audio". Testo breve, dichiarato "work in progress": da citare con cautela.
+- `fiordelmondo2026applying` (Fiordelmondo et al. 2026, *Musica/Tecnologia* 20; nota `fiordelmondo2026applying.md`). Il mestiere del live electronics si trasmette a voce: la prassi "relies mainly on the artist’s memory and oral communication" (p. 148). E "documenting live electronics music is a structural and essential part of the creative process." (p. 149). Per la mossa B: il registro delle decisioni come mestiere reso visibile. Per l'argomento "guilds": il CSC di Padova come luogo di trasmissione.
+- `scipio2026later` (Di Scipio 2026, *Music Performance Research*; nota `scipio2026later.md`). "Artistry is by definition never without technicity." (p. 77). E l'obiezione, da dire: "research criteria are not defined prior to and independent of a direct personal involvement in the phenomena under scrutiny." (p. 79). Per la parte di metodo practice-based, accanto a `smith2009` e `candy2006`.
+
+### I risultati di Lorenzo (novità dal 31 dic)
+
+- **Nessuna.** I due commit di oggi sono dell'agente e non toccano `ADM RESEARCH/09_internship/`. Il registro delle decisioni è vuoto.
+
+### Altre call
+
+Vedi il file di Innovation in Music, sezione di stasera: due call nuove di studi sul cinema (Screen 2027, 13 gen; NECS 2027, 28 gen), tutte e due non verificate sul sito ufficiale.
+
+Pagine di stasera per questa sezione: 2 (sito della rivista e thread). Il conteggio totale è nel file di Innovation in Music, sezione del 1° gen sera.

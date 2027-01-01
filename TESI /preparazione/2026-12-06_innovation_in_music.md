@@ -783,3 +783,51 @@ Solo ciò che è nuovo dal 30 dic sera. Niente abstract: lo schema delle mosse �
 - Nessuna call nuova con scadenza entro il 31 gennaio 2027 trovata stasera. AIM-XR e NIME hanno già il loro file (30 dic) e non sono state riaperte.
 
 Pagine e ricerche di stasera per tutta la preparazione delle scadenze (anche *Organised Sound*): 11 pagine aperte (3 senza risposta: 404 o 403), 5 ricerche web.
+
+## Aggiornamento del 1° gennaio 2027 (sera)
+
+Solo ciò che è nuovo dal 31 dic sera. Niente abstract. Lo schema delle mosse è quello del §6 e del 30 dic; la lista di controllo per l'invio è quella del 31 dic: qui non si ripetono.
+
+### Stato della call (https://www.inmusicconference.com/, riaperta stasera)
+
+- **Invariata.** La pagina dice ancora "The abstracts submission deadline will be 04 January 2027." Nessuna proroga, nessun avviso nuovo.
+- "Abstracts of 300-500 words should be submitted via the InMusic27 EasyChair platform" (https://easychair.org/conferences/?conf=inmusic27). Notifica il 31 gennaio 2027; convegno 11-13 giugno 2027, Falmouth University. Resta "(All dates to be confirmed, subject to change)".
+- **Fuso e orario:** ancora non indicati. La sede è nel Regno Unito: se la scadenza è la fine del 4 gennaio ora di Londra, a Zurigo è l'1:00 del 5 gennaio. Ma la pagina non lo dice, e il modulo EasyChair può chiudere prima. Non conviene contarci.
+- Restano i residui del 2026 (sede di Aalborg, capitolo al "27 July 2026").
+- Una nota a margine: un riassunto di ricerca web di stasera parla di volumi "Palgrave" per i capitoli. La pagina ufficiale non è stata controllata su questo punto; il file dice Routledge dal 6 dic. Non cambia nulla per lunedì.
+
+### Quanto tempo resta
+
+- Oggi è venerdì 1 gennaio, festivo. Sabato 2 è festivo a Zurigo (Berchtoldstag). Domenica 3 è domenica. Lunedì 4 è il giorno della scadenza.
+- Quindi restano **tre giorni, tutti non lavorativi salvo il 4**. La ZHdK è chiusa fino al 3 gennaio (`ADM RESEARCH/09_internship/ICST Zurich/piano_dic2026_gen2027.md`): si lavora solo sul testo, da casa.
+- Dal 4 gennaio comincia anche lo studio nelle sale ICST. Il lunedì non sarà libero.
+- **La mossa 0 non è scritta.** Il log ICST è ancora fermo al §152.8 (20 dic). I due commit di oggi (`42b9156`, `2d3cf0b`) sono dell'agente e non toccano `ADM RESEARCH/09_internship/`.
+- Calendario minimo: decidere sabato 2; scrivere e contare sabato 2 e domenica 3; inviare **domenica 3 sera**. Il lunedì resta solo come riserva.
+
+### Che cosa serve a Lorenzo per inviare entro lunedì (con i percorsi)
+
+Tutto il materiale c'è già. Manca la decisione e manca il testo, che deve scrivere lui.
+
+1. **Una decisione, sì o no.** Il parere del §132 (lasciare la call se il paper ICST va ad AES Spatial 2027) è in `ADM RESEARCH/09_internship/ICST_Zurich.md`, §132; riassunto in questo file, sezione del 19 dic ("Il punto da decidere prima di tutto"). La call AES 2027 non ha ancora una scadenza (sezione del 31 dic).
+2. **Una mossa sola: la A.** Schema al §6 di questo file, rivisto il 15 e il 30 dic ("Mosse possibili"). B e C sono fuori tempo (30 dic).
+3. **Il testo di partenza, già scritto da Lorenzo:**
+   - `TESI /Tesi_Lorenzo_Marra.md` §4.1 ("Lo spazio arriva tardi") e §4.2 ("Progettare le regole, scrivere la partitura, eseguire"), poi §4.3-4.7 per i risultati.
+   - L'abstract inglese del paper I3DA: `ADM RESEARCH/08_paper_i3da_2026/I3da_paper_Lorenzo_Marra_DEFINITIVO/main.tex`, righe 34-51. È già in inglese, ma va riscritto: un testo uguale non è "original research" (vedi il rischio della mossa A al §6).
+   - La presentazione I3DA in `i3da conference /` (file `I3DA2026_Presentation 16 Lorenzo Marra v2.pdf`), per lo schema della relazione di 15 minuti che la call chiede ("an outline of the presentation").
+4. **Il legame con il tema *edge*.** Citazioni della call al §1. Il bordo fra partitura e mix: §6, mossa A.
+5. **Le fonti da nominare, al massimo tre o quattro.** Per la mossa A: `dobos_spatial`, `mathew2017survey` (§4); `paterson2021audio` e `turner2021spatial` per parlare alla comunità (§3); `einbond2022embodying` come vicino da distinguere e `hryvul2026holophony` per lo spazio fuori dalla partitura (30 dic). Attenzione: `hryvul2026holophony` non è in `tesi.bib`.
+6. **I controlli prima dell'invio:** lista del 31 dic ("Lista di controllo per l'invio"): account EasyChair, 300-500 parole, le due parti richieste, nessun esito d'ascolto, nessuna sovrapposizione con il paper ICST.
+
+Schema delle mosse: già presente (§6 e 30 dic), non si aggiunge.
+
+### Altre call con scadenza entro il 31 gennaio 2027
+
+Cercate stasera. Le due nuove sono di studi sul cinema e sui media, non di musica o suono: vanno bene solo per il lato della musica applicata (capp. 3 e 6).
+
+- **Screen Studies Conference 2027** (35ª edizione, della rivista *Screen*). Pagina ufficiale aperta: https://www.gla.ac.uk/research/az/screen/conference. Dice solo "from Friday 25 June to Sunday 27 June 2027", University of Glasgow, e rimanda a screenstudiesconference.com per la call. **La scadenza non è sulla pagina ufficiale.** La danno solo post su LinkedIn trovati con la ricerca: "Wednesday 13 January 2027 (midnight)", tema "Screen Interventions", relazioni singole o panel di tre; accoglie "ALL areas of film, television, and screen studies". **Da verificare** su screenstudiesconference.com (non aperta).
+- **NECS 2027** (European Network for Cinema and Media Studies), Vilnius, 17-19 giugno 2027, tema "Post-Global Media". Scadenza **28 gennaio 2027** secondo un riassunto di ricerca che cita le notizie della Vilnius University (https://www.kf.vu.lt/en/news/in-english) e post su LinkedIn. Relazioni di 20 minuti, panel di 3-4, workshop; serve l'iscrizione attiva a NECS. La pagina https://necs.org/conference, aperta stasera, **non mostra il testo** (solo il titolo). Il file dei convegni la dà "Non pubblicata": da aggiornare lì, se confermata. **Non verificata sul sito ufficiale.**
+- Fuori dalla finestra, visto stasera: *Organised Sound* ha una call nuova, "Afrocentric Electroacoustic Practices", con data 15 settembre 2027 (https://www.cambridge.org/core/journals/organised-sound/announcements/call-for-papers). Lontana dalla tesi.
+- **AIM-XR 2027** e **NIME 2027**: scadenze entro il 31 gennaio (21, 24 e 31 gen). Riaperte stasera, invariate; riga di stato nei loro file.
+- Nessun'altra call di musica o audio spaziale con scadenza in gennaio trovata (tre ricerche su audio spaziale, musica elettroacustica, musica per film).
+
+Pagine e ricerche di stasera per tutta la preparazione delle scadenze (anche *Organised Sound*, AIM-XR, NIME): 8 pagine aperte, 6 ricerche web, 10 comandi `accademico.py "c'e"` (5 con la chiave, senza esito perché il comando cerca DOI o titolo; 5 con il titolo, tutti trovati).

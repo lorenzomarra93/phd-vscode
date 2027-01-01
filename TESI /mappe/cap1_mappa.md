@@ -180,3 +180,119 @@ Che cosa è cambiato:
 5. Restano aperti il punto 2 del 9 dic (dati del corpus del cap. 3) e l'allineamento della tabella del §1.3 ai filoni (decisione di Lorenzo).
 
 **Aggiunta dopo la mappa (stessa sera).** Il punto 1 si chiude in parte. Carpentier 2024 ora ha una nota (`ADM RESEARCH/06_bibliography/literature_notes/carpentier2024orchestrating.md`, lettura mirata). Il film vi compare solo come campo di applicazione (p. 12). Per l'autore l'audio a oggetti al cinema resta poco sfruttato, e gli strumenti sono "too anchored to the paradigm of linear content and to channel-based formats" (p. 202). Conferma la lacuna dal lato degli strumenti. Letta anche Mercier 2025 (`mercier2025espace.md`), la tesi più vicina per titolo. Il suo inPlace va dallo spazio allo spettro: calcola il baricentro spettrale della scena (p. 314) e non decide la posizione. Entrambe le voci sono ora `letta`. Entrate stasera fuori dalla mappa, con `aggiungi`: `lovett2026innovation` (il volume *Innovation in Music: Sound and Space*: dai titoli dei capitoli, nessuno scrive lo spazio con regole), `lovett2026innovationb`, `trommer2026aural`, `fariji2023spatialisation`, `neukom2008ambisonic`.
+
+## Che cosa è cambiato dal 25 dicembre (giro della sera del 1° gennaio 2027)
+
+*Quarta mappa del cap. 1. Lavoro dell'agente, non testo della tesi. Le sezioni di sopra restano come erano. Ho letto la sezione del 25 dic, la scheda del cap. 1 (Note di lavoro fino al 31 dic, Fonti da vedere fino al 1° gen pomeriggio) e, come modello, la sezione del 31 dic nella mappa del cap. 7. Stavolta il grafo non è su tutta `tesi.bib`, come il 16 e il 25 dic, ma sulle sole voci con il capitolo 1 nel campo `capitoli`: è il grafo interno del capitolo. Liste `referenced_works` lette direttamente dall'API di OpenAlex (10 richieste in tutto, a gruppi di 50). Per il confronto ho rifatto lo stesso conto sulle voci del cap. 1 del commit del 25 dic sera, con i dati OpenAlex di oggi e la stessa assegnazione ai filoni. I numeri della tabella del 25 dic (su 1.104 voci) non si confrontano con questi.*
+
+**Il capitolo in numeri.** Nel commit del 25 dic sera le voci con il capitolo 1 sono 164 (142 `da-leggere`, 22 `letta`). La mappa del 25 dic contava 147 prima e 162 dopo; ricontate oggi con un filtro sul campo `capitoli` sono 145 e 164, comprese le voci entrate dopo la mappa. Le differenze sono piccole e non cambiano il quadro. Prima di stasera le voci sono 221 (188 `da-leggere`, 33 `letta`): 57 voci nuove in una settimana, 13 solo oggi (le 12 della coda di stamattina e del pomeriggio, più `rojasmorales2025automated`). Nessuna voce è stata tolta. Nessuna voce che era già in `tesi.bib` ha ricevuto il capitolo 1: tutte le 57 sono entrate nuove. Otto voci sono passate a `letta` (Salvestrini 2024, Born 2013, Medina-Gray 2019, Dibben 2026, Verhulst 2024, Torchia e Lippe 2004, Dagli 2025, Chaurasia e Majhi 2026) e tre sono entrate già lette (Perumal e Shah 2026, Heikkilä 2026, Haehn 2024). Dopo le 10 voci di stasera il capitolo ha 231 voci (198 `da-leggere`, 33 `letta`).
+
+**Di che cosa è fatta la crescita.** Le 57 voci nuove parlano quasi tutte di musica e suono nei media interattivi e nelle esperienze immersive. Quattordici riguardano i videogiochi (Heikkilä 2026, Rogers 2018, Broderick 2018, Medina-Gray 2026, Viale 2026, Lind 2025, Ayers 2024, Soylu 2026, Prechtl 2016 e altre). Quattro il giornalismo e il documentario audio (Vicente 2022, Wincott 2021 e 2025, Paiva 2024). Sei il legame automatico fra immagine, suono e spazio: audio spaziale generato dal video (Lan 2026, Kushwaha 2026, Wang 2026, Karchkhadze 2026), musica spazializzata generata da un testo (STASE), immagini scelte dalla tensione della musica (Rojas-Morales 2025). Le altre sono XR, musei, impianti e formati. Nessuna voce nuova viene dalla musica acusmatica o dalla psicologia del timbro.
+
+### I filoni, il 1° gennaio
+
+Tengo i cinque filoni e il metodo. Li ho assegnati **a mano, dal solo titolo e dal campo `perche`**, senza leggere i testi, per tutte le 221 voci: per 71 voci ho accettato la proposta delle regole automatiche del 25 dic dopo averla controllata, per le altre 150 ho scelto io. Le regole del 25 dic, applicate alle sole voci del cap. 1, davano 59 voci senza filone e mettevano in F1 ogni titolo con "spatial" o "immersive". Con i confini di stasera:
+
+- **F1 spazio e forma** (musica acusmatica e spaziale): 24 voci. Nuove: Ampel 2024 e Ziemer 2019.
+- **F2 musica e suono per l'immagine**: 57 voci. Da stasera il filone comprende anche i videogiochi e il documentario audio, perché sono musiche applicate a un racconto. Nelle tabelle lo divido in film e TV (31), giochi (20), documentario e giornalismo (6). Il cinema in VR (Perumal 2026, Chaurasia 2026 e 2027) sta nel film.
+- **F3 strumenti** (oggetti, ADM, formati, produzione in Atmos, broadcast): 59 voci. Come chiedeva il punto 3 del 25 dic, i testi di broadcast vanno qui anche se hanno il cap. 3 (Shirley 2015, Silva 2015 e 2016, Oldfield 2013). Nuove: Torcoli 2021, Gorlow 2026, Safi 2020, Visser 2024, Pfanzagl-Cardone 2023, Dziwis 2026, Bresler 2021, Francombe 2018, Barboza 2021, Zhu 2025 (*ASAudio*), Silva 2015, e STASE (`chi2025stase`), che genera musica già spazializzata da un testo.
+- **F4 dal suono allo spazio** (timbro, descrittori, spazializzazione ricavata dal segnale): 4 voci (Torchia e Lippe 2004, Gaver 1993, Kendall e Carterette 1993, Melara e Marks 1990). Nessuna voce nuova.
+- **F5 spazio vincolato dall'immagine o dal luogo** (XR, installazioni, musei, generazione dal video): 65 voci. Nuove, fra le altre: Almeida 2023, Sander 2023 e 2025, Cairns 2023, Cortez 2023, Everrett 2019, Kim-Boyle 2026, Popp 2024, Siddig 2019, e la linea dal video (Lan, Kushwaha, Wang, Karchkhadze 2026; Rojas Morales 2025), con Dagli 2025 e Kato 2025 già dentro.
+- **M metodo**: 7 voci. Nuova: Yazdani e Shokooh 2018 sulla *doctorateness*.
+- **Fuori filone**: 5 (Sterne 2003, Kahn 1999, Leman 2007 e due volumi della serie *Innovation in Music*).
+
+L'assegnazione (chiave → filone) è in un file della cartella temporanea della sessione, non nel repository.
+
+### Chi cita chi (1° gen)
+
+**Il dato strutturale prima di tutto.** Le voci che la mappa chiama "testi chiave" del §1.3 **non hanno il capitolo 1** nel campo `capitoli`. Mancano, fra le altre: Kerins 2010, Sergi 2013, Winters 2010, Chion (film); Smalley 1997 e 2007, Barrett 2002, Kendall 2010, Catena 2024 e 2025 (spazio e forma); Zotter e Frank 2019, Herre et al. 2015 JSTSP, Coleman et al. 2018 (strumenti); Grey 1977, McAdams 1995, Bregman 1990, Kim-Boyle 2006, Lossius 2009, Einbond 2017, Pérez González e Reiss 2010, Tom 2020, Guo 2026 (dal suono allo spazio); Knight-Hill 2020, Balighi 2024 (immagine); Nelson 2013, Candy 2006, Borgdorff 2012 (metodo). Il campo `capitoli` del cap. 1 raccoglie quindi la periferia del §1.1, cioè gli usi dello spazio nei media, e quasi niente del centro del §1.3. Per questo faccio due conti: il grafo delle sole voci del cap. 1 e un grafo "esteso" con i 27 testi chiave qui sopra (21 si risolvono su OpenAlex; Chion, Catena 2024, Kim-Boyle 2006, Lossius 2009, Nelson 2013 e Candy 2006 non hanno DOI).
+
+**Il grafo del cap. 1.** 221 voci, tutte risolte su OpenAlex; 175 hanno una lista di riferimenti. 193 archi interni, 65 fra filoni diversi. Sulle 164 voci del 25 dic, con i dati di oggi, gli archi erano 114 e quelli fra filoni 40. 79 dei 193 archi toccano almeno una voce nuova. Le voci isolate sono 74 (15 fra le nuove). Righe: chi cita; colonne: chi è citato. Fra parentesi il valore sulle 164 voci del 25 dic.
+
+| da \ a | F1 | F2 | F3 | F4 | F5 | M | fuori |
+|---|---|---|---|---|---|---|---|
+| **F1** | 4 (4) | 2 (2) | 3 (2) | 1 (1) | 0 (0) | 0 (0) | 0 (0) |
+| **F2** | 2 (2) | 42 (12) | 4 (2) | 0 (0) | 6 (2) | 0 (0) | 2 (2) |
+| **F3** | 8 (7) | 5 (2) | 46 (39) | 1 (1) | 4 (1) | 0 (0) | 0 (0) |
+| **F4** | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+| **F5** | 5 (3) | 11 (4) | 5 (3) | 2 (2) | 36 (19) | 0 (0) | 1 (1) |
+| **M** | 2 (2) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 1 (1) |
+
+Con F2 diviso (stesse 221 voci): il film cita il film 16 volte, i giochi citano i giochi 19 volte. Dal film ai giochi c'è un arco solo (Perumal 2026 su Collins 2008), dai giochi al film nessuno. I giochi non citano mai gli strumenti né la musica spaziale (0 e 0); il loro unico arco in uscita va verso F5. Dal film agli strumenti c'è un arco solo: Chaurasia 2026 su Rogińska e Geluso 2017.
+
+**Il grafo esteso** (221 voci del cap. 1 più 27 testi chiave, prima delle voci di stasera): 274 archi, 100 fra filoni. Dopo stasera: 258 voci, 296 archi, 107 fra filoni. Righe e colonne come sopra, valori dopo stasera:
+
+| da \ a | F1 | F2 | F3 | F4 | F5 | M | fuori |
+|---|---|---|---|---|---|---|---|
+| **F1** | 15 | 3 | 4 | 1 | 1 | 0 | 0 |
+| **F2** | 2 | 65 | 6 | 3 | 6 | 0 | 2 |
+| **F3** | 14 | 6 | 65 | 5 | 4 | 1 | 0 |
+| **F4** | 1 | 0 | 4 | 7 | 1 | 0 | 0 |
+| **F5** | 8 | 16 | 12 | 3 | 36 | 0 | 1 |
+| **M** | 2 | 0 | 0 | 0 | 0 | 1 | 1 |
+
+I testi chiave più citati dalle voci del cap. 1: Herre et al. 2015 e Zotter e Frank 2019 (7 ciascuno), Smalley 2007 e Kerins 2010 (5), Bregman 1990, Coleman 2018 e Sergi 2013 (4), Winters 2010 e Smalley 1997 (3).
+
+Che cosa è cambiato rispetto al 25 dic:
+- **Gli strumenti non citano ancora nessuno studio sul film.** F3 → F2 sale da 2 a 5 archi, ma vanno tutti a testi di giochi o di formati: Zhu 2025 e Carpentier 2024 su Broderick 2018 (giochi), Mercier 2025 su Collins 2008 (giochi), Nosenko 2025 su Mozhenko 2023 (storia dei formati al cinema), Gorlow 2026 su Perumal 2026 (cinema in VR). Nel grafo esteso nessun testo di F3 cita Kerins, Sergi, Winters o Neumeyer. È la quarta mappa di fila con questo risultato.
+- **Il filone "dal suono allo spazio" resta muto.** Nel grafo del cap. 1 F4 non cita nessuno e riceve 4 archi, tutti verso Gaver 1993 e Torchia 2004. Nel grafo esteso, prima di stasera, gli unici archi in uscita da F4 venivano da una sola voce, Tom 2020 (verso Kendall 2010, Herre 2015 e Rogińska 2017). Dal film e dai giochi verso F4 ci sono solo due archi, tutti e due verso Bregman 1990 (Medina-Gray 2019, Perumal 2026). Nessun testo sulla musica per l'immagine cita un lavoro che ricavi la posizione dal suono. Dopo le voci di stasera c'è un solo arco nuovo di questo tipo, Carreiro 2026 su Moffat e Sandler 2019, e riguarda la voce parlata, non la musica (dal `perche` di Carreiro 2026).
+- **La crescita ha fatto due isole nuove.** I giochi: 19 archi interni, uno solo in uscita. Il centro è Collins 2008 (8 citanti nel capitolo), seguito da Medina-Gray 2019 e Hutchings 2019. La generazione dal video: Lan, Kushwaha, Wang e Karchkhadze 2026 citano Dagli 2025 (6 citanti, ora il secondo nodo del capitolo) e si citano fra loro. Fuori da sé stessa questa linea cita solo Zhang 2017 (rassegna tecnica) e Broderick 2018 (giochi). Non cita nessun testo sul film né sulla musica, e nessun testo sul film o sulla musica la cita. La lega al resto solo Zhu 2025, una rassegna tecnica (F3).
+- **F5 fa da ponte, ma verso i giochi.** F5 → F2 sale da 4 a 11 archi. Sei vanno ai giochi: quattro a Rogers 2018 (da Luberadzka 2025, Hedges 2024, de Villiers Bosman 2023 e Verhulst 2024), poi Hedges 2024 su Hutchings 2019 e Dagli 2025 su Broderick 2018. Quattro vanno al film: Hedges 2024 su Rigby 2019 (un questionario sull'immersione), Chattopadhyay 2025 su Chattopadhyay 2020, Weinel 2024 su Weinel 2018, Potter 2026 su Marks 2000. Nel grafo esteso si aggiunge Anderson 2026 su Sergi 2013. de Villiers Bosman 2023 è il nodo delle rassegne sulla XR (7 citanti).
+- **Il metodo non è citato da nessuno.** M cita F1 due volte (Wallrup 2013 su Born 1995, Roels 2013 su Landy 2007) e non riceve archi dai filoni di contenuto nel grafo del cap. 1. Nel grafo esteso l'unico è Mercier 2025 su Borgdorff 2012.
+- **Le voci che citano di più.** Carpentier 2024 (22 archi in uscita, come il 25 dic) e Mera 2016 (10). Fra le nuove: Zhu 2025, Paiva 2024, Viale 2026 e Heikkilä 2026 (4 ciascuna).
+
+**Il dato principale.** La settimana ha quasi raddoppiato i legami fra filoni (da 40 a 65 nel grafo del cap. 1), ma li ha fatti dove la tesi non ha bisogno di ponti: fra XR, giochi e formati. I due incroci su cui poggia il §1.3 restano vuoti: gli strumenti non citano il film, e nessun testo sulla musica per l'immagine cita chi ricava la posizione dal suono.
+
+### Citanti, simili e ricerche
+
+- **Pérez González e Reiss 2010** (`citanti`, 42 citazioni): missaggio automatico (Moffat 2021, entrata), conversione binaurale di musica mono (Hosoda 2026, entrata), chitarre e bassi con controllo fuzzy, radiodrammi prodotti in automatico (Chourdakis e Reiss 2018). Nessun citante sulla musica per l'immagine.
+- **Dagli 2025** (`citanti`, 29): solo generazione audiovisiva (SonoWorld, Scene2Sound, *Audible World Models*, *Hear the World in Stereo*, SepGen). Nessuno con la musica. Non ne ho aggiunti: la linea ha già sei voci.
+- **Guo 2026, SPHERE** (`citanti`): nessun citante. **Zang 2024, Ambisonizer** (`citanti` e `simili`): upmix e rendering ambisonico (Milstein 2026, VirtSonic 2025); i simili sono rumore (voce, vocoder).
+- **Ricerche sul film:** "composing film music for immersive surround sound", "multichannel film music spatial placement", "Dolby Atmos film score music mixing", "Dolby Atmos cinema immersive sound aesthetics". Nessun risultato tratta dove va la musica nello spazio del film. Escono tesi senza DOI (Martin 2017, *Within Worlds*, Huddersfield; Idrovo Zambrano 2021 sui piani sequenza e il suono 3D in Cuarón, York), interviste a fonici Atmos della musica (Ringerud 2024, senza DOI) e un articolo russo sui formati multicanali (entrato). Anche il vuoto delle ricerche è un dato per il §1.3.
+- **Ricerche sui giochi e sulla produzione:** due manuali dei giochi (Summers 2016, Collins 2013, entrati); la linea dell'upmix automatico di musica (Yang 2022, Zang 2024, Negru 2023, Liang 2026, Kraft 2022); la linea dalla musica al video (Ji 2026, rassegna, entrata; VMAs, GVMGen, Surís 2022).
+
+### La lacuna, aggiornata (1° gen)
+
+**Regge, e si precisa dal lato del suono.** Il 25 dic la proposta per il §1.3 era: *lo spazio si ricava già in automatico dall'immagine, mai dal suono della musica scritta per quell'immagine*. Stasera la prima metà si rafforza: la linea dal video allo spazio ha sei voci, ed è chiusa su sé stessa. La seconda metà va detta meglio. Lo spazio della musica oggi si ricava anche dal suono, in automatico: con l'upmix da stereo a multicanale o ad Ambisonics (Yang 2022, Zang 2024, Negru 2023, Guo 2026) e con il missaggio automatico (Pérez González e Reiss 2010, Tom 2020, Moffat e Sandler 2019). Ma parte sempre da una registrazione finita, separata in sorgenti, e imita le convenzioni del mix. Yang 2022 separa per costruzione l'immagine spaziale dal contenuto musicale: lo spazio appreso deve restare "invariant to the music" (abstract). È l'opposto della tesi. Intanto la musica si genera dal video (Ji 2026), ma senza spazio. Proposta per il §1.3 (decisione di Lorenzo): *lo spazio si ricava in automatico dall'immagine per gli effetti, e dal mix finito per la musica; nessuno lo ricava dai rapporti fra i suoni mentre la musica per un'immagine si scrive.*
+
+Fonti che la mostrano: `kerinsDolbyStereoCinema2011`, `sergi2013knocking` (film, spazio come mix); `perumal2026diegetic` (la musica esclusa per metodo nel cinema in VR); `dibben2026listening` (lo spazio assegnato agli stem di un brano già finito); `carpentier2024orchestrating`, `mercier2025espace` (strumenti senza studi sul film); `dagli2025sound`, `kato2025design`, `lan2026enabling`, `karchkhadze2026stereofoley` (posizione dall'immagine); `yang2022upmixing`, `zang2024ambisonizer`, `guo2026sphere`, `perezgonzalez2010`, `tom2020automatic` (posizione dal mix finito); `torchia2004techniques` (posizione dal suono, in concerto, un suono alla volta); `ji2026comprehensive` (musica dal video, senza spazio); `summers2016understanding`, `medinagray2019analyzing` (la musica dei giochi studiata senza spazio).
+
+### Voci che mancano a un valutatore del settore
+
+**Entrate stasera** (10, tutte con `aggiungi`, tutte VERIFICATE su OpenAlex, tutte con il capitolo 1; DOI da `cerca` o `citanti`, prima controllati con `c'e`):
+- `summers2016understanding`: Summers 2016, *Understanding Video Game Music* (10.1017/cbo9781316337851). §1.1. Il cap. 1 ha venti voci sui giochi e nessun manuale del campo. Nel grafo entra subito: la citano Medina-Gray 2019, Lynch 2025, Viale 2026, Lind 2025 e Ayers 2024, e cita Kalinak, Donnelly, Brown e Winters. È il primo ponte fra giochi e film del capitolo.
+- `collins2013playing`: Collins 2013, *Playing with Sound* (10.7551/mitpress/9442.001.0001). §1.1. Citata da 4 voci del capitolo.
+- `david2019approaches`: Moffat e Sandler 2019, *Approaches in Intelligent Music Production* (10.3390/arts8040125). §1.3, anche §5.1. La cita Carreiro 2026 sullo spettatore come co-mixer: è il primo arco da un testo sul film verso il missaggio automatico.
+- `david2021music`: Moffat 2021, *AI Music Mixing Systems* (10.1007/978-3-030-72116-9_13). §1.3, anche §5.1.
+- `yang2022upmixing`: Yang et al. 2022, upmix con trasferimento di stile (10.48550/arxiv.2203.12053). §1.3, anche §5.1 (dall'abstract).
+- `zang2024ambisonizer`: Zang et al. 2024, *Ambisonizer* (10.48550/arxiv.2405.13428). §1.3 (dal titolo).
+- `negru2023automatic`: Negru et al. 2023, upmix automatico con separazione delle sorgenti (10.1109/sped59241.2023.10314957). §1.3 (dal titolo).
+- `hosoda2026binaural`: Hosoda et al. 2026, conversione binaurale di registrazioni musicali mono (10.1121/10.0042184). §1.3 (dall'abstract).
+- `ji2026comprehensive`: Ji et al. 2026, rassegna sulla musica generata dal video (10.1145/3816020). §1.3, anche §6.1 (dall'abstract).
+- `2024interrelationship`: Rusinova 2024, formati multicanali e corporeità al cinema (10.69975/2074-0832-2024-62-4-113-125). §1.1, anche §3.1 (dal titolo).
+
+**Ancora fuori.**
+- Con DOI, trovate stasera e non aggiunte (meno vicine, non rifiutate): Liang et al. 2026, *Immersiveflow*, da stereo a 7.1.4 (10.1109/iwaenc71538.2026.11798055; non specifico per la musica); Kraft 2022, tesi sull'upmix (10.24405/14379); Surís et al. 2022, corrispondenza artistica fra musica e video (10.1109/cvpr52688.2022.01031).
+- Senza DOI: Martin 2017, *Within Worlds: Immersion and Subjectivity in Film Music* (tesi, Huddersfield, aperta); Ringerud 2024 (interviste a fonici Atmos, aperta); Phillips 2014, *A Composer's Guide to Game Music*; De Man, Reiss e Stables, *Intelligent Music Production* (libro, non trovato su OpenAlex).
+- **Da fare a mano, non con `aggiungi`:** dare il capitolo 1 ai testi chiave elencati sopra (Kerins 2010, Sergi 2013, Smalley 2007, Catena 2025, Zotter e Frank 2019, Grey 1977, McAdams 1995, Pérez González e Reiss 2010, Tom 2020, Guo 2026, Knight-Hill 2020, Nelson 2013, almeno). Stasera non l'ho fatto: il compito ammette solo `aggiungi`. Decisione di Lorenzo.
+
+**Metadati da controllare** (non corretti): `david2019approaches` e `david2021music` hanno l'autore scritto "Moffat David" (è David Moffat; la chiave giusta sarebbe `moffat2019approaches` e `moffat2021ai`); `summers2016understanding` porta come coautore James Hannigan, come lo dà OpenAlex, da controllare sul frontespizio; `2024interrelationship` ha la chiave senza autore, perché il nome è in cirillico (Русинова); `zang2024ambisonizer` e `yang2022upmixing` sono preprint arXiv.
+
+### Stato delle note di lettura per il cap. 1
+
+Su 33 voci `letta` del capitolo, 30 hanno una nota con la stessa chiave in `ADM RESEARCH/06_bibliography/literature_notes/`. Le altre tre (Gray 2026, Boren 2026, Jones 2026) stanno nella nota comune `roginska2026_immersive_vol2.md`. Delle 57 voci nuove hanno una nota solo Perumal 2026, Heikkilä 2026 e Haehn 2024.
+
+Per i testi chiave della lacuna:
+- **Con nota:** Carpentier 2024, Mercier 2025, Catena 2025 (`catena2025.md`, `organised_space.md`), Kerins 2010 (`beyond_dolby.md`), Winters 2010, Smalley 2007 (`smalley2007.md`), Knight-Hill 2020 (`knighthill2020.md`), Peters 2011, Harley 1998, Torchia e Lippe 2004, Pérez González e Reiss 2010, Tom 2020, Dagli 2025 (letta il 31 dic: l'immagine decide la posizione, nessuna musica, nessun fuori campo), Perumal 2026, Dibben 2026, Medina-Gray 2019, Born 2013, Chaurasia 2026, Heikkilä 2026.
+- **Senza nota, e nella lista "da leggere" da più di due settimane:** Balighi 2024 (dal 9 dic), Rogińska e Geluso 2017 (dal 16 dic), Kato 2025 (dal 25 dic, chiuso).
+- **Senza nota, nodi nuovi del capitolo:** Collins 2008 (8 citanti nel capitolo), de Villiers Bosman 2023 (7), Rogers 2018 (5), Guo 2026 (SPHERE, citata nel paper ICST), Sergi 2013, Neumeyer 2009, Kane 2014, Smalley 1986, Landy 2007, Geier 2010, Kalinak 1992, Gorbman 1980. Nessuna delle 12 voci entrate oggi ha una nota.
+
+### Da fare per la prossima mappa del cap. 1
+
+1. Dare il capitolo 1 ai testi chiave del §1.3 che non lo hanno (elenco sopra). Senza questo il grafo del cap. 1 misura la periferia. Decisione di Lorenzo.
+2. Leggere Guo 2026 (SPHERE) e Yang 2022 insieme: sono i due vicini più stretti dal lato del suono, e decidono come va scritta la seconda metà della lacuna.
+3. Leggere Balighi 2024 e Rogińska e Geluso 2017, in lista dal 9 e dal 16 dic.
+4. Decidere se i giochi restano dentro F2 o diventano un filone a parte: oggi hanno 20 voci e un solo arco in uscita.
+5. Restano aperti il punto 2 del 9 dic (dati del corpus del cap. 3) e l'allineamento della tabella del §1.3 ai filoni (decisione di Lorenzo).
+
+*Strumenti usati stasera: 44 comandi di `accademico.py` (15 `cerca`, 4 `citanti`, 1 `simili`, 4 `aperto`, 10 `c'e`, 10 `aggiungi`); 10 richieste dirette a OpenAlex per le liste di riferimenti; nessuna ricerca web, nessuna pagina aperta. Script, cache e assegnazione dei filoni nella cartella temporanea della sessione, non nel repository.*
