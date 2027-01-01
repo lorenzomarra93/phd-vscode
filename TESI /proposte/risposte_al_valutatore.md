@@ -2,6 +2,105 @@
 
 *Lavoro dell'agente (giro del pomeriggio, dal 5 dicembre 2026). Per ogni obiezione aperta in `TESI /salute_della_tesi.md`, anche dei giorni passati (testo nelle versioni precedenti del file, `git log -p`): due vie per rispondere, che cosa cambierebbe nel testo (descritto, non riscritto), le fonti di `tesi.bib` che servono, se serve una decisione di Lorenzo. Ordinato per paragrafo. Quando il capitolo cambia e un'obiezione non regge più, va segnata `risolta`. Nessuna di queste righe è testo della tesi.*
 
+**Stato al 1° gennaio 2027.** 147 obiezioni aperte, tutte sul cap. 4: le stesse del 31 dicembre. Nessuna obiezione nuova: dal 1° gennaio il valutatore torna alla sola domenica, e il prossimo giro è il 3 gennaio 2027. Nessuna risolta: la prosa del cap. 4, da "# 4. Suono e scrittura" alla riga prima della Scheda di lavoro (208 righe), è identica a `versioni/2026-12-31_…` (`diff` vuoto), e dal 31 dicembre nessun commit di Lorenzo tocca il file della tesi. Per ripartire: il quadro qui sotto raggruppa le 147 per paragrafo e dice quali decisioni ne sbloccano di più.
+
+## Quadro per la riscrittura (1° gennaio 2027)
+
+*Conto: 147 obiezioni, ognuna una sola volta. (a) 79, (b) 19, (c) 49. Controllato con uno script sui titoli "### giorno/12-N" di questo file.*
+
+Come leggere il quadro. Le obiezioni dei paragrafi che questo file ha già (apertura, §4.1 … §4.9, Uso delle fonti) restano lì. Quelle delle sezioni tematiche (dal 17 dic in poi) vanno nel primo paragrafo del cap. 4 citato nel loro titolo. Fra le trasversali stanno solo quelle sulla frase-tesi, sui temi e sul lessico di tutta la tesi. I gruppi seguono la riga *Decisione di Lorenzo* di ogni scheda e le righe "Stato al …". (a) = la via A si scrive senza decisioni di Lorenzo (una frase, un numero, una correzione). (b) = serve un dato o un materiale che ha solo Lorenzo. (c) = serve una sua decisione. "da vedere" = scheda e riga di Stato non dicono la stessa cosa, o la via A chiede comunque una scelta. In (a) la via B resta spesso una decisione: qui conta solo che la via A basta a rispondere.
+
+### Apertura, nota iniziale e riquadro (10)
+- (a) 15/12-1 la regola è disegnata, le posizioni no; 15/12-2 "il motore le mette davanti"; 17/12-4 la data dei numeri nella nota iniziale; 28/12-3 rinvio alla partitura ed etichette in italiano; 31/12-1 dal vivo il retro non c'è (solo il limite).
+- (b) 15/12-3 dove sta il render delle bb. 9-10; 15/12-4 estremi bibliografici dell'articolo I3DA; 17/12-5 se e come ha realizzato i dodici accordi; 22/12-5 perché un quartetto d'archi; 24/12-2 da quale pratica vengono le regole.
+- (c) nessuna.
+
+### §4.1 Lo spazio arriva tardi (13)
+- (a) 1/12-6 tre vie appoggiate a Dobos e Dewey; 7/12-2 i precedenti che ricavano lo spazio; 7/12-3 l'iscrizione non congela lo spazio; 7/12-4 confine fra via generativa e per regole; 7/12-5 partitura o MIDI nel film; 22/12-2 il cap. 4 risponde con l'accordo; 28/12-1 *Terretektorh* non è iscrizione (fatti).
+- (b) nessuna.
+- (c) 1/12-1 quale domanda difendere; 7/12-1 il nome "formula compositiva"; 19/12-1 la domanda compositiva del capitolo; 20/12-1 tenere o no il movimento; 22/12-1 la post-produzione osservata o presa dalla letteratura; 27/12-5 rapporti o posizioni (da vedere: la frase del §4.1 va con la decisione 4 qui sotto).
+
+### §4.2 Progettare le regole, scrivere, eseguire (16)
+- (a) 3/12-6 L2 scritto conoscendo L1; 8/12-1 L1 fermo nello studio; 8/12-2 Pärt e la regola; 8/12-5 un solo autore; 19/12-5 la radice del "contraddire"; 21/12-3 raccogliere L1 in un documento; 27/12-2 il modello vale per il cap. 4; 30/12-3 orchestrazione e articolazione fuori dal modello; 31/12-5 gli esecutori fuori dal modello.
+- (b) 3/12-5 se ha toccato l'automazione in Nuendo; 17/12-3 chi ha scelto le note.
+- (c) 8/12-3 vincolo del renderer nella sbozzatura; 8/12-4 tre sensi di "livello"; 20/12-2 che cosa fa lo spazio (da vedere: la scheda chiede a Lorenzo la funzione degli accordi, lo Stato del 20 dic no); 23/12-4 il luogo nel modello a tre livelli; 25/12-3 regole di senso e di adattamento.
+
+### §4.3 Dalla partitura ai descrittori (13)
+- (a) 3/12-2 la classe d'intervallo e il registro; 3/12-4 procedura di verifica delle tabelle; 9/12-3 momento accordale non è accordo; 9/12-4 legge un quartetto, non una partitura; 9/12-5 medie di dinamica e altezza; 21/12-4 dare la tabella dei descrittori; 22/12-3 nessuna misura comune col cap. 3; 31/12-4 forcelle scritte per il parser.
+- (b) 21/12-2 quale versione del motore ha dato i numeri.
+- (c) 3/12-1 il nome "tensione"; 3/12-3 i raddoppi abbassano $t$; 9/12-1 la scala di $t$ con la densità; 9/12-2 forcelle contro dinamica scritta (da vedere: lo Stato del 12 dic dice correzione senza scelte, la scheda dice che tocca il motore).
+
+### §4.4 Tre regole in serie (24)
+- (a) 1/12-5 costanti di L1 non smentibili; 4/12-2 due sensi di "davanti"; 4/12-3 non una proprietà per regola; 4/12-5 code ferme nelle pause; 10/12-2 rette del glissando vicino all'ascoltatore; 10/12-4 il conto 1,075 e il taglio di $x$, $y$; 10/12-5 il retro dipende dalla classe; 23/12-2 R2 e la distanza nel timbro; 23/12-5 la coda nelle pause; 27/12-3 il caso più debole per Zurigo; 28/12-2 l'ascoltatore è un punto; 28/12-4 l'ingresso nella post-produzione; 29/12-1 il retro è fuori campo (limite); 29/12-3 un confine a ogni battuta; 30/12-2 l'apertura attenua la dissonanza (limite); 31/12-2 il tempo lo decide il quartetto.
+- (b) 4/12-4 perché l'altezza degli accordi tesi; 20/12-3 la R1 voleva rovesciare la norma?
+- (c) 1/12-2 R1 arbitraria, resta o no; 10/12-1 indice di fase alfabetico, quale figura; 10/12-3 cerchio nel quadrato (da vedere: la via B non chiede scelte); 20/12-4 oggetto spaziale, accordo o voce; 25/12-1 quale brano con pause per la memoria; 26/12-3 anche R3 guarda tutto il brano.
+
+### §4.5 La calibrazione (12)
+- (a) 11/12-4 il ±30° fuori dalla formula; 17/12-1 i numeri vengono dal quartetto; 22/12-4 la calibrazione verso il canale del dialogo.
+- (b) 11/12-5 quando ha scelto $k = 1{,}5$; 25/12-4 che cosa perdeva la musica nei tentativi.
+- (c) 4/12-1 percezione o impianto; 4/12-6 eccezione su $k$ (da vedere: per lo Stato del 12 dic è un calcolo); 11/12-1 la curva stringe il davanti; 11/12-2 l'estremo $E$ sta dietro; 11/12-3 il retro tolto a tre accordi; 23/12-3 "tipo di sala" senza sala; 27/12-4 psicoacustica esclusa per Zurigo.
+
+### §4.6 Banco di prova (17)
+- (a) 5/12-2 risultati prima del taglio di $z$; 5/12-3 classifica senza misura comune; 12/12-2 registro e tempo correlati; 12/12-3 tensione e dinamica insieme; 12/12-4 "più dissonanti" è la mediana; 12/12-5 come si calcola il 33°; 12/12-6 sincronia descritta, non provata; 19/12-4 la P1 contro l'effetto di R1 (limite); 24/12-4 un nome sotto il primo livello; 25/12-2 il cap. 4 dà solo "segue"; 29/12-2 il film pilota senza partitura; 30/12-5 l'altezza di R3 già nell'orecchio; 31/12-3 grafia degli armonici e frase del §4.3.
+- (b) 12/12-1 le riprese d'ottava erano volute?; 17/12-2 quale paper è andato a I3DA.
+- (c) 5/12-1 la nota che viaggia, pregio o prezzo; 1/12-3 dov'è la pratica artistica.
+
+### §4.7 Dalla posizione al rapporto (14)
+- (a) 5/12-5 tabella 4.3 ricalcolata (dopo la formula di $\psi_i$); 13/12-2 la quarta voce della settima; 13/12-3 il quinto prezzo, l'altezza; 13/12-4 le tre prove in più; 13/12-5 definire "settima" e "forma"; 19/12-2 il cap. 5 riapre la diagnosi; 27/12-1 il ponte detto sul presente; 30/12-1 le coppie di classe 1.
+- (b) 19/12-3 cronologia fra diagnosi e ICST.
+- (c) 5/12-4 la formula $\psi_i$ supera π; 13/12-1 posti fissi da palco; 13/12-6 la diagnosi copre anche R2 e R3?; 24/12-1 la riga della practice review (da vedere: "conviene che Lorenzo la veda"); 24/12-3 la prima persona del §4.7.
+
+### §4.8 Limiti (10)
+- (a) 14/12-4 il rimedio ICST cambia contesto; 14/12-6 che cosa il motore toglie al fonico; 30/12-4 ascolta solo chi conosce la scena.
+- (b) 6/12-4 un ascolto e l'impostazione binaurale.
+- (c) 1/12-4 nessun ascolto, tempo in sala; 14/12-1 quando la risposta sarebbe "no"; 14/12-2 una voce, un oggetto; 14/12-3 la calibrazione come toppa (da vedere: per lo Stato del 14 dic basta una frase); 14/12-5 l'origine sulla tonica; 25/12-5 contraddizione scelta o scarto di R1.
+
+### §4.9 Che cosa resta (9)
+- (a) 6/12-5 la conclusione e la musica applicata; 26/12-5 nominare i temi chiusi; 29/12-4 nel 5.1 R3 scompare.
+- (b) 6/12-1 Re scelto prima o dopo la scena; 21/12-1 esiste un BW64 esportato?
+- (c) 6/12-2 su quale unità si calibra; 6/12-3 che cosa resta fra renderer; 15/12-5 la calibrazione non porta forma; 15/12-6 a quali capitoli vanno le domande.
+
+### Uso delle fonti e Riferimenti del capitolo (5)
+- (a) 16/12-1 le fonti del quinto e sesto capoverso; 16/12-2 "cit. in" per sette voci; 16/12-3 fonti di composizione spaziale; 16/12-5 correggere i Riferimenti.
+- (b) 16/12-4 versione del renderer e impostazione binaurale.
+- (c) nessuna.
+
+### Trasversali: frase-tesi, temi, lessico (4)
+- (a) nessuna.
+- (b) nessuna.
+- (c) 23/12-1 "spazio": posizione o acustica; 26/12-1 "dentro il suono" contro notazione; 26/12-2 definire "parametro di scrittura"; 26/12-4 tema A, lo spazio dopo la partitura.
+
+### Le decisioni che sbloccano di più
+1. **Quale domanda fa il capitolo 4?** 1/12-1, 19/12-1, 14/12-1 (la soglia di fallimento si fissa solo con la domanda); orienta 8/12-1 A, 7/12-2 B, 24/12-2 B e la scelta fra alzare o abbassare il cap. 7 (Stato del 25 dic).
+2. **Il cap. 4 è il caso preliminare (notazione, regole per valori) e i rapporti vanno al cap. 5?** 26/12-1, 24/12-1, 19/12-2, 27/12-1, 27/12-2, 27/12-3, 27/12-5 (Stati del 26 e del 27 dic); tocca anche 13/12-6.
+3. **Che cosa afferma la tesi sulla forma (memoria e calibrazione: stato o forma; log ICST §122)?** 15/12-5, 15/12-6, 25/12-1, 25/12-2, 26/12-3, 22/12-2 B, 23/12-5; con 6/12-5 legata a 15/12-6.
+4. **"Parametro di scrittura": chi decide lo spazio e con quale regola, non quando?** 26/12-2, 26/12-4, 7/12-3, 14/12-6, 28/12-1, 27/12-5 (frase del §4.1).
+5. **Calibrazione: per la percezione, per l'impianto o per la sala? E solo la metà anteriore?** 4/12-1, 8/12-3, 11/12-1, 14/12-3, 22/12-4 B, 23/12-3, 25/12-3, 27/12-4; la metà anteriore chiude insieme 11/12-2, 11/12-3, 11/12-5 e l'eccezione di 4/12-6 (Stato del 12 dic).
+6. **R1 attuale o R1 relazionale (e l'origine sulla tonica)?** 1/12-2, 10/12-5 B, 24/12-1 B, 25/12-5, 14/12-5; 5/12-4 e 5/12-5 vanno ricalcolate con la R1 scelta.
+7. **Il caso di studio è un brano per quartetto o uno studio a campioni?** 31/12-1, 22/12-5, 14/12-2 ("una voce, un oggetto" vale solo con i campioni); in parte 31/12-2 (il glissando anticipato dal vivo).
+8. **Che cosa vuol dire "livello" (e le altre parole doppie)?** 8/12-4, 4/12-2, 23/12-1, 23/12-4, 24/12-4, 27/12-2 B, 31/12-5 ("eseguire").
+
+Il dato che sblocca di più non è una decisione: **esiste un render o un BW64 dei dodici accordi, e Lorenzo li ha ascoltati?** Serve a 15/12-3, 17/12-5, 21/12-1, 22/12-3 B, 24/12-4 B, 28/12-4 B, 29/12-4 A, 30/12-4 A; gli stem dello stesso render servono a 30/12-1 B, 30/12-2 B e 30/12-5 B (Stati del 17, 21 e 30 dic).
+
+### Doppioni e quasi doppioni fra giorni diversi
+Nessun doppione esatto (lo dicono gli Stati, titolo per titolo). Quasi doppioni, da rispondere insieme:
+- 1/12-1, 14/12-1, 19/12-1: la risposta vale per costruzione, manca la soglia, manca la domanda.
+- 4/12-1, 14/12-3, 27/12-4 (e 23/12-3): la ragione della calibrazione. Il file chiede una sola risposta.
+- 1/12-4, 30/12-4, 17/12-5: nessun ascolto documentato. 15/12-2 dice di non ripetere 1/12-4.
+- 15/12-3, 17/12-5, 21/12-1: il render dei dodici accordi che non c'è.
+- 15/12-1 e 25/12-4: le versioni scartate della calibrazione (i numeri sono in `proposta_calibrazione.md`, vedi 17/12-1).
+- 17/12-3, 28/12-3 A, 29/12-2 A: chi ha scelto le note dei dodici accordi.
+- 14/12-5 e 25/12-5 (e 6/12-1): la tonalità e l'origine sulla tonica.
+- 9/12-2 e 31/12-4: le forcelle lette dal motore.
+- 7/12-3, 26/12-2, 28/12-1: l'iscrizione e il "parametro di scrittura" (stessa frase del §4.1). 16/12-1 B sta sullo stesso capoverso di 7/12-2 e 7/12-3.
+- 6/12-3 A e 27/12-5 B: che cosa si conserva fra impianti (tema D).
+- 5/12-1, 14/12-2, 20/12-4: l'oggetto spaziale, voce o accordo.
+- 8/12-3 e 25/12-3 (con 14/12-3): regole che cambiano con l'impianto.
+- 12/12-2 e 30/12-5: registro, tempo e R3 sono un solo numero.
+- 3/12-2 e 30/12-1: la classe d'intervallo cancella il registro.
+- 13/12-6, 15/12-6, 19/12-2: a quale capitolo va la domanda, e chi la prova.
+- 6/12-5, 16/12-3, 22/12-5, 28/12-4: la prova di musica applicata che manca.
+
 **Stato al 31 dicembre 2026.** 147 obiezioni aperte (1 dic: 6; 3 dic: 6; 4 dic: 6; 5 dic: 5; 6 dic: 5; 7 dic: 5; 8 dic: 5; 9 dic: 5; 10 dic: 5; 11 dic: 5; 12 dic: 6; 13 dic: 6; 14 dic: 6; 15 dic: 6; 16 dic: 5; 17 dic: 5; 19 dic: 5; 20 dic: 4; 21 dic: 4; 22 dic: 5; 23 dic: 5; 24 dic: 4; 25 dic: 5; 26 dic: 5; 27 dic: 5; 28 dic: 4; 29 dic: 4; 30 dic: 5; 31 dic: 5), tutte sul cap. 4. Il conto torna con il valutatore di stamattina (142 più 5) e con le voci di questo file (147 titoli "### giorno/12-N", nessuno doppio, contati con `grep` dopo l'aggiunta di oggi). Nessuna risolta. Il `diff` fra il file della tesi, righe 460-667 (458-665 a inizio pomeriggio: due righe aggiunte sopra il capitolo nel frattempo), e `versioni/2026-12-30_…`, righe 451-658, da "# 4. Suono e scrittura" alla riga prima della Scheda di lavoro, non dà differenze (208 righe per parte); il confronto è sulle sole righe di prosa, senza la Scheda e le note. Dal 30 dic il file della tesi ha quattro commit, tutti dell'agente (l'ultimo il 31 dic mattina), nessuno di Lorenzo; le modifiche di oggi non ancora registrate stanno fuori dalla prosa del capitolo 4, perché il `diff` è fatto sul file com'è adesso. Le cinque del 31 dic leggono il capitolo 4 dalla pratica esecutiva del quartetto d'archi e dalla notazione: nuova sezione in fondo. Collegamenti: 31/12-1 con 1/12-4, 14/12-2, 22/12-5; 31/12-2 con 12/12-6, 20/12-1; 31/12-3 con 9/12-4, 30/12-3, 30/12-5; 31/12-4 con 3/12-6, 5/12-1, 9/12-2, 9/12-5; 31/12-5 con 8/12-4, 8/12-5, 26/12-1 (e 21/12-3). Correzioni al mattino. 31/12-3: per una parte con due note il motore tiene la più acuta (`build_voice_intervals` in `scripts/run_paper_pipeline.py`), quindi con la grafia del copista il violino I darebbe il Sol5, non il Re5. Conto mio: la salita di R3 dalla b. 1 alla b. 12 scende da 1,20 a 1,12 e $\Delta z$ va da $-0{,}51$ a $+0{,}61$; la $z$ media sale ancora di 1,20 perché $t$ della b. 12 sale da 0,03 a 0,15; il violino I passa dal davanti a destra al davanti a sinistra. 31/12-4: il diminuendo della b. 4 entra nella scena del video "con dinamica continua" del riquadro (`dinamica_continua.py`, solo per il talk), e il §4.6 dice già che "la distanza non segue una forcella dentro la battuta"; lo script dice "tre forcelle" e ne scrive quattro. 31/12-1: la citazione di Alais e Burr è esatta, ma per la nota lo studio è sul piano orizzontale e non dice nulla sul dietro; l'appoggio forte è Einbond et al. 2022, p. 55. 31/12-4 è più forte sulla realizzazione: nel MIDI dello script la b. 4 ha velocity 127 per tutta la battuta e il La del violino II ha tre attacchi. 31/12-5 è più forte: il §4.1 usa "esecuzione" nel senso dei musicisti, e il paper dice "Rule execution". 31/12-2 regge con una precisazione: già oggi la rampa cade sugli ultimi 250 ms dell'accordo che finisce, e i 16 ms di Ragert misurano le asincronie, non il tempo. Si chiudono senza scelte nuove di Lorenzo: 31/12-1 A per il solo limite nel §4.8 (con Einbond, non con Alais da solo), 31/12-2 A (il tempo noto nel §4.4, mezza frase nel §4.6), 31/12-3 A per la frase del §4.3 (il motore legge suoni reali), 31/12-4 A per i numeri delle bb. 9-10 e "ripete", 31/12-5 A se L3 diventa "eseguire le regole" come nel paper, e la frase sull'interprete fuori dal modello. Chiedono una decisione di Lorenzo: tutte e cinque le vie B (un esecutore in sala all'ICST, quattro colleghi senza click, la b. 12 scritta da copista e rilanciata, dinamiche riscritte per il quartetto, il motore che legge gli attacchi suonati), più: se il caso di studio è un brano per quartetto o uno studio per realizzazione registrata (31/12-1), se il glissando anticipato resta anche dal vivo (31/12-2), quale armonico artificiale vuole al violino I, sentito un violinista (31/12-3), chi ha scelto le forcelle del 4/4 e se ha disegnato il diminuendo della b. 4 in Nuendo (31/12-4), un nome nuovo per L3 (31/12-5). Una seduta con quattro musicisti serve a 31/12-1 B (in parte), 31/12-2 B, 31/12-3 B e 31/12-4 B. Nessun DOI nuovo: tutte le fonti sono già in `tesi.bib`; `wallach1949precedence`, `papiotis2014measuring`, `oliveira2021mapping`, `perez2018performance`, `emmerson2006what` ed `emmerson2017living` sono da leggere prima di citarle, e Bates 2009 ha una nota ma manca in `tesi.bib`. Dal 1° gennaio 2027 il valutatore torna alla domenica: nuove obiezioni arrivano solo la domenica (la prima il 3 gennaio 2027).
 
 **Stato al 30 dicembre 2026.** 142 obiezioni aperte (1 dic: 6; 3 dic: 6; 4 dic: 6; 5 dic: 5; 6 dic: 5; 7 dic: 5; 8 dic: 5; 9 dic: 5; 10 dic: 5; 11 dic: 5; 12 dic: 6; 13 dic: 6; 14 dic: 6; 15 dic: 6; 16 dic: 5; 17 dic: 5; 19 dic: 5; 20 dic: 4; 21 dic: 4; 22 dic: 5; 23 dic: 5; 24 dic: 4; 25 dic: 5; 26 dic: 5; 27 dic: 5; 28 dic: 4; 29 dic: 4; 30 dic: 5), tutte sul cap. 4. Il conto torna con il valutatore di stamattina (137 più 5) e con le voci di questo file (142 titoli "### giorno/12-N", nessuno doppio, contati con `grep` dopo l'aggiunta di oggi). Nessuna risolta. Il `diff` fra il file della tesi, righe 452-659, e `versioni/2026-12-29_…`, righe 438-645, da "# 4. Suono e scrittura" alla riga prima della Scheda di lavoro, non dà differenze (208 righe per parte). `git diff HEAD~1` sul file della tesi tocca solo la riga `date:`, le Fonti da vedere del cap. 1, la Scheda di lavoro del cap. 4, le schede dei capitoli 5-7 e il Registro; dal 20 dic il file ha solo commit dell'agente, nessuno di Lorenzo. Le cinque del 30 dic leggono il capitolo 4 dalla psicoacustica del timbro e dall'analisi della scena (mappa del cap. 5 del 29 dic, bozze del §5.2 e del §5.3): nuova sezione in fondo. Collegamenti: 30/12-1 con 3/12-2, 5/12-4, 13/12-4 (e 9/12-1); 30/12-2 con 3/12-1, 19/12-4, 20/12-3; 30/12-3 con 8/12-5, 17/12-5, 26/12-1; 30/12-4 con 1/12-4, 15/12-2, 28/12-2 (e 24/12-3); 30/12-5 con 4/12-4, 12/12-2, 29/12-4. Correzioni al mattino. 30/12-3: il MusicXML ha gli armonici alla b. 12, come parola: `<words>arm.</words>` nella battuta 12 di tutte e quattro le parti (righe 129, 243, 358, 476 di `test2_44_12_accordi.musicxml`, scritte da `genera_test2_44.py`, r. 105); manca il segno sulle note (nessun `<harmonic/>`), e il motore non legge né l'una né l'altro. 30/12-1: le coppie di classe 1 del cluster della b. 10 sono tre, non due: Si♭4-Si5 e Sol♯5-La6 (none minori) e Si♭4-La6 (settima maggiore composta); con le due settime minori e la terza minore danno $t = 0{,}767$, il valore del CSV. Nessun semitono stretto in tutti i dodici accordi (8 coppie di classe 1, tutte larghe); la diagnosi del §4.7 è misurata sul test 1, dove le coppie di classe 1 sono due, alla b. 19, e una sola è stretta (La4-Si♭4). E "bande diverse" vale per le fondamentali, non per i parziali degli archi (conto mio da verificare). 30/12-4 è più forte: per i dodici accordi nessun ascolto è documentato (`note_test2.md`: "misurati, non sentiti"), e il "riascoltandolo" del §4.7 riguarda la diagnosi del 5 nov sul test 1, prima dei dodici accordi. 30/12-5 è più forte: l'1,20 del §4.6 è tutto R3, e dopo il taglio del renderer la salita della b. 1 alla b. 12 è 0,68. 30/12-2 regge come domanda: le due fonti del dilemma sono `da-leggere`, e nel caso di studio la R1 attuale stringe il cluster (80° contro i 142° della b. 9) invece di aprirlo. Si chiudono senza scelte nuove di Lorenzo: 30/12-1 via A (le coppie e il loro numero, dai CSV), 30/12-2 via A per il solo limite nel §4.8 (dopo la lettura di Wright e Bregman), 30/12-3 via A (il campo di L2 e il limite), 30/12-4 via A per la mezza frase del §4.8, 30/12-5 via A (i due numeri, 1,20 e 0,68). Chiedono una decisione di Lorenzo: tutte e cinque le vie B (il colore in comune dagli stem, il segno opposto della R1, una realizzazione con altre articolazioni, un ascolto con chi non conosce la regola, i render con R3 spenta), più la R1 come scelta espressiva nel §4.4 (30/12-2 A), con quali suoni ha realizzato la b. 12 e se riscrivere gli armonici nel MusicXML (30/12-3), se e quando ha ascoltato i dodici accordi e la frase del §4.7 sul suo processo (30/12-4 A). Un solo render degli stem dei dodici accordi serve a 30/12-1 B, 30/12-2 B, 30/12-5 B, 17/12-5 e 21/12-1 B2. Nessun DOI nuovo: tutte le fonti sono già in `tesi.bib`; `wright1987auditory`, `pressnitzer2000perception` e `swain1991color` sono da leggere prima di citarle.

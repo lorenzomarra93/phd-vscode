@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1522 voci; citata 77, da-leggere 1183, letta 256, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1535 voci; citata 77, da-leggere 1191, letta 261, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -41,13 +41,17 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Moženko 2023
 - cap. 1: Peljhan 2024
 - cap. 1: Pratt 2026
+- cap. 1: Ren 2026
 - cap. 1: Rogers 2024
 - cap. 1: Sazdov 2024
 - cap. 1: Schlittmeier 2024
 - cap. 1: Schwab 2013
+- cap. 1: Shimada 2026
 - cap. 1: Shirley 2013
 - cap. 1: Silva 2026
+- cap. 1: Singer 2025
 - cap. 1: Timmerer 2020
+- cap. 1: Tong 2026
 - cap. 1: Torcoli 2019
 - cap. 1: Väänänen 2020
 - cap. 1: Woscholski 2023
@@ -237,6 +241,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Valkenburg 2001
 - cap. 5: Winter 2022
 - cap. 5: Yates 2025
+- cap. 5: Zhu 2022
 - cap. 5: Zotter 2012
 - cap. 5: Zölzer 2006
 - cap. 6: Abel 2023
@@ -324,8 +329,10 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Guo 2025
 - cap. 7: Harris 2021
 - cap. 7: Hold 2018
+- cap. 7: Kamekawa 2023
 - cap. 7: Lartillot 2016
 - cap. 7: Lartillot 2017
+- cap. 7: Lattner 2024
 - cap. 7: Lim 2023
 - cap. 7: Lossius 2012
 - cap. 7: Lyberg-Åhlander 2024
@@ -360,6 +367,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Wycisk 2023
 - cap. 7: Zagabria 2024
 - cap. 7: Zhou 2025
+- cap. 8: Maempel 2017
 
 **Segni di stile da rivedere** (KISS, niente anticipazioni, niente trattini lunghi):
 
