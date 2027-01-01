@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2026-12-31)
+## Controlli automatici (2027-01-01)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1496 voci; citata 77, da-leggere 1161, letta 252, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1522 voci; citata 77, da-leggere 1183, letta 256, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -35,6 +35,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Khan 2025
 - cap. 1: Lim 2023
 - cap. 1: Maffei 2021
+- cap. 1: Magalhães 2021
 - cap. 1: Marentakis 2011
 - cap. 1: Meneses 2025
 - cap. 1: Moženko 2023
@@ -50,6 +51,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Torcoli 2019
 - cap. 1: Väänänen 2020
 - cap. 1: Woscholski 2023
+- cap. 1: Wycisk 2023
 - cap. 1: Zotter 2014
 - cap. 2: Bates 2009
 - cap. 2: Bech 2026
@@ -289,8 +291,11 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 6: Östersjö 2025
 - cap. 7: Alunno 2019
 - cap. 7: Ambrosini 1996
+- cap. 7: Antoniuk 2022
+- cap. 7: Ariana 2026
 - cap. 7: Barry 2026
 - cap. 7: Bech 2019
+- cap. 7: Beltrán 2021
 - cap. 7: Bonin 2020
 - cap. 7: Bosma 2005
 - cap. 7: Bourbon 2023
@@ -325,6 +330,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Lossius 2012
 - cap. 7: Lyberg-Åhlander 2024
 - cap. 7: Martin 2023
+- cap. 7: Mitchell 2017
 - cap. 7: Moore 2024
 - cap. 7: Morrison 2022
 - cap. 7: Müllensiefen 2010
@@ -335,7 +341,6 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Pike 2016
 - cap. 7: Pretto 2024
 - cap. 7: Qiao 2024
-- cap. 7: Redondi 2026
 - cap. 7: Sander 2022
 - cap. 7: Sandler 2017
 - cap. 7: Sausor 2026
@@ -347,10 +352,12 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 7: Torcoli 2019
 - cap. 7: Touizrar 2026
 - cap. 7: Valle 2009
+- cap. 7: Vidolin 2026
 - cap. 7: Walstijn 2014
 - cap. 7: Widdess 2021
 - cap. 7: Witek 2021
 - cap. 7: Wright 2025
+- cap. 7: Wycisk 2023
 - cap. 7: Zagabria 2024
 - cap. 7: Zhou 2025
 
