@@ -3,7 +3,7 @@
 Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`controlli.py`); sotto, il valutatore esterno.
 
 <!-- CONTROLLI AUTOMATICI: INIZIO -->
-## Controlli automatici (2027-01-01)
+## Controlli automatici (2027-01-02)
 
 | Cap. | Parole di testo | Obiettivo | % |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1545 voci; citata 77, da-leggere 1198, letta 264, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1568 voci; citata 77, da-leggere 1217, letta 268, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -32,8 +32,10 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 1: Hamilton 2021
 - cap. 1: Hepworth-Sawyer 2024
 - cap. 1: Herzog 2013
+- cap. 1: Holmgren 2024
 - cap. 1: Khan 2025
 - cap. 1: Lim 2023
+- cap. 1: López-Íñiguez 2022
 - cap. 1: Maffei 2021
 - cap. 1: Magalhães 2021
 - cap. 1: Marentakis 2011
@@ -146,6 +148,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 3: Verly 2013
 - cap. 3: Williams 2019
 - cap. 5: Adames 2025
+- cap. 5: Aramaki 2019
 - cap. 5: Barrett 2010
 - cap. 5: Bates 2009
 - cap. 5: Bech 2019
@@ -164,6 +167,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Cánovas 2020
 - cap. 5: Delbon 2026
 - cap. 5: Depalle 2021
+- cap. 5: Depalle 2022
 - cap. 5: Douglas 2017
 - cap. 5: Einbond 2021
 - cap. 5: Einbond 2023
@@ -206,6 +210,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Liao 1990
 - cap. 5: London 2026
 - cap. 5: Lund 2025
+- cap. 5: Marozeau 2022
 - cap. 5: McAdams 1994
 - cap. 5: McAdams 2021
 - cap. 5: Mesík 2025
@@ -223,6 +228,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Raake 2017
 - cap. 5: Riedel 2025
 - cap. 5: Roma 2021
+- cap. 5: Saitis 2022
 - cap. 5: Salvagno 2022
 - cap. 5: Sander 2022
 - cap. 5: Schaik 2003
