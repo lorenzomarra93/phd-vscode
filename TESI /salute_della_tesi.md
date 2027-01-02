@@ -17,7 +17,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 | 8 | 0 | 3000 | 0 % |
 | tot. | 4830 | 57000 | 8 % |
 
-**Bibliografia** (`bibliografia/tesi.bib`): 1568 voci; citata 77, da-leggere 1217, letta 268, letta in parte 3, scartata 2, solo abstract 1.
+**Bibliografia** (`bibliografia/tesi.bib`): 1583 voci; citata 77, da-leggere 1226, letta 274, letta in parte 3, scartata 2, solo abstract 1.
 
 **Citazioni nel testo senza voce in tesi.bib** (da controllare: il riconoscimento è approssimativo):
 
@@ -156,6 +156,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Bey 1997
 - cap. 5: Blauth-Muszkowski 2022
 - cap. 5: Bonin 2020
+- cap. 5: Bordeau 2024
 - cap. 5: Boutard 2023
 - cap. 5: Bregman 2004
 - cap. 5: Bresson 2015
@@ -208,6 +209,7 @@ Aggiornato ogni domenica dall'agente. La parte fra i commenti è automatica (`co
 - cap. 5: Leske 2026
 - cap. 5: Levine 2017
 - cap. 5: Liao 1990
+- cap. 5: Lombera 2025
 - cap. 5: London 2026
 - cap. 5: Lund 2025
 - cap. 5: Marozeau 2022

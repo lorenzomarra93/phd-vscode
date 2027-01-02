@@ -2,6 +2,8 @@
 
 *Lavoro dell'agente (giro del pomeriggio, dal 5 dicembre 2026). Per ogni obiezione aperta in `TESI /salute_della_tesi.md`, anche dei giorni passati (testo nelle versioni precedenti del file, `git log -p`): due vie per rispondere, che cosa cambierebbe nel testo (descritto, non riscritto), le fonti di `tesi.bib` che servono, se serve una decisione di Lorenzo. Ordinato per paragrafo. Quando il capitolo cambia e un'obiezione non regge più, va segnata `risolta`. Nessuna di queste righe è testo della tesi.*
 
+**Stato al 2 gennaio 2027.** 147 obiezioni aperte, tutte sul cap. 4, nessuna nuova e nessuna risolta. Il prossimo valutatore è domani, domenica 3 gennaio. La prosa del cap. 4 (208 righe) è ancora identica a `versioni/2026-12-31_…` (`diff` vuoto); dal 20 dicembre nessun commit di Lorenzo tocca il file della tesi. Il quadro per la riscrittura del 1° gennaio resta valido così com'è. Elementi nuovi dalle letture di oggi: vedi la riga "Letture del 2 gennaio" in fondo al quadro.
+
 **Stato al 1° gennaio 2027.** 147 obiezioni aperte, tutte sul cap. 4: le stesse del 31 dicembre. Nessuna obiezione nuova: dal 1° gennaio il valutatore torna alla sola domenica, e il prossimo giro è il 3 gennaio 2027. Nessuna risolta: la prosa del cap. 4, da "# 4. Suono e scrittura" alla riga prima della Scheda di lavoro (208 righe), è identica a `versioni/2026-12-31_…` (`diff` vuoto), e dal 31 dicembre nessun commit di Lorenzo tocca il file della tesi. Per ripartire: il quadro qui sotto raggruppa le 147 per paragrafo e dice quali decisioni ne sbloccano di più.
 
 ## Quadro per la riscrittura (1° gennaio 2027)
@@ -81,6 +83,8 @@ Come leggere il quadro. Le obiezioni dei paragrafi che questo file ha già (aper
 8. **Che cosa vuol dire "livello" (e le altre parole doppie)?** 8/12-4, 4/12-2, 23/12-1, 23/12-4, 24/12-4, 27/12-2 B, 31/12-5 ("eseguire").
 
 Il dato che sblocca di più non è una decisione: **esiste un render o un BW64 dei dodici accordi, e Lorenzo li ha ascoltati?** Serve a 15/12-3, 17/12-5, 21/12-1, 22/12-3 B, 24/12-4 B, 28/12-4 B, 29/12-4 A, 30/12-4 A; gli stem dello stesso render servono a 30/12-1 B, 30/12-2 B e 30/12-5 B (Stati del 17, 21 e 30 dic).
+
+**Letture del 2 gennaio (pomeriggio), fonti possibili per le vie di risposta; nessuna obiezione cambia stato.** (1) Roels 2013 (`roels2013integrating`, nota con pagine): lo "schizzo aperto", musica scritta per esporre la ricerca e distinta dall'opera finita (pp. 153, 159-160), dà un nome alla via "studio" della decisione 7 (quartetto o studio a campioni) e ne sostiene la via B senza decidere al posto di Lorenzo. (2) Carlini, Bordeau e Ambard 2024 (`carlini2024auditory`): soglia per due suoni simultanei davanti 4-10° e circa 3-4 sorgenti distinguibili (p. 3); possibile appoggio per il §4.8 (quattro voci sono già al limite di ciò che si separa), da citare con le fonti primarie (Perrott). (3) Town e Bizley 2013 (`town2013neural`, p. 1): la definizione operativa del timbro esclude la posizione; utile per la decisione 2 (il cap. 4 lavora per valori, i rapporti timbro-posizione vanno al cap. 5). (4) Sauvé et al. 2022 (`sauve2022effects`, p. 15): l'intensità separa i flussi più del timbro; tocca le obiezioni sulla dinamica come indizio nelle regole, solo per analogia (cuffia, niente spazio).
 
 ### Doppioni e quasi doppioni fra giorni diversi
 Nessun doppione esatto (lo dicono gli Stati, titolo per titolo). Quasi doppioni, da rispondere insieme:
