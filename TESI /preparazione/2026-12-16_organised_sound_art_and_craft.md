@@ -239,3 +239,5 @@ Tutte lette per intero, con nota in `ADM RESEARCH/06_bibliography/literature_not
 Vedi il file di Innovation in Music, sezione di stasera: due call nuove di studi sul cinema (Screen 2027, 13 gen; NECS 2027, 28 gen), tutte e due non verificate sul sito ufficiale.
 
 Pagine di stasera per questa sezione: 2 (sito della rivista e thread). Il conteggio totale è nel file di Innovation in Music, sezione del 1° gen sera.
+
+*2 gen 2027, sera (stato):* thread riaperto (https://groups.google.com/g/cec-conference/c/R9o-XRhyVYs), **invariato**: "Deadline for submission: 15 January 2027", volume 32, numero 3, uscita dicembre 2027. Nel thread c'è solo il post originale, nessuna proroga. Mancano 13 giorni. Nessuna decisione di Lorenzo nei file.

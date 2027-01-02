@@ -2,6 +2,8 @@
 
 **Aggiornata il 19 dicembre 2026** (giro della sera). Prima stesura: 10 dicembre 2026.
 
+**Aggiornamento del 2 gennaio 2027** (giro della sera): sezione "Che cosa è cambiato dal 26 dicembre" qui sotto, prima di quella del 26 dicembre.
+
 **Aggiornamento del 26 dicembre 2026** (giro della sera): sezione "Che cosa è cambiato dal 19 dicembre" qui sotto.
 
 ## Che cosa cambia il 19 dicembre
@@ -14,6 +16,120 @@ Stasera la mappa segue le obiezioni del valutatore esterno del 19 dicembre (`sal
 - **Il filone 3 ha un vicino nuovo, senza spazio.** Madaghiele, Fasciani ed Erdem 2026 (`madaghiele2026personalising`) è il precedente più vicino della regola con il segno (log ICST §131, §149). Oggi in `tesi.bib` ha solo il capitolo 5: per l'obiezione 5 andrebbe segnato anche il capitolo 4 (da fare a mano o in un altro giro: `aggiungi` non tocca le voci che esistono).
 - **La lacuna resta, con due conferme nuove dal grafo** (sezione "La lacuna"): chi cita i testi sulla tensione non parla di spazio, e la ricerca "harmonic tension spatialization" trova solo lavori che vanno nella direzione opposta (dati → tensione).
 - **Grafo di stasera.** `citanti` su Madaghiele et al. 2026, Pachet e Delerue 1998, Schumacher e Bresson 2010, Herremans e Chew 2016, Granot ed Eitan 2011, Normandeau 2009, Doornbusch 2002 e Catena 2025 (`catena2025understanding`, Organised Sound); `simili` su Madaghiele et al. 2026, Pachet e Delerue 1998, Catena 2025 e Turgeon et al. 2002. `simili` (Semantic Scholar) ha dato liste vuote o fuori tema: i dati utili vengono da `citanti` e `cerca`. La tabella degli archi qui sotto è quella del 10 dicembre e non è stata ricalcolata.
+
+## Che cosa è cambiato dal 26 dicembre (giro della sera, 2 gennaio 2027)
+
+*Quarta passata sulla mappa del cap. 4. Lavoro dell'agente, non testo della tesi. Le sezioni di sotto restano come erano. La prosa del cap. 4 è identica al 20 dic; ho riletto il capitolo (§4.1–§4.9 e la Scheda di lavoro) e le obiezioni del valutatore dal 27 al 31 dic (`salute_della_tesi.md` e `proposte/risposte_al_valutatore.md`), che stasera orientano le voci mancanti. Come nella mappa del cap. 1 del 1° gen, il grafo è quello interno del capitolo: solo le voci con il 4 nel campo `capitoli`, liste `referenced_works` lette direttamente dall'API di OpenAlex. Per il confronto ho rifatto lo stesso conto sulle voci del cap. 4 del commit del 26 dic sera, con i dati OpenAlex di oggi e la stessa assegnazione ai filoni. Nessun testo letto per intero: lavoro su abstract e metadati; quando una descrizione viene dal solo titolo, lo scrivo.*
+
+### Il capitolo in numeri
+
+- **26 dic sera, nel commit del giro:** 267 voci con il 4 (da-leggere 182, citata 55, letta 28, letta in parte 2). Sono le 260 contate dalla mappa del 26 dic, più le cinque entrate più tardi nello stesso giro (`frankland2004parsing`, `nishimura2009effects`, `prpic2018linear`, `sassoon2026emotional`, `ewert2014score`) e le due a cui è stato dato il 4 a mano (`barrett2018impact`, `danieli2021space`).
+- **Prima di stasera:** 319 voci (da-leggere 227, citata 55, letta 35, letta in parte 2). Sono 52 voci nuove in una settimana, tutte entrate nuove: nessuna voce che era già in `tesi.bib` ha ricevuto il 4, e nessuna l'ha perso. Cinque voci sono passate a `letta` (`kimboyle2025scores`, `einbond2022embodying`, `bisesi2019computational`, `martin2021effect`, `iwasaki2024coordinate`); due sono entrate già lette (`larrieu2019consideration`, `larrieu2019partitions`).
+- **Dopo stasera:** 327 voci (da-leggere 235, citata 55, letta 35, letta in parte 2). Le 8 voci nuove sono nella sezione "Voci entrate stasera" qui sotto.
+- **Il grafo.** 33 richieste dirette a OpenAlex: 7 per le voci del capitolo (gruppi di 50), una per gli abstract delle candidate e 25 per tutta `tesi.bib`, per cercare i ponti fuori dal capitolo (1.591 voci, 1.511 risolte, 5.766 citazioni interne). Del cap. 4 si risolvono 283 voci su 327 (251 con una lista di riferimenti). Fuori restano, come il 26 dic, le norme, i libri senza DOI e i testi ADM-OSC, SSMN e Catena e Frisk 2024; stasera anche Maccarini et al. 2025, che OpenAlex non trova con il suo DOI Zenodo.
+
+### I filoni, il 2 gennaio
+
+L'assegnazione del 26 dic non è nel repository. L'ho rifatta a mano per tutte le 327 voci: prima le chiavi che la mappa nomina in ogni filone e nelle liste del 26 dic, poi le altre **dal titolo e dal campo `perche`**. Le scelte dichiarate del 26 dic restano (Schumacher e Bresson 2010 in F3, Huron 2006 in F5); in più Wang 2026 (`wang2026just`) va in F5, Braga et al. 2025 e 2026 restano in F1, come nel conto del 26 dic. Due scelte nuove: la generazione guidata dalla tensione (MorpheuS, Ebrahimzadeh, Bjare, Rojas-Morales) va in F1 con Braga, perché la tensione lì comanda la scrittura; Barrett e Crispino 2018 e Danieli et al. 2021, che dal 26 dic hanno il 4, vanno in F6, perché sono prove d'ascolto. Con questa assegnazione le 267 voci del 26 dic danno F1 38, F2 40, F3 32, F4 47, F5 44, F6 46, fuori 20: vicino ai conti della mappa del 26 dic (F1 37, F2 42, F3 30, F4 44, F5 43, F6 44, fuori 20 su 260). Dopo stasera: F1 59, F2 50, F3 35, F4 48, F5 57, F6 48, fuori 30.
+
+Le 52 voci entrate dal 26 dic, per filone:
+- **F1 comporre per formule (20).** È il filone cresciuto di più, con due linee. L'orchestrazione assistita: Caetano et al. 2019 e 2021 (`caetano2019leveraging`, `caetano2021imitative`), Cella et al. 2020 e 2021, OrchideaSOL e Orchidea in pratica (`cella2020orchideasol`, `cella2021dynamic`), Miranda 2018, i-Berlioz (`miranda2018berlioz`), Dzwonczyk 2022 (`dzwonczyk2022neural`), Miguel 2026, *Espectra* (`miguel2026espectra`). La generazione guidata dalla tensione: Herremans e Chew 2017, MorpheuS (`herremans2017morpheus`), Ebrahimzadeh 2025 (`ebrahimzadeh2025explicit`), Bjare 2024, la curva della sorpresa (`bjare2024controlling`), Rojas-Morales 2025, la tensione che sceglie le immagini di un videoclip (`rojasmorales2025automated`). E poi il codice come scrittura (Larrieu 2019, 2019 e 2020), Bouche 2016, Meier 2014, Lynch 2025, Urbanek 2024, Adhitya 2014, Elipe-Gimeno e Santana 2022.
+- **F2 scrivere lo spazio (10).** Notazione: Hope 2017, *Notating electronics* (`hope2017featured`), Lecours 2025, rassegna di oltre 250 testi (`lecours2025contemporary`), Tamanini 2026, Guccione 2026, Casey 2025, Vickery 2014, Privato 2023, Hayden 2020, Martínez 2021 (`martinez2021extending`). Ambienti virtuali: Dziwis 2026.
+- **F3 spazio generato (3).** Negrão 2014, *Immlib* (`negrao2014immlib`); Perrotta 2014, sistemi di particelle (`perrotta2014modelling`); Salvestrini 2026.
+- **F4 oggetti e renderer (1).** Gorlow 2026, oggetti audio in Unity (`gorlow2026audio`).
+- **F5 tensione (10).** Milne et al. 2023, rugosità e stabilità in più culture (`milne2023evidence`); Hadrava e Hlinka 2020, tensione nella musica spettrale (`hadrava2020dynamical`); Gainey 2019 (`gainey2019hearing`); Lerdahl 1987, gerarchie di timbro (`lerdahl1987timbral`); Popescu 2026, Barchet 2026, Luo 2026, González-Espinoza 2026; Antoine et al. 2021, fusioni orchestrali dalla partitura (`antoine2021modeling`); Chon et al. 2022, corpus e orchestrazione (`chon2022corpus`).
+- **F6 percezione (1).** Kopčo et al. 2019, la distanza nella corteccia (`kopco2019cortical`).
+- **Fuori dai filoni (7):** il quartetto d'archi come oggetto di studio (`papiotis2014measuring`, `xu2025position`, `bevilacqua2012augmented`, `lindgren2026experimental`), `beavers2021ravels`, `czolbe2025composing`, `uhlich2024sound`.
+
+La settimana ha portato quasi solo composizione assistita e tensione (30 voci su 52). Lo spazio (F2–F4) ne ha avute 14, la percezione una.
+
+### Chi cita chi, il 2 gennaio
+
+Righe: chi cita; colonne: chi è citato. Solo archi fra voci con il 4. Fra parentesi lo stesso conto sulle 267 voci del commit del 26 dic, con i dati di oggi. I numeri del 26 dic fra parentesi non sono quelli della tabella del 26 dic (altra assegnazione, dati OpenAlex di una settimana fa), ma le differenze sono piccole.
+
+| | F1 formule | F2 scrivere lo spazio | F3 spazio generato | F4 oggetti e renderer | F5 tensione | F6 percezione | fuori |
+|---|---|---|---|---|---|---|---|
+| **F1** | 56 (29) | 1 (0) | 3 (2) | 0 (0) | 31 (13) | 3 (3) | 3 (1) |
+| **F2** | 8 (6) | 30 (21) | 24 (20) | 11 (11) | 0 (0) | 5 (5) | 0 (0) |
+| **F3** | 8 (7) | 15 (15) | 36 (35) | 34 (33) | 0 (0) | 13 (12) | 0 (0) |
+| **F4** | 0 (0) | 2 (1) | 6 (6) | 42 (42) | 0 (0) | 13 (13) | 0 (0) |
+| **F5** | 4 (0) | 0 (0) | 0 (0) | 0 (0) | 189 (138) | 7 (5) | 1 (0) |
+| **F6** | 0 (0) | 0 (0) | 4 (4) | 4 (4) | 5 (3) | 47 (47) | 0 (0) |
+| **fuori** | 5 (3) | 0 (0) | 2 (0) | 2 (2) | 8 (7) | 4 (3) | 5 (2) |
+
+In tutto 631 archi (493 sulle voci del 26 dic; 607 prima delle voci di stasera). Senza la riga e la colonna "fuori": 601 archi, 201 fra filoni diversi (475 e 163 il 26 dic). 138 archi toccano almeno una voce nuova. Le voci risolte senza nessun arco sono 52 (40 il 26 dic).
+
+Che cosa dice la tabella:
+- **Il dato principale regge, per la quarta volta.** F5 non cita F2, F3 e F4, e non ne è citato: 0 archi in tutte e sei le caselle, prima e dopo. F5 è cresciuto di più dentro di sé (da 138 a 189 archi interni) e non ha aperto nessun arco verso lo spazio. Gli archi in uscita verso la percezione sono 7: sei vanno a Bregman 1990 (Huron 2001, Bigand et al. 1996, Pressnitzer et al. 2000, Lerdahl 1996, e due nuovi, Gainey 2019 e Antoine et al. 2021), uno a Rumsey et al. 2005 (da McAdams et al. 2017). Nessuno riguarda la posizione.
+- **La percezione ora cita la tensione (5 archi), ma per due vie laterali.** Barrett e Crispino 2018 cita Bigand e Parncutt 1999 e Krumhansl 1996; Danieli et al. 2021 cita Huron 2006, cioè l'aspettativa. Sono i due ponti del 26 dic, entrati nel capitolo con il 4 dato a mano. Il quinto arco è di stasera: Marjieh et al. 2023 cita McDermott et al. 2010 e Harrison e Pearce 2020, e riguarda l'altezza, non lo spazio.
+- **La composizione per formule tocca la tensione sempre di più (da 13 a 31 archi), lo spazio sempre poco (da 2 a 4).** I 31 archi F1 → F5 vengono da Braga et al. 2025 e 2026 (10), Rojas-Morales 2025 (6), Ebrahimzadeh 2025 (4), Herremans e Chew 2017 (3), Bjare 2024, Oliveira e Padovani 2022 e Lerdahl 1992 (2 ciascuno), e da Caetano 2019 e 2021 verso Kendall e Carterette 1993, cioè la fusione dei timbri e non la tensione. Nessuno di questi testi cita lo spazio. L'orchestrazione assistita (Orchidea, i-Berlioz, Caetano) cita la linea IRCAM (Assayag, Maresz) e, per lo spazio, solo Smalley 1997 sulla spettromorfologia (Cella 2021 e 2022).
+- **Arco nuovo, di ritorno: F5 → F1 (da 0 a 4).** Hadrava e Hlinka 2020 e Gainey 2019 citano Murail 2005 e Grisey 2000: la tensione nella musica spettrale tocca la genealogia delle formule del §4.1. González-Espinoza 2026 cita MorpheuS. Anche qui lo spazio non c'è.
+- **F2 cresce dentro (da 21 a 30) con la notazione.** Le voci nuove citano la notazione e Smalley, e guardano a F1 per il codice come scrittura (Mercier 2025 → Larrieu 2019, Lecours 2025 → Magnusson 2011). Verso la tensione: 0.
+
+**I ponti, fuori dal capitolo.** Su tutta `tesi.bib` dieci voci citano insieme un testo di F5 e uno di F2–F4 (sei il 26 dic). Le quattro nuove sono deboli: Saitis e Weinzierl 2019 (`saitis2019semantics`, cap. 5) e Tsiros 2016 (`tsiros2016multidimensional`, cap. 2 e 5) passano per Smalley 1997, cioè per la spettromorfologia e non per uno strumento dello spazio; Baquerizo 2019 (`baquerizo2019composition`, cap. 6) cita Plomp e Levelt 1965, Parncutt 1989 e Huron 2006 accanto a Smalley 1997; Penny 2009 (entrata stasera) cita Huron 2006 accanto a Barrett 2002 e Smalley 1997. Come il 26 dic, solo due voci mettono la tensione armonica percepita accanto a uno strumento dello spazio: Barrett e Crispino 2018 (Zotter et al. 2011) e Furduj 2019 (Jot 1999, Välimäki et al. 2012). Nessuna delle dieci cita la tensione e lo spazio nello stesso argomento, per quanto dicono titoli e `perche`.
+
+### Citanti e simili sui testi centrali
+
+Tredici comandi su nove testi, scelti fra quelli non interrogati il 26 dic: Barrett e Crispino 2018, Carlini et al. 2024, Madaghiele et al. 2026, Antoine et al. 2021, Martínez 2021 (`citanti` e `simili`, tranne Madaghiele), Danieli et al. 2021, Herremans e Chew 2017, Milne et al. 2023 (`citanti`). Ho ripetuto `citanti` su Kim-Boyle 2025 per vedere se c'erano citanti nuovi: no.
+- *Barrett e Crispino 2018* (9 citazioni). Tutti i citanti stanno nella statistica delle preferenze (i modelli di Mallows di Crispino, Vitelli e colleghi) o negli agenti virtuali (Couzon et al. 2023). Nessuno prosegue la domanda sulla musica. `simili`: vuoto.
+- *Carlini et al. 2024* (113 citazioni; voce dei capitoli 5 e 6, non del 4). Citanti e simili sono audiologia, HRTF e acustica subacquea. Nessuno sulla musica.
+- *Madaghiele et al. 2026*: ancora 0 citanti in OpenAlex.
+- *Antoine et al. 2021* (2 citazioni, già in `tesi.bib`). `simili` dà Maccarini, Anoufa, Giraud et al. 2025, il riconoscimento delle fusioni orchestrali nelle partiture (entrato stasera); il resto è fuori tema.
+- *Martínez 2021* (1 citazione). Il citante è Clester e Freeman 2023 (composizione con sistemi generativi nella DAW, senza DOI). `simili` dà ambienti di programmazione musicale (Petit 2022, JSPatcher, M5live): nessuno sullo spazio.
+- *Danieli et al. 2021* (7 citazioni). Due citanti nuovi, tutti e due fuori tema: una tesi di MSc sulla sonificazione (Gülay 2025) e un festival con architettura mobile.
+- *Herremans e Chew 2017* (131 citazioni). I citanti recenti trattano struttura, riarmonizzazione e generazione controllabile; uno è Ebrahimzadeh, Bernardes e Stober 2026, la struttura tonale negli *embedding* degli accordi e la tensione (arXiv). Nessuno parla di spazio.
+- *Milne et al. 2023* (34 citazioni). Consonanza, stabilità tonale, gradevolezza degli accordi. Il più utile è Hearne, Dean e Milne 2025 sulla stabilità nel contesto della scala (entrato stasera). Nessuno parla di spazio.
+- `simili` (Semantic Scholar) ha dato di nuovo liste vuote o fuori tema. I dati utili vengono da `citanti` e `cerca`.
+
+### Voci entrate stasera (8, tutte con `aggiungi`, tutte VERIFICATE su OpenAlex, DOI da `cerca`, `citanti` o `simili`, prima controllate con `c'e`)
+
+| Chiave | Riferimento breve | Capitoli | Filone | Perché, in breve |
+|---|---|---|---|---|
+| `marjieh2023composite` | Marjieh, Griffiths e Jacoby 2023, modelli geometrici dell'altezza, bioRxiv | 4, 5 | F6 | R1 (§4.3, §4.7): dall'abstract, l'elica di Shepard e gli altri modelli dell'altezza rivisti con nove esperimenti; la rappresentazione dipende dal compito e dall'esperienza. Al posto di Shepard 1982 |
+| `cont2009coupled` | Cont 2009, allineamento in tempo reale fra esecuzione e partitura, IEEE TPAMI | 4 | F1 | obiezione 31/12-2 (§4.4, L'uscita): dall'abstract, il sistema segue chi suona dentro la partitura e ne stima il tempo. È la base di Antescofo |
+| `wing2014optimal` | Wing et al. 2014, correzione delle asincronie nel quartetto d'archi, J. R. Soc. Interface | 4 | fuori | 31/12-2: dall'abstract, due quartetti correggono di continuo le asincronie fra gli attacchi |
+| `timmers2014synchronization` | Timmers et al. 2014, sincronia e guida nel quartetto d'archi, Frontiers | 4 | fuori | 31/12-2 e 31/12-5 (§4.2, L3): dall'abstract, il primo violino dà il tempo con il movimento dell'arco prima del primo attacco |
+| `maccarini2025detection` | Maccarini et al. 2025, fusioni orchestrali nelle partiture, Zenodo | 4, 5 | F5 | 30/12-3 e 19/12-4 (§4.6, §4.7): **solo dal titolo**; la fusione letta dalla partitura, dopo Antoine et al. 2021 |
+| `mcdermott2010individual` | McDermott, Lehr e Oxenham 2010, *Individual differences reveal the basis of consonance*, Current Biology | 4, 5 | F5 | 30/12-1 (§4.3, tabella 4.1): **solo dal titolo**, OpenAlex non dà l'abstract. Nel grafo lo citano cinque voci di F5 (Parncutt 2023, Harrison e Pearce 2020, Lahdelma ed Eerola 2016, Milne et al. 2023, Wang 2026) e Marjieh et al. 2023: era un nodo che mancava |
+| `penny2009extended` | Penny 2009, *The Extended Flautist*, tesi Griffith | 4, 2 | fuori | 31/12-1 e 31/12-5: dall'abstract, due recital di flauto ed elettronica, con spazializzazione, raccontati da chi suona |
+| `hearne2025acoustical` | Hearne, Dean e Milne 2025, stabilità tonale nel contesto, Music Perception | 4 | F5 | §4.3 e §4.8 (l'accordo isolato): dall'abstract, la stabilità di una nota dipende dalla scala intorno, per ragioni acustiche e culturali |
+
+Una correzione da fare a mano. Nel campo `perche` di `mcdermott2010individual` ho scritto "dal titolo e dalla letteratura che lo cita, le differenze fra ascoltatori legano la consonanza all'armonicità più che alla rugosità". La seconda parte non viene da un abstract né da un risultato degli strumenti di stasera. Va corretta in "solo dal titolo" finché il testo non è letto. Non l'ho corretta io, perché stasera `tesi.bib` cambia solo con `aggiungi`.
+
+### Le voci che mancano, di nuovo
+
+- **Shepard 1982** sull'elica dell'altezza. Con `cerca` non esce, neanche con il titolo; esce Marjieh et al. 2023, che la riprende e la mette alla prova (entrata al suo posto).
+- **Nierhaus 2010.** Ancora senza DOI: `cerca` dà solo la recensione di Doornbusch 2010 (DOI 10.1162/comj_r_00008), che non sostituisce il libro. Resta da importare dalla libreria Zotero di Lorenzo.
+- **Prpić e Domijan 2018, Nishimura e Yokosawa 2009.** Entrate più tardi nel giro del 26 dic (`prpic2018linear`, `nishimura2009effects`): la mancanza è chiusa.
+- **Bates 2009**, *The composition and performance of spatial music* (tesi TCD, 48 citazioni, aperta). Ancora senza DOI: `aggiungi` non può prenderla.
+- **Antescofo.** Cont 2008 (ICMC, HAL, 197 citazioni) non ha DOI; entra Cont 2009 (TPAMI), che descrive lo stesso sistema. Babouri 2020, *Trajectory Score Library*, una libreria per la spazializzazione algoritmica con Antescofo (HAL, senza DOI, dal titolo): è il caso più vicino a "il glissando parte dall'esecuzione". Da importare, se serve.
+- **Trovate e non aggiunte** (meno vicine, non rifiutate): Wing et al. 2014, *Perception of string quartet synchronization* (10.3389/fpsyg.2014.01115); Graham e Bridges 2014, gesto e metafora nei sistemi per la musica spaziale (10.5281/zenodo.1178773, chitarra elettrica); Ebrahimzadeh, Bernardes e Stober 2026, arXiv (10.48550/arxiv.2609.36460); Milne 2026, *Music Perception Toolbox* (10.5334/tismir.392); Jacoby et al. 2019 sull'altezza cantata (10.1016/j.cub.2019.08.020); Bidelman e Krishnan 2009 sulla consonanza nel tronco encefalico (10.1523/jneurosci.3900-09.2009); Reuter e Mores 2025 (10.1121/2.0002083); McBride 2025, rassegna sulla rugosità (10.48550/arxiv.2510.14159). Senza DOI: Rodgers 2020, tesi City sullo spazio nella musica per strumenti ed elettronica.
+- **Non trovato.** Un testo sulla rugosità dicotica, cioè su quanto la separazione nello spazio riduce la dissonanza percepita (obiezione 30/12-2): le ricerche "dichotic presentation roughness dissonance" e "binaural dissonance dichotic intervals" danno testi generali sulla consonanza, e "binaural roughness" dà i battimenti binaurali. Resta Wang 2026, un preprint.
+- **Voci già in `tesi.bib` senza il 4**, da segnare a mano se Lorenzo vuole: `alais2004ventriloquist` e `ragert2014segregation` (le cita il valutatore del 31 dic sul cap. 4; oggi hanno i capitoli 6 e 3, e 5); `ortega2023cross`, `camc2022cognitive`, `blackburn2026composing` (ponti via Huron 2006). Restano senza il 4 `candy2006`, `nelson2013`, `pelinski2026when`, `catena2026intention`.
+- **Ancora non trovati:** Cadman 2025 e Wendt, Sharma et al. 2017 (non cercati stasera: servono il titolo esatto o il DOI dal log ICST). Brant 1967 e Lerdahl e Jackendoff 1983 come il 26 dic.
+
+### La lacuna, aggiornata
+
+**Regge, e si precisa dal lato della tensione.** Dal 26 dic sono entrati dieci testi sulla tensione e quattro che la usano per comandare qualcosa: le note generate (Herremans e Chew 2017, Ebrahimzadeh 2025, Bjare 2024 con la sorpresa) e, nel caso più vicino, un canale che non è musica, l'ordine delle immagini di un videoclip (Rojas-Morales 2025, dal titolo e dal `perche`). La tensione calcolata dalla partitura è quindi già un segnale di controllo, anche verso un altro mezzo. Ma in 31 archi da F1 a F5 nessuno di questi testi cita lo spazio, e nessun testo dello spazio cita loro. L'arco nuovo F5 → F1 (Hadrava e Hlinka 2020, Gainey 2019 su Grisey e Murail) lega la tensione alla genealogia delle formule del §4.1, ma per l'armonia spettrale, non per lo spazio.
+
+La lacuna detta di nuovo, in due frasi: *la tensione calcolata dalla partitura comanda già la generazione delle note e perfino il montaggio delle immagini (Herremans e Chew 2017, Rojas-Morales 2025), e la dissonanza decide la posizione solo nel segnale (Wang 2026); la partitura guida lo spazio solo come interpretazione di chi spazializza (Hewes 2013). Nessun testo trovato fa della tensione scritta l'ingresso di una regola, progettata dal compositore, che ha come uscita la posizione.* Le fonti che lo mostrano: quelle del 26 dic (`hewes2013conducting`, `wang2026just`, `herremans2016tension`, `lerdahl2007modeling`, `navarrocaceres2020computational`, `braga2025algorithmic`, `livingstone2010changing`, `frachi2026perceptual`, `schumacher_bresson_cac`, `pachet1998midispace`, `madaghiele2026personalising`, `barrett2018impact`), più `herremans2017morpheus`, `ebrahimzadeh2025explicit`, `rojasmorales2025automated` (la tensione comanda altro che lo spazio) e `hadrava2020dynamical` (la tensione spettrale, senza spazio). La cautela del 19 e del 26 dic resta: il grafo non vede i libri e le tesi senza DOI (Bates 2009, Brant 1967, Babouri 2020).
+
+**Un lato nuovo, dal valutatore del 31 dic.** Le voci di stasera mostrano che la lacuna è stretta anche nel tempo: tutti i sistemi che leggono la partitura per lo spazio, il cap. 4 compreso, lavorano su una linea del tempo fissa. La letteratura sull'esecuzione dice che nel quartetto l'attacco lo dà un esecutore e si corregge di continuo (Wing et al. 2014, Timmers et al. 2014), e quella sul *score following* dà il modo di seguirlo (Cont 2009). Nel grafo questi testi non citano né lo spazio né la tensione.
+
+### Che cosa cambierebbe nel capitolo (descritto, non riscritto)
+
+Solo le cose nuove rispetto alle liste del 10, del 19 e del 26 dic.
+
+17. §4.1, la "via generativa": MorpheuS (Herremans e Chew 2017) e Ebrahimzadeh 2025 come esempi di tensione usata per generare note, e Rojas-Morales 2025 come esempio di tensione usata per comandare un altro mezzo. Servono a dire che la novità del cap. 4 non è usare la tensione come controllo, ma usarla per la posizione con una regola esplicita.
+18. §4.1, la genealogia delle formule: Hadrava e Hlinka 2020 come ponte fra la tensione e la musica spettrale già citata (Grisey, Murail), dopo averlo letto.
+19. §4.3, tabella 4.1: McDermott et al. 2010 e Milne et al. 2023 accanto a Plomp e Levelt e a Parncutt, per confrontare i pesi per classe d'intervallo con le misure note (obiezione 30/12-1). Va letto McDermott prima di dire che cosa sostiene.
+20. §4.3 e §4.8, "l'accordo isolato": Hearne et al. 2025 per dire che la stabilità dipende dal contesto, che *t* non vede.
+21. §4.4 e §4.8, R1: Marjieh et al. 2023 per dire che il cerchio cromatico è uno dei modelli geometrici dell'altezza, non l'unico, e che la scelta è di L1.
+22. §4.4, "L'uscita", e §4.8: una frase sul limite del tempo fisso, con Wing et al. 2014 e Timmers et al. 2014 (dal vivo l'attacco lo dà il quartetto) e Cont 2009 come via per seguirlo (obiezione 31/12-2).
+23. §4.2, L3: Timmers et al. 2014 e Penny 2009 per dire che "eseguire" è anche degli esecutori, e che il modello li lascia fuori (obiezione 31/12-5).
+24. §4.6 e §4.7: Antoine et al. 2021 e Maccarini et al. 2025 per dire che la fusione, come la tensione, si può leggere dalla partitura; è la via per l'obiezione 30/12-3 sull'orchestrazione.
+
+*Strumenti usati stasera: 49 comandi di `accademico.py` (19 `cerca`, 9 `citanti`, 4 `simili`, 9 `c'e`, 8 `aggiungi`; nessun `aperto`); 33 richieste dirette a OpenAlex (liste di riferimenti e abstract); nessuna ricerca web, nessuna pagina aperta. Script, cache e assegnazione dei filoni nella cartella temporanea della sessione, non nel repository.*
 
 ## Che cosa è cambiato dal 19 dicembre (giro della sera, 26 dicembre)
 

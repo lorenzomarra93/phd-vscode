@@ -831,3 +831,57 @@ Cercate stasera. Le due nuove sono di studi sul cinema e sui media, non di music
 - Nessun'altra call di musica o audio spaziale con scadenza in gennaio trovata (tre ricerche su audio spaziale, musica elettroacustica, musica per film).
 
 Pagine e ricerche di stasera per tutta la preparazione delle scadenze (anche *Organised Sound*, AIM-XR, NIME): 8 pagine aperte, 6 ricerche web, 10 comandi `accademico.py "c'e"` (5 con la chiave, senza esito perché il comando cerca DOI o titolo; 5 con il titolo, tutti trovati).
+
+## Aggiornamento del 2 gennaio 2027 (sera)
+
+Solo ciò che è nuovo dal 1° gen sera. Niente abstract.
+
+### Che cosa è cambiato
+
+- **La call è invariata.** Pagina riaperta stasera (https://www.inmusicconference.com/): "The abstracts submission deadline will be 04 January 2027." Nessuna proroga, nessun avviso nuovo. Resta "All dates to be confirmed, subject to change".
+- **Orario e fuso: ancora non indicati.** Vale quanto detto ieri: non contare sulla notte del 4.
+- Invariati: 300-500 parole su EasyChair (https://easychair.org/conferences/?conf=inmusic27), notifica il 31 gennaio 2027, convegno 11-13 giugno 2027 a Falmouth, capitoli di 4.000-6.000 parole. La doppia data del capitolo (27 luglio 2026 e 26 luglio 2027) c'è ancora. La pagina dà anche un secondo indirizzo: publications@innovationinmusic.uk.
+- **Dubbio Routledge o Palgrave: risolto.** La pagina ufficiale dice che i capitoli "will be published in two volumes by Routledge". Palgrave non compare da nessuna parte. Il volume già uscito della serie (`lovett2026innovation`, sezione del 25 dic) è di Focal Press, un marchio di Routledge. Il "Palgrave" di ieri era un errore del riassunto di ricerca. Il file resta com'è: Routledge.
+- **Mossa 0: ancora non scritta.** Oggi ci sono solo commit dell'agente. Il log ICST è fermo al §152.8 (20 dic).
+
+### Lista di controllo per domenica 3 gennaio
+
+Prima di scrivere:
+- [ ] Decidere: si invia? Se sì, **solo la mossa A** (sotto).
+- [ ] Entrare in EasyChair e aprire `inmusic27`. Controllare che compaia "make a new submission" e guardare i campi del modulo.
+
+Il testo (lo scrive Lorenzo):
+- [ ] Fra 300 e 500 parole, contate sul testo finale (`wc -w`).
+- [ ] Due parti, tutte e due richieste: sintesi di ricerca originale e schema della presentazione (15 minuti più 5).
+- [ ] Titolo breve, con il tema *edge* riconoscibile.
+- [ ] Non copiare l'abstract I3DA: va riscritto (vedi il rischio della mossa A, §6).
+- [ ] Niente esiti d'ascolto non ancora fatti. Niente numeri che non stiano nel log. Nessuna sovrapposizione con il paper ICST.
+- [ ] Tre o quattro fonti al massimo (elenco al punto 5 della sezione del 1° gen).
+
+Nel modulo:
+- [ ] Autore, affiliazione (Conservatorio di Vicenza; ICST come ospite?), email per la notifica del 31 gennaio.
+- [ ] Parole chiave, se il modulo le chiede.
+- [ ] Tipo di presentazione: relazione.
+
+Dopo l'invio:
+- [ ] Salvare la ricevuta di EasyChair.
+- [ ] Copiare il testo inviato in questo file, in una sezione "INVIATO".
+- [ ] Se serve, chiedere la data del capitolo a info@innovationinmusic.uk.
+
+Se domenica sera la decisione non c'è: lasciare la call (parere del 30 dic). Lunedì 4 comincia lo studio nelle sale ICST.
+
+### Mossa A, in punti (promemoria, non abstract)
+
+- Il bordo: la decisione spaziale sta fra composizione e produzione, e di solito cade nel mix.
+- Lo spostamento: le regole scritte portano la decisione nella partitura (cap. 4, §4.1-4.2).
+- Che cosa cambia per chi mixa: la scena arriva già fatta, come metadati.
+- Che cosa si mostra nei 15 minuti: la catena partitura, descrittori, regole, scena (cap. 4, §4.3-4.6).
+- Un limite detto apertamente (cap. 4, §4.8).
+
+### Altre scadenze
+
+- *Organised Sound* 32/3 (15 gen), AIM-XR (21 gen), NIME (24 e 31 gen): invariate stasera, una riga di stato nei loro file.
+- **Screen Studies Conference 2027**: verificata sul sito ufficiale, scadenza **13 gennaio 2027, 23:59 GMT**, abstract di 200 parole. File nuovo: `2027-01-02_screen_studies_2027.md`.
+- **NECS 2027**: scadenza **28 gennaio 2027** confermata sulla pagina della Vilnius University, che ospita il convegno. Il testo completo della call su necs.org non si legge da qui. File nuovo: `2027-01-02_necs_2027.md`.
+
+Pagine e ricerche di stasera per tutta la preparazione delle scadenze: 8 pagine aperte, 3 ricerche web.
